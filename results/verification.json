@@ -10,7 +10,7 @@
   ],
   "orientation_declared": "either",
   "samples": 6,
-  "seconds": 0.7,
+  "seconds": 0.6,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -54,7 +54,7 @@
   ],
   "orientation_declared": 1,
   "samples": 6,
-  "seconds": 11.2,
+  "seconds": 11.7,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -69,7 +69,7 @@
   ],
   "orientation_declared": "either",
   "samples": 6,
-  "seconds": 0.8,
+  "seconds": 0.6,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -97,7 +97,7 @@
   ],
   "orientation_declared": 1,
   "samples": 6,
-  "seconds": 17.3,
+  "seconds": 17.4,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -111,7 +111,7 @@
   ],
   "orientation_declared": 1,
   "samples": 6,
-  "seconds": 0.7,
+  "seconds": 0.6,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -125,7 +125,7 @@
   ],
   "orientation_declared": 1,
   "samples": 6,
-  "seconds": 7.1,
+  "seconds": 7.8,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -140,7 +140,7 @@
   ],
   "orientation_declared": "either",
   "samples": 6,
-  "seconds": 0.9,
+  "seconds": 1.0,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -170,7 +170,7 @@
   ],
   "orientation_declared": "either",
   "samples": 6,
-  "seconds": 7.9,
+  "seconds": 8.3,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -199,7 +199,7 @@
   ],
   "orientation_declared": "either",
   "samples": 6,
-  "seconds": 0.5,
+  "seconds": 0.7,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -214,7 +214,7 @@
   ],
   "orientation_declared": "either",
   "samples": 6,
-  "seconds": 0.6,
+  "seconds": 0.8,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  }

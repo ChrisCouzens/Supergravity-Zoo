@@ -1,7 +1,7 @@
 """Shared building blocks for solution files.
 
-Conventions (5d minimal supergravity, see theories.yaml): signature (+,-,-,-,-),
-timelike supersymmetric solutions written as  ds^2 = f^2 (dt+omega)^2 - f^{-1} ds^2(B).
+Conventions (5d minimal supergravity, see theories.yaml): signature (-,+,+,+,+),
+timelike supersymmetric solutions written as  ds^2 = -f^2 (dt+omega)^2 + f^{-1} ds^2(B).
 """
 import importlib.util, pathlib
 import sympy as sp
@@ -24,15 +24,15 @@ ANGLES = {th: rr('0.1', '3.0'), ph: rr(0, 6), ps: rr(0, 12), t: rr(0, 5)}
 CART = {x1: rr(-3, 3), x2: rr(-3, 3), x3: rr(-3, 3), x4: rr(-3, 3), t: rr(0, 5)}
 
 def metric_from(f, om_vec, h):
-    """f^2 (dt + omega)^2 - f^{-1} h.  om_vec: the four components of omega on coordinates 1..4
+    """-f^2 (dt + omega)^2 + f^{-1} h.  om_vec: the four components of omega on coordinates 1..4
     (coordinate 0 is t); h: 4x4 base metric on coordinates 1..4."""
     e0 = [1] + list(om_vec)
     g = sp.zeros(5)
     for a in range(5):
         for b in range(5):
-            g[a, b] = f**2 * e0[a] * e0[b]
+            g[a, b] = -f**2 * e0[a] * e0[b]
     H = sp.zeros(5); H[1:, 1:] = h
-    return g - H / f
+    return g + H / f
 
 def flat_euler():
     """Flat R^4 in Euler coordinates (r, theta, phi, psi): dr^2 + r^2/4 (sigma_1^2+sigma_2^2+sigma_3^2)."""

@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: nh-bmpv
 name: Near-horizon BMPV
+short_name: NH-BMPV
 aka: Maximally supersymmetric squashed AdS₂ × S³
 theory: 5d-minimal-ungauged
 type: near-horizon
@@ -13,7 +14,7 @@ isometry: '$SL(2,\mathbb R)\times U(1)\times SU(2)$'
 parameters: '$\mu>0,\ j$'
 fields:
 - 'f^{-1}=\frac{\mu}{r^2},\qquad \omega=\frac{j}{2r^2}\,\sigma_3'
-- 'ds^2=f^2(dt+\omega)^2-f^{-1}ds^2(\mathbb R^4)'
+- 'ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathbb R^4)'
 - 'A=\tfrac{\sqrt3}{2}\,f\,(dt+\omega)'
 orientation:
   sign: -1
@@ -21,16 +22,9 @@ orientation:
 notes: One of the maximally supersymmetric solutions classified by Chamseddine, Figueroa-O'Farrill and Sabra.
 relations:
 - target: ads2xs3
-  relation: j = 0
-  direction: to
-- target: bmpv
-  relation: near-horizon of
-  direction: from
+  kind: special-case
+  condition: j = 0
 references:
 - GGHPR
 - CFS
-graph:
-  x: 510
-  y: 62
-  label: NH-BMPV
 code: solution.py

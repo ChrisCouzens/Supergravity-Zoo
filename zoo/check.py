@@ -30,8 +30,8 @@ def check_point(X, g, A, ell, pt, sigma=1):
     dFup=[[[sum(dgi[a][p][c]*F[p][q]*gi[q][b]+gi[a][p]*dF[p][q][c]*gi[q][b]+gi[a][p]*F[p][q]*dgi[q][b][c] for p in R for q in R) for c in R] for b in R] for a in R]
     F2=sum(F[a][b]*Fup[a][b] for a in R for b in R)
     lam=0 if ell is None else 4/mp.mpf(sp.N(ell,60))**2
-    E=[[Ric[a][b]+2*(sum(F[a][c]*gi[c][d]*F[b][d] for c in R for d in R)-G[a][b]*F2/6)-lam*G[a][b] for b in R] for a in R]
-    detg=mp.det(Gm); sq=mp.sqrt(detg)
+    E=[[Ric[a][b]-2*(sum(F[a][c]*gi[c][d]*F[b][d] for c in R for d in R)-G[a][b]*F2/6)+lam*G[a][b] for b in R] for a in R]
+    detg=mp.det(Gm); sq=mp.sqrt(-detg)   # det g < 0 for signature (-,+,+,+,+)
     dsq=[sq/2*sum(gi[a][b]*dG[a][b][c] for a in R for b in R) for c in R]
     def S(c,d,e,x=None):
         tot=0; dtot=0

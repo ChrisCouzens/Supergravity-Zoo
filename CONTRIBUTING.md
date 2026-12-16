@@ -6,7 +6,7 @@
    `zoo.helpers.rr`, giving ranges *inside* the coordinate chart and the allowed parameter
    region) and `build(p)`, returning `(coords, g, A, ell)`:
    - `coords`: five SymPy symbols, in the order that fixes the orientation
-   - `g`: 5×5 SymPy matrix in the conventions of `theories.yaml` (signature +,−,−,−,−)
+   - `g`: 5×5 SymPy matrix in the conventions of `theories.yaml` (signature −,+,+,+,+)
    - `A`: the five components of the gauge potential
    - `ell`: the AdS radius for the gauged theory, `None` otherwise
 
@@ -15,8 +15,11 @@
 
 3. **Write `record.yaml`** following `schema/record.schema.json`. Fields are display-mode
    LaTeX, one equation per list item. Add new references to `references.yaml`, taking the data
-   from INSPIRE-HEP. Add `relations` for limits (`direction: to` means *this* solution reduces
-   to the target). Add a `graph` position if it should appear in the graph on the front page.
+   from INSPIRE-HEP. Add `relations` for what this solution reduces to, each with a `kind`
+   (`special-case`, `limit`, `near-horizon`, …) and an optional short `condition` such as
+   `j = 0`. Only record outgoing relations: if your new solution is a limit of an existing one,
+   add the relation to the existing record instead. The map lays itself out; set `short_name`
+   if the full name is too long for a map label.
 
 4. **Run the checks**
    ```bash

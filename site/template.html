@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supergravity Zoo</title>
-<meta name="claude:search" content="A catalogue of supersymmetric solutions of five-dimensional minimal supergravity, ungauged and gauged. Browse, filter and search black holes, black rings, strings, vacua and near-horizon geometries, each with its fields in one convention, references and an automated equations-of-motion check. Laid out like a scientific plate with a graph of limits between solutions; a physics database in the spirit of LMFDB.">
+<meta name="claude:search" content="A catalogue of supersymmetric solutions of supergravity, starting with five-dimensional minimal supergravity, ungauged and gauged. Browse an automatically laid-out map of how black holes, black rings, strings, vacua and near-horizon geometries are related by limits, then filter and search entries, each with its fields, references and an automated equations-of-motion check. Laid out like a scientific plate; a physics database in the spirit of LMFDB.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#596070,#9aa2b1);--line:light-dark(#dfe2e8,#272d38);--wash:light-dark(#f4f6f9,#161b23);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--q:light-dark(#10131a,#e8eaef)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#596070,#9aa2b1);--line:light-dark(#dfe2e8,#272d38);--wash:light-dark(#f4f6f9,#161b23);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--q:light-dark(#10131a,#e8eaef);--edge:light-dark(#3d4452,#aab2c0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
@@ -33,41 +33,84 @@ button,input,select{font:inherit;color:inherit}
 .top nav a:hover{color:var(--red)}
 @media(max-width:900px){.top{position:static}}
 </style>
-<header class="top"><div class="w"><b>Supergravity Zoo</b><nav class="scroll"><a href="#catalogue">Catalogue</a><a href="#theory">Theory &amp; conventions</a><a href="#verification">Verification</a><a href="#schema">Schema</a><a href="#about">About</a><a class="repo" href="#">GitHub</a></nav></div></header>
+<header class="top"><div class="w"><b>Supergravity Zoo</b><nav class="scroll"><a href="#map">Map</a><a href="#catalogue">Catalogue</a><a href="#theory">Theory &amp; conventions</a><a href="#verification">Verification</a><a href="#schema">Schema</a><a href="#about">About</a><a class="repo" href="#">GitHub</a></nav></div></header>
 
 <style>
-.hero{padding:36px 0 28px}
-.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.hero{padding:34px 0 22px}
+.hero .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:end}
 .hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05}
-.hero p{color:var(--mute);max-width:46ch;margin:16px 0 0}
-.figs{display:flex;flex-wrap:wrap;gap:22px 32px;margin-top:26px}
+.hero p{color:var(--mute);max-width:56ch;margin:16px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:22px 34px;justify-content:flex-end}
 .figs div{font-size:14px;color:var(--mute)}
-.figs strong{display:block;font-size:34px;line-height:1;color:var(--ink);font-weight:600}
+.figs strong{display:block;font-size:38px;line-height:1;color:var(--ink);font-weight:600}
 .figs .r strong{color:var(--red)}
-.gwrap{overflow-x:auto}#graph{width:100%;min-width:600px;height:auto;display:block}
-#graph text{font:13px Literata,serif;fill:var(--ink)}
-#graph .el{font-size:11.5px;fill:var(--mute);font-style:italic}
-#graph path{fill:none;stroke:var(--mute);stroke-width:1.2}
-#graph .n{cursor:pointer}
-#graph .n:hover circle,#graph .n:focus circle{stroke-width:4}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
-.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.figs{justify-content:flex-start}}
 </style>
 <section class="hero"><div class="w">
  <div>
-  <h1>Supersymmetric solutions of 5d minimal supergravity</h1>
-  <p>A catalogue of supersymmetric supergravity solutions, starting with 5d minimal supergravity. Every entry is written in one convention, linked to the solutions it limits to, and machine-checked against the equations of motion.</p>
-  <div class="figs">
-   <div><strong id="nSol">15</strong>solutions</div>
-   <div class="r"><strong id="nVer">–</strong>pass the EOM check</div>
-   <div><strong>2</strong>theories, ungauged &amp; gauged</div>
+  <h1>Supersymmetric solutions of supergravity</h1>
+  <p>A catalogue starting with 5d minimal supergravity. Every entry is written in one convention, signature $(-,+,+,+,+)$, linked to the solutions it reduces to, and machine-checked against the equations of motion.</p>
+ </div>
+ <div class="figs">
+  <div><strong id="nSol">–</strong>solutions</div>
+  <div class="r"><strong id="nVer">–</strong>pass the EOM check</div>
+  <div><strong id="nRel">–</strong>relations</div>
+ </div>
+</div></section>
+
+<style>
+.mapsec{border-top:1px solid var(--line);padding:18px 0 26px}
+.maphead{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.maphead h2{font-size:22px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tools button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:44px;min-height:40px;padding:6px 12px;cursor:pointer;font-size:15px}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapbox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--wash);max-height:78vh}
+.mapbox svg{display:block;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin-top:10px;align-items:center}
+.legend svg{vertical-align:middle;margin-right:6px}
+.legend .sw{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+#mapnote{font-size:14px;color:var(--mute)}
+svg.g text{font-family:Literata,Georgia,serif}
+svg.g .cl rect{fill:var(--bg);stroke:var(--line)}
+svg.g .cl text{font-size:13px;fill:var(--mute)}
+svg.g .e path{fill:none;stroke:var(--edge);stroke-width:1.6}
+svg.g .e.k-limit path{stroke-dasharray:7 5}
+svg.g .e.k-near-horizon path{stroke-dasharray:1.5 4;stroke-linecap:round;stroke-width:2.4}
+svg.g .e.k-truncation path,svg.g .e.k-uplift path{stroke-dasharray:9 4 2 4}
+svg.g .e rect{fill:var(--bg)}
+svg.g .e text{font-size:12px;fill:var(--mute);font-style:italic}
+svg.g .n{cursor:pointer}
+svg.g .n rect{stroke-width:2}
+svg.g .n text{font-size:13.5px;font-weight:600;pointer-events:none}
+svg.g .n.sel rect{stroke:var(--ink);stroke-width:3.5}
+svg.g .n:focus{outline:none}
+svg.g .n:focus rect{stroke:var(--ink);stroke-width:3.5}
+svg.g.focus .n,svg.g.focus .e{opacity:.16}
+svg.g.focus .n.on,svg.g.focus .e.on{opacity:1}
+svg.g.focus .e.on path{stroke:var(--ink);stroke-width:2.4}
+svg.g .n.dim{opacity:.22}
+svg.g .e.dim{opacity:.2}
+svg.g *{transition:opacity .15s}
+</style>
+<section class="mapsec" id="map"><div class="w">
+ <div class="maphead">
+  <h2>How the solutions are related</h2>
+  <div class="tools" role="group" aria-label="Map view">
+   <button id="zFit" aria-pressed="true">Fit</button><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button>
+   <button id="dirBtn" aria-pressed="false" title="Switch between left-to-right and top-to-bottom layout">Top to bottom</button>
   </div>
  </div>
- <figure style="margin:0">
-  <div class="gwrap"><svg id="graph" viewBox="0 0 720 410" role="img" aria-label="Graph of limits between catalogued solutions"></svg></div>
-  <div class="key"><span><i style="background:var(--red)"></i>8 of 8 supercharges</span><span><i style="background:var(--blue)"></i>4 of 8</span><span><i style="background:var(--bg);border:2px solid var(--q)"></i>2 of 8</span><span>Arrows point to limits; click a node.</span></div>
- </figure>
+ <div class="mapbox" id="mapbox"><svg id="graph" class="g" role="img" aria-label="Map of limits between catalogued solutions"></svg></div>
+ <div class="legend">
+  <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:1.6"/></svg>special case</span>
+  <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:1.6;stroke-dasharray:7 5"/></svg>limit</span>
+  <span><svg width="34" height="10"><line x1="1" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:2.4;stroke-dasharray:1.5 4;stroke-linecap:round"/></svg>near-horizon</span>
+  <span><i class="sw" style="background:var(--red)"></i>8 of 8 supercharges</span>
+  <span><i class="sw" style="background:var(--blue)"></i>4 of 8</span>
+  <span><i class="sw" style="border:2px solid var(--q)"></i>2 of 8</span>
+  <span id="mapnote">Arrows point from a solution to what it reduces to. Hover to trace a family; click to open.</span>
+ </div>
 </div></section>
 
 <style>
@@ -93,8 +136,8 @@ button,input,select{font:inherit;color:inherit}
 .aka{color:var(--mute);margin:6px 0 14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .tags span{font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
-.tags .s8{background:var(--red);color:#fff;border-color:var(--red)}
-.tags .s4{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tags .s8{background:var(--red);color:var(--bg);border-color:var(--red)}
+.tags .s4{background:var(--blue);color:var(--bg);border-color:var(--blue)}
 dl.kv{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:0 0 18px;font-size:15.5px}
 dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
 .d-h{font-size:17px;margin:22px 0 8px;font-weight:600}
@@ -102,17 +145,20 @@ dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
 .eq .katex-display{margin:.5em 0}
 .ver{border-left:4px solid var(--blue);background:var(--wash);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px}
 .ver.pend{border-color:var(--mute)}
-.rel{display:flex;flex-wrap:wrap;gap:8px}
-.rel a{border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
-.rel em{color:var(--mute);font-size:13.5px}
+.local{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-x:auto;margin-bottom:10px}
+.rels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;font-size:15px}
+.rels h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:400}
+.rels ul{margin:0;padding:0;list-style:none}
+.rels li{margin:0 0 4px}
+.rels em{color:var(--mute);font-size:13.5px}
 ol.refs{padding-left:1.4em;font-size:15px;margin:0}
 ol.refs li{margin-bottom:6px}
 .act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.btn{border:1px solid var(--ink);background:var(--bg);border-radius:8px;padding:9px 16px;cursor:pointer;min-height:44px}
+.btn{border:1px solid var(--ink);background:var(--bg);border-radius:8px;padding:9px 16px;cursor:pointer;min-height:44px;color:inherit;text-decoration:none;display:inline-flex;align-items:center}
 .btn.p{background:var(--ink);color:var(--bg)}
 pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.45;max-height:340px}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}#detail{position:static;max-height:none;padding:20px}}
-@media(max-width:520px){dl.kv{grid-template-columns:minmax(0,1fr)}dl.kv dt{margin-top:6px}}
+@media(max-width:520px){dl.kv,.rels{grid-template-columns:minmax(0,1fr)}dl.kv dt{margin-top:6px}}
 </style>
 <section class="cat" id="catalogue"><div class="w">
  <h2>Catalogue</h2>
@@ -139,24 +185,24 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
 </style>
 <section class="sec" id="theory"><div class="w">
  <h2>Theory and conventions</h2>
- <p class="lead">Every entry is stored in these conventions. Entries taken from papers written in other conventions record the map used to convert them; that map was itself checked by the verifier.</p>
+ <p class="lead">Every entry is stored in these conventions: those of Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR] with the signature reversed, so $g\to-g$ with $A$ unchanged. Entries taken from papers written in other conventions record the map used to convert them, and the verifier checks that map too.</p>
  <div class="cols">
   <div class="box">
    <h3>Ungauged theory</h3>
-   <p>Signature $(+,-,-,-,-)$, following Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR]. Bosonic fields: the metric and a U(1) gauge field $A$, with $F=dA$. The equations of motion are</p>
-   <div class="eq">$$R_{ab}+2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F_{cd}F^{cd}\Big)=0,\qquad d{\star}F+\tfrac{2}{\sqrt3}\,F\wedge F=0 .$$</div>
+   <p>Signature $(-,+,+,+,+)$. Bosonic fields: the metric and a U(1) gauge field $A$, with $F=dA$. The equations of motion are</p>
+   <div class="eq">$$R_{ab}-2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F_{cd}F^{cd}\Big)=0,\qquad d{\star}F+\tfrac{2}{\sqrt3}\,F\wedge F=0 .$$</div>
    <p>Here $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\Gamma^a_{ce}\Gamma^e_{bd}-\Gamma^a_{de}\Gamma^e_{bc}$, $R_{bd}=R^a{}_{bad}$, and $(\star F)_{cde}=\tfrac12\sqrt{|g|}\,\epsilon_{abcde}F^{ab}$. Because of the Chern–Simons term, a solution depends on the orientation, so each entry records the sign of $\epsilon_{01234}$ in its own coordinates.</p>
   </div>
   <div class="box">
    <h3>Gauged theory</h3>
    <p>The same fields and Chern–Simons coupling, with a negative cosmological constant set by the AdS radius $\ell=1/g$:</p>
-   <div class="eq">$$R_{ab}+2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F^2\Big)-\frac{4}{\ell^2}\,g_{ab}=0 .$$</div>
-   <p>Solutions published by Chong, Cvetič, Lü and Pope [CCLP] use signature $(-,+,+,+,+)$ and a gauge field normalised differently. They are converted with $g^{\text{here}}_{ab}=-g^{\text{CCLP}}_{ab}$ and $A^{\text{here}}=\tfrac12A^{\text{CCLP}}$.</p>
+   <div class="eq">$$R_{ab}-2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F^2\Big)+\frac{4}{\ell^2}\,g_{ab}=0 .$$</div>
+   <p>Solutions published by Chong, Cvetič, Lü and Pope [CCLP] already use this signature, but normalise the gauge field differently: $A^{\text{here}}=\tfrac12A^{\text{CCLP}}$.</p>
   </div>
   <div class="box">
    <h3>Timelike supersymmetric solutions</h3>
    <p>When the Killing vector built from the Killing spinor is timelike, every supersymmetric solution of the ungauged theory takes the form [GGHPR]</p>
-   <div class="eq">$$ds^2=f^2(dt+\omega)^2-f^{-1}ds^2(\mathcal B),\qquad F=\tfrac{\sqrt3}{2}\,d\big[f(dt+\omega)\big]-\tfrac{1}{\sqrt3}G^+ ,$$</div>
+   <div class="eq">$$ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathcal B),\qquad F=\tfrac{\sqrt3}{2}\,d\big[f(dt+\omega)\big]-\tfrac{1}{\sqrt3}G^+ ,$$</div>
    <p>where $\mathcal B$ is hyper-Kähler, $f\,d\omega=G^++G^-$ splits into self-dual and anti-self-dual parts, and $dG^+=0$, $\Delta f^{-1}=\tfrac29(G^+)^2$. For a flat base, $ds^2(\mathbb R^4)=dr^2+\tfrac{r^2}{4}(\sigma_1^2+\sigma_2^2+\sigma_3^2)$ with $\sigma_3=d\psi+\cos\theta\,d\phi$ and $\sigma_1^2+\sigma_2^2=d\theta^2+\sin^2\theta\,d\phi^2$.</p>
   </div>
  </div>
@@ -167,14 +213,14 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
  <p class="lead">Each solution is stored as code: a metric and a gauge potential in SymPy, in <code>solutions/&lt;id&gt;/solution.py</code>. The verifier computes the Ricci tensor, $F$, $\star F$ and $F\wedge F$, then evaluates every component of both equations of motion.</p>
  <div class="cols">
   <div class="box"><h3>Method</h3><p>Derivatives of the metric and gauge potential are taken exactly, up to second order. Curvature and both field equations are then assembled in 50-digit arithmetic, at random points inside the coordinate chart (three per draw) and for two random draws of the parameters. Both orientations are tried, and the one that works is recorded. A pass means every residual is below $10^{-30}$; the passes sit at about $10^{-47}$, the round-off level. An independent, fully symbolic implementation (<code>zoo/symbolic.py</code>) agreed on the 13 entries it was run on when the catalogue was set up.</p></div>
-  <div class="box"><h3>Negative controls</h3><p>To show the check is sensitive, it is also run on deliberately broken solutions: BMPV with the gauge field scaled by 1%, the black string with the wrong magnetic charge, the black ring with one term changed, and AdS$_5$ with the wrong radius. All four fail, with residuals between $10^{-4}$ and $4$. While the site was being built, the check also caught a transcription error in the CCLP metric, which has since been fixed.</p></div>
-  <div class="box"><h3>Not yet checked</h3><p>Supersymmetry itself. The number of preserved supercharges is quoted from the literature, but the Killing spinor equation is not yet solved by machine; that is the next step for the verifier. Checks at sample points are strong evidence, but they are not a symbolic proof.</p></div>
+  <div class="box"><h3>Negative controls</h3><p>To show the check is sensitive, it is also run on deliberately broken solutions: BMPV with the gauge field scaled by 1%, the black string with the wrong magnetic charge, the black ring with one term changed, and AdS$_5$ with the wrong radius. All four fail, with residuals between $10^{-4}$ and $4$. While the catalogue was being set up, the check also caught a transcription error in the CCLP metric, which has since been fixed.</p></div>
+  <div class="box"><h3>Not yet checked</h3><p>Supersymmetry itself. The number of preserved supercharges is quoted from the literature, but the Killing spinor equation is not yet solved by machine; that is the next step for the verifier. Relations between solutions are also taken from the literature. Checks at sample points are strong evidence, but they are not a symbolic proof.</p></div>
  </div>
 </div></section>
 
 <section class="sec" id="schema"><div class="w">
  <h2>Record schema</h2>
- <p class="lead">One file per solution in a git repository. The site is generated from these files, contributions arrive as pull requests, and continuous integration reruns the verifier on every change. Below is the record for the entry selected above, as stored in <code>solutions/&lt;id&gt;/record.yaml</code>, together with its latest verification result.</p>
+ <p class="lead">One file per solution in a git repository. The site is generated from these files, contributions arrive as pull requests, and continuous integration reruns the verifier on every change. Relations are stored once, on the solution they start from; the reverse links and the map are computed when the site is built. Below is the record for the entry selected above, as stored in <code>solutions/&lt;id&gt;/record.yaml</code>, together with its latest verification result.</p>
  <div class="act" style="margin:0 0 12px"><button class="btn p" id="copyJson">Copy JSON</button><span id="copied" style="color:var(--mute);align-self:center"></span></div>
  <pre class="json" id="jsonOut"></pre>
 </div></section>
@@ -185,7 +231,7 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
 </style>
 <section class="sec" id="about"><div class="w">
  <h2>About</h2>
- <p class="lead">The catalogue currently holds <span id="nAbout">15</span> solutions of one theory, chosen to exercise the schema: static and rotating black holes, a black ring, strings, waves, maximally supersymmetric vacua and near-horizon geometries, plus asymptotically AdS black holes. Next steps: machine-check the Killing spinors, add the null class and Gibbons–Hawking families in full, give each entry curvature invariants so the same solution in different coordinates can be spotted, and connect to tools such as SolutionsX [SX].</p>
+ <p class="lead">The catalogue currently holds <span id="nAbout">–</span> solutions of one theory, chosen to exercise the schema: static and rotating black holes, a black ring, strings, waves, maximally supersymmetric vacua and near-horizon geometries, plus asymptotically AdS black holes. Next steps: machine-check the Killing spinors, add the null class and Gibbons–Hawking families in full, give each entry curvature invariants so the same solution in different coordinates can be spotted, add relations across theories (truncations and uplifts), and connect to tools such as SolutionsX [SX].</p>
 </div></section>
 <footer class="foot"><div class="w">
  <h3 style="color:var(--ink);font-size:18px;margin-bottom:8px">References</h3>
@@ -195,11 +241,13 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
 <script>
 {
 const DATA = __DATA__;
 const REPO = DATA.build.repo;
 const REFS = DATA.references;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function refHTML(k) {
   const r = REFS[k]; if (!r) return esc(k);
   const a = r.authors.length > 3 ? r.authors[0] + ' et al.' : r.authors.length > 1 ? r.authors.slice(0, -1).join(', ') + ' and ' + r.authors.at(-1) : r.authors[0];
@@ -208,30 +256,133 @@ function refHTML(k) {
   return `${esc(a)}, <i>${esc(r.title)}</i>${ax ? ', ' + ax : ''}.`;
 }
 const refText = k => refHTML(k).replace(/<[^>]+>/g, '');
-const SOLS = DATA.solutions.map(r => ({
-  id: r.id, name: r.name, aka: r.aka || '', theory: r.theory.replace('5d-minimal-', ''), type: r.type,
-  susy: r.supercharges.preserved, sym: r.isometry, params: r.parameters, fields: r.fields,
-  orient: r.orientation.display, refs: r.references, notes: r.notes || '',
-  rel: (r.relations || []).map(x => [x.target, x.relation, x.direction === 'to' ? 1 : -1]),
-  graph: r.graph, raw: r
-}));
-const RES = DATA.results;
-const SUSYC = {8:"var(--red)",4:"var(--blue)",2:"var(--bg)"};
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tex = (s, d) => { try { return katex.renderToString(s, {displayMode:d, throwOnError:false}); } catch(e) { return '<code>' + esc(s) + '</code>'; } };
-const inl = s => String(s).replace(/\$([^$]+)\$/g, (_, m) => tex(m, false));
-const byId = Object.fromEntries(SOLS.map(s => [s.id, s]));
+const KIND_WORD = {'near-horizon':'', truncation:'truncation', uplift:'uplift', duality:'duality', related:'related', limit:'limit', 'special-case':''};
+const KIND_TEXT = {'special-case':'special case', limit:'limit', 'near-horizon':'near-horizon geometry', truncation:'truncation', uplift:'uplift', duality:'dual', related:'related'};
+const THEORY_NAME = id => (DATA.theories[id] && DATA.theories[id].name) || id;
 
+const SOLS = DATA.solutions.map(r => ({
+  id: r.id, name: r.name, short: r.short_name || r.name, aka: r.aka || '', theoryId: r.theory, theory: r.theory.replace('5d-minimal-', ''), type: r.type,
+  susy: r.supercharges.preserved, sym: r.isometry, params: r.parameters, fields: r.fields,
+  orient: r.orientation.display, refs: r.references, notes: r.notes || '', raw: r, out: [], inn: []
+}));
+const byId = Object.fromEntries(SOLS.map(s => [s.id, s]));
+const EDGES = [];
+for (const s of SOLS) for (const rel of (s.raw.relations || [])) {
+  if (!byId[rel.target]) continue;
+  const e = {from: s.id, to: rel.target, kind: rel.kind, cond: rel.condition || ''};
+  EDGES.push(e); s.out.push(e); byId[rel.target].inn.push(e);
+}
+const RES = DATA.results;
 const sup = n => String(n).replace(/[0-9-]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || '⁻');
 const fmtRes = x => { if (x === 0) return '0 (exact)'; const e = Math.floor(Math.log10(x)); return Math.round(x / 10 ** e) + '×10' + sup(e); };
-for (const s of SOLS) {
-  const r = RES[s.id];
-  s.ver = r ? {eom: r.status, maxResidual: fmtRes(r.residual), seconds: r.seconds, date: r.date} : null;
-}
+for (const s of SOLS) { const r = RES[s.id]; s.ver = r ? {eom: r.status, maxResidual: fmtRes(r.residual), seconds: r.seconds, date: r.date} : null; }
+
+const SUSYC = {8:"var(--red)",4:"var(--blue)",2:"var(--bg)"};
+const tex = (s, d) => { try { return katex.renderToString(s, {displayMode:d, throwOnError:false}); } catch(e) { return '<code>' + esc(s) + '</code>'; } };
+const inl = s => String(s).replace(/\$([^$]+)\$/g, (_, m) => tex(m, false));
+
 document.getElementById('nSol').textContent = SOLS.length;
+document.getElementById('nAbout').textContent = SOLS.length;
+document.getElementById('nRel').textContent = EDGES.length;
 document.getElementById('nVer').textContent = SOLS.filter(s => s.ver && s.ver.eom === "pass").length;
 
-/* filters */
+/* ---------- graph layout and drawing (dagre for layout, hand-drawn SVG) ---------- */
+const measure = (() => { const c = document.createElement('canvas').getContext('2d');
+  return (t, font) => { c.font = font; return c.measureText(t).width; }; })();
+const NODE_FONT = '600 13.5px Literata, Georgia, serif', EDGE_FONT = 'italic 12px Literata, Georgia, serif';
+function edgeLabel(e) { return e.cond || KIND_WORD[e.kind] || ''; }
+function basis(pts) {           // cubic B-spline through dagre's control points
+  if (pts.length < 3) return `M${pts[0].x},${pts[0].y}L${pts.at(-1).x},${pts.at(-1).y}`;
+  let d = `M${pts[0].x},${pts[0].y}`;
+  const p = [pts[0], ...pts, pts.at(-1)];
+  for (let i = 1; i < p.length - 2; i++) {
+    const [a, b, c] = [p[i - 1], p[i], p[i + 1]];
+    if (i === 1) d += `L${(a.x + 4 * b.x + c.x) / 6},${(a.y + 4 * b.y + c.y) / 6}`;
+    d += `C${(2 * b.x + c.x) / 3},${(2 * b.y + c.y) / 3} ${(b.x + 2 * c.x) / 3},${(b.y + 2 * c.y) / 3} ${(b.x + 4 * c.x + p[i + 2].x) / 6},${(b.y + 4 * c.y + p[i + 2].y) / 6}`;
+  }
+  return d + `L${pts.at(-1).x},${pts.at(-1).y}`;
+}
+function layout(ids, edges, opt) {
+  const g = new dagre.graphlib.Graph({compound: !!opt.clusters, multigraph: true});
+  g.setGraph({rankdir: opt.dir, nodesep: opt.dir === 'LR' ? 16 : 26, ranksep: opt.dir === 'LR' ? 58 : 46, edgesep: 14, marginx: 18, marginy: 18});
+  g.setDefaultEdgeLabel(() => ({}));
+  const set = new Set(ids);
+  if (opt.clusters) for (const t of new Set(ids.map(i => byId[i].theoryId))) g.setNode('cl:' + t, {label: THEORY_NAME(t), clusterLabelPos: 'top', paddingTop: 30});
+  for (const i of ids) {
+    const s = byId[i];
+    g.setNode(i, {width: Math.ceil(measure(s.short, NODE_FONT)) + 30, height: 34});
+    if (opt.clusters) g.setParent(i, 'cl:' + s.theoryId);
+  }
+  edges.forEach((e, k) => { if (set.has(e.from) && set.has(e.to)) {
+    const L = edgeLabel(e);
+    g.setEdge(e.from, e.to, {width: L ? Math.ceil(measure(L, EDGE_FONT)) + 8 : 0, height: L ? 16 : 0, labelpos: 'c', e}, 'e' + k);
+  }});
+  dagre.layout(g);
+  return g;
+}
+function draw(svg, g, opt) {
+  const G = g.graph();
+  let h = `<defs><marker id="ah-${svg.id}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--edge)"/></marker></defs>`;
+  if (opt.clusters) for (const v of g.nodes()) if (v.startsWith('cl:')) {
+    const n = g.node(v), x = n.x - n.width / 2, y = n.y - n.height / 2;
+    h += `<g class="cl"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="12"/><text x="${x + 12}" y="${y + 19}">${esc(n.label)}</text></g>`;
+  }
+  for (const ed of g.edges()) {
+    const l = g.edge(ed), e = l.e, L = edgeLabel(e);
+    h += `<g class="e k-${e.kind}" data-a="${e.from}" data-b="${e.to}"><path d="${basis(l.points)}" marker-end="url(#ah-${svg.id})"/>${L ? `<rect x="${l.x - l.width / 2}" y="${l.y - 9}" width="${l.width}" height="17" rx="4"/><text x="${l.x}" y="${l.y + 4}" text-anchor="middle">${esc(L)}</text>` : ''}<title>${esc(byId[e.from].name)} → ${esc(byId[e.to].name)}: ${esc(KIND_TEXT[e.kind])}${e.cond ? ' (' + esc(e.cond) + ')' : ''}</title></g>`;
+  }
+  for (const v of g.nodes()) {
+    if (v.startsWith('cl:')) continue;
+    const n = g.node(v), s = byId[v], x = n.x - n.width / 2, y = n.y - n.height / 2;
+    const fill = SUSYC[s.susy], txt = s.susy === 2 ? 'var(--ink)' : 'var(--bg)', stroke = s.susy === 2 ? 'var(--q)' : fill;
+    h += `<g class="n${v === opt.sel ? ' sel' : ''}" data-id="${v}" tabindex="0" role="link" aria-label="${esc(s.name)}, ${s.susy} of 8 supercharges"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="9" style="fill:${fill};stroke:${stroke}"/><text x="${n.x}" y="${n.y + 4.5}" text-anchor="middle" style="fill:${txt}">${esc(s.short)}</text><title>${esc(s.name)}</title></g>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${G.width} ${G.height}`);
+  svg.innerHTML = h;
+  return {w: G.width, h: G.height};
+}
+function wire(svg) {
+  const nbrs = id => { const on = new Set([id]); for (const e of EDGES) { if (e.from === id) on.add(e.to); if (e.to === id) on.add(e.from); } return on; };
+  const focus = id => {
+    if (!id) { svg.classList.remove('focus'); svg.querySelectorAll('.on').forEach(x => x.classList.remove('on')); return; }
+    const on = nbrs(id); svg.classList.add('focus');
+    svg.querySelectorAll('.n').forEach(n => n.classList.toggle('on', on.has(n.dataset.id)));
+    svg.querySelectorAll('.e').forEach(e => e.classList.toggle('on', e.dataset.a === id || e.dataset.b === id));
+  };
+  svg.addEventListener('pointerover', e => { const n = e.target.closest('.n'); focus(n && n.dataset.id); });
+  svg.addEventListener('pointerleave', () => focus(null));
+  svg.addEventListener('focusin', e => { const n = e.target.closest('.n'); focus(n && n.dataset.id); });
+  svg.addEventListener('focusout', () => focus(null));
+  const go = e => { const n = e.target.closest('.n'); if (n) location.hash = 'sol-' + n.dataset.id; };
+  svg.addEventListener('click', go);
+  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+}
+
+/* main map */
+const mapSvg = document.getElementById('graph'), mapBox = document.getElementById('mapbox');
+let mapDir = window.innerWidth < 700 ? 'TB' : 'LR', mapScale = null, mapSize = {w: 0, h: 0};
+function sizeMap() {
+  const fit = Math.min(1.25, (mapBox.clientWidth - 2) / mapSize.w);
+  const s = mapScale ?? Math.max(fit, window.innerWidth < 600 ? 0.62 : 0.5);
+  mapSvg.style.width = Math.round(mapSize.w * s) + 'px';
+  mapSvg.style.height = Math.round(mapSize.h * s) + 'px';
+  document.getElementById('zFit').setAttribute('aria-pressed', mapScale === null);
+}
+function drawMap() {
+  if (typeof dagre === 'undefined') { mapBox.innerHTML = '<p style="padding:20px;color:var(--mute)">The map needs the dagre layout library, which did not load. The relations are still listed on each solution.</p>'; return; }
+  const g = layout(SOLS.map(s => s.id), EDGES, {dir: mapDir, clusters: true});
+  mapSize = draw(mapSvg, g, {clusters: true, sel: cur});
+  sizeMap(); applyDim();
+}
+wire(mapSvg);
+document.getElementById('dirBtn').setAttribute('aria-pressed', mapDir === 'TB');
+document.getElementById('zFit').addEventListener('click', () => { mapScale = null; sizeMap(); });
+document.getElementById('zIn').addEventListener('click', () => { mapScale = Math.min(2.5, (parseFloat(mapSvg.style.width) / mapSize.w) * 1.25); sizeMap(); });
+document.getElementById('zOut').addEventListener('click', () => { mapScale = Math.max(0.3, (parseFloat(mapSvg.style.width) / mapSize.w) / 1.25); sizeMap(); });
+document.getElementById('dirBtn').addEventListener('click', e => { mapDir = mapDir === 'LR' ? 'TB' : 'LR'; e.currentTarget.setAttribute('aria-pressed', mapDir === 'TB'); mapScale = null; drawMap(); });
+const ro = new ResizeObserver(() => mapSize.w && sizeMap()); ro.observe(mapBox);
+
+/* ---------- filters and list ---------- */
 const st = {theory:"all", susy:"all", type:"all", q:""};
 const FIL = {fTheory:["theory",[["all","All"],["ungauged","Ungauged"],["gauged","Gauged"]]],
   fSusy:["susy",[["all","Any SUSY"],["8","8/8"],["4","4/8"],["2","2/8"]]],
@@ -240,17 +391,22 @@ for (const [el, [key, opts]] of Object.entries(FIL)) {
   const box = document.getElementById(el);
   box.innerHTML = opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === 'all'}">${l}</button>`).join('');
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v;
-    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawList(); });
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawList(); applyDim(); });
 }
-document.getElementById('q').addEventListener('input', e => { st.q = e.target.value.toLowerCase(); drawList(); });
-
-let cur = "bmpv";
+document.getElementById('q').addEventListener('input', e => { st.q = e.target.value.toLowerCase(); drawList(); applyDim(); });
+let cur = SOLS.find(s => s.id === 'bmpv') ? 'bmpv' : SOLS[0].id;
 function match(s) {
   if (st.theory !== "all" && s.theory !== st.theory) return false;
   if (st.susy !== "all" && String(s.susy) !== st.susy) return false;
   if (st.type !== "all" && s.type !== st.type) return false;
-  if (st.q) { const hay = [s.name, s.aka, s.type, s.theory, ...s.refs.map(refText)].join(' ').toLowerCase(); if (!hay.includes(st.q)) return false; }
+  if (st.q) { const hay = [s.name, s.short, s.aka, s.type, s.theory, ...s.refs.map(refText)].join(' ').toLowerCase(); if (!hay.includes(st.q)) return false; }
   return true;
+}
+function applyDim() {
+  const ok = new Set(SOLS.filter(match).map(s => s.id)), all = ok.size === SOLS.length;
+  mapSvg.querySelectorAll('.n').forEach(n => n.classList.toggle('dim', !all && !ok.has(n.dataset.id)));
+  mapSvg.querySelectorAll('.e').forEach(e => e.classList.toggle('dim', !all && !(ok.has(e.dataset.a) && ok.has(e.dataset.b))));
+  document.getElementById('mapnote').textContent = all ? 'Arrows point from a solution to what it reduces to. Hover to trace a family; click to open.' : `Showing ${ok.size} of ${SOLS.length} matching the catalogue filters; the rest are faded.`;
 }
 function drawList() {
   const L = SOLS.filter(match);
@@ -260,16 +416,31 @@ function drawList() {
     <small>${esc(s.theory)} · ${esc(s.type)} · ${s.susy}/8 supercharges</small></button>`).join('');
   document.getElementById('empty').style.display = L.length ? 'none' : 'block';
 }
-document.getElementById('list').addEventListener('click', e => { const b = e.target.closest('.it'); if (b) { location.hash = 'sol-' + b.dataset.id; } });
+document.getElementById('list').addEventListener('click', e => { const b = e.target.closest('.it'); if (b) location.hash = 'sol-' + b.dataset.id; });
 
-function record(s) {
-  return Object.assign({}, s.raw, {verification: RES[s.id] || null});
+/* ---------- detail ---------- */
+function neighbourhood(id, depth) {
+  const seen = new Set([id]); let front = [id];
+  for (let d = 0; d < depth; d++) {
+    const nx = [];
+    for (const v of front) for (const e of EDGES) {
+      const w = e.from === v ? e.to : e.to === v ? e.from : null;
+      if (w && !seen.has(w)) { seen.add(w); nx.push(w); }
+    }
+    front = nx;
+  }
+  return [...seen];
 }
+function relItem(e, dir) {
+  const o = byId[dir > 0 ? e.to : e.from];
+  return `<li><a href="#sol-${o.id}">${esc(o.name)}</a> <em>${esc(KIND_TEXT[e.kind])}${e.cond ? ', ' + esc(e.cond) : ''}</em></li>`;
+}
+function record(s) { return Object.assign({}, s.raw, {verification: RES[s.id] || null}); }
 function drawDetail() {
-  const s = byId[cur]; const d = document.getElementById('detail');
-  const v = s.ver;
+  const s = byId[cur]; const d = document.getElementById('detail'); const v = s.ver;
+  const hasRel = s.out.length || s.inn.length;
   d.innerHTML = `<h3>${esc(s.name)}</h3><p class="aka">${esc(s.aka)}</p>
-   <div class="tags"><span class="s${s.susy}">${s.susy} of 8 supercharges</span><span>${esc(s.theory)}</span><span>${esc(s.type)}</span></div>
+   <div class="tags"><span class="s${s.susy}">${s.susy} of 8 supercharges</span><span>${esc(THEORY_NAME(s.theoryId))}</span><span>${esc(s.type)}</span></div>
    <dl class="kv"><dt>Isometry</dt><dd>${inl(s.sym)}</dd><dt>Parameters</dt><dd>${inl(s.params)}</dd><dt>Orientation</dt><dd>${inl(s.orient)}</dd></dl>
    <div class="d-h">Fields</div>${s.fields.map(f => `<div class="eq">${tex(f, true)}</div>`).join('')}
    <p style="font-size:15.5px;margin:10px 0 0">${inl(s.notes)}</p>
@@ -277,11 +448,21 @@ function drawDetail() {
    <div class="ver ${v ? '' : 'pend'}">${v ? (v.eom === 'pass'
       ? `<b>Equations of motion: pass.</b> Largest residual ${esc(v.maxResidual)} across all components, sample points and parameter draws; took ${esc(v.seconds)} s (run ${esc(v.date)}). Supersymmetry: ${s.susy}/8 supercharges, quoted from the literature and not yet machine-checked.`
       : `<b>Equations of motion: fail.</b> Largest residual ${esc(v.maxResidual)}.`) : 'Not yet run.'}</div>
-   ${s.rel.length ? `<div class="d-h">Related solutions</div><div class="rel">${s.rel.map(([id, how, dir]) => `<a href="#sol-${id}">${dir > 0 ? '→' : '←'} ${esc(byId[id].name)} <em>${esc(how)}</em></a>`).join('')}</div>` : ''}
-   <div class="d-h">References</div><ol class="refs">${s.refs.map(k => `<li>[${k}] ${refHTML(k)}</li>`).join('')}</ol>
-   <div class="act"><a class="btn" href="#schema" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">View record JSON</a></div>`;
+   <div class="d-h">Related solutions</div>
+   ${hasRel ? `<div class="local"><svg id="localg" class="g" role="img" aria-label="Solutions within two steps of ${esc(s.name)}"></svg></div>
+   <div class="rels"><div><h4>Reduces to</h4><ul>${s.out.map(e => relItem(e, 1)).join('') || '<li><em>none recorded</em></li>'}</ul></div>
+   <div><h4>Obtained from</h4><ul>${s.inn.map(e => relItem(e, -1)).join('') || '<li><em>none recorded</em></li>'}</ul></div></div>` : '<p style="color:var(--mute);margin:0">No relations recorded yet.</p>'}
+   <div class="d-h">References</div><ol class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ol>
+   <div class="act"><a class="btn" href="#schema">View record JSON</a></div>`;
   d.scrollTop = 0;
+  if (hasRel && typeof dagre !== 'undefined') {
+    const lsvg = document.getElementById('localg');
+    const sz = draw(lsvg, layout(neighbourhood(cur, 2), EDGES, {dir: 'LR', clusters: false}), {clusters: false, sel: cur});
+    lsvg.style.width = Math.round(Math.min(sz.w, Math.max(sz.w * 0.75, d.clientWidth - 60))) + 'px';
+    wire(lsvg);
+  }
   document.getElementById('jsonOut').textContent = JSON.stringify(record(s), null, 2);
+  mapSvg.querySelectorAll('.n').forEach(n => n.classList.toggle('sel', n.dataset.id === cur));
 }
 function route() {
   const h = location.hash.slice(1);
@@ -296,48 +477,15 @@ document.getElementById('copyJson').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(document.getElementById('jsonOut').textContent); document.getElementById('copied').textContent = 'Copied'; }
   catch (e) { document.getElementById('copied').textContent = 'Copy blocked; select the text instead'; }
 });
-
-/* references list */
-document.getElementById('allrefs').innerHTML = Object.keys(REFS).map(k => `<li>[${k}] ${refHTML(k)}</li>`).join('');
+document.getElementById('allrefs').innerHTML = Object.keys(REFS).map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('');
 document.getElementById('built').textContent = `Built ${DATA.build.date}${DATA.build.commit ? ' from commit ' + DATA.build.commit.slice(0, 7) : ''}.`;
-document.getElementById('nAbout').textContent = SOLS.length;
 document.querySelectorAll('a.repo').forEach(a => a.href = REPO);
 
-/* graph */
-const P = {}, LBL = {};
-for (const s of SOLS) if (s.graph) { P[s.id] = [s.graph.x, s.graph.y]; LBL[s.id] = s.graph.label || s.name; }
-const EDG = [];
-for (const s of SOLS) for (const [id, how, d] of s.rel)
-  if (d > 0 && P[s.id] && P[id] && !((s.graph && s.graph.hide_edges) || []).includes(id)) EDG.push([s.id, id, how]);
-const svg = document.getElementById('graph');
-let g = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--mute);stroke:none"/></marker></defs>`;
-g += `<text x="0" y="14" class="el" style="font-style:normal">ungauged</text><line x1="0" y1="322" x2="720" y2="322" style="stroke:var(--line)"/><text x="0" y="340" class="el" style="font-style:normal">gauged</text>`;
-for (const [a, b, how] of EDG) {
-  const [x1, y1] = P[a], [x2, y2] = P[b];
-  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, k = 17;
-  const sx = x1 + ux * k, sy = y1 + uy * k, ex = x2 - ux * k, ey = y2 - uy * k;
-  const bend = (a === 'rn' && b === 'ads2xs3') ? -70 : (a === 'black-ring' && b === 'black-string') ? 18 : (a === 'black-string' && b === 'ads3xs2') ? 95 : 0;
-  const mx = (sx + ex) / 2 - uy * bend, my = (sy + ey) / 2 + ux * bend;
-  g += `<path d="M${sx},${sy} Q${mx},${my} ${ex},${ey}" marker-end="url(#ah)"/>`;
-  const lx = (sx + 2 * mx + ex) / 4, ly = (sy + 2 * my + ey) / 4;
-  g += `<text class="el" x="${lx}" y="${ly - 5}" text-anchor="middle">${esc(how)}</text>`;
-}
-for (const s of SOLS) {
-  if (!P[s.id]) continue;
-  const [x, y] = P[s.id];
-  g += `<g class="n" tabindex="0" role="link" data-id="${s.id}" aria-label="${esc(s.name)}"><circle cx="${x}" cy="${y}" r="11" style="fill:${SUSYC[s.susy]};stroke:${s.susy === 2 ? 'var(--q)' : 'var(--bg)'};stroke-width:2.5"/>
-   <text x="${x}" y="${y + 28}" text-anchor="middle">${LBL[s.id]}</text></g>`;
-}
-svg.innerHTML = g;
-const go = e => { const n = e.target.closest('.n'); if (n) location.hash = 'sol-' + n.dataset.id; };
-svg.addEventListener('click', go);
-svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
-
-/* static math */
-try { renderMathInElement(document.body, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], ignoredTags:["script","noscript","style","textarea","pre","code","button"], ignoredClasses:["it","rel"]}); } catch (e) {}
+try { renderMathInElement(document.body, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], ignoredTags:["script","noscript","style","textarea","pre","code","button","svg"], ignoredClasses:["it","rels"]}); } catch (e) {}
 
 if (location.hash.startsWith('#sol-') && byId[location.hash.slice(5)]) cur = location.hash.slice(5);
-drawList(); drawDetail();
+drawList(); drawDetail(); drawMap();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { drawMap(); drawDetail(); });
 }
 </script>
 </body>

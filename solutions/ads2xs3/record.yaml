@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: ads2xs3
 name: AdS₂ × S³
+short_name: AdS₂×S³
 aka: Bertotti–Robinson-type vacuum
 theory: 5d-minimal-ungauged
 type: near-horizon
@@ -13,24 +14,13 @@ isometry: '$SL(2,\mathbb R)\times SO(4)$'
 parameters: '$\mu>0$'
 fields:
 - 'f^{-1}=\frac{\mu}{r^2},\qquad \omega=0'
-- 'ds^2=\frac{r^4}{\mu^2}dt^2-\frac{\mu}{r^2}dr^2-\frac{\mu}{4}\left(\sigma_1^2+\sigma_2^2+\sigma_3^2\right)'
+- 'ds^2=-\frac{r^4}{\mu^2}dt^2+\frac{\mu}{r^2}dr^2+\frac{\mu}{4}\left(\sigma_1^2+\sigma_2^2+\sigma_3^2\right)'
 - 'A=\tfrac{\sqrt3}{2}\,\frac{r^2}{\mu}\,dt'
 orientation:
   sign: either
   display: either
 notes: 'Radius of $S^3$: $\sqrt\mu$; radius of AdS$_2$: $\sqrt\mu/2$.'
-relations:
-- target: rn
-  relation: near-horizon of
-  direction: from
-- target: nh-bmpv
-  relation: j = 0 case of
-  direction: from
 references:
 - GGHPR
 - CFS
-graph:
-  x: 650
-  y: 150
-  label: AdS₂×S³
 code: solution.py

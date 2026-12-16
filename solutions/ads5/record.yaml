@@ -12,20 +12,12 @@ supercharges:
 isometry: '$SO(2,4)$'
 parameters: '$\ell$'
 fields:
-- 'ds^2=\Big(1+\frac{r^2}{\ell^2}\Big)dt^2-\Big(1+\frac{r^2}{\ell^2}\Big)^{-1}dr^2-\frac{r^2}{4}\left(\sigma_1^2+\sigma_2^2+\sigma_3^2\right)'
+- 'ds^2=-\Big(1+\frac{r^2}{\ell^2}\Big)dt^2+\Big(1+\frac{r^2}{\ell^2}\Big)^{-1}dr^2+\frac{r^2}{4}\left(\sigma_1^2+\sigma_2^2+\sigma_3^2\right)'
 - F=0
 orientation:
   sign: either
   display: either
 notes: Global coordinates.
-relations:
-- target: cclp-susy
-  relation: q → 0 limit of
-  direction: from
 references:
 - GG
-graph:
-  x: 510
-  y: 370
-  label: AdS₅
 code: solution.py

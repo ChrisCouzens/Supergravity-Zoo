@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: gutowski-reall
 name: Gutowski–Reall black hole
+short_name: Gutowski–Reall
 aka: First supersymmetric AdS₅ black hole
 theory: 5d-minimal-gauged
 type: black hole
@@ -17,15 +18,7 @@ orientation:
   sign: 1
   display: '$\epsilon_{tr\theta\phi\psi}=+1$'
 notes: Found in [GR] in the form a timelike supersymmetric solution takes in the gauged theory, with a Kähler base. Stored here as a specialisation of CCLP; showing that the two forms agree is a good test of duplicate detection.
-relations:
-- target: cclp-susy
-  relation: a = b case of
-  direction: from
 references:
 - GR
 - CCLP
-graph:
-  x: 200
-  y: 370
-  label: Gutowski–Reall
 code: solution.py

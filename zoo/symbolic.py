@@ -1,10 +1,10 @@
 """Symbolic checker for 5d minimal (gauged) supergravity.
 
-Canonical conventions (GGHPR-style):
-  signature (+,-,-,-,-)
+Canonical conventions (GGHPR with the signature reversed):
+  signature (-,+,+,+,+)
   Riemann R^a_{bcd} = d_c Gamma^a_{bd} - d_d Gamma^a_{bc} + Gamma^a_{ce}Gamma^e_{bd} - Gamma^a_{de}Gamma^e_{bc}
   Ricci R_{bd} = R^a_{bad}
-  Einstein:  E_ab = R_ab + 2 s_E (F_ac F_b^c - 1/6 g_ab F^2) - (4/l^2) g_ab = 0   (s_E fixed by the RN test)
+  Einstein:  E_ab = R_ab - 2 (F_ac F_b^c - 1/6 g_ab F^2) + (4/l^2) g_ab = 0
   Maxwell:   M = d*F + (2/sqrt3) F^F = 0,  with  (*F)_{cde} = 1/2 sqrt|g| eps_{abcde} F^{ab},
              eps_{01234} = sigma (orientation of the chart, recorded per solution)
 """
@@ -51,9 +51,9 @@ def residuals(sol, sE=1, sigma=1, simp=lambda e: e):
     Fmix = F * gi                # F_a^c  (F_{ac} g^{cb})
     F2 = sum(F[a, b] * Fup[a, b] for a in range(5) for b in range(5))
     lam = 0 if sol.ell is None else 4 / sol.ell**2
-    E = sp.Matrix(5, 5, lambda a, b: Ric[a, b] + 2 * sE * (sum(Fmix[a, c] * F[b, c] for c in range(5)) - g[a, b] * F2 / 6) - lam * g[a, b])
+    E = sp.Matrix(5, 5, lambda a, b: Ric[a, b] - 2 * sE * (sum(Fmix[a, c] * F[b, c] for c in range(5)) - g[a, b] * F2 / 6) + lam * g[a, b])
     detg = g.det()
-    sq = sp.sqrt(detg)  # det g > 0 for signature (+,-,-,-,-)
+    sq = sp.sqrt(-detg)  # det g < 0 for signature (-,+,+,+,+)
     # (*F)_{cde}
     def starF(c, d, e):
         tot = 0

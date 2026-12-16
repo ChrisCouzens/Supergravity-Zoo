@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: black-ring
 name: Supersymmetric black ring
+short_name: black ring
 aka: Elvang–Emparan–Mateos–Reall ring
 theory: 5d-minimal-ungauged
 type: black ring
@@ -16,7 +17,7 @@ fields:
 - 'f^{-1}=1+\frac{Q-q^2}{2R^2}(x-y)-\frac{q^2}{4R^2}(x^2-y^2)'
 - '\omega_\phi=-\frac{q}{8R^2}(1-x^2)\big[3Q-q^2(3+x+y)\big]'
 - '\omega_\psi=\tfrac32q(1+y)+\frac{q}{8R^2}(1-y^2)\big[3Q-q^2(3+x+y)\big]'
-- 'ds^2=f^2(dt+\omega)^2-f^{-1}ds^2(\mathbb R^4)'
+- 'ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathbb R^4)'
 - 'A=\tfrac{\sqrt3}{2}\Big[f(dt+\omega)-\tfrac q2\big((1+x)\,d\phi+(1+y)\,d\psi\big)\Big]'
 orientation:
   sign: 1
@@ -24,18 +25,13 @@ orientation:
 notes: 'Ring coordinates: $-1\le x\le1$, $y\le-1$. Here $G^+\neq0$. See [EEMR] for the conditions that remove conical singularities and closed timelike curves.'
 relations:
 - target: ads3xs2
-  relation: near-horizon
-  direction: to
+  kind: near-horizon
 - target: bmpv
-  relation: R → 0
-  direction: to
+  kind: limit
+  condition: R → 0
 - target: black-string
-  relation: R → ∞
-  direction: to
+  kind: limit
+  condition: R → ∞
 references:
 - EEMR
-graph:
-  x: 350
-  y: 170
-  label: black ring
 code: solution.py

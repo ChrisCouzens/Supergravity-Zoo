@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: black-string
 name: Magnetic black string
+short_name: string
 aka: BPS string
 theory: 5d-minimal-ungauged
 type: string
@@ -13,7 +14,7 @@ isometry: '$ISO(1,1)\times SO(3)$'
 parameters: '$P>0$'
 fields:
 - 'H=1+\frac{P}{\rho}'
-- 'ds^2=H^{-1}(dt^2-dz^2)-H^2\big(d\rho^2+\rho^2d\Omega_2^2\big)'
+- 'ds^2=H^{-1}(-dt^2+dz^2)+H^2\big(d\rho^2+\rho^2d\Omega_2^2\big)'
 - 'A=\tfrac{\sqrt3}{2}\,P\cos\theta\,d\phi'
 orientation:
   sign: either
@@ -21,15 +22,7 @@ orientation:
 notes: '$F\wedge F=0$, so the orientation does not matter.'
 relations:
 - target: ads3xs2
-  relation: near-horizon
-  direction: to
-- target: black-ring
-  relation: R → ∞ limit of
-  direction: from
+  kind: near-horizon
 references:
 - GHT
-graph:
-  x: 200
-  y: 170
-  label: string
 code: solution.py

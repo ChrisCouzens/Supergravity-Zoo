@@ -44,10 +44,10 @@ A full verification run takes about a minute.
 
 ## Conventions
 
-Signature (+,−,−,−,−), following Gauntlett, Gutowski, Hull, Pakis and Reall
-(hep-th/0209114). The checked equations are
+Signature (−,+,+,+,+): the conventions of Gauntlett, Gutowski, Hull, Pakis and Reall
+(hep-th/0209114) with the signature reversed (g → −g, A unchanged). The checked equations are
 
-    R_ab + 2 (F_ac F_b^c − (1/6) g_ab F²) − (4/ℓ²) g_ab = 0,     d⋆F + (2/√3) F∧F = 0
+    R_ab − 2 (F_ac F_b^c − (1/6) g_ab F²) + (4/ℓ²) g_ab = 0,     d⋆F + (2/√3) F∧F = 0
 
 with ℓ → ∞ in the ungauged theory. Full definitions, including the curvature and Hodge-star
 sign conventions, are in `theories.yaml`. Because of the Chern–Simons term, a solution depends
@@ -63,9 +63,18 @@ points by default). A solution passes if every component of both equations is be
 genuine solutions sit at about 10⁻⁴⁷ (round-off), while the negative controls fail at
 10⁻⁴ or above.
 
-Not yet checked by machine: the Killing spinor equation. The number of preserved supercharges
+Not yet checked by machine: the Killing spinor equation, and the relations between solutions. The number of preserved supercharges
 is quoted from the literature (`supercharges.source: literature`). Adding a Killing spinor
 check is the next milestone.
+
+## Relations and the map
+
+Each record lists only its *outgoing* relations, `{target, kind, condition}`: "this solution
+reduces to `target`". `kind` is one of `special-case`, `limit`, `near-horizon`, `truncation`,
+`uplift`, `duality` or `related`; `condition` is a short plain-text label such as `j = 0`.
+The build computes the reverse links. The site lays out the map automatically (dagre, layered
+left to right, grouped by theory), so nothing needs positioning by hand. `scripts/validate.py`
+rejects unknown targets, duplicates, self-loops and cycles.
 
 ## Deployment
 

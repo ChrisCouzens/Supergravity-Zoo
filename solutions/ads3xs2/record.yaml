@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: ads3xs2
 name: AdS₃ × S²
+short_name: AdS₃×S²
 aka: Near-horizon of the string
 theory: 5d-minimal-ungauged
 type: near-horizon
@@ -12,24 +13,13 @@ supercharges:
 isometry: '$SL(2,\mathbb R)^2\times SO(3)$'
 parameters: '$P>0$'
 fields:
-- 'ds^2=\frac{\rho}{P}(dt^2-dz^2)-\frac{P^2}{\rho^2}d\rho^2-P^2d\Omega_2^2'
+- 'ds^2=\frac{\rho}{P}(-dt^2+dz^2)+\frac{P^2}{\rho^2}d\rho^2+P^2d\Omega_2^2'
 - 'A=\tfrac{\sqrt3}{2}\,P\cos\theta\,d\phi'
 orientation:
   sign: either
   display: either
 notes: 'Radius of $S^2$: $P$; radius of AdS$_3$: $2P$.'
-relations:
-- target: black-string
-  relation: near-horizon of
-  direction: from
-- target: black-ring
-  relation: near-horizon of
-  direction: from
 references:
 - GHT
 - CFS
-graph:
-  x: 510
-  y: 200
-  label: AdS₃×S²
 code: solution.py

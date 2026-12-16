@@ -1,6 +1,6 @@
 """Supersymmetric Chong-Cvetic-Lu-Pope black hole (hep-th/0506029).
 
-Written in CCLP's conventions (signature -++++) and converted with g -> -g, A -> A/2.
+Written in CCLP's conventions; the metric is used as it is and A = A_CCLP / 2.
 
 build(p) returns (coordinates, metric, gauge potential, AdS radius or None)
 in the conventions of theories.yaml. PARAMS and COORDS give the ranges sampled by the verifier."""
@@ -29,7 +29,7 @@ def cclp(a, b, gg, q, m):
     g[3, 3] += (r**2 + a**2) / Xa * sp.sin(th)**2
     g[4, 4] += (r**2 + b**2) / Xb * sp.cos(th)**2
     A = [s3 * q / rho2 * (Dth * dt[i] / (Xa * Xb) - om[i]) for i in range(5)]
-    return [t, r, th, ph, ps], -g, [ai / 2 for ai in A], 1 / gg
+    return [t, r, th, ph, ps], g, [ai / 2 for ai in A], 1 / gg
 
 PARAMS = {'a': rr('0.05', '0.6'), 'b': rr('0.05', '0.6'), 'g': rr('0.5', '1.2'), 'q': rr('0.1', 2)}
 COORDS = {t: rr(0, 5), r: rr('0.5', 4), th: rr('0.1', '1.45'), ph: rr(0, 6), ps: rr(0, 6)}

@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: multicentre
 name: Multi-centre black holes
+short_name: multi-centre
 aka: 5d Majumdar–Papapetrou
 theory: 5d-minimal-ungauged
 type: black hole
@@ -13,7 +14,7 @@ isometry: '$\mathbb R_t$ (generic)'
 parameters: '$\mu_i>0,\ \mathbf x_i\in\mathbb R^4$'
 fields:
 - 'f^{-1}=1+\sum_i\frac{\mu_i}{|\mathbf x-\mathbf x_i|^2},\qquad\omega=0'
-- 'ds^2=f^2dt^2-f^{-1}\,d\mathbf x\cdot d\mathbf x'
+- 'ds^2=-f^2dt^2+f^{-1}\,d\mathbf x\cdot d\mathbf x'
 - 'A=\tfrac{\sqrt3}{2}\,f\,dt'
 orientation:
   sign: either
@@ -21,13 +22,9 @@ orientation:
 notes: 'Checked with two centres in Cartesian coordinates. Any harmonic $f^{-1}$ on $\mathbb R^4$ gives a solution.'
 relations:
 - target: rn
-  relation: one centre
-  direction: to
+  kind: special-case
+  condition: one centre
 references:
 - M
 - GGHPR
-graph:
-  x: 70
-  y: 62
-  label: multi-centre
 code: solution.py

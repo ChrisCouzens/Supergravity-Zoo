@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: cclp-susy
 name: Supersymmetric CCLP black hole
+short_name: CCLP
 aka: Chong–Cvetič–Lü–Pope; doubly rotating AdS₅ black hole
 theory: 5d-minimal-gauged
 type: black hole
@@ -12,8 +13,8 @@ supercharges:
 isometry: '$\mathbb R_t\times U(1)^2$'
 parameters: '$a,\ b,\ q;\ m=q(1+ag+bg)$'
 fields:
-- '\text{CCLP conventions (signature }-++++\text{), then }g\to-g,\ A\to\tfrac12A:'
-- '\begin{aligned}ds^2_{\rm CCLP}=&-\frac{\Delta_\theta\big[(1+g^2r^2)\rho^2dt+2q\nu\big]}{\Xi_a\Xi_b\rho^2}dt+\frac{2q\nu\omega}{\rho^2}+\frac{f}{\rho^4}\Big(\frac{\Delta_\theta\,dt}{\Xi_a\Xi_b}-\omega\Big)^2\\&+\frac{\rho^2dr^2}{\Delta_r}+\frac{\rho^2d\theta^2}{\Delta_\theta}+\frac{r^2+a^2}{\Xi_a}\sin^2\theta\,d\phi^2+\frac{r^2+b^2}{\Xi_b}\cos^2\theta\,d\psi^2\end{aligned}'
+- '\text{As written by CCLP; the metric is used as it is, and }A=\tfrac12A_{\rm CCLP}:'
+- '\begin{aligned}ds^2=&-\frac{\Delta_\theta\big[(1+g^2r^2)\rho^2dt+2q\nu\big]}{\Xi_a\Xi_b\rho^2}dt+\frac{2q\nu\omega}{\rho^2}+\frac{f}{\rho^4}\Big(\frac{\Delta_\theta\,dt}{\Xi_a\Xi_b}-\omega\Big)^2\\&+\frac{\rho^2dr^2}{\Delta_r}+\frac{\rho^2d\theta^2}{\Delta_\theta}+\frac{r^2+a^2}{\Xi_a}\sin^2\theta\,d\phi^2+\frac{r^2+b^2}{\Xi_b}\cos^2\theta\,d\psi^2\end{aligned}'
 - '\nu=b\sin^2\theta\,d\phi+a\cos^2\theta\,d\psi,\qquad\omega=\frac{a\sin^2\theta\,d\phi}{\Xi_a}+\frac{b\cos^2\theta\,d\psi}{\Xi_b}'
 - '\Delta_r=\frac{(r^2+a^2)(r^2+b^2)(1+g^2r^2)+q^2+2abq}{r^2}-2m'
 - '\Delta_\theta=1-a^2g^2\cos^2\theta-b^2g^2\sin^2\theta,\qquad\rho^2=r^2+a^2\cos^2\theta+b^2\sin^2\theta'
@@ -25,16 +26,12 @@ orientation:
 notes: 'The general CCLP family is non-extremal; supersymmetry imposes $m=q(1+ag+bg)$, and the check uses that value. A regular horizon needs a further condition on $q$ in terms of $a$, $b$ and $g$; see [CCLP].'
 relations:
 - target: gutowski-reall
-  relation: a = b
-  direction: to
+  kind: special-case
+  condition: a = b
 - target: ads5
-  relation: q → 0
-  direction: to
+  kind: special-case
+  condition: q = 0
 references:
 - CCLP
 - GR
-graph:
-  x: 350
-  y: 370
-  label: CCLP
 code: solution.py

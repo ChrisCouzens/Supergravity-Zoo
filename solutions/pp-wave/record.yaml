@@ -2,6 +2,7 @@
 # Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
 id: pp-wave
 name: Vacuum pp-wave
+short_name: pp-wave
 aka: Plane-fronted wave (null class)
 theory: 5d-minimal-ungauged
 type: wave
@@ -12,17 +13,12 @@ supercharges:
 isometry: '$\partial_v$ (generic)'
 parameters: '$H(u,\mathbf x)$ with $\nabla^2_{\mathbf x}H=0$'
 fields:
-- 'ds^2=2\,du\,dv+H(u,\mathbf x)\,du^2-d\mathbf x\cdot d\mathbf x,\qquad \mathbf x\in\mathbb R^3'
+- 'ds^2=2\,du\,dv-H(u,\mathbf x)\,du^2+d\mathbf x\cdot d\mathbf x,\qquad \mathbf x\in\mathbb R^3'
 - F=0
 orientation:
   sign: either
   display: either
 notes: 'The simplest member of the null class. Checked with $H=\sin(au)(x_1^2-x_2^2)+bu^2x_1x_3$. The general null-class solution has three harmonic functions and $F\neq0$ [GGHPR].'
-relations: []
 references:
 - GGHPR
-graph:
-  x: 510
-  y: 290
-  label: pp-wave
 code: solution.py
