@@ -139,6 +139,43 @@
     "notes": {
       "type": "string"
     },
+    "quotients": {
+      "type": "array",
+      "description": "Discrete quotients by a U(1) isometry. The verifier computes which supercharges survive (zoo/quotients.py).",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "coord",
+          "period",
+          "orientations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "coord": {
+            "type": "string",
+            "description": "Name of the coordinate shifted by the quotient (a symbol used in solution.py)."
+          },
+          "period": {
+            "type": "string",
+            "description": "Full period of the coordinate on the cover, e.g. '4pi'; the Z_p quotient shifts it by period/p."
+          },
+          "orientations": {
+            "type": "array",
+            "items": {
+              "enum": [
+                1,
+                -1
+              ]
+            },
+            "description": "Orientation signs to evaluate (both for solutions valid with either sign: they correspond to the two Hopf fibres)."
+          }
+        }
+      }
+    },
     "relations": {
       "type": "array",
       "description": "Outgoing relations only: each entry says that THIS solution reduces to, or contains, the target. Incoming relations are computed when the site is built.",

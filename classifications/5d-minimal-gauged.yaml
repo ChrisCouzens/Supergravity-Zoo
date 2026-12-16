@@ -1,9 +1,10 @@
 # Classification of supersymmetric solutions of 5d minimal gauged supergravity.
 # Conventions: theories.yaml (signature -,+,+,+,+). Formulas follow GG with g -> -g;
-# GG's constant chi is related to the AdS radius by ell = 2 sqrt3 / chi.
+# GG's constant chi: |chi| = 2 sqrt3 / ell. With this site's signs for A and the orientation, the GG
+# formulas hold with chi = -2 sqrt3 / ell and Re_mn = (1/2) R_mnpq X^pq (checked on Gutowski-Reall).
 theory: 5d-minimal-gauged
 reference: GG
-summary: 'Every supersymmetric solution was found by Gauntlett and Gutowski [GG]. As in the ungauged theory, the Killing vector built from a Killing spinor is either timelike or null. Here the constant $\chi$ is related to the AdS radius by $\ell=2\sqrt3/\chi$. Generic solutions in both classes preserve 2 of the 8 supercharges; AdS$_5$ is the maximally supersymmetric solution.'
+summary: 'Every supersymmetric solution was found by Gauntlett and Gutowski [GG]. As in the ungauged theory, the Killing vector built from a Killing spinor is either timelike or null. Here a constant $\chi$ sets the AdS radius, $\ell=2\sqrt3/|\chi|$; with the sign conventions of this site, the formulas below hold for $\chi=-2\sqrt3/\ell$. Generic solutions in both classes preserve 2 of the 8 supercharges; AdS$_5$ is the maximally supersymmetric solution.'
 cases:
   - id: timelike
     name: Timelike class
@@ -14,19 +15,26 @@ cases:
       - 'G^+=-\frac{\sqrt3}{\chi}\Big(\mathfrak R-\tfrac14\,R\,X^{(1)}\Big),\qquad f\,d\omega=G^++G^-'
     conditions:
       - '\mathcal B\ \text{Kähler},\qquad R<0'
-      - '\lambda^1=\frac{\sqrt3}{\chi R}\Big(\tfrac12\nabla^2R+\tfrac23\,\mathfrak R_{mn}\mathfrak R^{mn}-\tfrac13R^2\Big)'
-    notes: '$X^{(1)}$ is the Kähler form of $\mathcal B$, $\mathfrak R$ its Ricci form and $R$ its scalar curvature. $G^+$ is set by the traceless part of the Ricci form. The anti-self-dual part $G^-$ contains a function $\lambda^1$ fixed by the base geometry as above. The remaining components of $G^-$, and a further condition on the base coming from the Maxwell equation, are given in §3 of [GG]. The Bianchi identity holds because $d(f^{-1}X^{(1)})$ cancels against $dG^+$, which is why the Kähler-form term in $F$ goes as $1/f$.'
-    status: 'Transcribed from [GG] (eqs. 3.1, 3.6, 3.15, 3.16, 3.20). Checked by rebuilding AdS$_5$ of radius $2\sqrt3/\chi$ from the Bergmann space, which tests $f=-2\chi^2/R$, the AdS radius and the Kähler-form term in $F$. The $G^+$ and $\lambda^1$ formulas are not yet checked.'
-    check: {id: gauged-timelike-bergmann, orientation: either, coords: 't, r, theta, phi, psi'}
+      - '\lambda^1\equiv\tfrac14\,G^-_{mn}X^{(1)mn}=\frac{\sqrt3}{\chi R}\Big(\tfrac12\nabla^2R+\tfrac23\,\mathfrak R_{mn}\mathfrak R^{mn}-\tfrac13R^2\Big)'
+    notes: '$X^{(1)}$ is the Kähler form of $\mathcal B$ (anti-self-dual, normalised so that $X_{mn}X^{mn}=4$), $\mathfrak R_{mn}=\tfrac12R_{mnpq}X^{(1)pq}$ its Ricci form and $R$ its scalar curvature. $G^+$ is set by the traceless part of the Ricci form, and the component $\lambda^1$ of $G^-$ along the Kähler form by the base geometry. The remaining components of $G^-$, and a further condition on the base coming from the Maxwell equation, are given in §3 of [GG]. The Bianchi identity holds because $d(f^{-1}X^{(1)})$ cancels against $dG^+$, which is why the Kähler-form term in $F$ goes as $1/f$.'
+    status: 'Transcribed from [GG] (eqs. 3.1, 3.6, 3.15, 3.16, 3.20) and verified: on the Bergmann base (which rebuilds AdS$_5$), and on the Gutowski–Reall black hole written in this form, whose base has non-constant curvature. That check confirms $f=-2\chi^2/R$, the self-duality of $G^+$, the formula for $F$, and the formula for $\lambda^1$, and that the solution preserves 2 supercharges. Not checked: the remaining equations for $G^-$ in §3 of [GG].'
+    checks:
+      - {id: gauged-timelike-bergmann, orientation: either, coords: 't, r, theta, phi, psi'}
+      - {id: gauged-timelike-gr, orientation: 1, coords: 't, rho, theta, phi, psi'}
   - id: 'null'
     name: Null class
-    summary: 'Plane-fronted waves over a curved 3d space, whose metric is built from $H$ and a function $S$.'
+    summary: 'Plane-fronted waves over a curved 3d space, built from two functions $H$ and $S$ (with $H$ fixed by $S$), a vector $\mathbf a$, $A_u$ and $\mathcal F$.'
     form:
-      - 'ds^2=-H^{-1}\big(\mathcal F\,du^2+2\,du\,dv\big)+H^2\gamma_{mn}\,dy^m dy^n'
+      - 'ds^2=-H^{-1}\big(\mathcal F\,du^2+2\,du\,dv\big)+H^2\Big[(dx^1+a^1du)^2+\textstyle\sum_{i=2,3}\big(S\,dx^i+S^{-1}a^idu\big)^2\Big]'
+      - 'F_{23}=-\Big(\frac\chi2-\frac{\sqrt3}{2}H^{-2}\nabla_1H\Big),\quad F_{12}=\frac{\sqrt3}{2}H^{-2}S^{-1}\nabla_3H,\quad F_{13}=-\frac{\sqrt3}{2}H^{-2}S^{-1}\nabla_2H'
     conditions:
       - '\nabla_1S=-\tfrac{\sqrt3}{2}\,\chi\,HS'
-    notes: '$S$ also obeys a second-order elliptic equation, and $F$, $\mathcal F$ and the remaining metric functions satisfy further first-order and Laplace-type equations; see §4 of [GG]. No solution of this class is catalogued yet.'
-    status: 'Summary only: transcribed from [GG] (eqs. 4.4, 4.15) and not yet checked.'
+      - 'S\nabla_1\nabla_1S-\tfrac13(\nabla_1S)^2+S^{-1}\big(\nabla_2\nabla_2S+\nabla_3\nabla_3S\big)-S^{-2}\big[(\nabla_2S)^2+(\nabla_3S)^2\big]=0'
+      - '\tfrac{1}{2\sqrt3}\big[\nabla_2(H^3a_3)-\nabla_3(H^3a_2)\big]=-H^2S^{4/3}\nabla_1\big(S^{2/3}A_u\big)'
+    notes: '$F_{ij}$ are frame components in the frame above, and $\nabla_i=\partial/\partial x^i$. The other two components of the equation for $\mathbf a$ involve $A_u$ and $\partial_uS$, $A_u$ obeys a second-order equation, and the $uu$ component of the Einstein equation then fixes $\mathcal F$; see eqs. (4.18)–(4.20) of [GG]. AdS$_5$ in Poincaré coordinates has this form with $H=z^2/\ell^2$, $S=\ell^3/z^3$ and $x^1=\ell^3/(2z^2)$; adding $\mathcal F$ gives the Siklos–Kaigorodov waves.'
+    status: 'Transcribed from [GG] (eqs. 4.4, 4.12–4.15, 4.18, 4.19). Checked on the Siklos–Kaigorodov waves: they have this form, solve the field equations and preserve 2 of 8 supercharges. Not yet checked with $\mathbf a\neq0$, $A_u\neq0$ or $u$-dependent $S$.'
+    checks:
+      - {id: gauged-null-siklos, orientation: either, coords: 'u, v, x, y, z'}
 maximal:
   summary: 'AdS$_5$ is the maximally supersymmetric solution of the gauged theory [GG].'
   solutions: [ads5]

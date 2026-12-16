@@ -9,7 +9,7 @@ type: near-horizon
 supercharges:
   preserved: 8
   of: 8
-  source: literature
+  source: verified
 classification:
   case: timelike
   form: written
@@ -24,6 +24,11 @@ orientation:
   sign: either
   display: either
 notes: 'Radius of $S^3$: $\sqrt\mu$; radius of AdS$_2$: $\sqrt\mu/2$.'
+quotients:
+  - label: '$S^3\to L(p,1)$: $\psi\sim\psi+4\pi/p$'
+    coord: psi
+    period: 4pi
+    orientations: [-1, 1]
 references:
 - GGHPR
 - CFS

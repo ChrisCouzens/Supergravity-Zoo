@@ -26,8 +26,46 @@ CONTROLS = {
     'AdS5, wrong radius in the field equation': broken('ads5', lambda X, g, A, l: (X, g, A, l * sp.Rational(11, 10))),
 }
 
+def rn_general(m, q):
+    """Reissner-Nordstrom in Schwarzschild-like coordinates: solves the field equations for all m, q;
+    supersymmetric only when m = |q| (with the sign of q fixed by the sign of A)."""
+    from zoo.helpers import t, r, th, ph, ps, flat_euler, rr, ANGLES, s3
+    V = 1 - 2 * m / r**2 + q**2 / r**4
+    def build(p):
+        g = sp.zeros(5); g[0, 0] = -V; g[1, 1] = 1 / V
+        h = flat_euler()
+        for a in (1, 2, 3):
+            for b in (1, 2, 3):
+                g[a + 1, b + 1] = h[a, b]
+        return [t, r, th, ph, ps], g, [s3 / 2 * q / r**2, 0, 0, 0, 0], None
+    return types.SimpleNamespace(PARAMS={}, COORDS={r: rr('2.2', 4), **ANGLES}, build=build)
+
+def cclp_off_bps():
+    base = load_solution('cclp-susy')
+    def build(p):
+        a, b, gg, q = p['a'], p['b'], p['g'], p['q']
+        return base.cclp(a, b, gg, q, q * (1 + a * gg + b * gg) * sp.Rational(11, 10))
+    return types.SimpleNamespace(PARAMS=base.PARAMS, COORDS=base.COORDS, build=build)
+
+SUSY_CONTROLS = {   # name: (module, orientation, expected supercharges)
+    'non-extremal Reissner-Nordstrom (m = 7/5, q = 1)': (lambda: rn_general(sp.Rational(7, 5), 1), 'either', 0),
+    'Reissner-Nordstrom with m = -q (positive control)': (lambda: rn_general(1, -1), 'either', 4),
+    'CCLP with m 10% above the supersymmetric value': (cclp_off_bps, 1, 0),
+}
+
 def main():
+    from zoo.killing import count_supercharges
+    from zoo.check import run_solution as _rs
     bad = []
+    for name, (mk, orient, want) in SUSY_CONTROLS.items():
+        mod = mk()
+        w = _rs(mod, nparam=1, npts=1)
+        eom_ok = min(max(w[1]), max(w[-1])) < 1e-30
+        n, _ = count_supercharges(mod, orient, nparam=1, npts=1)
+        ok = eom_ok and n == want
+        print(f"{'ok' if ok else 'WRONG':13s} {name}: solves EOM {eom_ok}, supercharges {n} (expected {want})")
+        if not ok:
+            bad.append(name)
     for name, mod in CONTROLS.items():
         w = run_solution(mod, nparam=1, npts=2)
         best = float(min(max(w[1]), max(w[-1])))

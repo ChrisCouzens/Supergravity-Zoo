@@ -5,9 +5,13 @@ twice: as data (`record.yaml`: fields in LaTeX, symmetries, parameters, referenc
 related solutions) and as code (`solution.py`: the metric and gauge potential in SymPy). On every
 change, CI checks each solution against the equations of motion and rebuilds the website.
 
-It currently covers 5d minimal supergravity, ungauged and gauged: 15 solutions, including
-BMPV, the supersymmetric black ring, the Gödel universe, AdS₂×S³, AdS₃×S² and the
-Gutowski–Reall and CCLP AdS₅ black holes.
+It currently covers 5d minimal supergravity, ungauged and gauged: 23 solutions, including
+BMPV (also in Taub-NUT), single and concentric black rings (also in Taub-NUT), the black lens,
+a smooth bubbling solution, every known maximally supersymmetric solution (Minkowski,
+AdS₂×S³, AdS₃×S², near-horizon BMPV, the Gödel universe and the plane wave), the
+Gutowski–Reall and CCLP AdS₅ black holes, AdS₃×H² and the Siklos–Kaigorodov waves. Both
+classifications (timelike and null classes, ungauged and gauged) are given in full. Every
+entry is checked against the field equations and has its supersymmetry counted by machine.
 
 ## Layout
 
@@ -22,10 +26,14 @@ references.yaml              bibliographic data (from INSPIRE-HEP), cited by key
 schema/record.schema.json    JSON Schema every record.yaml must satisfy
 zoo/helpers.py               shared building blocks (timelike ansatz, flat base, samplers)
 zoo/check.py                 equations-of-motion checker used by CI
+zoo/killing.py               Killing spinor counter (supercharges preserved)
+zoo/quotients.py             supercharges surviving a quotient by a U(1) isometry
+zoo/gh.py                    axisymmetric multi-centre Gibbons–Hawking solutions and their regularity
 zoo/symbolic.py              independent, fully symbolic checker (slower; for cross-checks)
 scripts/validate.py          schema and cross-reference checks
 scripts/verify.py            runs the checker, writes results/verification.json
-scripts/controls.py          negative controls: broken solutions the checker must reject
+scripts/controls.py          negative controls: broken solutions the checkers must reject
+scripts/calibrate_killing.py reproduces how the supercovariant connection's coefficients were fixed
 scripts/build.py             builds the static site into _site/ (plus _site/api/solutions.json)
 site/template.html           the page template
 .github/workflows/ci.yml     validate → controls → verify → build → deploy to GitHub Pages
@@ -65,9 +73,17 @@ points by default). A solution passes if every component of both equations is be
 genuine solutions sit at about 10⁻⁴⁷ (round-off), while the negative controls fail at
 10⁻⁴ or above.
 
-Not yet checked by machine: the Killing spinor equation, and the relations between solutions. The number of preserved supercharges
-is quoted from the literature (`supercharges.source: literature`). Adding a Killing spinor
-check is the next milestone.
+Supersymmetry is counted too: Killing spinors are parallel sections of the supercovariant
+connection, so `zoo/killing.py` computes the dimension of the joint kernel of its curvature and
+the curvature's covariant derivative at random points, from the metric and gauge field alone.
+`verify.py` fails if the count differs from the record. The connection's coefficients were fixed
+by requiring flat connections for the known maximally supersymmetric solutions (and exactly two
+supercharges for Gutowski–Reall); see `scripts/calibrate_killing.py`. Controls: a non-extremal
+black hole and an off-BPS CCLP black hole give 0.
+
+Not machine-checked: the relations between solutions (taken from the literature), and global
+regularity beyond the stated conditions (for multi-centre solutions, the bubble equations are
+imposed exactly, but positivity and the absence of closed timelike curves were checked only on a grid).
 
 ## Classifications
 
@@ -81,9 +97,11 @@ the class's form and `equivalent` otherwise.
 Where possible, the general constructions are verified too: `classifications/checks/` holds
 builds with random data (for example, random harmonic functions for the Gibbons–Hawking
 construction), which `scripts/verify.py` runs alongside the solutions. Currently checked: the
-ungauged timelike class with a Gibbons–Hawking base, the ungauged null class with **a** = 0, and
-the gauged timelike class on the Bergmann base (which rebuilds AdS₅). Formulas not yet checked
-are marked as transcribed on the site.
+ungauged timelike class with a Gibbons–Hawking base; the ungauged null class in general form
+(including **a** ≠ 0, where the field equations are shown to reduce exactly to the equation for
+𝓕); the gauged timelike class on the Bergmann base and on Gutowski–Reall written in this form
+(checking f, G⁺, F and λ¹); and the gauged null class on the Siklos–Kaigorodov waves. Anything
+not yet checked is marked as transcribed on the site.
 
 ## Relations and the map
 

@@ -1,0 +1,33 @@
+# BMPV black hole in Taub-NUT
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: bmpv-tn
+name: BMPV black hole in Taub-NUT
+short_name: BMPV in TN
+aka: BMPV at the nut of Taub-NUT; the 4D–5D connection
+theory: 5d-minimal-ungauged
+type: black hole
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: Taub-NUT
+isometry: '$\mathbb R_t\times U(1)\times SU(2)$'
+parameters: '$h_0>0,\ l>0,\ m$'
+fields:
+- 'H=h_0+\frac1r,\qquad K=0,\qquad L=1+\frac{l}{r},\qquad M=m\,H'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'Here $r$ is the distance from the nut in the $\mathbb R^3$ of the Gibbons–Hawking base, with cylindrical coordinates $(\rho,z,\phi)$. Regularity (no Dirac–Misner strings) fixes the constant in $M$ to $m h_0$. Setting $h_0=0$ gives BMPV. Reducing on the Taub-NUT circle relates it to a rotating four-dimensional black hole [GSY].'
+relations:
+- target: bmpv
+  kind: special-case
+  condition: h₀ = 0
+references:
+- GSY
+- GGHPR
+code: solution.py

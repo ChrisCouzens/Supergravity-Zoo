@@ -15,14 +15,18 @@ def load_classifications():
     d = ROOT / 'classifications'
     return {p.stem: load_yaml(p) for p in sorted(d.glob('*.yaml'))} if d.exists() else {}
 
+def item_checks(item):
+    """Checks attached to a classification case or subclass ('check' or 'checks')."""
+    return ([item['check']] if item.get('check') else []) + list(item.get('checks', []))
+
 def classification_checks():
     """(check id, declared orientation, label) for every check named in classifications/*.yaml."""
     out = []
     for th, c in load_classifications().items():
         for case in c.get('cases', []):
             for item in [case] + case.get('subclasses', []):
-                if item.get('check'):
-                    out.append((item['check']['id'], item['check']['orientation'], f"{th}/{case['id']}" + ('' if item is case else '/' + item['id'])))
+                for chk in item_checks(item):
+                    out.append((chk['id'], chk['orientation'], f"{th}/{case['id']}" + ('' if item is case else '/' + item['id'])))
     return out
 
 def load_records():

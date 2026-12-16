@@ -1,0 +1,30 @@
+# Two-centre bubbling solution
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: bubbling-two-centre
+name: Two-centre bubbling solution
+short_name: bubbling
+aka: Smooth horizonless solution on an ambipolar base (Bena–Warner; Berglund–Gimon–Levi)
+theory: 5d-minimal-ungauged
+type: soliton
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'ambipolar Gibbons–Hawking, $H=3/r_1-2/r_2$'
+isometry: '$\mathbb R_t\times U(1)^2$'
+parameters: '$k_1,\ k_2$; separation fixed by the bubble equation'
+fields:
+- 'H=\frac3{r_1}-\frac2{r_2},\qquad K=\frac{k_1}{r_1}+\frac{k_2}{r_2},\qquad L=1-\frac{k_1^2}{3r_1}+\frac{k_2^2}{2r_2}'
+- 'M=-\tfrac32(k_1+k_2)+\frac{k_1^3}{18r_1}+\frac{k_2^3}{8r_2},\qquad a=\frac{(2k_1+3k_2)^2}{108}'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'Both centres are smooth ($l_j=-k_j^2/q_j$, $m_j=k_j^3/(2q_j^2)$), and the base is asymptotically $\mathbb R^4$ since the charges sum to 1. The bubble equation, derived by the generator in zoo/gh.py, fixes the separation $a$. $ZH>0$ and the absence of closed timelike curves were checked on a grid for the sampled range.'
+references:
+- BW05
+- BGL05
+code: solution.py

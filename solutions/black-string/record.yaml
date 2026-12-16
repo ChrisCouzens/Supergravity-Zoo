@@ -9,7 +9,7 @@ type: string
 supercharges:
   preserved: 4
   of: 8
-  source: literature
+  source: verified
 classification:
   case: 'null'
   form: written

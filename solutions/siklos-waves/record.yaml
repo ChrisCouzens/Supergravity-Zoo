@@ -1,0 +1,32 @@
+# Siklos–Kaigorodov waves
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: siklos-waves
+name: Siklos–Kaigorodov waves
+short_name: Siklos waves
+aka: Supersymmetric pp-waves on AdS₅
+theory: 5d-minimal-gauged
+type: wave
+supercharges:
+  preserved: 2
+  of: 8
+  source: verified
+classification:
+  case: 'null'
+  form: equivalent
+  base: 'AdS$_5$ with $H=z^2/\ell^2$, $S=\ell^3/z^3$'
+isometry: '$\partial_v$ (generic)'
+parameters: '$\mathcal G(u,x,y,z)$ with $\partial_x^2\mathcal G+\partial_y^2\mathcal G+z^3\partial_z\big(z^{-3}\partial_z\mathcal G\big)=0$'
+fields:
+- 'ds^2=\frac{\ell^2}{z^2}\Big(-2\,du\,dv-\mathcal G\,du^2+dx^2+dy^2+dz^2\Big)'
+- F=0
+orientation:
+  sign: either
+  display: either
+notes: 'Checked with $\mathcal G=c(u)z^4+h(u)(x^2-y^2)+kxy+mx$; $\mathcal G=cz^4$ is the Kaigorodov solution. Generic members preserve 2 of the 8 supercharges, as generic solutions of the null class should.'
+relations:
+- target: ads5
+  kind: special-case
+  condition: 𝒢 = 0
+references:
+- GG
+code: solution.py

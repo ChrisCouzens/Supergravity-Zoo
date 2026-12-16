@@ -1,0 +1,34 @@
+# Black ring in Taub-NUT
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: black-ring-tn
+name: Black ring in Taub-NUT
+short_name: ring in TN
+aka: Supersymmetric black ring on a Taub-NUT base
+theory: 5d-minimal-ungauged
+type: black ring
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: Taub-NUT
+isometry: '$\mathbb R_t\times U(1)^2$'
+parameters: '$h_0>0,\ q,\ Q,\ d$'
+fields:
+- 'H=h_0+\frac1r,\qquad K=-\frac{q}{2r_1},\qquad L=1+\frac{Q-q^2}{4r_1}'
+- 'M=\frac{3q}{4(1+h_0d)}\Big(1-\frac{d}{r_1}\Big)'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'The ring sits at distance $d$ from the nut along the axis; $r_1$ is the distance from it. $M$ follows from the regularity conditions (no Dirac–Misner strings, and $\mu=0$ at the nut), which the generator in zoo/gh.py solves. At $h_0=0$ it is the flat-space black ring in Gibbons–Hawking form. Reducing on the Taub-NUT circle gives a supersymmetric rotating black hole in four dimensions [EEMR2].'
+relations:
+- target: black-ring
+  kind: special-case
+  condition: h₀ = 0
+references:
+- EEMR2
+- EEMR
+code: solution.py

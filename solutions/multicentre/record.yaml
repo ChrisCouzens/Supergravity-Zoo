@@ -9,7 +9,7 @@ type: black hole
 supercharges:
   preserved: 4
   of: 8
-  source: literature
+  source: verified
 classification:
   case: timelike
   form: written

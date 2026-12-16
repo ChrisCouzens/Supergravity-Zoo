@@ -1,0 +1,26 @@
+# AdS₃ × H²
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: ads3xh2
+name: AdS₃ × H²
+aka: Near-horizon geometry of magnetic AdS₅ black strings
+theory: 5d-minimal-gauged
+type: near-horizon
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: equivalent
+isometry: '$SL(2,\mathbb R)^2\times SO(2,1)$'
+parameters: '$\ell$'
+fields:
+- 'ds^2=\frac{4\ell^2}{9}\,\frac{-dt^2+dy^2+dz^2}{z^2}+\frac{\ell^2}{3}\big(d\theta^2+\sinh^2\theta\,d\phi^2\big)'
+- 'A=\frac{\sqrt3}{6}\,\ell\cosh\theta\,d\phi'
+orientation:
+  sign: either
+  display: either
+notes: 'The field equations allow a one-parameter family of radii with magnetic flux on H$^2$. The verifier finds that supersymmetry picks out an AdS$_3$ radius of $2\ell/3$ and an H$^2$ radius of $\ell/\sqrt3$. A quotient of H$^2$ by a Fuchsian group gives a compact Riemann surface.'
+references:
+- KS
+code: solution.py

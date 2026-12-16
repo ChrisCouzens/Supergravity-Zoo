@@ -9,7 +9,7 @@ type: black hole
 supercharges:
   preserved: 4
   of: 8
-  source: literature
+  source: verified
 classification:
   case: timelike
   form: written
@@ -27,6 +27,11 @@ notes: 'Horizon at $r=0$, with area $2\pi^2\mu^{3/2}$.'
 relations:
 - target: ads2xs3
   kind: near-horizon
+quotients:
+  - label: '$S^3\to L(p,1)$: $\psi\sim\psi+4\pi/p$'
+    coord: psi
+    period: 4pi
+    orientations: [-1, 1]
 references:
 - M
 - GGHPR

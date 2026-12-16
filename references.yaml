@@ -85,3 +85,76 @@ SX:
   authors: [V. Dimitrov]
   title: "SolutionsX: supergravity theories/solutions as code, with an agentic workflow for machine-verifiable physics"
   arxiv: "2609.07826"
+Mee:
+  authors: [P. Meessen]
+  title: A small note on PP wave vacua in six-dimensions and five-dimensions
+  journal: Phys. Rev. D
+  volume: "65"
+  year: 2002
+  page: "087501"
+  arxiv: hep-th/0111031
+R03:
+  authors: [H.S. Reall]
+  title: Higher dimensional black holes and supersymmetry
+  journal: Phys. Rev. D
+  volume: "68"
+  year: 2003
+  page: "024024"
+  erratum: Phys. Rev. D 70 (2004) 089902
+  arxiv: hep-th/0211290
+KS:
+  authors: [D. Klemm, W.A. Sabra]
+  title: Supersymmetry of black strings in D = 5 gauged supergravities
+  journal: Phys. Rev. D
+  volume: "62"
+  year: 2000
+  page: "024003"
+  arxiv: hep-th/0001131
+GSY:
+  authors: [D. Gaiotto, A. Strominger, X. Yin]
+  title: New connections between 4-D and 5-D black holes
+  journal: JHEP
+  volume: "02"
+  year: 2006
+  page: "024"
+  arxiv: hep-th/0503217
+EEMR2:
+  authors: [H. Elvang, R. Emparan, D. Mateos, H.S. Reall]
+  title: Supersymmetric 4-D rotating black holes from 5-D black rings
+  journal: JHEP
+  volume: "08"
+  year: 2005
+  page: "042"
+  arxiv: hep-th/0504125
+GG04:
+  authors: [J.P. Gauntlett, J.B. Gutowski]
+  title: General concentric black rings
+  journal: Phys. Rev. D
+  volume: "71"
+  year: 2005
+  page: "045002"
+  arxiv: hep-th/0408122
+KL14:
+  authors: [H.K. Kunduri, J. Lucietti]
+  title: Supersymmetric black holes with lens-space topology
+  journal: Phys. Rev. Lett.
+  volume: "113"
+  year: 2014
+  page: "211101"
+  arxiv: "1408.6083"
+BW05:
+  authors: [I. Bena, N.P. Warner]
+  title: Bubbling supertubes and foaming black holes
+  journal: Phys. Rev. D
+  volume: "74"
+  year: 2006
+  page: "066001"
+  arxiv: hep-th/0505166
+BGL05:
+  authors: [P. Berglund, E.G. Gimon, T.S. Levi]
+  title: Supergravity microstates for BPS black holes and black rings
+  journal: JHEP
+  volume: "06"
+  year: 2006
+  page: "007"
+  arxiv: hep-th/0505167

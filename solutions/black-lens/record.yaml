@@ -1,0 +1,35 @@
+# Supersymmetric black lens
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: black-lens
+name: Supersymmetric black lens
+short_name: black lens
+aka: Kunduri–Lucietti black lens, horizon L(2,1) = ℝP³
+theory: 5d-minimal-ungauged
+type: black hole
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'two-centre Gibbons–Hawking, $H=2/r-1/r_1$'
+isometry: '$\mathbb R_t\times U(1)^2$'
+parameters: '$k_0,\ k_1,\ \ell_0$; $a_1$ fixed by the bubble equation'
+fields:
+- 'H=\frac2r-\frac1{r_1},\qquad K=\frac{k_0}{r}+\frac{k_1}{r_1},\qquad L=1+\frac{\ell_0}{r}+\frac{k_1^2}{r_1}'
+- 'M=-\tfrac32(k_0+k_1)+\frac{k_1^3}{2r_1}'
+- '3a_1(2k_1+k_0)+3\ell_0k_1-3k_0k_1^2-2k_1^3=0'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'The horizon is at $r=0$, with topology $L(2,1)=\mathbb{RP}^3$; the second centre, at distance $a_1$, is smooth. The generator in zoo/gh.py reproduces the published regularity conditions exactly. The horizon, axis and causality inequalities of [KL14] hold for the sampled parameters, and $ZH>0$ and the absence of closed timelike curves were checked on a grid.'
+relations:
+- target: nh-bmpv
+  kind: near-horizon
+  condition: ℤ₂ quotient
+references:
+- KL14
+- R03
+code: solution.py

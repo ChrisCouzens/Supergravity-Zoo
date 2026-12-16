@@ -1,0 +1,33 @@
+# Concentric black rings
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: concentric-rings
+name: Concentric black rings
+short_name: two rings
+aka: Two-ring solution (Gauntlett–Gutowski)
+theory: 5d-minimal-ungauged
+type: black ring
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'flat $\mathbb R^4$ (Gibbons–Hawking with $H=1/r$)'
+isometry: '$\mathbb R_t\times U(1)^2$'
+parameters: '$q_i,\ Q_i,\ d_1,\ d_2$'
+fields:
+- 'H=\frac1r,\qquad K=-\sum_{i=1}^2\frac{q_i}{2r_i},\qquad L=1+\sum_{i=1}^2\frac{Q_i-q_i^2}{4r_i}'
+- 'M=\tfrac34(q_1+q_2)+\frac{m_1}{r_1}+\frac{m_2}{r_2}'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'Rings at $z=d_1$ and $z=d_1+d_2$ on the axis. The coefficients $m_1$, $m_2$ follow from the regularity conditions, which the generator solves in closed form (see solution.py). More rings work the same way.'
+relations:
+- target: black-ring
+  kind: special-case
+  condition: q₂ = Q₂ = 0
+references:
+- GG04
+code: solution.py

@@ -8,7 +8,7 @@ import itertools, random, mpmath as mp
 import sympy as sp
 from zoo.symbolic import PERMS
 mp.mp.dps = 50
-def check_point(X, g, A, ell, pt, sigma=1):
+def check_point(X, g, A, ell, pt, sigma=1, full=False):
     n=5; sub={X[i]:pt[i] for i in range(n)}
     ev=lambda e: mp.mpf(sp.N(sp.sympify(e).subs(sub),60)) if e!=0 else mp.mpf(0)
     G=[[ev(g[a,b]) for b in range(n)] for a in range(n)]
@@ -47,9 +47,15 @@ def check_point(X, g, A, ell, pt, sigma=1):
         dS=S(b,c,d,a)-S(a,c,d,b)+S(a,b,d,c)-S(a,b,c,d)
         FF=2*(F[a][b]*F[c][d]-F[a][c]*F[b][d]+F[a][d]*F[b][c])
         M.append(dS+2/s3*FF)
+    if full:
+        return E, M
     return max(abs(E[a][b]) for a in R for b in R), max(abs(m) for m in M)
 
 def run_solution(mod, nparam=2, npts=3, seed=7):
+    with mp.workdps(50):
+        return _run_solution(mod, nparam, npts, seed)
+
+def _run_solution(mod, nparam, npts, seed):
     Rn=random.Random(seed); worst={1:[0,0],-1:[0,0]}
     for _ in range(nparam):
         p={k:gen(Rn) for k,gen in mod.PARAMS.items()}

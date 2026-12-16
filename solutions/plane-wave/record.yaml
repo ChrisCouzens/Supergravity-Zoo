@@ -1,0 +1,30 @@
+# Maximally supersymmetric plane wave
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: plane-wave
+name: Maximally supersymmetric plane wave
+short_name: plane wave
+aka: Maximally supersymmetric pp-wave
+theory: 5d-minimal-ungauged
+type: wave
+supercharges:
+  preserved: 8
+  of: 8
+  source: verified
+classification:
+  case: 'null'
+  form: equivalent
+  base: '$H=1$ and a rigid rotation $\mathbf a=\mu(-x_2,x_1,0)$ after rotating the transverse plane'
+isometry: homogeneous
+parameters: '$\mu$'
+fields:
+- 'ds^2=-2\,du\,dv-\frac{\mu^2}{9}\big(x_1^2+x_2^2+4x_3^2\big)\,du^2+d\mathbf x\cdot d\mathbf x'
+- 'A=\frac{\mu}{\sqrt3}\,x_3\,du'
+orientation:
+  sign: either
+  display: either
+notes: 'Rotating the $(x_1,x_2)$ plane at rate $\mu$ puts it in the null-class form with $H=1$ and $\mathbf a=\mu(-x_2,x_1,0)$. There it is the one choice of the harmonic part of $\mathcal F$ for which the supercovariant connection is flat, which is how the verifier found it. It also has Killing spinors with timelike bilinears.'
+references:
+- Mee
+- CFS
+- GGHPR
+code: solution.py

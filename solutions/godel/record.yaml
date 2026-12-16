@@ -9,7 +9,7 @@ type: vacuum
 supercharges:
   preserved: 8
   of: 8
-  source: literature
+  source: verified
 classification:
   case: timelike
   form: written

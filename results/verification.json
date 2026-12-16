@@ -9,8 +9,70 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": [
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": -1,
+    "lambdas": [
+     -0.0,
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "surviving": {
+     "1": 8,
+     "2": 8,
+     "3": 8,
+     "4": 8,
+     "5": 8,
+     "6": 8,
+     "7": 8,
+     "8": 8
+    }
+   },
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": 1,
+    "lambdas": [
+     -0.5,
+     0.5,
+     -0.5,
+     0.5
+    ],
+    "surviving": {
+     "1": 8,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0
+    }
+   }
+  ],
+  "supercharges_found": 8,
   "samples": 6,
-  "seconds": 0.6,
+  "seconds": 3.3,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "ads3xh2": {
+  "status": "pass",
+  "residual": 2.405488239082976e-50,
+  "residual_einstein": 2.405488239082976e-50,
+  "residual_maxwell": 1.3363823550460978e-51,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 17.0,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -24,8 +86,11 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 8,
   "samples": 6,
-  "seconds": 0.5,
+  "seconds": 2.5,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -39,8 +104,28 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 8,
   "samples": 6,
-  "seconds": 0.6,
+  "seconds": 2.5,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "black-lens": {
+  "status": "pass",
+  "residual": 1.6036588260553174e-50,
+  "residual_einstein": 8.018294130276587e-51,
+  "residual_maxwell": 1.6036588260553174e-50,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 238.0,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -53,8 +138,28 @@
    1
   ],
   "orientation_declared": 1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 12.1,
+  "seconds": 36.2,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "black-ring-tn": {
+  "status": "pass",
+  "residual": 4.850650329331383e-50,
+  "residual_einstein": 4.850650329331383e-50,
+  "residual_maxwell": 1.477328931554866e-51,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 124.9,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -68,8 +173,11 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 0.7,
+  "seconds": 17.9,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -82,8 +190,64 @@
    -1
   ],
   "orientation_declared": -1,
+  "extra_residual": null,
+  "quotients": [
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": -1,
+    "lambdas": [
+     0.0,
+     -0.0
+    ],
+    "surviving": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4
+    }
+   }
+  ],
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 1.8,
+  "seconds": 27.8,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "bmpv-tn": {
+  "status": "pass",
+  "residual": 1.2862680167318692e-50,
+  "residual_einstein": 8.686485307799636e-51,
+  "residual_maxwell": 1.2862680167318692e-50,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 18.5,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "bubbling-two-centre": {
+  "status": "pass",
+  "residual": 3.00686029885372e-51,
+  "residual_einstein": 3.00686029885372e-51,
+  "residual_maxwell": 2.3386691213306712e-51,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 277.4,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -96,8 +260,29 @@
    1
   ],
   "orientation_declared": 1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 2,
   "samples": 6,
-  "seconds": 16.8,
+  "seconds": 59.6,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "check:gauged-null-siklos": {
+  "status": "pass",
+  "residual": 1.282927060844254e-49,
+  "residual_einstein": 1.282927060844254e-49,
+  "residual_maxwell": 0.0,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 2,
+  "samples": 6,
+  "seconds": 71.0,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -111,8 +296,28 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 8,
   "samples": 6,
-  "seconds": 1.6,
+  "seconds": 3.5,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "check:gauged-timelike-gr": {
+  "status": "pass",
+  "residual": 1.1225611782387222e-49,
+  "residual_einstein": 1.1225611782387222e-49,
+  "residual_maxwell": 9.77229597127459e-51,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 9.475176843399092e-49,
+  "quotients": null,
+  "supercharges_found": 2,
+  "samples": 6,
+  "seconds": 52.2,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -125,8 +330,11 @@
    -1
   ],
   "orientation_declared": -1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 15.3,
+  "seconds": 47.5,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -140,8 +348,46 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 7.4,
+  "seconds": 52.5,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "check:null-rotating": {
+  "status": "pass",
+  "residual": 1.1693345606653356e-51,
+  "residual_einstein": 1.1693345606653356e-51,
+  "residual_maxwell": 0.0,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": 1.8704635741957583e-62,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 48.9,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "concentric-rings": {
+  "status": "pass",
+  "residual": 4.944614713670562e-49,
+  "residual_einstein": 4.944614713670562e-49,
+  "residual_maxwell": 1.0468219692786633e-50,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 224.0,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -154,8 +400,11 @@
    1
   ],
   "orientation_declared": 1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 8,
   "samples": 6,
-  "seconds": 0.9,
+  "seconds": 6.2,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -168,8 +417,11 @@
    1
   ],
   "orientation_declared": 1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 2,
   "samples": 6,
-  "seconds": 8.0,
+  "seconds": 46.4,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -183,8 +435,11 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 0.9,
+  "seconds": 17.2,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -198,8 +453,52 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": [
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": -1,
+    "lambdas": [
+     -0.0,
+     0.0,
+     -0.5,
+     0.5
+    ],
+    "surviving": {
+     "1": 8,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4
+    }
+   },
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": 1,
+    "lambdas": [
+     -0.0,
+     0.0,
+     -0.5,
+     0.5
+    ],
+    "surviving": {
+     "1": 8,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4
+    }
+   }
+  ],
+  "supercharges_found": 8,
   "samples": 6,
-  "seconds": 0.6,
+  "seconds": 3.2,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -213,8 +512,11 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 8.4,
+  "seconds": 81.0,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -227,8 +529,50 @@
    -1
   ],
   "orientation_declared": -1,
+  "extra_residual": null,
+  "quotients": [
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": -1,
+    "lambdas": [
+     -0.0,
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "surviving": {
+     "1": 8,
+     "2": 8,
+     "3": 8,
+     "4": 8,
+     "5": 8,
+     "6": 8,
+     "7": 8,
+     "8": 8
+    }
+   }
+  ],
+  "supercharges_found": 8,
   "samples": 6,
-  "seconds": 0.7,
+  "seconds": 3.2,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "plane-wave": {
+  "status": "pass",
+  "residual": 6.681911775230489e-52,
+  "residual_einstein": 6.681911775230489e-52,
+  "residual_maxwell": 0.0,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 8,
+  "samples": 6,
+  "seconds": 3.1,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -242,8 +586,11 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 0.7,
+  "seconds": 63.3,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -257,8 +604,66 @@
    -1
   ],
   "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": [
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": -1,
+    "lambdas": [
+     -0.0,
+     0.0
+    ],
+    "surviving": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4
+    }
+   },
+   {
+    "label": "$S^3\\to L(p,1)$: $\\psi\\sim\\psi+4\\pi/p$",
+    "orientation": 1,
+    "lambdas": [
+     -0.5,
+     0.5
+    ],
+    "surviving": {
+     "1": 4,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0
+    }
+   }
+  ],
+  "supercharges_found": 4,
   "samples": 6,
-  "seconds": 0.8,
+  "seconds": 26.9,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "siklos-waves": {
+  "status": "pass",
+  "residual": 1.282927060844254e-49,
+  "residual_einstein": 1.282927060844254e-49,
+  "residual_maxwell": 0.0,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 2,
+  "samples": 6,
+  "seconds": 71.5,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  }

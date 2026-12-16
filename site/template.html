@@ -149,6 +149,8 @@ dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
 .ver{border-left:4px solid var(--blue);background:var(--wash);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px}
 .ver.pend{border-color:var(--mute)}
 .local{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-x:auto;margin-bottom:10px}
+.qt{border-collapse:collapse;font-size:14.5px;margin-top:4px}.qt th,.qt td{border-bottom:1px solid var(--line);padding:5px 9px;text-align:center;white-space:nowrap}.qt td:first-child,.qt th:first-child{text-align:left;white-space:normal}
+.small{font-size:14px;color:var(--mute)}
 .rels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;font-size:15px}
 .rels h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:400}
 .rels ul{margin:0;padding:0;list-style:none}
@@ -237,18 +239,25 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
    <h3>Timelike supersymmetric solutions</h3>
    <p>When the Killing vector built from the Killing spinor is timelike, every supersymmetric solution of the ungauged theory takes the form [GGHPR]</p>
    <div class="eq">$$ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathcal B),\qquad F=\tfrac{\sqrt3}{2}\,d\big[f(dt+\omega)\big]-\tfrac{1}{\sqrt3}G^+ ,$$</div>
-   <p>where $\mathcal B$ is hyper-Kähler, $f\,d\omega=G^++G^-$ splits into self-dual and anti-self-dual parts, and $dG^+=0$, $\Delta f^{-1}=\tfrac29(G^+)^2$. For a flat base, $ds^2(\mathbb R^4)=dr^2+\tfrac{r^2}{4}(\sigma_1^2+\sigma_2^2+\sigma_3^2)$ with $\sigma_3=d\psi+\cos\theta\,d\phi$ and $\sigma_1^2+\sigma_2^2=d\theta^2+\sin^2\theta\,d\phi^2$.</p>
+   <p>where $\mathcal B$ is hyper-Kähler, $f\,d\omega=G^++G^-$ splits into self-dual and anti-self-dual parts, and $dG^+=0$, $\Delta f^{-1}=\tfrac49(G^+)^2$ with $(G^+)^2=\tfrac12G^+_{mn}G^{+mn}$. For a flat base, $ds^2(\mathbb R^4)=dr^2+\tfrac{r^2}{4}(\sigma_1^2+\sigma_2^2+\sigma_3^2)$ with $\sigma_3=d\psi+\cos\theta\,d\phi$ and $\sigma_1^2+\sigma_2^2=d\theta^2+\sin^2\theta\,d\phi^2$.</p>
+  </div>
+  <div class="box">
+   <h3>Supersymmetry</h3>
+   <p>Killing spinors are Dirac spinors (8 real components) annihilated by the supercovariant derivative</p>
+   <div class="eq">$$\mathcal D_\mu=\nabla_\mu+\frac{i}{4\sqrt3}\big(\gamma_\mu{}^{\nu\rho}-4\delta_\mu^\nu\gamma^\rho\big)F_{\nu\rho}+\frac{1}{2\ell}\,\gamma_\mu-\frac{i\sqrt3}{\ell}A_\mu ,$$</div>
+   <p>with $\{\gamma_a,\gamma_b\}=2\eta_{ab}$ and $\gamma_{abcde}=i\,\epsilon_{abcde}$, where $\epsilon$ is the same orientation used in $\star F$; drop the last two terms in the ungauged theory. These coefficients were fixed by requiring that AdS$_2\times S^3$, NH-BMPV, the Gödel universe and AdS$_5$ have flat connections and that Gutowski–Reall preserves exactly 2 supercharges; every other entry then agrees with the literature.</p>
   </div>
  </div>
 </div></section>
 
 <section class="sec" id="verification" style="background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="w">
  <h2>How entries are verified</h2>
- <p class="lead">Each solution is stored as code: a metric and a gauge potential in SymPy, in <code>solutions/&lt;id&gt;/solution.py</code>. The verifier computes the Ricci tensor, $F$, $\star F$ and $F\wedge F$, then evaluates every component of both equations of motion.</p>
+ <p class="lead">Each solution is stored as code: a metric and a gauge potential in SymPy, in <code>solutions/&lt;id&gt;/solution.py</code>. The verifier checks two things: every component of both equations of motion, and the number of Killing spinors.</p>
  <div class="cols">
   <div class="box"><h3>Method</h3><p>Derivatives of the metric and gauge potential are taken exactly, up to second order. Curvature and both field equations are then assembled in 50-digit arithmetic, at random points inside the coordinate chart (three per draw) and for two random draws of the parameters. Both orientations are tried, and the one that works is recorded. A pass means every residual is below $10^{-30}$; the passes sit at about $10^{-47}$, the round-off level. An independent, fully symbolic implementation (<code>zoo/symbolic.py</code>) agreed on the 13 entries it was run on when the catalogue was set up.</p></div>
   <div class="box"><h3>Negative controls</h3><p>To show the check is sensitive, it is also run on deliberately broken solutions: BMPV with the gauge field scaled by 1%, the black string with the wrong magnetic charge, the black ring with one term changed, and AdS$_5$ with the wrong radius. All four fail, with residuals between $10^{-4}$ and $4$. While the catalogue was being set up, the check also caught a transcription error in the CCLP metric, which has since been fixed.</p></div>
-  <div class="box"><h3>Not yet checked</h3><p>Supersymmetry itself. The number of preserved supercharges is quoted from the literature, but the Killing spinor equation is not yet solved by machine; that is the next step for the verifier. Relations between solutions are also taken from the literature. Checks at sample points are strong evidence, but they are not a symbolic proof.</p></div>
+  <div class="box"><h3>Supersymmetry</h3><p>Killing spinors are parallel sections of $\mathcal D_\mu$, so their number is the dimension of the joint kernel of its curvature $[\mathcal D_\mu,\mathcal D_\nu]$ and that curvature's covariant derivative at a generic point. The verifier computes these from the metric and gauge field alone (an orthonormal frame, then nested high-order finite differences in 100-digit arithmetic) and takes the smallest count over random points and parameters. Zero and non-zero eigenvalues are separated by at least 36 orders of magnitude. Controls: a non-extremal black hole and an off-BPS CCLP black hole, both of which solve the field equations, give 0; extremal RN in other coordinates gives 4. The same machinery decides which supercharges survive a quotient by a U(1) isometry.</p></div>
+  <div class="box"><h3>Not machine-checked</h3><p>Relations between solutions, which are taken from the literature, and global properties beyond the conditions stated on each entry: for the multi-centre solutions, the absence of Dirac–Misner strings and the bubble equations are imposed exactly, but positivity and the absence of closed timelike curves were checked only on a grid. Checks at sample points are strong evidence, but they are not a symbolic proof.</p></div>
  </div>
 </div></section>
 
@@ -265,7 +274,7 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
 </style>
 <section class="sec" id="about"><div class="w">
  <h2>About</h2>
- <p class="lead">The catalogue currently holds <span id="nAbout">–</span> solutions of one theory, chosen to exercise the schema: static and rotating black holes, a black ring, strings, waves, maximally supersymmetric vacua and near-horizon geometries, plus asymptotically AdS black holes. Next steps: machine-check the Killing spinors and the remaining classification formulas, add the null class and Gibbons–Hawking families in full, give each entry curvature invariants so the same solution in different coordinates can be spotted, add relations across theories (truncations and uplifts), and connect to tools such as SolutionsX [SX].</p>
+ <p class="lead">The catalogue currently holds <span id="nAbout">–</span> solutions of 5d minimal supergravity, ungauged and gauged: black holes, black rings (single, concentric and in Taub-NUT), a black lens, smooth bubbling solutions, strings, waves, every known maximally supersymmetric solution, near-horizon geometries and their lens-space quotients, and AdS black holes and strings. Every entry is checked against the field equations and has its supersymmetry counted by machine, and both classifications are given in full with their general constructions checked. Next steps: other theories (6d, 11d and the $\mathcal N=2$ theories with vector multiplets), relations across theories (truncations and uplifts), curvature invariants so the same solution in different coordinates can be spotted, and connecting to tools such as SolutionsX [SX].</p>
 </div></section>
 <footer class="foot"><div class="w">
  <h3 style="color:var(--ink);font-size:18px;margin-bottom:8px">References</h3>
@@ -412,9 +421,11 @@ function exChip(s) {
   return `<a href="#sol-${s.id}" class="${s.clsForm === 'equivalent' ? 'eqv' : ''}" title="${esc(s.name)}${s.clsBase ? ' — ' + esc(s.clsBase.replace(/\$/g, '')) : ''}"><i style="background:${SUSYC[s.susy]};${s.susy === 2 ? 'border:1.5px solid var(--q)' : ''}"></i>${esc(s.short)}</a>`;
 }
 function statBox(item) {
-  const chk = item.check, r = chk ? RES['check:' + chk.id] : null;
-  const ok = r && r.status === 'pass';
-  const head = !chk ? '<b>Status.</b> ' : ok ? `<b>Construction check: pass</b> (largest residual ${fmtRes(r.residual)}). ` : r ? '<b>Construction check: fail.</b> ' : '<b>Construction check: not yet run.</b> ';
+  const chks = (item.check ? [item.check] : []).concat(item.checks || []);
+  const rs = chks.map(c => RES['check:' + c.id]);
+  const ok = chks.length && rs.every(r => r && r.status === 'pass');
+  const sc = rs.filter(r => r && r.supercharges_found != null).map(r => r.supercharges_found);
+  const head = !chks.length ? '<b>Status.</b> ' : ok ? `<b>${chks.length > 1 ? chks.length + ' construction checks' : 'Construction check'}: pass</b> (largest residual ${fmtRes(Math.max(...rs.map(r => Math.max(r.residual, r.extra_residual || 0))))}${sc.length ? '; supercharges ' + [...new Set(sc)].join(', ') : ''}). ` : rs.some(r => r && r.status === 'fail') ? '<b>Construction check: fail.</b> ' : '<b>Construction check: not yet run.</b> ';
   return `<div class="stat ${ok ? 'ok' : ''}">${head}${inl(esc(item.status || ''))}</div>`;
 }
 const eqs = list => (list || []).map(f => `<div class="eq">${tex(f, true)}</div>`).join('');
@@ -425,7 +436,7 @@ function drawClassification() {
   document.getElementById('clsSummary').innerHTML = inl(esc(C.summary || ''));
   const cards = (C.cases || []).map(c => {
     const mem = SOLS.filter(s => s.theoryId === clsTheory && s.cls === c.id);
-    const subs = (c.subclasses || []).map(sc => `<div class="sub"><h4>${esc(sc.name)}</h4><p>${inl(esc(sc.summary || ''))}</p>${eqs(sc.form)}${sc.conditions ? '<h4>Conditions</h4>' + eqs(sc.conditions) : ''}${sc.notes ? `<p class="small">${inl(esc(sc.notes))}</p>` : ''}${sc.check ? statBox(Object.assign({status: ''}, sc)) : ''}</div>`).join('');
+    const subs = (c.subclasses || []).map(sc => `<div class="sub"><h4>${esc(sc.name)}</h4><p>${inl(esc(sc.summary || ''))}</p>${eqs(sc.form)}${sc.conditions ? '<h4>Conditions</h4>' + eqs(sc.conditions) : ''}${sc.notes ? `<p class="small">${inl(esc(sc.notes))}</p>` : ''}${(sc.check || sc.checks) ? statBox(Object.assign({status: ''}, sc)) : ''}</div>`).join('');
     return `<article class="ccard" id="class-${esc(clsTheory)}-${esc(c.id)}"><h3>${esc(c.name)}</h3><p>${inl(esc(c.summary || ''))}</p>
       <h4>General form</h4>${eqs(c.form)}<h4>Conditions</h4>${eqs(c.conditions)}
       ${c.notes ? `<p class="small">${inl(esc(c.notes))}</p>` : ''}${statBox(c)}${subs}
@@ -527,6 +538,14 @@ function relItem(e, dir) {
   const o = byId[dir > 0 ? e.to : e.from];
   return `<li><a href="#sol-${o.id}">${esc(o.name)}</a> <em>${esc(KIND_TEXT[e.kind])}${e.cond ? ', ' + esc(e.cond) : ''}</em></li>`;
 }
+function quotHTML(s) {
+  const q = (RES[s.id] || {}).quotients;
+  if (!q || !q.length) return '';
+  const ps = Object.keys(q[0].surviving);
+  const rows = q.map(e => `<tr><td>${inl(esc(e.label))}${q.length > 1 ? inl(`, $\\epsilon=${e.orientation > 0 ? '+1' : '-1'}$`) : ''}</td>${ps.map(p => `<td>${e.surviving[p]}</td>`).join('')}</tr>`).join('');
+  return `<div class="d-h">Quotients</div><div class="scroll"><table class="qt"><thead><tr><th>Quotient</th>${ps.map(p => `<th>p = ${p}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small" style="margin:6px 0 0">${inl('Supercharges surviving a $\\mathbb Z_p$ quotient, computed by the verifier with the spin structure inherited from the cover.' + (q.length > 1 ? ' The two rows are the two orientations, which correspond to quotienting along the two Hopf fibres of the $S^3$; with $\\epsilon=-1$ this is the fibre along which BMPV rotates.' : ''))}</p>`;
+}
 function record(s) { return Object.assign({}, s.raw, {verification: RES[s.id] || null}); }
 function drawDetail() {
   const s = byId[cur]; const d = document.getElementById('detail'); const v = s.ver;
@@ -538,8 +557,9 @@ function drawDetail() {
    <p style="font-size:15.5px;margin:10px 0 0">${inl(s.notes)}</p>
    <div class="d-h">Verification</div>
    <div class="ver ${v ? '' : 'pend'}">${v ? (v.eom === 'pass'
-      ? `<b>Equations of motion: pass.</b> Largest residual ${v.maxResidual} across all components, sample points and parameter draws; took ${esc(v.seconds)} s (run ${esc(v.date)}). Supersymmetry: ${s.susy}/8 supercharges, quoted from the literature and not yet machine-checked.`
+      ? `<b>Equations of motion: pass.</b> Largest residual ${v.maxResidual} across all components, sample points and parameter draws; took ${esc(v.seconds)} s (run ${esc(v.date)}). Supersymmetry: ${(RES[s.id] || {}).supercharges_found != null ? `<b>${RES[s.id].supercharges_found} of 8 supercharges found</b> by the Killing spinor check${RES[s.id].supercharges_found === s.susy ? ', matching the literature' : `; the record says ${s.susy}`}.` : `${s.susy}/8 supercharges, from the literature.`}${(RES[s.id] || {}).extra_residual != null ? ` Regularity conditions hold to ${fmtRes(RES[s.id].extra_residual)}.` : ''}`
       : `<b>Equations of motion: fail.</b> Largest residual ${v.maxResidual}.`) : 'Not yet run.'}</div>
+   ${quotHTML(s)}
    <div class="d-h">Related solutions</div>
    ${hasRel ? `<div class="local"><svg id="localg" class="g" role="img" aria-label="Solutions within two steps of ${esc(s.name)}"></svg></div>
    <div class="rels"><div><h4>Reduces to</h4><ul>${s.out.map(e => relItem(e, 1)).join('') || '<li><em>none recorded</em></li>'}</ul></div>

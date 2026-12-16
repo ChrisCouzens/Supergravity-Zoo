@@ -1,7 +1,7 @@
 """Check every record against the schema and cross-references (theories, references, relations)."""
 import sys
 import jsonschema
-from common import ROOT, load_yaml, load_records, load_classifications
+from common import ROOT, load_yaml, load_records, load_classifications, item_checks
 
 def main():
     schema = load_yaml(ROOT / 'schema' / 'record.schema.json')
@@ -41,9 +41,9 @@ def main():
                 errors.append(f'classifications/{th}.yaml: maximal solution "{sid}" does not exist')
         for case in c.get('cases', []):
             for item in [case] + case.get('subclasses', []):
-                chk = item.get('check')
-                if chk and not (ROOT / 'classifications' / 'checks' / (chk['id'] + '.py')).exists():
-                    errors.append(f'classifications/{th}.yaml: check file {chk["id"]}.py missing')
+                for chk in item_checks(item):
+                    if not (ROOT / 'classifications' / 'checks' / (chk['id'] + '.py')).exists():
+                        errors.append(f'classifications/{th}.yaml: check file {chk["id"]}.py missing')
     # Relations: no self-loops, no duplicates, and the 'reduces to' graph should have no cycles.
     edges = {(sid, rel['target'], rel['kind']) for sid, rec in recs.items() for rel in rec.get('relations', [])}
     for sid, rec in recs.items():

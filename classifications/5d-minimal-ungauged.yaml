@@ -16,7 +16,7 @@ cases:
       - 'dG^+=0'
       - '\Delta f^{-1}=\tfrac49\,(G^+)^2,\qquad (G^+)^2\equiv\tfrac12\,G^+_{mn}G^{+mn}'
     notes: 'The orientation of $\mathcal B$ is fixed by taking its complex structures to be anti-self-dual. $f$ and $\omega$ are independent of $t$; $\Delta$ is the Laplacian of $\mathcal B$ and $G^{\pm}$ are the self-dual and anti-self-dual parts of $f\,d\omega$ on $\mathcal B$. When $G^+=0$, $f^{-1}$ is any harmonic function on $\mathcal B$ and $d\omega$ is anti-self-dual (BMPV, the Gödel universe). Solutions with $G^+\neq0$ include the black ring.'
-    status: 'The general form is transcribed from [GGHPR]; every catalogued solution of this class checks it in a special case, and the Gibbons–Hawking construction below checks it in general form.'
+    status: 'Transcribed from [GGHPR]. Every catalogued solution of this class checks it in a special case, and the Gibbons–Hawking construction below checks it in general form, including that it preserves 4 supercharges.'
     subclasses:
       - id: gibbons-hawking
         name: Gibbons–Hawking base
@@ -29,7 +29,7 @@ cases:
           - 'A=\tfrac{\sqrt3}{2}\Big[f(dt+\omega)-\frac KH\,(d\psi+\chi)-\xi\Big],\qquad \nabla\times\xi=-\nabla K'
         conditions:
           - '\nabla^2H=\nabla^2K=\nabla^2L=\nabla^2M=0\ \text{on}\ \mathbb R^3'
-        notes: 'The equation for $\hat\omega$ is equivalent to eq. (3.75) of [GGHPR] and is integrable because the four functions are harmonic. $H=1/|\mathbf x|$ gives flat $\mathbb R^4$; multi-centre choices give black holes, black rings and their bound states.'
+        notes: 'The equation for $\hat\omega$ is equivalent to eq. (3.75) of [GGHPR] and is integrable because the four functions are harmonic. $H=1/|\mathbf x|$ gives flat $\mathbb R^4$ and $H=h_0+1/|\mathbf x|$ Taub-NUT. Multi-centre choices give black holes, black rings, black lenses and smooth bubbling solutions; for centres on an axis, zoo/gh.py solves for $\hat\omega$ in closed form and derives the regularity (bubble) equations. It reproduces the known black ring and the published black-lens conditions.'
         check: {id: gh-timelike, orientation: -1, coords: 't, r, theta, phi, psi'}
   - id: 'null'
     name: Null class
@@ -41,11 +41,13 @@ cases:
       - '\nabla^2H=0'
       - '\partial_u\nabla H=\tfrac13\,\nabla\times\Big(H^{-2}\,\nabla\times\big(H^3\mathbf a\big)\Big)'
       - '\nabla^2\mathcal F=2H^2D_uW_{ii}+2H\,W_{(ij)}W_{(ij)}+\tfrac23\,H\,W_{[ij]}W_{[ij]}'
-    notes: '$\nabla$ is the flat derivative on $\mathbb R^3$. $W_{ij}$ and $D_u$ are built from $H$ and $\mathbf a$ as defined in §4 of [GGHPR]. With $\mathbf a=0$ and $H$ independent of $u$, the right-hand side vanishes and $\mathcal F$ is harmonic: this gives the magnetic strings, AdS$_3\times S^2$ and the pp-waves.'
-    status: 'Transcribed from [GGHPR] (eqs. 4.10, 4.16–4.18, 4.21). Verified for $\mathbf a=0$ with a two-centre $H$ and a $u$-dependent harmonic $\mathcal F$.'
-    check: {id: null-a0, orientation: either, coords: 'u, v, rho, z, phi'}
+      - 'D_u\equiv\partial_u-a_i\nabla_i,\qquad W_{ij}=D_uH\,\delta_{ij}-H\,\nabla_ja_i'
+    notes: '$\nabla$ is the flat derivative on $\mathbb R^3$. With $\mathbf a=0$ and $H$ independent of $u$, the right-hand side vanishes and $\mathcal F$ is harmonic: this gives the magnetic strings, AdS$_3\times S^2$ and the pp-waves. A rigid rotation $\mathbf a=\tfrac\gamma2(-x_2,x_1,0)$ with $H=1$ gives $\nabla^2\mathcal F=\gamma^2/3$; one choice of the harmonic part of $\mathcal F$ gives the maximally supersymmetric plane wave.'
+    status: 'Transcribed from [GGHPR] (eqs. 4.10, 4.16–4.18, 4.21–4.23) and verified in general form: with $\mathbf a=0$ (two-centre $H$, $u$-dependent $\mathcal F$); with $\mathbf a$ a rigid rotation; and with $H=1+P/r$ and a $u$-dependent $\mathbf a$, where the field equations are shown to reduce exactly to the equation for $\mathcal F$. Generic solutions preserve 4 supercharges (verified).'
+    checks:
+      - {id: null-a0, orientation: either, coords: 'u, v, rho, z, phi'}
+      - {id: null-rotating, orientation: either, coords: 'u, v, x1, x2, x3'}
 maximal:
   summary: 'The maximally supersymmetric solutions, preserving all 8 supercharges, were classified in [GGHPR] and [CFS]: Minkowski space, AdS$_2\times S^3$, AdS$_3\times S^2$, the near-horizon BMPV geometry, the Gödel universe and a maximally supersymmetric plane wave.'
-  solutions: [minkowski, ads2xs3, ads3xs2, nh-bmpv, godel]
-  missing: [maximally supersymmetric plane wave]
+  solutions: [minkowski, ads2xs3, ads3xs2, nh-bmpv, godel, plane-wave]
 references: [GGHPR, CFS]
