@@ -33,16 +33,25 @@ def main():
     order = (ROOT / 'solutions' / 'ORDER').read_text().split() if (ROOT / 'solutions' / 'ORDER').exists() else []
     data['solutions'].sort(key=lambda r: (order.index(r['id']) if r['id'] in order else len(order), r['id']))
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-    html = (ROOT / 'site' / 'template.html').read_text(encoding='utf-8').replace('__DATA__', blob)
+    # Page tabs: the 5d page, then one tab per ads/<theory>.yaml (M-theory, IIB, IIA first).
+    ads_all = load_ads()
+    pref = ['m-theory', 'iib', 'iia']
+    ads_order = sorted(ads_all, key=lambda t: (pref.index(t) if t in pref else len(pref), t))
+    pages = [('index.html', '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order]
+    def tabs(current):
+        links = ''.join(f'<a href="{f}"' + (' aria-current="page"' if f == current else '') + f'>{l}</a>' for f, l in pages)
+        return f'<div class="ptabs" role="navigation" aria-label="Sections of the zoo">{links}</div>'
+    html = (ROOT / 'site' / 'template.html').read_text(encoding='utf-8').replace('__TABS__', tabs('index.html')).replace('__DATA__', blob)
     out = __import__('pathlib').Path(a.out)
     (out / 'api').mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(html, encoding='utf-8')
     (out / 'api' / 'solutions.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
     (out / '.nojekyll').write_text('')
     print(f'Built {out / "index.html"} with {len(recs)} solutions, {len(data["results"])} verification results.')
-    # AdS-by-dimension pages (one per theory with an ads/<theory>.yaml; currently M-theory).
+    # AdS-by-dimension pages, one per ads/<theory>.yaml.
     theories = data['theories']
-    for th, ads in load_ads().items():
+    for th in ads_order:
+        ads = ads_all[th]
         page = {
             'ads': ads,
             'theory': theories.get(ads.get('theory', th), {}),
@@ -51,8 +60,8 @@ def main():
             'build': data['build'],
         }
         blob = json.dumps(page, ensure_ascii=False).replace('</', '<\\/')
-        name = {'m-theory': 'm-theory-ads'}.get(th, th + '-ads')
-        html = (ROOT / 'site' / 'ads.html').read_text(encoding='utf-8').replace('__DATA__', blob)
+        name = ads['page']['file']
+        html = (ROOT / 'site' / 'ads.html').read_text(encoding='utf-8').replace('__TABS__', tabs(name + '.html')).replace('__TITLE__', ads['page']['title']).replace('__DATA__', blob)
         (out / f'{name}.html').write_text(html, encoding='utf-8')
         (out / 'api' / f'{name}.json').write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding='utf-8')
         print(f'Built {out / (name + ".html")}: {len(ads.get("dimensions", []))} AdS dimensions.')

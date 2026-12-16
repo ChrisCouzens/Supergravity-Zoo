@@ -1,0 +1,217 @@
+# Supersymmetric AdS solutions of type IIB supergravity, organised by the dimension of the AdS factor.
+# Same structure as ads/m-theory.yaml; see the comments there. Equations are quoted in the cited papers'
+# conventions with their equation numbers; none is machine-checked yet.
+theory: iib
+page:
+  file: iib-ads
+  tab: AdS in IIB
+  title: Supersymmetric AdS solutions of type IIB
+theory_section:
+  heading: Type IIB supergravity
+  lead: 'The bosonic fields are the metric, the dilaton $\phi$ and axion $C_0$, the NS–NS two-form $B_2$, the R–R potentials $C_2$ and $C_4$, with a self-dual five-form flux $F_5$ [Sch83]. Storage conventions for IIB solutions have not been fixed yet: they will be chosen, and calibrated by the verifier on AdS$_5\times S^5$ and the D3, D5 and NS5 branes, before any solution is added. Until then every equation on this tab is quoted in the conventions of the paper cited.'
+  fields: '$g$, $\phi$, $C_0$, $B_2$, $C_2$, $C_4$; fluxes $H=dB_2$, $F_1=dC_0$, $F_3=dC_2-C_0H$, $F_5=\star F_5$. The theory has an $SL(2,\mathbb R)$ symmetry ($SL(2,\mathbb Z)$ in string theory) acting on $\tau=C_0+ie^{-\phi}$ and on $(B_2,C_2)$.'
+summary: 'Warped products $\mathrm{AdS}_n\times_w M_{10-n}$ of type IIB supergravity preserving some supersymmetry, organised by $n$. For each $n$: the possible numbers of supercharges, those realised, the general local form where a classification exists, and the results that rule cases out. Collating the known solutions in each dimension comes next.'
+status: 'This tab so far gives the classifications. Equations are transcribed from the papers cited, with equation numbers, and not yet machine-checked; the AdS$_5\times Y_5$ normalisation was derived here from the Einstein equation. Next: collate the known solutions in each dimension as records, fix IIB conventions in the verifier, and check the general forms.'
+ansatz:
+  - 'ds^2_{10}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{10-n})\Big]'
+  - 'F_5=\mathrm{vol}(\mathrm{AdS}_n)\wedge f_{5-n}+\star\big(\mathrm{vol}(\mathrm{AdS}_n)\wedge f_{5-n}\big)\ \ (n\le5),\qquad H,\ F_3,\ F_1,\ \phi\ \text{on}\ M_{10-n}\ (n\ge4)'
+ansatz_notes: 'All fields are invariant under the AdS isometries, so the scalars, the warp factor and the internal parts of the fluxes live on $M_{10-n}$; a flux can have legs along AdS$_n$ only through the volume form. For AdS$_3$ the three-forms can also be $\mathrm{vol}(\mathrm{AdS}_3)$ times a function, and for AdS$_2$ there are electric components along $\mathrm{vol}(\mathrm{AdS}_2)$.'
+counting:
+  text: 'Solving the Killing spinor equations along AdS$_n$ gives $N=2^{[n/2]}k$ supercharges for $n\le4$ and $N=2^{[n/2]+1}k$ for $4<n\le6$ [BGP14]. Above 16 supercharges only one geometry survives: the maximally supersymmetric AdS$_5\times S^5$ [FOP02], which is also the only possibility with 24 [BGP16]; there are no AdS$_4$ [HLP17] or AdS$_3$ [HLP18] solutions with more than 16.'
+  references: [BGP14, FOP02, BGP16, HLP17, HLP18, GGP18]
+general:
+  - title: Maximal supersymmetry
+    text: 'The maximally supersymmetric solutions of IIB are flat space, the plane wave and AdS$_5\times S^5$ [FOP02], so AdS$_5$ is the only AdS dimension with 32 supercharges.'
+    references: [FOP02]
+  - title: More than 16 supercharges
+    text: 'Every smooth AdS$_5$ solution with 24 supercharges and a compact internal space is locally AdS$_5\times S^5$ [BGP16]. Under compactness (or a splitting of the isometry algebra) there are no AdS$_4$ solutions with more than 16 [HLP17], and no smooth AdS$_3$ ones [HLP18]. AdS$_6$ allows 16 only.'
+    references: [BGP16, HLP17, HLP18, BGP14]
+  - title: Near-horizon geometries
+    text: 'The Killing spinor equations have been solved for all supersymmetric near-horizon geometries of IIB; generic horizon sections are eight-dimensional almost Hermitian spin$_c$ manifolds [GGP13]. These include the AdS$_2$ solutions below.'
+    references: [GGP13]
+dimensions:
+  - id: ads-high
+    n: '\ge 8'
+    label: 'AdS$_{n\ge8}$'
+    status: none
+    status_text: None
+    allowed: '—'
+    realised: '—'
+    summary: 'None. The Killing spinors of a supersymmetric AdS$_n$ solution generate a superalgebra containing the AdS isometries $\mathfrak{so}(n-1,2)$, that is, a superconformal algebra in $n-1$ dimensions, and there are none above six dimensions [Nahm78].'
+    cases: []
+    references: [Nahm78]
+  - id: ads7
+    n: 7
+    label: 'AdS$_7$'
+    status: none
+    status_text: None
+    allowed: '—'
+    realised: none
+    dual: '(none in IIB; 6d SCFTs are dual to massive IIA and M-theory)'
+    summary: 'There are no supersymmetric AdS$_7$ solutions of IIB [AFRT13]. The counting of [BGP14] stops at $n\le6$.'
+    cases: []
+    references: [AFRT13, BGP14]
+  - id: ads6
+    n: 6
+    label: 'AdS$_6$'
+    status: classified
+    status_text: Classified (local)
+    allowed: '16'
+    realised: '16'
+    superalgebras: '$N=16$: $\mathfrak f(4)$'
+    dual: '5d SCFTs from $(p,q)$ five-brane webs'
+    summary: 'All AdS$_6$ solutions have 16 supercharges and $\mathfrak f(4)$ symmetry, with an $S^2$ for the SU(2)$_R$ fibred over a two-dimensional space. The local solution is known in closed form, in terms of two holomorphic functions on a Riemann surface [DGKU16]; global solutions with five-brane poles on the boundary [DGU17a] and seven-brane punctures [DGU17b] are dual to five-brane webs.'
+    cases:
+      - susy: 16
+        name: 'Local solution: D''Hoker–Gutperle–Karch–Uhlemann'
+        summary: 'The solutions on AdS$_6\times S^2$ warped over a Riemann surface $\Sigma$ are given completely by two locally holomorphic functions $\mathcal A_\pm$ on $\Sigma$, subject to positivity and regularity conditions [DGKU16]. Globally regular solutions need $\Sigma$ to have a boundary; poles of $\mathcal A_\pm$ on the boundary are semi-infinite $(p,q)$ five-branes [DGU17a]. Allowing $SL(2,\mathbb R)$ monodromy around punctures in the interior adds $[p,q]$ seven-branes [DGU17b].'
+        form:
+          - 'ds^2_{10}=f_6^2\,ds^2(\mathrm{AdS}_6)+f_2^2\,ds^2(S^2)+4\rho^2\,|dw|^2'
+        notes: 'Equivalent formulations: the pure-spinor analysis reduces the problem to two PDEs on a two-dimensional space over which $S^2$ is fibred [AFPRT14], and a Killing spinor analysis gives a matching canonical form [KKS15]. Necessary conditions without assuming factorised Killing spinors: the NS–NS and R–R three-forms are linearly independent, the internal space has an $\mathfrak{so}(3)$ action with codimension-two principal orbits, and $F\times S^2$ topologies are excluded [GuP17]. The non-Abelian T-dual of the Brandhuber–Oz solution was the first example [LORS12].'
+        status: 'Structure from the abstracts of [DGKU16], [DGU17a], [DGU17b], [AFPRT14], [KKS15] and [GuP17]; the functions $f_6$, $f_2$, $\rho$ and the fluxes in terms of $\mathcal A_\pm$ are not yet transcribed.'
+        references: [DGKU16, DGU17a, DGU17b, AFPRT14, KKS15, GuP17, LORS12]
+    examples:
+      - {name: 'Five-brane web solutions on the disk', references: [DGU17a]}
+      - {name: 'Solutions with seven-branes', references: [DGU17b]}
+      - {name: 'Non-Abelian T-dual of Brandhuber–Oz', references: [LORS12]}
+    references: [DGKU16, DGU17a, DGU17b, AFPRT14, KKS15, GuP17, LORS12, BGP14]
+  - id: ads5
+    n: 5
+    label: 'AdS$_5$'
+    status: classified
+    status_text: 'Classified (local, N = 8)'
+    allowed: '8, 16, 24, 32'
+    realised: '8, 16, 32'
+    superalgebras: '$N=8$: $\mathfrak{su}(2,2|1)$; $N=16$: $\mathfrak{su}(2,2|2)$; $N=32$: $\mathfrak{psu}(2,2|4)$'
+    dual: '4d $\mathcal N=1$, $2$ and $4$ SCFTs'
+    summary: 'The home of the original AdS/CFT correspondence. AdS$_5\times S^5$ is the unique maximally supersymmetric solution, and anything with 24 supercharges is locally the same [BGP16]. The general $\mathcal N=1$ solution (8 supercharges) with all fluxes is classified [GMSW06]; with only $F_5$ the internal space is Sasaki–Einstein.'
+    cases:
+      - susy: 32
+        name: 'Maximal: AdS$_5\times S^5$'
+        summary: 'Unique up to local isometry [FOP02]; dual to 4d $\mathcal N=4$ super Yang–Mills. Solutions with 24 supercharges are locally isometric to it [BGP16].'
+        form:
+          - 'ds^2_{10}=L^2\big[ds^2(\mathrm{AdS}_5)+ds^2(S^5)\big],\qquad F_5=4L^4\big[\mathrm{vol}(\mathrm{AdS}_5)+\mathrm{vol}(S^5)\big]'
+        notes: 'Unit-radius factors, in the normalisation $R_{MN}=\tfrac1{96}F_{MPQRS}F_N{}^{PQRS}$; the relative sign of the two terms in $F_5$ is fixed by self-duality and the orientation.'
+        status: 'Normalisation derived here from the Einstein equation.'
+        references: [FOP02, BGP16]
+      - susy: 16
+        name: '4d $\mathcal N=2$'
+        summary: 'No general classification. Examples include D3-branes probing F-theory seven-brane backgrounds, which give 4d $\mathcal N=2$ and $\mathcal N=1$ duals [AFM98].'
+        status: 'From the abstract of [AFM98].'
+        references: [AFM98]
+      - susy: 8
+        name: '4d $\mathcal N=1$: Gauntlett–Martelli–Sparks–Waldram'
+        summary: 'The most general solution with AdS$_5$ warped over a five-manifold $M_5$ and all fluxes on: the conditions are those of a local identity structure on $M_5$. A special case reduces to a second-order ODE, whose exact solution is the Pilch–Warner solution [GMSW06, PW00]. In generalised complex geometry, when $F_5\neq0$ the cone over $M_5$ is symplectic, which allows the central charge to be computed [GGPSW09]. With $F_5=0$ (no D3-branes) the general solution was classified in [Cou16].'
+        notes: 'When only $F_5$ is on, $M_5$ is a Sasaki–Einstein manifold $Y_5$: $ds^2_{10}=L^2[ds^2(\mathrm{AdS}_5)+ds^2(Y_5)]$ with $\mathrm{Ric}(Y_5)=4g(Y_5)$ and $F_5$ as for $S^5$. Explicit examples: $Y^{p,q}$ on $S^2\times S^3$ [GMSW04b] and $L^{a,b,c}$ [CLPP05]. The $\beta$-deformation gives a family with all fluxes on [LM05].'
+        status: 'From the abstracts of [GMSW06], [GGPSW09] and [Cou16]; the identity-structure conditions are not yet transcribed.'
+        references: [GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05]
+    examples:
+      - {name: 'AdS$_5\times S^5$', references: [FOP02]}
+      - {name: 'Sasaki–Einstein $Y^{p,q}$ and $L^{a,b,c}$', references: [GMSW04b, CLPP05]}
+      - {name: 'Pilch–Warner', references: [PW00]}
+      - {name: 'Lunin–Maldacena $\beta$-deformation', references: [LM05]}
+      - {name: 'D3-branes in F-theory', references: [AFM98]}
+    references: [FOP02, BGP16, GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05, AFM98]
+  - id: ads4
+    n: 4
+    label: 'AdS$_4$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$4k$, $1\le k\le8$'
+    realised: 'up to 16'
+    superalgebras: '$N=4k$: $\mathfrak{osp}(k|4)$'
+    dual: '3d $\mathcal N=k$ SCFTs (D3-branes ending on five-branes; S-folds)'
+    summary: 'Nothing above 16 supercharges [HLP17]. The half-BPS solutions are solved locally and globally [DEG07a, ABEG11]; the $\mathcal N=2$ conditions reduce to PDEs for two functions [PST17].'
+    cases:
+      - susy: 16
+        name: '3d $\mathcal N=4$: AdS$_4\times S^2\times S^2\times\Sigma$'
+        summary: 'Solutions with 16 supercharges on AdS$_4\times S^2\times S^2$ warped over a Riemann surface reduce, through an integrable system, to two holomorphic functions (equivalently two harmonic functions) on $\Sigma$ [DEG07a]. Global solutions are labelled by pairs of partitions of $N$ and dual to 3d $\mathcal N=4$ SCFTs; the supergravity conditions reproduce the field-theory constraints for the mirror quivers to flow to non-trivial fixed points [ABEG11]. Quotients by S-duality give non-geometric S-fold solutions with 3d $\mathcal N=4$ and $\mathcal N=3$ [AT18, IST16].'
+        form:
+          - 'ds^2_{10}=f_4^2\,ds^2(\mathrm{AdS}_4)+f_1^2\,ds^2(S^2_1)+f_2^2\,ds^2(S^2_2)+4\rho^2\,|dw|^2'
+        notes: 'The supersymmetric Janus solution, dual to an interface in $\mathcal N=4$ super Yang–Mills, is the simplest non-trivial member [DEG07a].'
+        status: 'Structure from the abstracts of [DEG07a] and [ABEG11]; the functions in terms of $h_1,h_2$ are not yet transcribed.'
+        references: [DEG07a, ABEG11, AT18, IST16]
+      - susy: 8
+        name: '3d $\mathcal N=2$: Passias–Solard–Tomasiello'
+        summary: 'Necessary and sufficient conditions from pure spinor equations, reducing to a system of PDEs for two functions, from which new analytic solutions follow [PST17].'
+        status: 'From the abstract of [PST17].'
+        references: [PST17]
+      - susy: 4
+        name: '3d $\mathcal N=1$'
+        summary: 'No dedicated classification; the general framework is the generalised $\mathrm{ISpin}(7)$ structure equivalent to supersymmetry in type II [Tom11].'
+        status: 'Open.'
+        references: [Tom11]
+    examples:
+      - {name: 'Supersymmetric Janus', references: [DEG07a]}
+      - {name: 'Duals of 3d $\mathcal N=4$ SCFTs labelled by partitions', references: [ABEG11]}
+      - {name: 'S-folds', references: [IST16, AT18]}
+    references: [HLP17, DEG07a, ABEG11, AT18, IST16, PST17, Tom11]
+  - id: ads3
+    n: 3
+    label: 'AdS$_3$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$2k$, $1\le k\le8$'
+    realised: 'up to 16'
+    superalgebras: '$N=2k$: 2d $(p,q)$ superconformal algebras with $p+q=k$'
+    dual: '2d SCFTs (D1–D5, D3-branes on curves, F-theory strings)'
+    summary: 'No smooth solutions above 16 supercharges [HLP18]. Several classes are classified: $(8,0)$ [LLMac21], small $(0,4)$ with an $S^2$ [MR22], $(2,2)$ from D3-branes on Riemann surfaces [CMP21], and the $(0,2)$ class, both with only $F_5$ (GK geometry) [Kim05, GK07] and with generic fluxes [Cou19]. $(1,1)$ is classified in the SU(3)-structure case [MT21].'
+    cases:
+      - susy: 16
+        name: '$(8,0)$, large and small $(4,4)$'
+        summary: '$(8,0)$ solutions are classified in 10 and 11 dimensions [LLMac21]. Large $(4,4)$: AdS$_3\times S^3\times S^3\times S^1$ [dBPS99]. Small $(4,4)$: AdS$_3\times S^3\times M_4$ and half-BPS solutions asymptotic to it, dual to interface CFTs [CGK09].'
+        status: 'From the abstracts of [LLMac21], [dBPS99] and [CGK09].'
+        references: [LLMac21, dBPS99, CGK09]
+      - susy: 8
+        name: 'Small $(0,4)$ and $(2,2)$'
+        summary: 'Warped AdS$_3\times S^2\times M_5$ with small $\mathcal N=(0,4)$: two identity-structure classes in IIB [MR22]. $\mathcal N=(2,2)$ solutions from D3-branes wrapped on Riemann surfaces [CMP21].'
+        status: 'From the abstracts of [MR22] and [CMP21].'
+        references: [MR22, CMP21]
+      - susy: 4
+        name: '$(0,2)$: GK geometry and beyond'
+        summary: 'With only five-form flux (D3-branes), the internal space is a U(1) fibration over a six-dimensional Kähler space [Kim05], determined by the Kähler metric [GK07]; the R-symmetry is fixed by the geometric dual of $c$-extremization [CGMS18]. With generic fluxes (including F-theory) the $(0,2)$ conditions are in [Cou19].'
+        form:
+          - 'ds^2_{10}=L^2e^{-B/2}\big(ds^2(\mathrm{AdS}_3)+ds^2(Y_7)\big)'
+          - 'F_5=-L^4\big(\mathrm{vol}(\mathrm{AdS}_3)\wedge F+\star_7F\big)'
+          - 'ds^2(Y_7)=\tfrac14(dz+P)^2+e^B\,ds^2(K_6),\qquad e^B=\tfrac18R,\qquad dP=\rho'
+          - 'F=-2J+\tfrac12\,d\big[e^{-B}(dz+P)\big]'
+        conditions:
+          - '\Box R=\tfrac12R^2-R_{ij}R^{ij}'
+        notes: '$ds^2(K_6)$ is the transverse Kähler metric with Kähler form $J$, Ricci form $\rho$ and scalar curvature $R>0$. These are the $n=3$ case ($c=\tfrac12$) of the GK formulas of [CGMS18].'
+        status: 'Transcribed from [CGMS18] eqs. (2.1), (2.5)–(2.7), (2.9) with $n=3$. Not yet checked.'
+        references: [Kim05, GK07, CGMS18, Cou19]
+      - susy: 2
+        name: '$(1,1)$ and $(0,1)$'
+        summary: 'Geometric conditions for $\mathcal N=(1,1)$, with the SU(3)-structure case classified and new solutions found [MT21].'
+        status: 'From the abstract of [MT21].'
+        references: [MT21]
+    examples:
+      - {name: 'AdS$_3\times S^3\times S^3\times S^1$', references: [dBPS99]}
+      - {name: 'Interface solutions asymptotic to AdS$_3\times S^3\times M_4$', references: [CGK09]}
+      - {name: 'GK geometries $Y_7$ (D3-branes on curves)', references: [GK07, CGMS18]}
+    references: [HLP18, LLMac21, dBPS99, CGK09, MR22, CMP21, Kim05, GK07, CGMS18, Cou19, MT21]
+  - id: ads2
+    n: 2
+    label: 'AdS$_2$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$2k$'
+    realised: 'see cases'
+    superalgebras: '$N=2k$; dual to superconformal quantum mechanics and line defects'
+    dual: 'superconformal quantum mechanics; Wilson lines'
+    summary: 'The half-BPS solutions dual to Wilson loops in $\mathcal N=4$ super Yang–Mills are solved [DEG07b]. Beyond that there are families of constructions [LNRS20b] and the general near-horizon analysis [GGP13], but no classification.'
+    cases:
+      - susy: 16
+        name: 'Half-BPS Wilson loops: AdS$_2\times S^2\times S^4\times\Sigma$'
+        summary: 'Fully back-reacted solutions dual to half-BPS Wilson loops; regular solutions are labelled by hyperelliptic surfaces of genus $g$, and $g=0$ is AdS$_5\times S^5$ [DEG07b].'
+        status: 'From the abstract of [DEG07b].'
+        references: [DEG07b]
+      - susy: 'various'
+        name: 'Constructions and horizons'
+        summary: 'An infinite family of AdS$_2$ solutions with $\mathcal N=4$ supersymmetry, each with a proposed dual superconformal quantum mechanics [LNRS20b]. The Killing spinor equations for all supersymmetric near-horizon geometries are solved in [GGP13].'
+        status: 'From the abstracts of [LNRS20b] and [GGP13].'
+        references: [LNRS20b, GGP13]
+    examples:
+      - {name: 'Wilson-loop bubbling solutions', references: [DEG07b]}
+      - {name: 'AdS$_2$ duals of $\mathcal N=4$ superconformal quantum mechanics', references: [LNRS20b]}
+    references: [DEG07b, LNRS20b, GGP13]

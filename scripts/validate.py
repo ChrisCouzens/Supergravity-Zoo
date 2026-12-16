@@ -48,13 +48,16 @@ def main():
     # AdS classifications by dimension: theory known, every reference key exists.
     def cited(text):  # [KEY] or [KEY1, KEY2] in prose; only tokens shaped like keys (e.g. GuP14)
         return [k for m in re.finditer(r'\[([A-Za-z0-9]+(?:, ?[A-Za-z0-9]+)*)\]', str(text or ''))
-                for k in re.split(r', ?', m.group(1)) if re.fullmatch(r'[A-Za-z]+[0-9]{2}', k)]
+                for k in re.split(r', ?', m.group(1)) if re.fullmatch(r'[A-Za-z]+[0-9]{2}[a-z]?', k)]
     for th, ads in load_ads().items():
         where = f'ads/{th}.yaml'
         if ads.get('theory') not in theories:
             errors.append(f'{where}: unknown theory "{ads.get("theory")}"')
+        for k in ('file', 'tab', 'title'):
+            if not ads.get('page', {}).get(k):
+                errors.append(f'{where}: page.{k} missing')
         listed = list(ads.get('counting', {}).get('references', []))
-        prose = [ads.get('summary'), ads.get('status'), ads.get('ansatz_notes'), ads.get('counting', {}).get('text')]
+        prose = [ads.get('summary'), ads.get('status'), ads.get('ansatz_notes'), ads.get('counting', {}).get('text'), ads.get('theory_section', {}).get('lead'), ads.get('theory_section', {}).get('fields')]
         for g in ads.get('general', []):
             listed += g.get('references', []); prose.append(g.get('text'))
         ids = set()

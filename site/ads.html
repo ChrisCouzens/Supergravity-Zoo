@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AdS in M-theory · Supergravity Zoo</title>
-<meta name="claude:search" content="Supersymmetric AdS solutions of eleven-dimensional supergravity organised by the dimension of the AdS factor: how many supercharges each dimension allows, which are realised, the general local form of the solutions where they are classified, and the non-existence theorems, with references from INSPIRE-HEP. Part of the Supergravity Zoo.">
+<title>__TITLE__ · Supergravity Zoo</title>
+<meta name="claude:search" content="Supersymmetric AdS solutions of supergravity (eleven-dimensional, type IIB and type IIA) organised by the dimension of the AdS factor: how many supercharges each dimension allows, which are realised, the general local form of the solutions where they are classified, and the non-existence theorems, with references from INSPIRE-HEP. Part of the Supergravity Zoo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -109,13 +109,13 @@ ol.refs li{margin-bottom:6px}
 <body>
 
 <header class="top"><div class="w"><b>Supergravity Zoo</b>
- <div class="ptabs" role="navigation" aria-label="Sections of the zoo"><a href="index.html">5d minimal</a><a href="m-theory-ads.html" aria-current="page">AdS in M-theory</a></div>
+ __TABS__
  <nav class="scroll"><a href="#overview">Overview</a><a href="#results">General results</a><a href="#dimensions">By dimension</a><a href="#theory">Theory</a><a href="#refs">References</a><a class="repo" href="#">GitHub</a></nav>
 </div></header>
 
 <section class="hero"><div class="w">
  <div>
-  <h1>Supersymmetric AdS solutions of M-theory</h1>
+  <h1>__TITLE__</h1>
   <p id="heroText"></p>
  </div>
  <div class="figs">
@@ -129,7 +129,7 @@ ol.refs li{margin-bottom:6px}
  <h2>Overview by dimension</h2>
  <p class="lead">For each AdS$_n$: the numbers of supercharges $N$ a warped solution can preserve, those realised by known solutions, and how far the classification goes. Select a row for the details.</p>
  <div class="scroll"><table class="ov"><thead><tr><th>AdS$_n$</th><th>$N$ allowed</th><th>$N$ realised</th><th>Superconformal algebra</th><th>Classification</th><th>Solutions catalogued</th></tr></thead><tbody id="ovBody"></tbody></table></div>
- <p class="small" style="margin-top:10px">Supercharges are counted in eleven dimensions (32 is maximal). The catalogue of known solutions for each dimension is the next step.</p>
+ <p class="small" style="margin-top:10px">Supercharges are counted in the full ten- or eleven-dimensional theory (32 is maximal). The catalogue of known solutions for each dimension is the next step.</p>
 </div></section>
 
 <section class="sec" id="results"><div class="w">
@@ -148,11 +148,12 @@ ol.refs li{margin-bottom:6px}
 </div></section>
 
 <section class="sec" id="theory"><div class="w">
- <h2>Eleven-dimensional supergravity</h2>
- <p class="lead" id="thLead">The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).</p>
+ <h2 id="thHead"></h2>
+ <p class="lead" id="thLead"></p>
  <div class="cols">
-  <div class="box"><h3>Field equations</h3><div id="thEq"></div><p class="small">Signature $(-,+,\dots,+)$, $G^2=G_{MNPQ}G^{MNPQ}$. Because of the Chern–Simons term, the sign of $G$ is correlated with the orientation.</p></div>
-  <div class="box"><h3>Supersymmetry</h3><div id="thKse"></div><p class="small">Majorana spinors with 32 real components. The equations in each case below are quoted in the conventions of the paper cited, with its equation numbers; these can differ from the ones here by signs and normalisations.</p></div>
+  <div class="box" id="boxEq"><h3>Field equations</h3><div id="thEq"></div><p class="small">Signature $(-,+,\dots,+)$, $G^2=G_{MNPQ}G^{MNPQ}$. Because of the Chern–Simons term, the sign of $G$ is correlated with the orientation.</p></div>
+  <div class="box" id="boxKse"><h3>Supersymmetry</h3><div id="thKse"></div><p class="small">Majorana spinors with 32 real components. The equations in each case below are quoted in the conventions of the paper cited, with its equation numbers; these can differ from the ones here by signs and normalisations.</p></div>
+  <div class="box" id="boxFields" hidden><h3>Fields</h3><p id="thFields"></p><p class="small">32 real supercharges. Each case below is quoted in the conventions of the paper cited, with its equation numbers.</p></div>
   <div class="box"><h3>Status of this tab</h3><p id="thStatus"></p></div>
  </div>
 </div></section>
@@ -194,7 +195,7 @@ const scan = s => { for (const m of String(s ?? '').matchAll(/\[([A-Za-z0-9]+(?:
 scan(A.counting.text); take(A.counting.references);
 for (const g of A.general) { scan(g.text); take(g.references); }
 for (const d of A.dimensions) { scan(d.summary); for (const c of d.cases) { scan(c.summary); scan(c.notes); scan(c.status); take(c.references); } for (const e of d.examples || []) take(e.references); take(d.references); }
-take(['CJS78', 'GaP03']);
+scan((A.theory_section || {}).lead); scan((A.theory_section || {}).fields);
 
 const DIMS = A.dimensions, byId = Object.fromEntries(DIMS.map(d => [d.id, d]));
 const solCount = id => (DATA.solutions || []).filter(s => s.dimension === id).length;
@@ -212,8 +213,8 @@ const go = id => { location.hash = id; };
 document.getElementById('ovBody').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) { e.preventDefault(); go(r.dataset.id); } });
 document.getElementById('ovBody').addEventListener('keydown', e => { const r = e.target.closest('tr'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(r.dataset.id); } });
 
-let cur = 'ads5';
-const ORDER = ['ads7', 'ads6', 'ads5', 'ads4', 'ads3', 'ads2', 'ads-high'].filter(i => byId[i]);
+let cur = byId['ads5'] ? 'ads5' : DIMS[0].id;
+const ORDER = DIMS.map(d => d.id).filter(i => i !== 'ads-high').concat(byId['ads-high'] ? ['ads-high'] : []);
 function drawDim() {
   const d = byId[cur];
   document.getElementById('dimTabs').innerHTML = ORDER.map(i => `<button data-id="${i}" aria-pressed="${i === cur}">${inl(byId[i].label)}</button>`).join('');
@@ -241,10 +242,13 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
-if (TH.einstein) document.getElementById('thEq').innerHTML = eqs([TH.einstein, TH.maxwell]);
-if (TH.killing) document.getElementById('thKse').innerHTML = eqs([TH.killing]);
+const TS = A.theory_section || {};
+document.getElementById('thHead').textContent = TS.heading || '';
+if (TH.einstein) document.getElementById('thEq').innerHTML = eqs([TH.einstein, TH.maxwell]); else document.getElementById('boxEq').hidden = true;
+if (TH.killing) document.getElementById('thKse').innerHTML = eqs([TH.killing]); else document.getElementById('boxKse').hidden = true;
+if (!TH.einstein && TS.fields) { document.getElementById('boxFields').hidden = false; document.getElementById('thFields').innerHTML = cite(TS.fields); }
 document.getElementById('thStatus').innerHTML = cite(A.status || '');
-{ const L = document.getElementById('thLead'); L.innerHTML = cite(L.textContent); }
+document.getElementById('thLead').innerHTML = cite(TS.lead || '');
 document.getElementById('allrefs').innerHTML = used.map(k => `<li id="ref-${esc(k)}">[${esc(k)}] ${refHTML(k)}</li>`).join('');
 document.getElementById('built').textContent = `Built ${DATA.build.date}${DATA.build.commit ? ' from commit ' + DATA.build.commit.slice(0, 7) : ''}.`;
 document.querySelectorAll('a.repo').forEach(a => a.href = DATA.build.repo);

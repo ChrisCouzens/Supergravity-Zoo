@@ -1,0 +1,195 @@
+# Supersymmetric AdS solutions of (massive) type IIA supergravity, organised by the dimension of the AdS factor.
+# Same structure as ads/m-theory.yaml; see the comments there. Equations are quoted in the cited papers'
+# conventions with their equation numbers; none is machine-checked yet.
+theory: iia
+page:
+  file: iia-ads
+  tab: AdS in IIA
+  title: Supersymmetric AdS solutions of type IIA
+theory_section:
+  heading: Type IIA supergravity
+  lead: 'The bosonic fields are the metric, the dilaton, the NS–NS two-form $B_2$ and the R–R potentials $C_1$ and $C_3$, together with the Romans mass $F_0$ [Rom86]. With $F_0=0$ every solution lifts to eleven dimensions, so the massless IIA solutions with a circle isometry are the M-theory solutions on the previous tab; the genuinely new ones need $F_0\neq0$ (D8-branes and O8-planes). Storage conventions for IIA solutions have not been fixed yet; until they are, every equation on this tab is quoted in the conventions of the paper cited.'
+  fields: '$g$, $\phi$, $B_2$, $C_1$, $C_3$, and the constant $F_0$; fluxes $H=dB_2$, $F_2=dC_1+F_0B_2$, $F_4=dC_3-H\wedge C_1+\tfrac12F_0B_2\wedge B_2$ (one common convention).'
+summary: 'Warped products $\mathrm{AdS}_n\times_w M_{10-n}$ of type IIA supergravity, with or without Romans mass, preserving some supersymmetry, organised by $n$. For each $n$: the possible numbers of supercharges, those realised, the general local form where a classification exists, and the results that rule cases out. Collating the known solutions in each dimension comes next.'
+status: 'This tab so far gives the classifications. Equations are transcribed from the papers cited, with equation numbers, and not yet machine-checked. Next: collate the known solutions in each dimension as records, fix IIA conventions in the verifier (including the reduction from eleven dimensions), and check the general forms.'
+ansatz:
+  - 'ds^2_{10}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{10-n})\Big]'
+  - 'n=2:\ F_2\supset f\,\mathrm{vol}(\mathrm{AdS}_2),\ \ F_4\supset\mathrm{vol}(\mathrm{AdS}_2)\wedge f_2;\qquad n=3:\ H,\,F_4\supset\mathrm{vol}(\mathrm{AdS}_3)\wedge(\cdot);\qquad n=4:\ F_4\supset f\,\mathrm{vol}(\mathrm{AdS}_4)'
+ansatz_notes: 'All fields are invariant under the AdS isometries: the dilaton, warp factor and internal fluxes live on $M_{10-n}$, and a flux can have legs along AdS$_n$ only through its volume form. For $n\ge5$ all fluxes are internal.'
+counting:
+  text: 'Solving the Killing spinor equations along AdS$_n$ gives $N=2^{[n/2]}k$ supercharges for $n\le4$ and $N=2^{[n/2]+1}k$ for $4<n\le7$ [BGP15]. IIA has no maximally supersymmetric AdS solution [FOP02]. Above 16 supercharges the only solution is AdS$_4\times\mathbb{CP}^3$ with 24 (locally) [HLP17]; AdS$_5$ with more than 16 is excluded assuming the homogeneity conjecture for massive IIA [BGP16], and AdS$_3$ with more than 16 is excluded [HLP18].'
+  references: [BGP15, FOP02, HLP17, BGP16, HLP18, GGP18]
+general:
+  - title: Massless versus massive
+    text: 'Massless IIA solutions lift to M-theory, so their classification is inherited from eleven dimensions. For example, the AdS$_7$ solutions with $F_0=0$ are reductions of AdS$_7\times S^4/\mathbb Z_k$, and AdS$_6$ needs $F_0\neq0$ [AFRT13, Pas12].'
+    references: [AFRT13, Pas12]
+  - title: More than 16 supercharges
+    text: 'There is no maximally supersymmetric AdS solution of IIA [FOP02]. The only AdS solution with more than 16 supercharges is AdS$_4\times\mathbb{CP}^3$ with 24 [HLP17], the ABJM dual [ABJM08].'
+    references: [FOP02, HLP17, ABJM08]
+  - title: Near-horizon geometries
+    text: 'Smooth Killing horizons with compact sections preserve an even number of supercharges and, with non-trivial fluxes, have an $\mathfrak{sl}(2,\mathbb R)$ symmetry, in IIA [GGKP14] and in massive IIA [GGKP14b].'
+    references: [GGKP14, GGKP14b]
+dimensions:
+  - id: ads-high
+    n: '\ge 8'
+    label: 'AdS$_{n\ge8}$'
+    status: none
+    status_text: None
+    allowed: '—'
+    realised: '—'
+    summary: 'None: the Killing superalgebra would be a superconformal algebra in $n-1>6$ dimensions, and there are none [Nahm78].'
+    cases: []
+    references: [Nahm78]
+  - id: ads7
+    n: 7
+    label: 'AdS$_7$'
+    status: classified
+    status_text: Classified
+    allowed: '16'
+    realised: '16'
+    superalgebras: '$N=16$: $\mathfrak{osp}(8^*|2)$'
+    dual: '6d $(1,0)$ SCFTs (NS5–D6–D8 brane systems, linear quivers)'
+    summary: 'All AdS$_7$ solutions of type II are classified [AFRT13]: none in IIB, and in IIA the internal space is an $S^2$ fibred over an interval. With $F_0=0$ this is the reduction of AdS$_7\times S^4/\mathbb Z_k$; with Romans mass there are infinitely many new solutions, including ones with D8-branes where the internal space is topologically $S^3$. Analytic forms of all of them followed [AFPRT15, CT15].'
+    cases:
+      - susy: 16
+        name: 'Apruzzi–Fazzi–Rosa–Tomasiello'
+        summary: 'Supersymmetry reduces to ODEs along the interval. In the parametrisation of [CT15], everything is fixed by one function $\beta(y)$; piecewise, with D8-branes where $F_0$ jumps.'
+        form:
+          - 'ds^2_{10}=e^{2A}\Big(ds^2(\mathrm{AdS}_7)-\frac{1}{16}\frac{\beta''\,dy^2}{\beta\,y}+\frac{\beta/4}{4\beta-y\beta''}\,ds^2(S^2)\Big),\qquad e^{2A}=\frac49\sqrt{-\frac{\beta''}{y}}'
+          - 'e^{\phi}=\frac{(-\beta''/y)^{5/4}}{12\sqrt{4\beta-y\beta''}},\qquad q\equiv-4y\frac{\sqrt\beta}{\beta''},\qquad \partial_y(q^2)=\frac29F_0'
+        notes: 'String frame. The fluxes $F_2$ and $H$ are eq. (2.9) of [CT15]. For $F_0=0$, $\sqrt\beta=\tfrac2k(R_0^2-y^2)$, the reduction of AdS$_7\times S^4/\mathbb Z_k$; for $F_0\neq0$, $\sqrt\beta=\sqrt{8/F_0}\sqrt{y-y_0}\,(-2y_0-y)+\sqrt{\beta_0}$ (eqs. (2.10), (2.11) of [CT15]). The same solutions give AdS$_5$ and AdS$_4$ solutions by universal maps [AFPRT15].'
+        status: 'Transcribed from [CT15] eqs. (2.6)–(2.8), (2.10), (2.11). Not yet checked.'
+        references: [AFRT13, CT15, AFPRT15]
+    examples:
+      - {name: 'Reduction of AdS$_7\times S^4/\mathbb Z_k$', references: [AFRT13]}
+      - {name: 'Massive solutions with D8-branes ("crescent roll" $S^3$)', references: [AFRT13, CT15]}
+    references: [AFRT13, AFPRT15, CT15, BGP15]
+  - id: ads6
+    n: 6
+    label: 'AdS$_6$'
+    status: classified
+    status_text: Classified (unique)
+    allowed: '16'
+    realised: '16'
+    superalgebras: '$N=16$: $\mathfrak f(4)$'
+    dual: '5d SCFTs with $E_{N_f+1}$ symmetry (D4–D8–O8)'
+    summary: 'The only local solution is that of Brandhuber and Oz, from D4-branes near D8-branes and an O8-plane in massive IIA [BO99, Pas12]. It is singular at the O8-plane, consistent with the absence of smooth solutions with a compact internal space [GuP17]. Its non-Abelian T-dual gives an AdS$_6$ solution of IIB [LORS12].'
+    cases:
+      - susy: 16
+        name: 'Brandhuber–Oz'
+        summary: 'Among AdS$_6\times M_4$ solutions of massive IIA, the only local solution is the warped AdS$_6\times S^4$ of [BO99], singular at the O8-plane [Pas12]. Dual to 5d fixed points with $E_{N_f+1}$ global symmetry.'
+        status: 'From the abstracts of [Pas12], [BO99] and [GuP17].'
+        references: [BO99, Pas12, GuP17]
+    examples:
+      - {name: 'Brandhuber–Oz', references: [BO99]}
+    references: [BO99, Pas12, GuP17, LORS12, AFPRT14]
+  - id: ads5
+    n: 5
+    label: 'AdS$_5$'
+    status: partial
+    status_text: Partially classified
+    allowed: '8, 16, 24, 32'
+    realised: '8, 16'
+    superalgebras: '$N=8$: $\mathfrak{su}(2,2|1)$; $N=16$: $\mathfrak{su}(2,2|2)$'
+    dual: '4d $\mathcal N=1$ and $\mathcal N=2$ SCFTs (6d theories on Riemann surfaces)'
+    summary: 'The $\mathcal N=1$ solutions of massive IIA are classified in terms of PDEs, with the internal space fibred over a surface [AFPT15]. Massless solutions with a circle isometry come from the M-theory classes of [GMSW04] and [LLM04]. More than 16 supercharges is excluded, assuming the homogeneity conjecture for massive IIA [BGP16].'
+    cases:
+      - susy: 8
+        name: 'Massive IIA, 4d $\mathcal N=1$: Apruzzi–Fazzi–Passias–Tomasiello'
+        summary: 'Supersymmetry reduces to PDEs, with the internal metric fibred over a surface. Under a simplifying assumption, infinitely many analytic solutions, including a new regular class, related to the AdS$_7$ solutions by a universal map [AFPT15, AFPRT15].'
+        status: 'From the abstracts of [AFPT15] and [AFPRT15]; equations not yet transcribed.'
+        references: [AFPT15, AFPRT15]
+      - susy: 16
+        name: '4d $\mathcal N=2$'
+        summary: 'No classification in massive IIA. With $F_0=0$ and a circle isometry, these are reductions of the Lin–Lunin–Maldacena class [LLM04].'
+        status: 'Inherited from eleven dimensions.'
+        references: [LLM04]
+    examples:
+      - {name: 'Compactifications of the AdS$_7$ solutions on Riemann surfaces', references: [AFPRT15, AFPT15]}
+    references: [AFPT15, AFPRT15, BGP16, GMSW04, LLM04]
+  - id: ads4
+    n: 4
+    label: 'AdS$_4$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$4k$, $1\le k\le8$'
+    realised: 'up to 24'
+    superalgebras: '$N=4k$: $\mathfrak{osp}(k|4)$'
+    dual: '3d $\mathcal N=k$ SCFTs (ABJM and its massive deformations)'
+    summary: 'Above 16 supercharges only AdS$_4\times\mathbb{CP}^3$, with 24 [HLP17]. $\mathcal N=1$ is understood for SU(3) structure [LT04, BC04], with many coset examples [KLT08]; $\mathcal N=2$ has been classified in the SU(2)-structure case with a complex internal space [PPT18]. Romans mass deforms ABJM [GT09].'
+    cases:
+      - susy: 24
+        name: '3d $\mathcal N=6$: AdS$_4\times\mathbb{CP}^3$'
+        summary: 'The unique (up to local isometry) solution with more than 16 supercharges [HLP17]; the reduction of AdS$_4\times S^7/\mathbb Z_k$ and the ''t Hooft limit of ABJM [ABJM08].'
+        status: 'From the abstracts of [HLP17] and [ABJM08].'
+        references: [HLP17, ABJM08]
+      - susy: 8
+        name: '3d $\mathcal N=2$: Passias–Prins–Tomasiello'
+        summary: 'The start of a classification of $\mathcal N=2$ solutions of massive IIA with SU(2) structure. Assuming the internal space is complex, the problem reduces to a Riccati ODE, solved analytically, giving many new families, including ones with localised O8-planes and conical Calabi–Yau singularities [PPT18]. Adding Romans mass to ABJM gives solutions with various amounts of supersymmetry [GT09].'
+        status: 'From the abstracts of [PPT18] and [GT09].'
+        references: [PPT18, GT09]
+      - susy: 4
+        name: '3d $\mathcal N=1$: SU(3) structure'
+        summary: 'Necessary and sufficient conditions in SU(3)-structure language: constant dilaton and fluxes fixed by the geometry of a special class of half-flat internal manifolds [LT04]; the nearly Kähler case, with the cosmological constant tied to the mass [BC04]; coset examples, many deformations of nearly Kähler spaces [KLT08]. In general, supersymmetry is equivalent to a generalised $\mathrm{ISpin}(7)$ structure [Tom11]. The AdS$_7$ solutions also give AdS$_4$ ones by a universal map [AFPRT15].'
+        status: 'From the abstracts of [LT04], [BC04], [KLT08], [Tom11] and [AFPRT15].'
+        references: [LT04, BC04, KLT08, Tom11, AFPRT15]
+    examples:
+      - {name: 'AdS$_4\times\mathbb{CP}^3$ (ABJM)', references: [ABJM08]}
+      - {name: 'Romans-mass deformations of ABJM', references: [GT09]}
+      - {name: 'Nearly Kähler and coset compactifications', references: [BC04, KLT08]}
+    references: [HLP17, ABJM08, PPT18, GT09, LT04, BC04, KLT08, Tom11, AFPRT15]
+  - id: ads3
+    n: 3
+    label: 'AdS$_3$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$2k$, $1\le k\le8$'
+    realised: 'up to 16'
+    superalgebras: '$N=2k$; includes the exceptional $\mathfrak f(4)$ and $\mathfrak g(3)$'
+    dual: '2d SCFTs (D2–D4–NS5–D6–D8 brane systems, $(0,4)$ quivers)'
+    summary: 'No smooth solutions above 16 supercharges [HLP18]. Massive IIA has an unusually rich AdS$_3$ landscape: $(8,0)$ [LLMac21], exceptional superalgebras [DLPPT18], $(3,0)$ [LM19], small $(0,4)$ [LMNR19, MR22], $(1,1)$ [MT21] and the massive analogue of GK geometry for $(0,2)$ [CMP22].'
+    cases:
+      - susy: 16
+        name: '$(8,0)$'
+        summary: 'All $\mathcal N=(8,0)$ AdS$_3$ solutions in 10 and 11 dimensions, in local form; in IIA they include AdS$_3$ inside the IIA reduction of AdS$_7/\mathbb Z_k\times S^4$ [LLMac21].'
+        status: 'From the abstract of [LLMac21].'
+        references: [LLMac21]
+      - susy: '16, 14, 6'
+        name: 'Exceptional and $(3,0)$'
+        summary: 'Two locally unique solutions realising the exceptional superalgebras $F(4)$ and $G(3)$, with a six-sphere fibred over an interval ending on an O8-plane [DLPPT18]. $(3,0)$ and $(1,0)$ solutions with $S^3\times S^3$ fibred over an interval, with necessary and sufficient ODE conditions [LM19].'
+        status: 'From the abstracts of [DLPPT18] and [LM19]. The counts are the numbers of odd generators: 16 for $F(4)$, 14 for $G(3)$, 6 for $(3,0)$.'
+        references: [DLPPT18, LM19]
+      - susy: 8
+        name: 'Small $(0,4)$'
+        summary: 'Two classes of AdS$_3\times S^2$ solutions of massive IIA with small $(0,4)$ [LMNR19], an infinite family with proposed dual quivers [LMNR19b], and an SU(2)-structure class [MR22].'
+        status: 'From the abstracts of [LMNR19], [LMNR19b] and [MR22].'
+        references: [LMNR19, LMNR19b, MR22]
+      - susy: '2, 4'
+        name: '$(1,1)$ and $(0,2)$'
+        summary: 'Geometric conditions for $(1,1)$ in ten dimensions, with the SU(3)-structure case classified [MT21]. $(0,2)$ solutions of massive IIA as a massive generalisation of GK geometry [CMP22].'
+        status: 'From the abstracts of [MT21] and [CMP22].'
+        references: [MT21, CMP22]
+    examples:
+      - {name: '$F(4)$ and $G(3)$ solutions', references: [DLPPT18]}
+      - {name: 'Massive IIA $(0,4)$ quiver duals', references: [LMNR19b]}
+      - {name: 'Massive GK geometries', references: [CMP22]}
+    references: [HLP18, LLMac21, DLPPT18, LM19, LMNR19, LMNR19b, MR22, MT21, CMP22]
+  - id: ads2
+    n: 2
+    label: 'AdS$_2$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$2k$'
+    realised: 'see cases'
+    superalgebras: '$N=2k$'
+    dual: 'superconformal quantum mechanics'
+    summary: 'No classification. Reducing the M-string AdS$_3$ solutions gives IIA AdS$_2$ solutions with four Poincaré supercharges, which extend to massive IIA [LNRS20]; the general near-horizon analysis gives an even number of supercharges and $\mathfrak{sl}(2,\mathbb R)$ symmetry [GGKP14, GGKP14b].'
+    cases:
+      - susy: 'various'
+        name: 'Constructions and horizons'
+        summary: 'AdS$_2$ solutions from reducing AdS$_3\times S^3/\mathbb Z_k\times CY_2$ and their massive extensions [LNRS20]; IIA and massive IIA horizons [GGKP14, GGKP14b].'
+        status: 'From the abstracts of [LNRS20], [GGKP14] and [GGKP14b].'
+        references: [LNRS20, GGKP14, GGKP14b]
+    examples:
+      - {name: 'Reductions of the M-string solutions', references: [LNRS20]}
+    references: [LNRS20, GGKP14, GGKP14b]

@@ -541,3 +541,411 @@ LLMac21:
   year: 2021
   page: "263"
   arxiv: "2012.10507"
+
+# ---- Type IIB and IIA AdS (ads/iib.yaml, ads/iia.yaml); data from INSPIRE-HEP, fetched 2026-12-16 ----
+Nahm78:
+  authors: [W. Nahm]
+  title: Supersymmetries and their representations
+  journal: Nucl. Phys. B
+  volume: "135"
+  year: 1978
+  page: "149"
+Sch83:
+  authors: [J.H. Schwarz]
+  title: Covariant field equations of chiral N=2 D=10 supergravity
+  journal: Nucl. Phys. B
+  volume: "226"
+  year: 1983
+  page: "269"
+Rom86:
+  authors: [L.J. Romans]
+  title: Massive N=2a supergravity in ten-dimensions
+  journal: Phys. Lett. B
+  volume: "169"
+  year: 1986
+  page: "374"
+AFM98:
+  authors: [O. Aharony, A. Fayyazuddin, J.M. Maldacena]
+  title: The large N limit of N=2, N=1 field theories from three-branes in F theory
+  journal: JHEP
+  volume: "07"
+  year: 1998
+  page: "013"
+  arxiv: hep-th/9806159
+dBPS99:
+  authors: [J. de Boer, A. Pasquinucci, K. Skenderis]
+  title: AdS/CFT dualities involving large 2-D N=4 superconformal symmetry
+  journal: Adv. Theor. Math. Phys.
+  volume: "3"
+  year: 1999
+  page: "577"
+  arxiv: hep-th/9904073
+BO99:
+  authors: [A. Brandhuber, Y. Oz]
+  title: The D-4 - D-8 brane system and five-dimensional fixed points
+  journal: Phys. Lett. B
+  volume: "460"
+  year: 1999
+  page: "307"
+  arxiv: hep-th/9905148
+PW00:
+  authors: [K. Pilch, N.P. Warner]
+  title: A new supersymmetric compactification of chiral IIB supergravity
+  journal: Phys. Lett. B
+  volume: "487"
+  year: 2000
+  page: "22"
+  arxiv: hep-th/0002192
+GMSW04b:
+  authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
+  title: Sasaki-Einstein metrics on S^2 x S^3
+  journal: Adv. Theor. Math. Phys.
+  volume: "8"
+  year: 2004
+  page: "711"
+  arxiv: hep-th/0403002
+BC04:
+  authors: [K. Behrndt, M. Cvetic]
+  title: General N=1 supersymmetric fluxes in massive type IIA string theory
+  journal: Nucl. Phys. B
+  volume: "708"
+  year: 2005
+  page: "45"
+  arxiv: hep-th/0407263
+LT04:
+  authors: [D. Lust, D. Tsimpis]
+  title: Supersymmetric AdS(4) compactifications of IIA supergravity
+  journal: JHEP
+  volume: "02"
+  year: 2005
+  page: "027"
+  arxiv: hep-th/0412250
+LM05:
+  authors: [O. Lunin, J.M. Maldacena]
+  title: Deforming field theories with U(1) x U(1) global symmetry and their gravity duals
+  journal: JHEP
+  volume: "05"
+  year: 2005
+  page: "033"
+  arxiv: hep-th/0502086
+CLPP05:
+  authors: [M. Cvetic, H. Lu, D.N. Page, C.N. Pope]
+  title: New Einstein-Sasaki spaces in five and higher dimensions
+  journal: Phys. Rev. Lett.
+  volume: "95"
+  year: 2005
+  page: "071101"
+  arxiv: hep-th/0504225
+GMSW06:
+  authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
+  title: Supersymmetric AdS(5) solutions of type IIB supergravity
+  journal: Class. Quant. Grav.
+  volume: "23"
+  year: 2006
+  page: "4693"
+  arxiv: hep-th/0510125
+Kim05:
+  authors: [N. Kim]
+  title: AdS(3) solutions of IIB supergravity from D3-branes
+  journal: JHEP
+  volume: "01"
+  year: 2006
+  page: "094"
+  arxiv: hep-th/0511029
+DEG07a:
+  authors: [E. D'Hoker, J. Estes, M. Gutperle]
+  title: 'Exact half-BPS type IIB interface solutions. I. Local solution and supersymmetric Janus'
+  journal: JHEP
+  volume: "06"
+  year: 2007
+  page: "021"
+  arxiv: "0705.0022"
+DEG07b:
+  authors: [E. D'Hoker, J. Estes, M. Gutperle]
+  title: Gravity duals of half-BPS Wilson loops
+  journal: JHEP
+  volume: "06"
+  year: 2007
+  page: "063"
+  arxiv: "0705.1004"
+KLT08:
+  authors: [P. Koerber, D. Lust, D. Tsimpis]
+  title: Type IIA AdS(4) compactifications on cosets, interpolations and domain walls
+  journal: JHEP
+  volume: "07"
+  year: 2008
+  page: "017"
+  arxiv: "0804.0614"
+GT09:
+  authors: [D. Gaiotto, A. Tomasiello]
+  title: The gauge dual of Romans mass
+  journal: JHEP
+  volume: "01"
+  year: 2010
+  page: "015"
+  arxiv: "0901.0969"
+GGPSW09:
+  authors: [M. Gabella, J.P. Gauntlett, E. Palti, J. Sparks, D. Waldram]
+  title: AdS(5) solutions of type IIB supergravity and generalized complex geometry
+  journal: Commun. Math. Phys.
+  volume: "299"
+  year: 2010
+  page: "365"
+  arxiv: "0906.4109"
+CGK09:
+  authors: [M. Chiodaroli, M. Gutperle, D. Krym]
+  title: Half-BPS solutions locally asymptotic to AdS(3) x S**3 and interface conformal field theories
+  journal: JHEP
+  volume: "02"
+  year: 2010
+  page: "066"
+  arxiv: "0910.0466"
+ABEG11:
+  authors: [B. Assel, C. Bachas, J. Estes, J. Gomis]
+  title: Holographic duals of D=3 N=4 superconformal field theories
+  journal: JHEP
+  volume: "08"
+  year: 2011
+  page: "087"
+  arxiv: "1106.4253"
+Tom11:
+  authors: [A. Tomasiello]
+  title: Generalized structures of ten-dimensional supersymmetric solutions
+  journal: JHEP
+  volume: "03"
+  year: 2012
+  page: "073"
+  arxiv: "1109.2603"
+LORS12:
+  authors: [Y. Lozano, E. Ó Colgáin, D. Rodríguez-Gómez, K. Sfetsos]
+  title: Supersymmetric AdS6 via T duality
+  journal: Phys. Rev. Lett.
+  volume: "110"
+  year: 2013
+  page: "231601"
+  arxiv: "1212.1043"
+GGP13:
+  authors: [U. Gran, J. Gutowski, G. Papadopoulos]
+  title: IIB horizons
+  journal: Class. Quant. Grav.
+  volume: "30"
+  year: 2013
+  page: "205004"
+  arxiv: "1304.6539"
+AFPRT14:
+  authors: [F. Apruzzi, M. Fazzi, A. Passias, D. Rosa, A. Tomasiello]
+  title: AdS6 solutions of type II supergravity
+  journal: JHEP
+  volume: "11"
+  year: 2014
+  page: "099"
+  erratum: JHEP 05 (2015) 012
+  arxiv: "1406.0852"
+BGP14:
+  authors: [S.W. Beck, J.B. Gutowski, G. Papadopoulos]
+  title: Supersymmetry of AdS and flat IIB backgrounds
+  journal: JHEP
+  volume: "02"
+  year: 2015
+  page: "020"
+  arxiv: "1410.3431"
+GGKP14:
+  authors: [U. Gran, J. Gutowski, U. Kayani, G. Papadopoulos]
+  title: Dynamical symmetry enhancement near IIA horizons
+  journal: JHEP
+  volume: "06"
+  year: 2015
+  page: "139"
+  arxiv: "1409.6303"
+GGKP14b:
+  authors: [U. Gran, J. Gutowski, U. Kayani, G. Papadopoulos]
+  title: Dynamical symmetry enhancement near massive IIA horizons
+  journal: Class. Quant. Grav.
+  volume: "32"
+  year: 2015
+  page: "235004"
+  arxiv: "1411.5286"
+BGP15:
+  authors: [S. Beck, J.B. Gutowski, G. Papadopoulos]
+  title: Supersymmetry of IIA warped flux AdS and flat backgrounds
+  journal: JHEP
+  volume: "09"
+  year: 2015
+  page: "135"
+  arxiv: "1501.07620"
+AFPRT15:
+  authors: [F. Apruzzi, M. Fazzi, A. Passias, A. Rota, A. Tomasiello]
+  title: Six-dimensional superconformal theories and their compactifications from type IIA supergravity
+  journal: Phys. Rev. Lett.
+  volume: "115"
+  year: 2015
+  page: "061601"
+  arxiv: "1502.06616"
+AFPT15:
+  authors: [F. Apruzzi, M. Fazzi, A. Passias, A. Tomasiello]
+  title: Supersymmetric AdS5 solutions of massive IIA supergravity
+  journal: JHEP
+  volume: "06"
+  year: 2015
+  page: "195"
+  arxiv: "1502.06620"
+KKS15:
+  authors: [H. Kim, N. Kim, M. Suh]
+  title: Supersymmetric AdS6 solutions of type IIB supergravity
+  journal: Eur. Phys. J. C
+  volume: "75"
+  year: 2015
+  page: "484"
+  arxiv: "1506.05480"
+CT15:
+  authors: [S. Cremonesi, A. Tomasiello]
+  title: 6d holographic anomaly match as a continuum limit
+  journal: JHEP
+  volume: "05"
+  year: 2016
+  page: "031"
+  arxiv: "1512.02225"
+DGKU16:
+  authors: [E. D'Hoker, M. Gutperle, A. Karch, C.F. Uhlemann]
+  title: 'Warped AdS6 x S2 in type IIB supergravity I: Local solutions'
+  journal: JHEP
+  volume: "08"
+  year: 2016
+  page: "046"
+  arxiv: "1606.01254"
+Cou16:
+  authors: [C. Couzens]
+  title: Supersymmetric AdS5 solutions of type IIB supergravity without D3 branes
+  journal: JHEP
+  volume: "01"
+  year: 2017
+  page: "041"
+  arxiv: "1609.05039"
+IST16:
+  authors: [G. Inverso, H. Samtleben, M. Trigiante]
+  title: Type II supergravity origin of dyonic gaugings
+  journal: Phys. Rev. D
+  volume: "95"
+  year: 2017
+  page: "066020"
+  arxiv: "1612.05123"
+DGU17a:
+  authors: [E. D'Hoker, M. Gutperle, C.F. Uhlemann]
+  title: 'Warped AdS6 x S2 in type IIB supergravity II: Global solutions and five-brane webs'
+  journal: JHEP
+  volume: "05"
+  year: 2017
+  page: "131"
+  arxiv: "1703.08186"
+DGU17b:
+  authors: [E. D'Hoker, M. Gutperle, C.F. Uhlemann]
+  title: 'Warped AdS6 x S2 in type IIB supergravity III: Global solutions with seven-branes'
+  journal: JHEP
+  volume: "11"
+  year: 2017
+  page: "200"
+  arxiv: "1706.00433"
+PST17:
+  authors: [A. Passias, G. Solard, A. Tomasiello]
+  title: N=2 supersymmetric AdS4 solutions of type IIB supergravity
+  journal: JHEP
+  volume: "04"
+  year: 2018
+  page: "005"
+  arxiv: "1709.09669"
+AT18:
+  authors: [B. Assel, A. Tomasiello]
+  title: Holographic duals of 3d S-fold CFTs
+  journal: JHEP
+  volume: "06"
+  year: 2018
+  page: "019"
+  arxiv: "1804.06419"
+PPT18:
+  authors: [A. Passias, D. Prins, A. Tomasiello]
+  title: A massive class of N=2 AdS4 IIA solutions
+  journal: JHEP
+  volume: "10"
+  year: 2018
+  page: "071"
+  arxiv: "1805.03661"
+DLPPT18:
+  authors: [G. Dibitetto, G. Lo Monaco, A. Passias, N. Petri, A. Tomasiello]
+  title: AdS3 solutions with exceptional supersymmetry
+  journal: Fortsch. Phys.
+  volume: "66"
+  year: 2018
+  page: "1800060"
+  arxiv: "1807.06602"
+LMNR19:
+  authors: [Y. Lozano, N.T. Macpherson, C. Nunez, A. Ramirez]
+  title: AdS3 solutions in massive IIA with small N=(4,0) supersymmetry
+  journal: JHEP
+  volume: "01"
+  year: 2020
+  page: "129"
+  arxiv: "1908.09851"
+LMNR19b:
+  authors: [Y. Lozano, N.T. Macpherson, C. Nunez, A. Ramirez]
+  title: Two dimensional N=(0,4) quivers dual to AdS3 solutions in massive IIA
+  journal: JHEP
+  volume: "01"
+  year: 2020
+  page: "140"
+  arxiv: "1909.10510"
+Cou19:
+  authors: [C. Couzens]
+  title: N=(0,2) AdS3 solutions of type IIB and F-theory with generic fluxes
+  journal: JHEP
+  volume: "04"
+  year: 2021
+  page: "038"
+  arxiv: "1911.04439"
+LM19:
+  authors: [A. Legramandi, N.T. Macpherson]
+  title: AdS3 solutions with N=(3,0) from S3 x S3 fibrations
+  journal: Fortsch. Phys.
+  volume: "68"
+  year: 2020
+  page: "2000014"
+  arxiv: "1912.10509"
+LNRS20b:
+  authors: [Y. Lozano, C. Nunez, A. Ramirez, S. Speziali]
+  title: New AdS2 backgrounds and N=4 conformal quantum mechanics
+  journal: JHEP
+  volume: "03"
+  year: 2021
+  page: "277"
+  arxiv: "2011.00005"
+CMP21:
+  authors: [C. Couzens, N.T. Macpherson, A. Passias]
+  title: N=(2,2) AdS3 from D3-branes wrapped on Riemann surfaces
+  journal: JHEP
+  volume: "02"
+  year: 2022
+  page: "189"
+  arxiv: "2107.13562"
+MT21:
+  authors: [N.T. Macpherson, A. Tomasiello]
+  title: N=(1,1) supersymmetric AdS3 in 10 dimensions
+  journal: JHEP
+  volume: "03"
+  year: 2022
+  page: "112"
+  arxiv: "2110.01627"
+MR22:
+  authors: [N.T. Macpherson, A. Ramirez]
+  title: AdS3 x S2 in IIB with small N=(4,0) supersymmetry
+  journal: JHEP
+  volume: "04"
+  year: 2022
+  page: "143"
+  arxiv: "2202.00352"
+CMP22:
+  authors: [C. Couzens, N.T. Macpherson, A. Passias]
+  title: On type IIA AdS3 solutions and massive GK geometries
+  journal: JHEP
+  volume: "08"
+  year: 2022
+  page: "095"
+  arxiv: "2203.09532"
