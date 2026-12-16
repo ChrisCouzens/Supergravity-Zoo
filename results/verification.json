@@ -129,6 +129,23 @@
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
+ "bh-noncollinear-bubbles": {
+  "status": "pass",
+  "residual": 2.266034999584234e-54,
+  "residual_einstein": 2.266034999584234e-54,
+  "residual_maxwell": 1.3353563948816755e-57,
+  "orientations_ok": [
+   -1
+  ],
+  "orientation_declared": -1,
+  "extra_residual": 1.164828588126071e-59,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 286.3,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
  "black-hole-bubble": {
   "status": "pass",
   "residual": 1.7372970615599272e-50,
@@ -547,6 +564,24 @@
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
+ "magnetic-black-string": {
+  "status": "pass",
+  "residual": 8.552847072295026e-50,
+  "residual_einstein": 8.552847072295026e-50,
+  "residual_maxwell": 6.681911775230489e-52,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 2,
+  "samples": 6,
+  "seconds": 27.2,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
  "minkowski": {
   "status": "pass",
   "residual": 1.967154826627856e-48,
@@ -693,7 +728,7 @@
   "quotients": null,
   "supercharges_found": 8,
   "samples": 6,
-  "seconds": 3.1,
+  "seconds": 5.3,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -711,7 +746,7 @@
   "quotients": null,
   "supercharges_found": 4,
   "samples": 6,
-  "seconds": 63.3,
+  "seconds": 115.4,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -784,7 +819,7 @@
   "quotients": null,
   "supercharges_found": 2,
   "samples": 6,
-  "seconds": 71.5,
+  "seconds": 114.9,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },

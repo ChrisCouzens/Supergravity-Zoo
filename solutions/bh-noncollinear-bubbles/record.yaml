@@ -1,0 +1,31 @@
+# Black hole with non-collinear bubbles
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: bh-noncollinear-bubbles
+name: Black hole with non-collinear bubbles
+short_name: BH, single axial symmetry
+aka: 'Supersymmetric black hole with exactly one axial symmetry (Katona–Lucietti class)'
+theory: 5d-minimal-ungauged
+type: black hole
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'three-centre Gibbons–Hawking with non-collinear centres'
+isometry: '$\mathbb R_t\times U(1)$'
+parameters: '$k_0,\ k_1$; $\ell_0$ and $k_2$ fixed by the bubble equations; centre positions'
+fields:
+- 'H=\frac1{r_0}-\frac1{r_1}+\frac1{r_2},\qquad K=\frac{k_0}{r_0}+\frac{k_1}{r_1}+\frac{k_2}{r_2},\qquad L=1+\frac{\ell_0}{r_0}+\frac{k_1^2}{r_1}-\frac{k_2^2}{r_2}'
+- 'M=-\tfrac32(k_0+k_1+k_2)+\frac{k_1^3}{2r_1}+\frac{k_2^3}{2r_2}'
+- 'x_0=(0,0,0),\quad x_1=(\tfrac12,0,\tfrac12),\quad x_2=(-\tfrac12,\tfrac12,2)'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: -1
+  display: '$\epsilon_{txyz\psi}=-1$'
+notes: 'An explicit member, constructed here, of the class of supersymmetric black holes with a single axial symmetry classified by [KL22]: because the three centres are not collinear, the only rotational symmetry is the Gibbons–Hawking $U(1)$ along $\psi$. The generator in zoo/gh3d.py builds $\hat\omega$ without Dirac strings for centres in general position and derives the bubble equations (no Dirac–Misner strings at any centre); it reproduces the axisymmetric results when the centres are collinear. Sampled near $k_0=\tfrac14$, $k_1=2$, where $\ell_0\approx0.98$ and $k_2\approx0.28$. The horizon at the origin is regular ($k_0^2+\ell_0>0$ and the condition of [KL14b]), and $ZH>0$ and $g^{tt}<0$ were checked at 60,000 random points. The field equations are checked with finite differences because the expressions are large.'
+references:
+- KL22
+- KL14b
+code: solution.py

@@ -1,0 +1,32 @@
+# Magnetic black string in AdS5
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: magnetic-black-string
+name: Magnetic black string in AdS₅
+short_name: AdS₅ black string
+aka: 'Supersymmetric magnetic black string with H² cross-sections (Klemm–Sabra; Gauntlett–Gutowski null class)'
+theory: 5d-minimal-gauged
+type: string
+supercharges:
+  preserved: 2
+  of: 8
+  source: verified
+classification:
+  case: 'null'
+  form: equivalent
+  base: 'null-class string with $P=y^{3/2}$'
+isometry: '$ISO(1,1)\times SO(2,1)$'
+parameters: '$\ell$, $c>0$'
+fields:
+- 'ds^2=\frac{2y}{\sqrt{c^2+\frac{4}{3y}}}\,du\,dv+\frac{\ell^2}{4}\frac{dy^2}{y^2}+\frac{\ell^2}{4}\Big(c^2y+\frac43\Big)\big(d\theta^2+\sinh^2\theta\,d\phi^2\big)'
+- 'A=\frac{\ell}{2\sqrt3}\cosh\theta\,d\phi'
+orientation:
+  sign: either
+  display: either
+notes: 'Large $y$ is asymptotically locally AdS$_5$ with boundary $\mathbb R^{1,1}\times H^2$; as $y\to0$ the H$^2$ radius tends to $\ell/\sqrt3$ and the geometry approaches AdS$_3\times H^2$. In Gauntlett–Gutowski the string is given implicitly through $P\ddot P-\tfrac13\dot P^2-k=0$; the substitution $P=y^{3/2}$ gives $y''=2k/(3y^2)$, whose first integral makes everything explicit. A quotient of H$^2$ by a Fuchsian group gives a string wrapped on a compact Riemann surface.'
+relations:
+- target: ads3xh2
+  kind: near-horizon
+references:
+- KS
+- GG
+code: solution.py

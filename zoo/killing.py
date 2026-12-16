@@ -75,6 +75,17 @@ class Spinors:
 
     def vielbein(self, x):
         G = self.metric(x)
+        if not hasattr(self, '_T'):
+            self._T = None
+            if min(abs(G[i, i]) for i in range(5)) < mp.mpf('1e-40'):
+                # null coordinates: LDL needs non-zero pivots, so use a fixed generic constant basis change
+                self._T = mp.matrix([[1 if i == j else mp.mpf(1) / (2 + i + 2 * j) for j in range(5)] for i in range(5)])
+        if self._T is not None:
+            Eg = self._ldl_frame(self._T.T * G * self._T)
+            return Eg * self._T**-1
+        return self._ldl_frame(G)
+
+    def _ldl_frame(self, G):
         n = 5; L = mp.eye(n); D = [mp.mpf(0)] * n
         for j in range(n):
             D[j] = G[j, j] - sum(L[j, k]**2 * D[k] for k in range(j))

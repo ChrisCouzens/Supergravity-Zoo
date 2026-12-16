@@ -5,7 +5,7 @@ twice: as data (`record.yaml`: fields in LaTeX, symmetries, parameters, referenc
 related solutions) and as code (`solution.py`: the metric and gauge potential in SymPy). On every
 change, CI checks each solution against the equations of motion and rebuilds the website.
 
-It currently covers 5d minimal supergravity, ungauged and gauged: 31 solutions, including
+It currently covers 5d minimal supergravity, ungauged and gauged: 33 solutions, including
 BMPV (also in Taub-NUT), single and concentric black rings (also in Taub-NUT), the black lens,
 a smooth bubbling solution, every known maximally supersymmetric solution (Minkowski,
 AdS₂×S³, AdS₃×S², near-horizon BMPV, the Gödel universe and the plane wave), the
@@ -29,6 +29,7 @@ zoo/check.py                 equations-of-motion checker used by CI
 zoo/killing.py               Killing spinor counter (supercharges preserved)
 zoo/quotients.py             supercharges surviving a quotient by a U(1) isometry
 zoo/gh.py                    axisymmetric multi-centre Gibbons–Hawking solutions and their regularity
+zoo/gh3d.py                  multi-centre Gibbons–Hawking solutions with centres anywhere in R³
 zoo/symbolic.py              independent, fully symbolic checker (slower; for cross-checks)
 scripts/validate.py          schema and cross-reference checks
 scripts/verify.py            runs the checker, writes results/verification.json
