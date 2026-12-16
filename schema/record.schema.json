@@ -13,7 +13,8 @@
     "fields",
     "orientation",
     "references",
-    "code"
+    "code",
+    "classification"
   ],
   "additionalProperties": false,
   "properties": {
@@ -70,6 +71,32 @@
             "literature",
             "verified"
           ]
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "case",
+        "form"
+      ],
+      "additionalProperties": false,
+      "description": "Which class of classifications/<theory>.yaml the solution belongs to.",
+      "properties": {
+        "case": {
+          "type": "string",
+          "description": "A case id in the theory's classification, e.g. timelike or null."
+        },
+        "form": {
+          "enum": [
+            "written",
+            "equivalent"
+          ],
+          "description": "written: the fields above are in the class's general form; equivalent: the solution belongs to the class but is written differently."
+        },
+        "base": {
+          "type": "string",
+          "description": "Base space or other data, e.g. 'flat R^4' or 'Taub-NUT'."
         }
       }
     },

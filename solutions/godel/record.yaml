@@ -10,6 +10,10 @@ supercharges:
   preserved: 8
   of: 8
   source: literature
+classification:
+  case: timelike
+  form: written
+  base: 'flat $\mathbb R^4$, $f=1$'
 isometry: homogeneous
 parameters: '$\gamma$'
 fields:

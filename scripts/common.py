@@ -11,5 +11,19 @@ def load_yaml(path):
 def solution_ids():
     return sorted(p.name for p in (ROOT / 'solutions').iterdir() if (p / 'record.yaml').exists())
 
+def load_classifications():
+    d = ROOT / 'classifications'
+    return {p.stem: load_yaml(p) for p in sorted(d.glob('*.yaml'))} if d.exists() else {}
+
+def classification_checks():
+    """(check id, declared orientation, label) for every check named in classifications/*.yaml."""
+    out = []
+    for th, c in load_classifications().items():
+        for case in c.get('cases', []):
+            for item in [case] + case.get('subclasses', []):
+                if item.get('check'):
+                    out.append((item['check']['id'], item['check']['orientation'], f"{th}/{case['id']}" + ('' if item is case else '/' + item['id'])))
+    return out
+
 def load_records():
     return {sid: load_yaml(ROOT / 'solutions' / sid / 'record.yaml') for sid in solution_ids()}

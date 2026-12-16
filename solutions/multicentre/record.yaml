@@ -10,6 +10,10 @@ supercharges:
   preserved: 4
   of: 8
   source: literature
+classification:
+  case: timelike
+  form: written
+  base: 'flat $\mathbb R^4$'
 isometry: '$\mathbb R_t$ (generic)'
 parameters: '$\mu_i>0,\ \mathbf x_i\in\mathbb R^4$'
 fields:

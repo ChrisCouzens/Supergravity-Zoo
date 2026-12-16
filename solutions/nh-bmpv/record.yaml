@@ -10,6 +10,10 @@ supercharges:
   preserved: 8
   of: 8
   source: literature
+classification:
+  case: timelike
+  form: written
+  base: 'flat $\mathbb R^4$'
 isometry: '$SL(2,\mathbb R)\times U(1)\times SU(2)$'
 parameters: '$\mu>0,\ j$'
 fields:

@@ -3,7 +3,7 @@
     python scripts/build.py [--results results/verification.json] [--repo URL]
 """
 import argparse, datetime, json, os, subprocess
-from common import ROOT, load_yaml, load_records
+from common import ROOT, load_yaml, load_records, load_classifications
 
 def main():
     ap = argparse.ArgumentParser()
@@ -25,7 +25,8 @@ def main():
         'solutions': list(recs.values()),
         'references': load_yaml(ROOT / 'references.yaml'),
         'theories': load_yaml(ROOT / 'theories.yaml'),
-        'results': {k: v for k, v in results.items() if k in recs},
+        'classifications': load_classifications(),
+        'results': {k: v for k, v in results.items() if k in recs or k.startswith('check:')},
         'build': {'date': datetime.date.today().isoformat(), 'commit': commit or os.environ.get('GITHUB_SHA', ''), 'repo': a.repo},
     }
     # Keep the solution order stable and meaningful: by theory, then the order in ORDER if present.

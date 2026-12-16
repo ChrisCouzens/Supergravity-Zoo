@@ -9,6 +9,10 @@ supercharges:
   preserved: 8
   of: 8
   source: literature
+classification:
+  case: timelike
+  form: equivalent
+  base: 'Bergmann space'
 isometry: '$SO(2,4)$'
 parameters: '$\ell$'
 fields:

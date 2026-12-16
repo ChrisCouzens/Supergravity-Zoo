@@ -10,6 +10,10 @@ supercharges:
   preserved: 4
   of: 8
   source: literature
+classification:
+  case: timelike
+  form: written
+  base: 'Taub-NUT (Gibbons–Hawking with $H=1+m/r$), $f=1$'
 isometry: '$\mathbb R_t\times U(2)$'
 parameters: '$m>0$'
 fields:

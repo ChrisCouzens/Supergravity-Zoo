@@ -1,0 +1,33 @@
+# Classification of supersymmetric solutions of 5d minimal gauged supergravity.
+# Conventions: theories.yaml (signature -,+,+,+,+). Formulas follow GG with g -> -g;
+# GG's constant chi is related to the AdS radius by ell = 2 sqrt3 / chi.
+theory: 5d-minimal-gauged
+reference: GG
+summary: 'Every supersymmetric solution was found by Gauntlett and Gutowski [GG]. As in the ungauged theory, the Killing vector built from a Killing spinor is either timelike or null. Here the constant $\chi$ is related to the AdS radius by $\ell=2\sqrt3/\chi$. Generic solutions in both classes preserve 2 of the 8 supercharges; AdS$_5$ is the maximally supersymmetric solution.'
+cases:
+  - id: timelike
+    name: Timelike class
+    summary: 'The base $\mathcal B$ is now Kähler rather than hyper-Kähler, and $f$ and $G^+$ are fixed by its curvature, so the base geometry determines almost everything.'
+    form:
+      - 'ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathcal B),\qquad f=-\frac{2\chi^2}{R}'
+      - 'F=\tfrac{\sqrt3}{2}\,d\big[f(dt+\omega)\big]-\tfrac{1}{\sqrt3}\,G^+-\frac{\chi}{2f}\,X^{(1)}'
+      - 'G^+=-\frac{\sqrt3}{\chi}\Big(\mathfrak R-\tfrac14\,R\,X^{(1)}\Big),\qquad f\,d\omega=G^++G^-'
+    conditions:
+      - '\mathcal B\ \text{Kähler},\qquad R<0'
+      - '\lambda^1=\frac{\sqrt3}{\chi R}\Big(\tfrac12\nabla^2R+\tfrac23\,\mathfrak R_{mn}\mathfrak R^{mn}-\tfrac13R^2\Big)'
+    notes: '$X^{(1)}$ is the Kähler form of $\mathcal B$, $\mathfrak R$ its Ricci form and $R$ its scalar curvature. $G^+$ is set by the traceless part of the Ricci form. The anti-self-dual part $G^-$ contains a function $\lambda^1$ fixed by the base geometry as above. The remaining components of $G^-$, and a further condition on the base coming from the Maxwell equation, are given in §3 of [GG]. The Bianchi identity holds because $d(f^{-1}X^{(1)})$ cancels against $dG^+$, which is why the Kähler-form term in $F$ goes as $1/f$.'
+    status: 'Transcribed from [GG] (eqs. 3.1, 3.6, 3.15, 3.16, 3.20). Checked by rebuilding AdS$_5$ of radius $2\sqrt3/\chi$ from the Bergmann space, which tests $f=-2\chi^2/R$, the AdS radius and the Kähler-form term in $F$. The $G^+$ and $\lambda^1$ formulas are not yet checked.'
+    check: {id: gauged-timelike-bergmann, orientation: either, coords: 't, r, theta, phi, psi'}
+  - id: 'null'
+    name: Null class
+    summary: 'Plane-fronted waves over a curved 3d space, whose metric is built from $H$ and a function $S$.'
+    form:
+      - 'ds^2=-H^{-1}\big(\mathcal F\,du^2+2\,du\,dv\big)+H^2\gamma_{mn}\,dy^m dy^n'
+    conditions:
+      - '\nabla_1S=-\tfrac{\sqrt3}{2}\,\chi\,HS'
+    notes: '$S$ also obeys a second-order elliptic equation, and $F$, $\mathcal F$ and the remaining metric functions satisfy further first-order and Laplace-type equations; see §4 of [GG]. No solution of this class is catalogued yet.'
+    status: 'Summary only: transcribed from [GG] (eqs. 4.4, 4.15) and not yet checked.'
+maximal:
+  summary: 'AdS$_5$ is the maximally supersymmetric solution of the gauged theory [GG].'
+  solutions: [ads5]
+references: [GG, GR]

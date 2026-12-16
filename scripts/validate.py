@@ -1,13 +1,14 @@
 """Check every record against the schema and cross-references (theories, references, relations)."""
 import sys
 import jsonschema
-from common import ROOT, load_yaml, load_records
+from common import ROOT, load_yaml, load_records, load_classifications
 
 def main():
     schema = load_yaml(ROOT / 'schema' / 'record.schema.json')
     theories = load_yaml(ROOT / 'theories.yaml')
     refs = load_yaml(ROOT / 'references.yaml')
     recs = load_records()
+    classes = load_classifications()
     errors = []
     for sid, rec in recs.items():
         for e in jsonschema.Draft202012Validator(schema).iter_errors(rec):
@@ -22,8 +23,27 @@ def main():
         for rel in rec.get('relations', []):
             if rel['target'] not in recs:
                 errors.append(f'{sid}: relation target "{rel["target"]}" does not exist')
+        cl = rec.get('classification')
+        if cl:
+            cases = {c['id'] for c in classes.get(rec.get('theory'), {}).get('cases', [])}
+            if cl['case'] not in cases:
+                errors.append(f'{sid}: classification case "{cl["case"]}" not in classifications/{rec.get("theory")}.yaml')
         if not (ROOT / 'solutions' / sid / rec.get('code', 'solution.py')).exists():
             errors.append(f'{sid}: code file missing')
+    for th, c in classes.items():
+        if th not in theories:
+            errors.append(f'classifications/{th}.yaml: unknown theory')
+        for k in c.get('references', []):
+            if k not in refs:
+                errors.append(f'classifications/{th}.yaml: reference "{k}" not in references.yaml')
+        for sid in c.get('maximal', {}).get('solutions', []):
+            if sid not in recs:
+                errors.append(f'classifications/{th}.yaml: maximal solution "{sid}" does not exist')
+        for case in c.get('cases', []):
+            for item in [case] + case.get('subclasses', []):
+                chk = item.get('check')
+                if chk and not (ROOT / 'classifications' / 'checks' / (chk['id'] + '.py')).exists():
+                    errors.append(f'classifications/{th}.yaml: check file {chk["id"]}.py missing')
     # Relations: no self-loops, no duplicates, and the 'reduces to' graph should have no cycles.
     edges = {(sid, rel['target'], rel['kind']) for sid, rec in recs.items() for rel in rec.get('relations', [])}
     for sid, rec in recs.items():

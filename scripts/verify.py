@@ -1,13 +1,15 @@
 """Check the equations of motion for some or all solutions.
 
-    python scripts/verify.py                 # all solutions
+    python scripts/verify.py                 # all solutions and classification checks
     python scripts/verify.py bmpv black-ring # selected solutions
+    python scripts/verify.py check:null-a0   # one classification check
 
 Writes results/verification.json and exits non-zero if any solution fails, or if the
 orientation that works differs from the one its record.yaml declares.
 """
 import argparse, datetime, json, time
-from common import ROOT, load_records
+import importlib.util
+from common import ROOT, load_records, classification_checks
 from zoo.helpers import load_solution
 from zoo.check import run_solution
 
@@ -21,7 +23,8 @@ def main():
     ap.add_argument('--out', default=str(ROOT / 'results' / 'verification.json'))
     a = ap.parse_args()
     recs = load_records()
-    ids = a.ids or list(recs)
+    checks = {'check:' + cid: (orient, label) for cid, orient, label in classification_checks()}
+    ids = a.ids or (list(recs) + list(checks))
     out_path = ROOT / a.out if not a.out.startswith('/') else a.out
     try:
         results = json.load(open(out_path))
@@ -31,10 +34,16 @@ def main():
     today = datetime.date.today().isoformat()
     for sid in ids:
         t0 = time.time()
-        mod = load_solution(sid)
+        if sid.startswith('check:'):
+            path = ROOT / 'classifications' / 'checks' / (sid[6:] + '.py')
+            spec = importlib.util.spec_from_file_location('zoo_check_' + sid[6:].replace('-', '_'), path)
+            mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+            want = checks[sid][0]
+        else:
+            mod = load_solution(sid)
+            want = recs[sid]['orientation']['sign']
         worst = run_solution(mod, nparam=a.nparam, npts=a.npts)
         ok = [s for s in (1, -1) if worst[s][0] < TOL and worst[s][1] < TOL]
-        want = recs[sid]['orientation']['sign']
         expected = [1, -1] if want == 'either' else [want]
         passed = all(s in ok for s in expected)
         sig = expected[0]
@@ -50,7 +59,7 @@ def main():
             'date': today,
             'checker': 'zoo.check (pointwise, 50 digits)',
         }
-        print(f"{'PASS' if passed else 'FAIL'}  {sid:16s} residual {results[sid]['residual']:.1e}  orientations ok {ok}  ({results[sid]['seconds']} s)", flush=True)
+        print(f"{'PASS' if passed else 'FAIL'}  {sid:30s} residual {results[sid]['residual']:.1e}  orientations ok {ok}  ({results[sid]['seconds']} s)", flush=True)
         if not passed:
             failed.append(sid)
     out_path = __import__('pathlib').Path(out_path)

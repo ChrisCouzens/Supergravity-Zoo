@@ -10,6 +10,9 @@ supercharges:
   preserved: 2
   of: 8
   source: literature
+classification:
+  case: timelike
+  form: equivalent
 isometry: '$\mathbb R_t\times U(1)^2$'
 parameters: '$a,\ b,\ q;\ m=q(1+ag+bg)$'
 fields:

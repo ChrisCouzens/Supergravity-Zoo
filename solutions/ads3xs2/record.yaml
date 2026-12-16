@@ -10,6 +10,10 @@ supercharges:
   preserved: 8
   of: 8
   source: literature
+classification:
+  case: 'null'
+  form: written
+  base: '$\mathbf a=0$, $\mathcal F=0$'
 isometry: '$SL(2,\mathbb R)^2\times SO(3)$'
 parameters: '$P>0$'
 fields:

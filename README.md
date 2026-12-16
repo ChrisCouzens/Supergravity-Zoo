@@ -15,6 +15,8 @@ Gutowski–Reall and CCLP AdS₅ black holes.
 solutions/<id>/record.yaml   one solution: metadata and LaTeX fields
 solutions/<id>/solution.py   the same solution as code: build(params) -> (coords, g, A, ell)
 solutions/ORDER              display order on the site
+classifications/<theory>.yaml  general form of every supersymmetric solution, by class
+classifications/checks/*.py  checks of the general constructions (same interface as solution.py)
 theories.yaml                theories and the conventions all records use
 references.yaml              bibliographic data (from INSPIRE-HEP), cited by key
 schema/record.schema.json    JSON Schema every record.yaml must satisfy
@@ -66,6 +68,22 @@ genuine solutions sit at about 10⁻⁴⁷ (round-off), while the negative contr
 Not yet checked by machine: the Killing spinor equation, and the relations between solutions. The number of preserved supercharges
 is quoted from the literature (`supercharges.source: literature`). Adding a Killing spinor
 check is the next milestone.
+
+## Classifications
+
+`classifications/<theory>.yaml` describes, for each theory, the general supersymmetric
+solution in each class (timelike or null Killing vector): its general form, the conditions,
+notes, any subclasses (such as the Gibbons–Hawking construction), the maximally supersymmetric
+solutions, and a status line saying what has been checked. Each record says which class it
+belongs to (`classification: {case, form, base}`), with `form: written` when its fields are in
+the class's form and `equivalent` otherwise.
+
+Where possible, the general constructions are verified too: `classifications/checks/` holds
+builds with random data (for example, random harmonic functions for the Gibbons–Hawking
+construction), which `scripts/verify.py` runs alongside the solutions. Currently checked: the
+ungauged timelike class with a Gibbons–Hawking base, the ungauged null class with **a** = 0, and
+the gauged timelike class on the Bergmann base (which rebuilds AdS₅). Formulas not yet checked
+are marked as transcribed on the site.
 
 ## Relations and the map
 

@@ -10,6 +10,10 @@ supercharges:
   preserved: 4
   of: 8
   source: literature
+classification:
+  case: 'null'
+  form: written
+  base: '$H=1$, $\mathbf a=0$'
 isometry: '$\partial_v$ (generic)'
 parameters: '$H(u,\mathbf x)$ with $\nabla^2_{\mathbf x}H=0$'
 fields:

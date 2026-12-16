@@ -33,7 +33,7 @@ button,input,select{font:inherit;color:inherit}
 .top nav a:hover{color:var(--red)}
 @media(max-width:900px){.top{position:static}}
 </style>
-<header class="top"><div class="w"><b>Supergravity Zoo</b><nav class="scroll"><a href="#map">Map</a><a href="#catalogue">Catalogue</a><a href="#theory">Theory &amp; conventions</a><a href="#verification">Verification</a><a href="#schema">Schema</a><a href="#about">About</a><a class="repo" href="#">GitHub</a></nav></div></header>
+<header class="top"><div class="w"><b>Supergravity Zoo</b><nav class="scroll"><a href="#map">Map</a><a href="#catalogue">Catalogue</a><a href="#classification">Classification</a><a href="#theory">Theory &amp; conventions</a><a href="#verification">Verification</a><a href="#schema">Schema</a><a href="#about">About</a><a class="repo" href="#">GitHub</a></nav></div></header>
 
 <style>
 .hero{padding:34px 0 22px}
@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tools button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:44px;min-height:40px;padding:6px 12px;cursor:pointer;font-size:15px}
 .tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mapbox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--wash);max-height:78vh}
+.mapbox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--wash);max-height:82vh}
 .mapbox svg{display:block;margin:0 auto}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin-top:10px;align-items:center}
 .legend svg{vertical-align:middle;margin-right:6px}
@@ -73,6 +73,9 @@ button,input,select{font:inherit;color:inherit}
 #mapnote{font-size:14px;color:var(--mute)}
 svg.g text{font-family:Literata,Georgia,serif}
 svg.g .cl rect{fill:var(--bg);stroke:var(--line)}
+svg.g .th{font-size:15px;font-weight:600;fill:var(--ink)}
+svg.g .cl.d1 rect{fill:var(--bg);stroke:var(--line)}
+svg.g .cl.d1 text{font-size:12px;font-style:italic}
 svg.g .cl text{font-size:13px;fill:var(--mute)}
 svg.g .e path{fill:none;stroke:var(--edge);stroke-width:1.6}
 svg.g .e.k-limit path{stroke-dasharray:7 5}
@@ -167,6 +170,7 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
   <div class="chips" id="fTheory" role="group" aria-label="Theory"></div>
   <div class="chips" id="fSusy" role="group" aria-label="Supersymmetry"></div>
   <div class="chips" id="fType" role="group" aria-label="Type"></div>
+  <div class="chips" id="fClass" role="group" aria-label="Supersymmetry class"></div>
  </div>
  <div class="layout">
   <div><div id="list"></div><p id="empty">No solutions match these filters.</p></div>
@@ -183,6 +187,36 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
 .cols p{margin:0 0 10px;max-width:70ch}
 .box{border-top:2px solid var(--ink);padding-top:14px}
 </style>
+<style>
+.cls{padding:48px 0;border-bottom:1px solid var(--line)}
+.cls h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.cls .lead{color:var(--mute);max-width:75ch;margin:0 0 18px}
+#clsTabs{margin-bottom:18px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;align-items:start}
+.ccard{border:1px solid var(--line);border-radius:12px;padding:22px 24px;background:var(--bg);border-top:4px solid var(--ink)}
+.ccard h3{font-size:22px;margin-bottom:6px}
+.ccard h4{font-size:15px;font-weight:600;margin:16px 0 4px}
+.ccard p{margin:0 0 8px}
+.sub{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px;background:var(--wash)}
+.sub h4:first-child{margin-top:0}
+.stat{font-size:14.5px;border-left:4px solid var(--mute);padding:8px 12px;background:var(--wash);border-radius:0 8px 8px 0;margin-top:14px}
+.stat.ok{border-color:var(--blue)}
+.sub .stat{background:var(--bg)}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ex a{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;color:var(--ink);background:var(--bg);min-height:34px;display:inline-flex;align-items:center;gap:6px}
+.ex a i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ex a.eqv{border-style:dashed}
+.ex span.miss{font-size:14.5px;color:var(--mute);padding:4px 6px}
+.small{font-size:14px;color:var(--mute)}
+</style>
+<section class="cls" id="classification"><div class="w">
+ <h2>Classification</h2>
+ <p class="lead">For each theory, the general form of every supersymmetric solution, split by whether the Killing vector built from a Killing spinor is timelike or null. Each catalogued solution is listed under the class it belongs to: a solid outline means its fields above are written in that class's form, a dashed one that it belongs to the class but is written differently.</p>
+ <div class="chips" id="clsTabs" role="group" aria-label="Theory"></div>
+ <p id="clsSummary" style="max-width:80ch;margin:0 0 20px"></p>
+ <div class="cgrid" id="clsCases"></div>
+</div></section>
+
 <section class="sec" id="theory"><div class="w">
  <h2>Theory and conventions</h2>
  <p class="lead">Every entry is stored in these conventions: those of Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR] with the signature reversed, so $g\to-g$ with $A$ unchanged. Entries taken from papers written in other conventions record the map used to convert them, and the verifier checks that map too.</p>
@@ -231,7 +265,7 @@ pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;p
 </style>
 <section class="sec" id="about"><div class="w">
  <h2>About</h2>
- <p class="lead">The catalogue currently holds <span id="nAbout">–</span> solutions of one theory, chosen to exercise the schema: static and rotating black holes, a black ring, strings, waves, maximally supersymmetric vacua and near-horizon geometries, plus asymptotically AdS black holes. Next steps: machine-check the Killing spinors, add the null class and Gibbons–Hawking families in full, give each entry curvature invariants so the same solution in different coordinates can be spotted, add relations across theories (truncations and uplifts), and connect to tools such as SolutionsX [SX].</p>
+ <p class="lead">The catalogue currently holds <span id="nAbout">–</span> solutions of one theory, chosen to exercise the schema: static and rotating black holes, a black ring, strings, waves, maximally supersymmetric vacua and near-horizon geometries, plus asymptotically AdS black holes. Next steps: machine-check the Killing spinors and the remaining classification formulas, add the null class and Gibbons–Hawking families in full, give each entry curvature invariants so the same solution in different coordinates can be spotted, add relations across theories (truncations and uplifts), and connect to tools such as SolutionsX [SX].</p>
 </div></section>
 <footer class="foot"><div class="w">
  <h3 style="color:var(--ink);font-size:18px;margin-bottom:8px">References</h3>
@@ -258,12 +292,14 @@ function refHTML(k) {
 const refText = k => refHTML(k).replace(/<[^>]+>/g, '');
 const KIND_WORD = {'near-horizon':'', truncation:'truncation', uplift:'uplift', duality:'duality', related:'related', limit:'limit', 'special-case':''};
 const KIND_TEXT = {'special-case':'special case', limit:'limit', 'near-horizon':'near-horizon geometry', truncation:'truncation', uplift:'uplift', duality:'dual', related:'related'};
+const THEORY_ORDER = Object.keys(DATA.theories);
 const THEORY_NAME = id => (DATA.theories[id] && DATA.theories[id].name) || id;
 
 const SOLS = DATA.solutions.map(r => ({
   id: r.id, name: r.name, short: r.short_name || r.name, aka: r.aka || '', theoryId: r.theory, theory: r.theory.replace('5d-minimal-', ''), type: r.type,
   susy: r.supercharges.preserved, sym: r.isometry, params: r.parameters, fields: r.fields,
-  orient: r.orientation.display, refs: r.references, notes: r.notes || '', raw: r, out: [], inn: []
+  orient: r.orientation.display, refs: r.references, notes: r.notes || '', raw: r, out: [], inn: [],
+  cls: r.classification ? r.classification.case : null, clsForm: r.classification ? r.classification.form : null, clsBase: r.classification ? r.classification.base || '' : ''
 }));
 const byId = Object.fromEntries(SOLS.map(s => [s.id, s]));
 const EDGES = [];
@@ -273,8 +309,7 @@ for (const s of SOLS) for (const rel of (s.raw.relations || [])) {
   EDGES.push(e); s.out.push(e); byId[rel.target].inn.push(e);
 }
 const RES = DATA.results;
-const sup = n => String(n).replace(/[0-9-]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || '⁻');
-const fmtRes = x => { if (x === 0) return '0 (exact)'; const e = Math.floor(Math.log10(x)); return Math.round(x / 10 ** e) + '×10' + sup(e); };
+const fmtRes = x => { if (x === 0) return '0 (exact)'; const e = Math.floor(Math.log10(x)); return Math.round(x / 10 ** e) + '×10<sup>' + String(e).replace('-', '−') + '</sup>'; };  // returns HTML
 for (const s of SOLS) { const r = RES[s.id]; s.ver = r ? {eom: r.status, maxResidual: fmtRes(r.residual), seconds: r.seconds, date: r.date} : null; }
 
 const SUSYC = {8:"var(--red)",4:"var(--blue)",2:"var(--bg)"};
@@ -304,14 +339,19 @@ function basis(pts) {           // cubic B-spline through dagre's control points
 }
 function layout(ids, edges, opt) {
   const g = new dagre.graphlib.Graph({compound: !!opt.clusters, multigraph: true});
-  g.setGraph({rankdir: opt.dir, nodesep: opt.dir === 'LR' ? 16 : 26, ranksep: opt.dir === 'LR' ? 58 : 46, edgesep: 14, marginx: 18, marginy: 18});
+  g.setGraph({rankdir: opt.dir, nodesep: opt.dir === 'LR' ? 22 : 26, ranksep: opt.dir === 'LR' ? 58 : 50, edgesep: 14, marginx: 18, marginy: 18});
   g.setDefaultEdgeLabel(() => ({}));
   const set = new Set(ids);
-  if (opt.clusters) for (const t of new Set(ids.map(i => byId[i].theoryId))) g.setNode('cl:' + t, {label: THEORY_NAME(t), clusterLabelPos: 'top', paddingTop: 30});
   for (const i of ids) {
     const s = byId[i];
     g.setNode(i, {width: Math.ceil(measure(s.short, NODE_FONT)) + 30, height: 34});
-    if (opt.clusters) g.setParent(i, 'cl:' + s.theoryId);
+    if (opt.clusters) {
+      if (s.cls) {
+        const c = 'cl:' + s.theoryId + ':' + s.cls;
+        if (!g.hasNode(c)) g.setNode(c, {label: caseName(s.theoryId, s.cls), depth: 1});
+        g.setParent(i, c);
+      }
+    }
   }
   edges.forEach((e, k) => { if (set.has(e.from) && set.has(e.to)) {
     const L = edgeLabel(e);
@@ -320,16 +360,23 @@ function layout(ids, edges, opt) {
   dagre.layout(g);
   return g;
 }
+const markerDef = id => `<defs><marker id="ah-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--edge)"/></marker></defs>`;
 function draw(svg, g, opt) {
+  const r = drawInto(g, Object.assign({mid: svg.id}, opt));
+  svg.setAttribute('viewBox', `0 0 ${r.w} ${r.h}`);
+  svg.innerHTML = markerDef(svg.id) + r.html;
+  return {w: r.w, h: r.h};
+}
+function drawInto(g, opt) {
   const G = g.graph();
-  let h = `<defs><marker id="ah-${svg.id}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--edge)"/></marker></defs>`;
-  if (opt.clusters) for (const v of g.nodes()) if (v.startsWith('cl:')) {
+  let h = '';
+  if (opt.clusters) for (const v of g.nodes().filter(v => v.startsWith('cl:')).sort((a, b) => g.node(a).depth - g.node(b).depth)) {
     const n = g.node(v), x = n.x - n.width / 2, y = n.y - n.height / 2;
-    h += `<g class="cl"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="12"/><text x="${x + 12}" y="${y + 19}">${esc(n.label)}</text></g>`;
+    h += `<g class="cl d${n.depth}"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="12"/><text x="${x + 12}" y="${y + 19}">${esc(n.label)}</text></g>`;
   }
   for (const ed of g.edges()) {
     const l = g.edge(ed), e = l.e, L = edgeLabel(e);
-    h += `<g class="e k-${e.kind}" data-a="${e.from}" data-b="${e.to}"><path d="${basis(l.points)}" marker-end="url(#ah-${svg.id})"/>${L ? `<rect x="${l.x - l.width / 2}" y="${l.y - 9}" width="${l.width}" height="17" rx="4"/><text x="${l.x}" y="${l.y + 4}" text-anchor="middle">${esc(L)}</text>` : ''}<title>${esc(byId[e.from].name)} → ${esc(byId[e.to].name)}: ${esc(KIND_TEXT[e.kind])}${e.cond ? ' (' + esc(e.cond) + ')' : ''}</title></g>`;
+    h += `<g class="e k-${e.kind}" data-a="${e.from}" data-b="${e.to}"><path d="${basis(l.points)}" marker-end="url(#ah-${opt.mid})"/>${L ? `<rect x="${l.x - l.width / 2}" y="${l.y - 9}" width="${l.width}" height="17" rx="4"/><text x="${l.x}" y="${l.y + 4}" text-anchor="middle">${esc(L)}</text>` : ''}<title>${esc(byId[e.from].name)} → ${esc(byId[e.to].name)}: ${esc(KIND_TEXT[e.kind])}${e.cond ? ' (' + esc(e.cond) + ')' : ''}</title></g>`;
   }
   for (const v of g.nodes()) {
     if (v.startsWith('cl:')) continue;
@@ -337,9 +384,7 @@ function draw(svg, g, opt) {
     const fill = SUSYC[s.susy], txt = s.susy === 2 ? 'var(--ink)' : 'var(--bg)', stroke = s.susy === 2 ? 'var(--q)' : fill;
     h += `<g class="n${v === opt.sel ? ' sel' : ''}" data-id="${v}" tabindex="0" role="link" aria-label="${esc(s.name)}, ${s.susy} of 8 supercharges"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="9" style="fill:${fill};stroke:${stroke}"/><text x="${n.x}" y="${n.y + 4.5}" text-anchor="middle" style="fill:${txt}">${esc(s.short)}</text><title>${esc(s.name)}</title></g>`;
   }
-  svg.setAttribute('viewBox', `0 0 ${G.width} ${G.height}`);
-  svg.innerHTML = h;
-  return {w: G.width, h: G.height};
+  return {html: h, w: G.width, h: G.height};
 }
 function wire(svg) {
   const nbrs = id => { const on = new Set([id]); for (const e of EDGES) { if (e.from === id) on.add(e.to); if (e.to === id) on.add(e.from); } return on; };
@@ -358,6 +403,42 @@ function wire(svg) {
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
 }
 
+/* classification */
+const CLS = DATA.classifications || {};
+const caseOf = (th, id) => ((CLS[th] || {}).cases || []).find(c => c.id === id);
+const caseName = (th, id) => { const c = caseOf(th, id); return c ? c.name.replace(' class', '') + ' class' : id + ' class'; };
+let clsTheory = THEORY_ORDER.find(t => CLS[t]);
+function exChip(s) {
+  return `<a href="#sol-${s.id}" class="${s.clsForm === 'equivalent' ? 'eqv' : ''}" title="${esc(s.name)}${s.clsBase ? ' — ' + esc(s.clsBase.replace(/\$/g, '')) : ''}"><i style="background:${SUSYC[s.susy]};${s.susy === 2 ? 'border:1.5px solid var(--q)' : ''}"></i>${esc(s.short)}</a>`;
+}
+function statBox(item) {
+  const chk = item.check, r = chk ? RES['check:' + chk.id] : null;
+  const ok = r && r.status === 'pass';
+  const head = !chk ? '<b>Status.</b> ' : ok ? `<b>Construction check: pass</b> (largest residual ${fmtRes(r.residual)}). ` : r ? '<b>Construction check: fail.</b> ' : '<b>Construction check: not yet run.</b> ';
+  return `<div class="stat ${ok ? 'ok' : ''}">${head}${inl(esc(item.status || ''))}</div>`;
+}
+const eqs = list => (list || []).map(f => `<div class="eq">${tex(f, true)}</div>`).join('');
+function drawClassification() {
+  const tabs = document.getElementById('clsTabs');
+  tabs.innerHTML = THEORY_ORDER.filter(t => CLS[t]).map(t => `<button data-t="${esc(t)}" aria-pressed="${t === clsTheory}">${esc(THEORY_NAME(t))}</button>`).join('');
+  const C = CLS[clsTheory]; if (!C) return;
+  document.getElementById('clsSummary').innerHTML = inl(esc(C.summary || ''));
+  const cards = (C.cases || []).map(c => {
+    const mem = SOLS.filter(s => s.theoryId === clsTheory && s.cls === c.id);
+    const subs = (c.subclasses || []).map(sc => `<div class="sub"><h4>${esc(sc.name)}</h4><p>${inl(esc(sc.summary || ''))}</p>${eqs(sc.form)}${sc.conditions ? '<h4>Conditions</h4>' + eqs(sc.conditions) : ''}${sc.notes ? `<p class="small">${inl(esc(sc.notes))}</p>` : ''}${sc.check ? statBox(Object.assign({status: ''}, sc)) : ''}</div>`).join('');
+    return `<article class="ccard" id="class-${esc(clsTheory)}-${esc(c.id)}"><h3>${esc(c.name)}</h3><p>${inl(esc(c.summary || ''))}</p>
+      <h4>General form</h4>${eqs(c.form)}<h4>Conditions</h4>${eqs(c.conditions)}
+      ${c.notes ? `<p class="small">${inl(esc(c.notes))}</p>` : ''}${statBox(c)}${subs}
+      <h4>Catalogued solutions in this class</h4><div class="ex">${mem.map(exChip).join('') || '<span class="miss">none yet</span>'}</div></article>`;
+  });
+  const M = C.maximal;
+  if (M) cards.push(`<article class="ccard" style="border-top-color:var(--red)"><h3>Maximal supersymmetry</h3><p>${inl(esc(M.summary || ''))}</p>
+    <h4>Catalogued</h4><div class="ex">${(M.solutions || []).filter(i => byId[i]).map(i => exChip(byId[i])).join('')}${(M.missing || []).map(m => `<span class="miss">not yet catalogued: ${esc(m)}</span>`).join('')}</div>
+    <h4>References</h4><ol class="refs">${(C.references || []).map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ol></article>`);
+  document.getElementById('clsCases').innerHTML = cards.join('');
+}
+document.getElementById('clsTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; clsTheory = b.dataset.t; drawClassification(); });
+
 /* main map */
 const mapSvg = document.getElementById('graph'), mapBox = document.getElementById('mapbox');
 let mapDir = window.innerWidth < 700 ? 'TB' : 'LR', mapScale = null, mapSize = {w: 0, h: 0};
@@ -370,8 +451,17 @@ function sizeMap() {
 }
 function drawMap() {
   if (typeof dagre === 'undefined') { mapBox.innerHTML = '<p style="padding:20px;color:var(--mute)">The map needs the dagre layout library, which did not load. The relations are still listed on each solution.</p>'; return; }
-  const g = layout(SOLS.map(s => s.id), EDGES, {dir: mapDir, clusters: true});
-  mapSize = draw(mapSvg, g, {clusters: true, sel: cur});
+  let y = 0, W = 0, html = markerDef('graph');
+  for (const t of THEORY_ORDER) {
+    const ids = SOLS.filter(s => s.theoryId === t).map(s => s.id);
+    if (!ids.length) continue;
+    const r = drawInto(layout(ids, EDGES, {dir: mapDir, clusters: true}), {clusters: true, sel: cur, mid: 'graph'});
+    html += `<text class="th" x="18" y="${y + 26}">${esc(THEORY_NAME(t))}</text><g transform="translate(0,${y + 30})">${r.html}</g>`;
+    y += r.h + 42; W = Math.max(W, r.w);
+  }
+  W = Math.max(W, 360);
+  mapSvg.setAttribute('viewBox', `0 0 ${W} ${y}`); mapSvg.innerHTML = html;
+  mapSize = {w: W, h: y};
   sizeMap(); applyDim();
 }
 wire(mapSvg);
@@ -383,9 +473,10 @@ document.getElementById('dirBtn').addEventListener('click', e => { mapDir = mapD
 const ro = new ResizeObserver(() => mapSize.w && sizeMap()); ro.observe(mapBox);
 
 /* ---------- filters and list ---------- */
-const st = {theory:"all", susy:"all", type:"all", q:""};
+const st = {theory:"all", susy:"all", type:"all", cls:"all", q:""};
 const FIL = {fTheory:["theory",[["all","All"],["ungauged","Ungauged"],["gauged","Gauged"]]],
   fSusy:["susy",[["all","Any SUSY"],["8","8/8"],["4","4/8"],["2","2/8"]]],
+  fClass:["cls",[["all","Any class"],["timelike","Timelike class"],["null","Null class"]]],
   fType:["type",[["all","All types"],["black hole","Black holes"],["black ring","Rings"],["string","Strings"],["near-horizon","Near-horizon"],["vacuum","Vacua"],["wave","Waves"],["soliton","Solitons"]]]};
 for (const [el, [key, opts]] of Object.entries(FIL)) {
   const box = document.getElementById(el);
@@ -399,6 +490,7 @@ function match(s) {
   if (st.theory !== "all" && s.theory !== st.theory) return false;
   if (st.susy !== "all" && String(s.susy) !== st.susy) return false;
   if (st.type !== "all" && s.type !== st.type) return false;
+  if (st.cls !== "all" && s.cls !== st.cls) return false;
   if (st.q) { const hay = [s.name, s.short, s.aka, s.type, s.theory, ...s.refs.map(refText)].join(' ').toLowerCase(); if (!hay.includes(st.q)) return false; }
   return true;
 }
@@ -441,13 +533,13 @@ function drawDetail() {
   const hasRel = s.out.length || s.inn.length;
   d.innerHTML = `<h3>${esc(s.name)}</h3><p class="aka">${esc(s.aka)}</p>
    <div class="tags"><span class="s${s.susy}">${s.susy} of 8 supercharges</span><span>${esc(THEORY_NAME(s.theoryId))}</span><span>${esc(s.type)}</span></div>
-   <dl class="kv"><dt>Isometry</dt><dd>${inl(s.sym)}</dd><dt>Parameters</dt><dd>${inl(s.params)}</dd><dt>Orientation</dt><dd>${inl(s.orient)}</dd></dl>
+   <dl class="kv"><dt>Class</dt><dd>${s.cls ? `<a href="#classification" data-cls="${esc(s.theoryId)}">${esc(caseName(s.theoryId, s.cls))}</a>${s.clsBase ? ', ' + inl(esc(s.clsBase)) : ''}${s.clsForm === 'equivalent' ? ' <span class="small">(belongs to this class; written in a different form)</span>' : ''}` : '–'}</dd><dt>Isometry</dt><dd>${inl(s.sym)}</dd><dt>Parameters</dt><dd>${inl(s.params)}</dd><dt>Orientation</dt><dd>${inl(s.orient)}</dd></dl>
    <div class="d-h">Fields</div>${s.fields.map(f => `<div class="eq">${tex(f, true)}</div>`).join('')}
    <p style="font-size:15.5px;margin:10px 0 0">${inl(s.notes)}</p>
    <div class="d-h">Verification</div>
    <div class="ver ${v ? '' : 'pend'}">${v ? (v.eom === 'pass'
-      ? `<b>Equations of motion: pass.</b> Largest residual ${esc(v.maxResidual)} across all components, sample points and parameter draws; took ${esc(v.seconds)} s (run ${esc(v.date)}). Supersymmetry: ${s.susy}/8 supercharges, quoted from the literature and not yet machine-checked.`
-      : `<b>Equations of motion: fail.</b> Largest residual ${esc(v.maxResidual)}.`) : 'Not yet run.'}</div>
+      ? `<b>Equations of motion: pass.</b> Largest residual ${v.maxResidual} across all components, sample points and parameter draws; took ${esc(v.seconds)} s (run ${esc(v.date)}). Supersymmetry: ${s.susy}/8 supercharges, quoted from the literature and not yet machine-checked.`
+      : `<b>Equations of motion: fail.</b> Largest residual ${v.maxResidual}.`) : 'Not yet run.'}</div>
    <div class="d-h">Related solutions</div>
    ${hasRel ? `<div class="local"><svg id="localg" class="g" role="img" aria-label="Solutions within two steps of ${esc(s.name)}"></svg></div>
    <div class="rels"><div><h4>Reduces to</h4><ul>${s.out.map(e => relItem(e, 1)).join('') || '<li><em>none recorded</em></li>'}</ul></div>
@@ -455,6 +547,7 @@ function drawDetail() {
    <div class="d-h">References</div><ol class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ol>
    <div class="act"><a class="btn" href="#schema">View record JSON</a></div>`;
   d.scrollTop = 0;
+  d.querySelectorAll('a[data-cls]').forEach(a => a.addEventListener('click', () => { clsTheory = a.dataset.cls; drawClassification(); }));
   if (hasRel && typeof dagre !== 'undefined') {
     const lsvg = document.getElementById('localg');
     const sz = draw(lsvg, layout(neighbourhood(cur, 2), EDGES, {dir: 'LR', clusters: false}), {clusters: false, sel: cur});
@@ -484,7 +577,7 @@ document.querySelectorAll('a.repo').forEach(a => a.href = REPO);
 try { renderMathInElement(document.body, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], ignoredTags:["script","noscript","style","textarea","pre","code","button","svg"], ignoredClasses:["it","rels"]}); } catch (e) {}
 
 if (location.hash.startsWith('#sol-') && byId[location.hash.slice(5)]) cur = location.hash.slice(5);
-drawList(); drawDetail(); drawMap();
+drawList(); drawDetail(); drawClassification(); drawMap();
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { drawMap(); drawDetail(); });
 }
 </script>

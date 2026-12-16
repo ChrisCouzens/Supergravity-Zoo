@@ -1,0 +1,51 @@
+# Classification of supersymmetric solutions of 5d minimal (ungauged) supergravity.
+# Conventions: theories.yaml (signature -,+,+,+,+). Formulas follow GGHPR with g -> -g.
+# Each formula is either verified by a check in classifications/checks/ or marked as transcribed.
+theory: 5d-minimal-ungauged
+reference: GGHPR
+summary: 'Every supersymmetric solution was found by Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR]. A Killing spinor $\epsilon$ defines, as bilinears, a function $f$ and a Killing vector $V$ with $V^2=-f^2$. So in any open region $V$ is either timelike ($f\neq0$) or null ($f=0$), and the solutions split into two classes. Every supersymmetric solution preserves either 4 or all 8 of the 8 supercharges.'
+cases:
+  - id: timelike
+    name: Timelike class
+    summary: '$V=\partial_t$ is timelike and the solution is fibred over a four-dimensional hyper-Kähler base $\mathcal B$. Everything is fixed by the base, one function and one closed self-dual 2-form.'
+    form:
+      - 'ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathcal B)'
+      - 'F=\tfrac{\sqrt3}{2}\,d\big[f(dt+\omega)\big]-\tfrac{1}{\sqrt3}\,G^+,\qquad f\,d\omega=G^++G^-'
+    conditions:
+      - '\mathcal B\ \text{hyper-Kähler}'
+      - 'dG^+=0'
+      - '\Delta f^{-1}=\tfrac49\,(G^+)^2,\qquad (G^+)^2\equiv\tfrac12\,G^+_{mn}G^{+mn}'
+    notes: 'The orientation of $\mathcal B$ is fixed by taking its complex structures to be anti-self-dual. $f$ and $\omega$ are independent of $t$; $\Delta$ is the Laplacian of $\mathcal B$ and $G^{\pm}$ are the self-dual and anti-self-dual parts of $f\,d\omega$ on $\mathcal B$. When $G^+=0$, $f^{-1}$ is any harmonic function on $\mathcal B$ and $d\omega$ is anti-self-dual (BMPV, the Gödel universe). Solutions with $G^+\neq0$ include the black ring.'
+    status: 'The general form is transcribed from [GGHPR]; every catalogued solution of this class checks it in a special case, and the Gibbons–Hawking construction below checks it in general form.'
+    subclasses:
+      - id: gibbons-hawking
+        name: Gibbons–Hawking base
+        summary: 'When $\mathcal B$ has a triholomorphic U(1), the whole solution is built from four harmonic functions $H$, $K$, $L$, $M$ on $\mathbb R^3$.'
+        form:
+          - 'ds^2(\mathcal B)=H^{-1}(d\psi+\chi)^2+H\,d\mathbf x\cdot d\mathbf x,\qquad \nabla\times\chi=\nabla H'
+          - 'f^{-1}=\frac{K^2}{H}+L,\qquad \omega=\omega_5\,(d\psi+\chi)+\hat\omega'
+          - '\omega_5=\frac{K^3}{H^2}+\frac32\,\frac{KL}{H}+M'
+          - '\nabla\times\hat\omega=H\nabla M-M\nabla H+\tfrac32\big(K\nabla L-L\nabla K\big)'
+          - 'A=\tfrac{\sqrt3}{2}\Big[f(dt+\omega)-\frac KH\,(d\psi+\chi)-\xi\Big],\qquad \nabla\times\xi=-\nabla K'
+        conditions:
+          - '\nabla^2H=\nabla^2K=\nabla^2L=\nabla^2M=0\ \text{on}\ \mathbb R^3'
+        notes: 'The equation for $\hat\omega$ is equivalent to eq. (3.75) of [GGHPR] and is integrable because the four functions are harmonic. $H=1/|\mathbf x|$ gives flat $\mathbb R^4$; multi-centre choices give black holes, black rings and their bound states.'
+        check: {id: gh-timelike, orientation: -1, coords: 't, r, theta, phi, psi'}
+  - id: 'null'
+    name: Null class
+    summary: '$V=\partial_v$ is null. The solutions are plane-fronted waves over $\mathbb R^3$, built from a harmonic function $H$, a vector $\mathbf a$ and a function $\mathcal F$, all of which may depend on $u$.'
+    form:
+      - 'ds^2=-H^{-1}\big(\mathcal F\,du^2+2\,du\,dv\big)+H^2\big(d\mathbf x+\mathbf a\,du\big)^2'
+      - 'F=-\frac{H^{-2}}{2\sqrt3}\,\epsilon_{ijk}\nabla_j\big(H^3a_k\big)\,du\wedge dx^i-\frac{\sqrt3}{4}\,\epsilon_{ijk}\nabla_kH\,dx^i\wedge dx^j'
+    conditions:
+      - '\nabla^2H=0'
+      - '\partial_u\nabla H=\tfrac13\,\nabla\times\Big(H^{-2}\,\nabla\times\big(H^3\mathbf a\big)\Big)'
+      - '\nabla^2\mathcal F=2H^2D_uW_{ii}+2H\,W_{(ij)}W_{(ij)}+\tfrac23\,H\,W_{[ij]}W_{[ij]}'
+    notes: '$\nabla$ is the flat derivative on $\mathbb R^3$. $W_{ij}$ and $D_u$ are built from $H$ and $\mathbf a$ as defined in §4 of [GGHPR]. With $\mathbf a=0$ and $H$ independent of $u$, the right-hand side vanishes and $\mathcal F$ is harmonic: this gives the magnetic strings, AdS$_3\times S^2$ and the pp-waves.'
+    status: 'Transcribed from [GGHPR] (eqs. 4.10, 4.16–4.18, 4.21). Verified for $\mathbf a=0$ with a two-centre $H$ and a $u$-dependent harmonic $\mathcal F$.'
+    check: {id: null-a0, orientation: either, coords: 'u, v, rho, z, phi'}
+maximal:
+  summary: 'The maximally supersymmetric solutions, preserving all 8 supercharges, were classified in [GGHPR] and [CFS]: Minkowski space, AdS$_2\times S^3$, AdS$_3\times S^2$, the near-horizon BMPV geometry, the Gödel universe and a maximally supersymmetric plane wave.'
+  solutions: [minkowski, ads2xs3, ads3xs2, nh-bmpv, godel]
+  missing: [maximally supersymmetric plane wave]
+references: [GGHPR, CFS]

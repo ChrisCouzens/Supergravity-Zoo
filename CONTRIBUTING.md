@@ -31,6 +31,12 @@
    the one you declared, or the sign of the Chern–Simons term is flipped relative to
    `theories.yaml`. Fix the record or the solution, not the tolerance.
 
-5. **Open a pull request.** CI reruns everything. Every addition is reviewed by a maintainer,
+5. **Classification.** Set `classification.case` to the class in
+   `classifications/<theory>.yaml` that the solution belongs to, and `form: written` if its
+   fields are written in that class's general form. To add or extend a classification, add a
+   check under `classifications/checks/` that builds the general construction from random data,
+   and reference it from the yaml with its orientation.
+
+6. **Open a pull request.** CI reruns everything. Every addition is reviewed by a maintainer,
    who checks the record against the original paper: passing the equations of motion does not
    prove that the entry matches its reference.
