@@ -1,0 +1,33 @@
+# Supersymmetric black lens L(3,1)
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: black-lens-l31
+name: Supersymmetric black lens L(3,1)
+short_name: lens L(3,1)
+aka: 'Tomizawa–Nozawa black lens, n = 3'
+theory: 5d-minimal-ungauged
+type: black hole
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'three-centre Gibbons–Hawking, $H=3/r_1-1/r_2-1/r_3$'
+isometry: '$\mathbb R_t\times U(1)^2$'
+parameters: '$k_1,k_2,k_3,\ \ell_1$; centre positions fixed by the bubble equations'
+fields:
+- 'H=\frac3{r_1}-\frac1{r_2}-\frac1{r_3},\qquad K=\sum_{i=1}^3\frac{k_i}{r_i},\qquad L=1+\frac{\ell_1}{r_1}+\frac{k_2^2}{r_2}+\frac{k_3^2}{r_3}'
+- 'M=-\tfrac32(k_1+k_2+k_3)+\frac{k_2^3}{2r_2}+\frac{k_3^3}{2r_3}'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'The $n=3$ member of the L(n,1) family of [TN16], with $H=n/r_1-\sum_{i=2}^n1/r_i$: horizon at $r_1=0$ with topology $L(3,1)$ and $n-1$ smooth centres, whose positions are fixed by the $n-1$ bubble equations. Sampled near $k=(\tfrac74,\tfrac94,\tfrac52)$, $\ell_1=\tfrac{11}4$, where the bubble equations put the smooth centres at $z\approx1.61$ and $2.19$. The horizon and axis inequalities of [TN16] hold there; $ZH>0$ and the absence of closed timelike curves were checked on a grid.'
+relations:
+- target: nh-bmpv
+  kind: near-horizon
+  condition: ℤ₃ quotient
+references:
+- TN16
+code: solution.py

@@ -1,0 +1,33 @@
+# Kaluza-Klein black lens
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: kk-black-lens
+name: Kaluza–Klein black lens
+short_name: KK lens
+aka: 'Tomizawa black lens in Taub-NUT, horizon L(2,1)'
+theory: 5d-minimal-ungauged
+type: black hole
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'two-centre Gibbons–Hawking with Taub-NUT asymptotics, $H=h_0+2/r_1-1/r_2$'
+isometry: '$\mathbb R_t\times U(1)^2$'
+parameters: '$h_0>0,\ k_1,\ k_2,\ \ell_1$; $m_0$ and $z_2$ fixed by regularity'
+fields:
+- 'H=h_0+\frac2{r_1}-\frac1{r_2},\qquad K=\frac{k_1}{r_1}+\frac{k_2}{r_2},\qquad L=1+\frac{\ell_1}{r_1}+\frac{k_2^2}{r_2}'
+- 'M=\tfrac12h_0k_2^3-\tfrac32(k_1+k_2)+\frac{k_2^3}{2r_2},\qquad z_2=\frac{k_2(3k_1k_2+2k_2^2-3\ell_1)}{3k_1+6k_2-2h_0k_2^3}'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'Asymptotically Kaluza–Klein (a circle fibred over $\mathbb R^{1,3}$), with an $L(2,1)$ horizon at $r_1=0$ and a smooth centre at $z_2$. The generator in zoo/gh.py derives $m_0$ and $z_2$ in closed form; the expression for $m_0$ agrees with the asymptotic condition of [T18]. Sampled near $h_0=0.1$, $k_1=k_2=-3$, $\ell_1\in(0.8,1.5)$; $ZH>0$ and the absence of closed timelike curves were checked on a grid. $h_0=0$ gives the asymptotically flat black lens.'
+relations:
+- target: black-lens
+  kind: special-case
+  condition: h₀ = 0
+references:
+- T18
+code: solution.py

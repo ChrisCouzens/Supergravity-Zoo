@@ -4,7 +4,7 @@
 # formulas hold with chi = -2 sqrt3 / ell and Re_mn = (1/2) R_mnpq X^pq (checked on Gutowski-Reall).
 theory: 5d-minimal-gauged
 reference: GG
-summary: 'Every supersymmetric solution was found by Gauntlett and Gutowski [GG]. As in the ungauged theory, the Killing vector built from a Killing spinor is either timelike or null. Here a constant $\chi$ sets the AdS radius, $\ell=2\sqrt3/|\chi|$; with the sign conventions of this site, the formulas below hold for $\chi=-2\sqrt3/\ell$. Generic solutions in both classes preserve 2 of the 8 supercharges; AdS$_5$ is the maximally supersymmetric solution.'
+summary: 'Every supersymmetric solution was found by Gauntlett and Gutowski [GG]. As in the ungauged theory, the Killing vector built from a Killing spinor is either timelike or null. Here a constant $\chi$ sets the AdS radius, $\ell=2\sqrt3/|\chi|$; with the sign conventions of this site, the formulas below hold for $\chi=-2\sqrt3/\ell$. Generic solutions in both classes preserve 2 of the 8 supercharges; AdS$_5$ is the maximally supersymmetric solution. Global result: a supersymmetric toric solution that is timelike outside a smooth horizon, with a Kähler base of Calabi type, is the CCLP black hole or its near-horizon geometry [LNO22].'
 cases:
   - id: timelike
     name: Timelike class
@@ -38,4 +38,4 @@ cases:
 maximal:
   summary: 'AdS$_5$ is the maximally supersymmetric solution of the gauged theory [GG].'
   solutions: [ads5]
-references: [GG, GR]
+references: [GG, GR, LNO22]

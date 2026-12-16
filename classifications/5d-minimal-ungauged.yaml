@@ -3,7 +3,7 @@
 # Each formula is either verified by a check in classifications/checks/ or marked as transcribed.
 theory: 5d-minimal-ungauged
 reference: GGHPR
-summary: 'Every supersymmetric solution was found by Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR]. A Killing spinor $\epsilon$ defines, as bilinears, a function $f$ and a Killing vector $V$ with $V^2=-f^2$. So in any open region $V$ is either timelike ($f\neq0$) or null ($f=0$), and the solutions split into two classes. Every supersymmetric solution preserves either 4 or all 8 of the 8 supercharges.'
+summary: 'Every supersymmetric solution was found by Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR]. A Killing spinor $\epsilon$ defines, as bilinears, a function $f$ and a Killing vector $V$ with $V^2=-f^2$. So in any open region $V$ is either timelike ($f\neq0$) or null ($f=0$), and the solutions split into two classes. Every supersymmetric solution preserves either 4 or all 8 of the 8 supercharges. Global results: every asymptotically flat, supersymmetric, biaxisymmetric black hole or soliton is a multi-centred solution with a Gibbons–Hawking base [BL17]; the same holds assuming only one axial symmetry that commutes with supersymmetry, which allows centres off an axis [KL22]. Near-horizon geometries are locally flat, AdS$_3\times S^2$ or near-horizon BMPV [R03], so horizons are $S^3$, $S^1\times S^2$ or lens spaces.'
 cases:
   - id: timelike
     name: Timelike class
@@ -50,4 +50,4 @@ cases:
 maximal:
   summary: 'The maximally supersymmetric solutions, preserving all 8 supercharges, were classified in [GGHPR] and [CFS]: Minkowski space, AdS$_2\times S^3$, AdS$_3\times S^2$, the near-horizon BMPV geometry, the Gödel universe and a maximally supersymmetric plane wave.'
   solutions: [minkowski, ads2xs3, ads3xs2, nh-bmpv, godel, plane-wave]
-references: [GGHPR, CFS]
+references: [GGHPR, CFS, R03, BL17, KL22]

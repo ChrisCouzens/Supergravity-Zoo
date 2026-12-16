@@ -163,6 +163,23 @@
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
+ "black-lens-l31": {
+  "status": "pass",
+  "residual": 2.2050308858260614e-50,
+  "residual_einstein": 2.2050308858260614e-50,
+  "residual_maxwell": 2.3386691213306712e-51,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 2.3916735497827004e-59,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 349.8,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
  "black-ring": {
   "status": "pass",
   "residual": 1.282927060844254e-49,
@@ -492,6 +509,23 @@
   "supercharges_found": 2,
   "samples": 6,
   "seconds": 20.5,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "kk-black-lens": {
+  "status": "pass",
+  "residual": 2.6560599306541194e-50,
+  "residual_einstein": 2.6560599306541194e-50,
+  "residual_maxwell": 1.6704779438076223e-51,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 260.6,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },

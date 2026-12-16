@@ -166,3 +166,43 @@ KL14b:
   year: 2014
   page: "082"
   arxiv: "1407.8002"
+TN16:
+  authors: [S. Tomizawa, M. Nozawa]
+  title: Supersymmetric black lenses in five dimensions
+  journal: Phys. Rev. D
+  volume: "94"
+  year: 2016
+  page: "044037"
+  arxiv: "1606.06643"
+T18:
+  authors: [S. Tomizawa]
+  title: Kaluza-Klein black lens in five dimensions
+  journal: Phys. Rev. D
+  volume: "98"
+  year: 2018
+  page: "024012"
+  arxiv: "1803.11470"
+BL17:
+  authors: [V. Breunhölder, J. Lucietti]
+  title: Moduli space of supersymmetric solitons and black holes in five dimensions
+  journal: Commun. Math. Phys.
+  volume: "365"
+  year: 2019
+  page: "471"
+  arxiv: "1712.07092"
+KL22:
+  authors: [D. Katona, J. Lucietti]
+  title: Supersymmetric black holes with a single axial symmetry in five dimensions
+  journal: Commun. Math. Phys.
+  volume: "399"
+  year: 2023
+  page: "1151"
+  arxiv: "2206.11782"
+LNO22:
+  authors: [J. Lucietti, P. Ntokos, S.G. Ovchinnikov]
+  title: On the uniqueness of supersymmetric AdS(5) black holes with toric symmetry
+  journal: Class. Quant. Grav.
+  volume: "39"
+  year: 2022
+  page: "245006"
+  arxiv: "2208.00896"
