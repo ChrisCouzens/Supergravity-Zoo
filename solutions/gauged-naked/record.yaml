@@ -1,0 +1,33 @@
+# Static charged solution with naked singularity
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: gauged-naked
+name: Static charged solution with naked singularity
+short_name: naked singularity
+aka: Supersymmetric static charged solution of the gauged theory
+theory: 5d-minimal-gauged
+type: other
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: Bergmann-type base (Gauntlett–Gutowski eq. 3.60)
+isometry: '$\mathbb R_t\times SO(4)$'
+parameters: '$\ell$, $\mu$'
+fields:
+- 'f=\Big(1+\frac{\mu}{r^2}\Big)^{-1},\qquad W=1+\frac{r^2}{\ell^2}f^{-3}'
+- 'ds^2=-f^2W\,dt^2+f^{-1}\Big[W^{-1}dr^2+r^2d\Omega_3^2\Big]'
+- 'A=\tfrac{\sqrt3}{2}\,f\,dt'
+orientation:
+  sign: either
+  display: either
+notes: 'The gauged analogue of extremal RN; it has a naked singularity at $r=0$ rather than a horizon. $\mu=0$ gives AdS$_5$. Preserves 4 supercharges (verified).'
+relations:
+- target: ads5
+  kind: special-case
+  condition: μ = 0
+references:
+- GG
+code: solution.py

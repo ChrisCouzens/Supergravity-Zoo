@@ -158,3 +158,11 @@ BGL05:
   year: 2006
   page: "007"
   arxiv: hep-th/0505167
+KL14b:
+  authors: [H.K. Kunduri, J. Lucietti]
+  title: Black hole non-uniqueness via spacetime topology in five dimensions
+  journal: JHEP
+  volume: "10"
+  year: 2014
+  page: "082"
+  arxiv: "1407.8002"

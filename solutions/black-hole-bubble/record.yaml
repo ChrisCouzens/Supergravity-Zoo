@@ -1,0 +1,33 @@
+# Black hole with an exterior bubble
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: black-hole-bubble
+name: Black hole with an exterior bubble
+short_name: BH + bubble
+aka: 'Kunduri–Lucietti: spherical black hole with a 2-cycle outside the horizon'
+theory: 5d-minimal-ungauged
+type: black hole
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'three-centre Gibbons–Hawking, $H=1/r-1/r_1+1/r_2$'
+isometry: '$\mathbb R_t\times U(1)^2$'
+parameters: '$0<a_1$, $a_2>2a_1$ (special case $k_0=k_2=0$)'
+fields:
+- 'H=\frac1r-\frac1{r_1}+\frac1{r_2},\qquad K=\frac{k_1}{r_1},\qquad L=1+\frac{a_2-2a_1}{r}+\frac{k_1^2}{r_1}'
+- 'M=-\tfrac32k_1+\frac{k_1^3}{2r_1},\qquad k_1^2=3(a_2-a_1)'
+- '\text{Gibbons–Hawking form; the general construction is in the timelike class.}'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t\rho z\phi\psi}=+1$'
+notes: 'The horizon at $r=0$ is a squashed $S^3$; smooth centres at $z=a_1,a_2$ on the axis are joined by a non-contractible 2-cycle (the bubble). The general family has four parameters; this entry is the special case $k_0=k_2=0$, where the bubble equations solve as shown. The generator in zoo/gh.py reproduces both published bubble equations exactly. $ZH>0$, the absence of closed timelike curves and horizon regularity were checked on a grid for the sampled range. Some members have the same conserved charges as BMPV, a case of supersymmetric black hole non-uniqueness.'
+relations:
+- target: bubbling-two-centre
+  kind: related
+  condition: shares bubbling structure
+references:
+- KL14b
+code: solution.py

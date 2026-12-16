@@ -1,0 +1,33 @@
+# Non-singular deformation of AdS₅
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: ads5-deformation
+name: Non-singular deformation of AdS₅
+short_name: AdS₅ deformation
+aka: Gauntlett–Gutowski deformation of AdS₅ on the Bergmann base
+theory: 5d-minimal-gauged
+type: soliton
+supercharges:
+  preserved: 2
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: 'Bergmann space, $f=1$'
+isometry: '$\mathbb R_t\times SU(2)$ (generic)'
+parameters: '$\ell$, $\mathcal F_1$, $\mathcal F_2$'
+fields:
+- 'ds^2=-(dt+\omega)^2+dr^2+\frac{\ell^2}{4}\sinh^2\!\tfrac r\ell\,(\sigma_1^2+\sigma_2^2)+\frac{\ell^2}{4}\sinh^2\!\tfrac r\ell\cosh^2\!\tfrac r\ell\,\sigma_3^2'
+- '\omega=\frac{\ell}{2}\sinh^2\!\tfrac r\ell\,\sigma_3+\frac{\ell^2}{4}\tanh^2\!\tfrac r\ell\,(\mathcal F_1\sigma_1+\mathcal F_2\sigma_2)'
+- 'A=\frac{\sqrt3\,\ell^2}{8}\tanh^2\!\tfrac r\ell\,(\mathcal F_1\sigma_1+\mathcal F_2\sigma_2)'
+orientation:
+  sign: 1
+  display: '$\epsilon_{01234}=+1$'
+notes: 'Here $\sigma_i$ are left-invariant forms on $S^3$ with $d\sigma_3=-\sigma_1\wedge\sigma_2$. Setting $\mathcal F_i=0$ gives AdS$_5$. According to [GG], closed timelike curves appear at small $r$ when $\mathcal F_1^2+\mathcal F_2^2$ is large. The gauge field was derived from the relations in [GG] and confirmed by the verifier.'
+relations:
+- target: ads5
+  kind: special-case
+  condition: 𝓕ᵢ = 0
+references:
+- GG
+code: solution.py

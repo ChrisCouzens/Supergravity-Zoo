@@ -1,0 +1,27 @@
+# Near-horizon geometry with Nil horizon
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: nil-horizon
+name: Near-horizon geometry with Nil horizon
+short_name: Nil horizon
+aka: Gutowski–Reall near-horizon solution with a homogeneous Nil horizon
+theory: 5d-minimal-gauged
+type: near-horizon
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: equivalent
+isometry: homogeneous horizon (Nil)
+parameters: '$\ell$'
+fields:
+- 'ds^2=-\frac{3r^2}{\ell^2}du^2+2\,du\,dr-\frac{6r}{\ell}\,du\,\sigma+\sigma^2+dx^2+dy^2,\qquad \sigma=dz+\frac{\sqrt3}{2\ell}(y\,dx-x\,dy)'
+- 'F=-\frac{3}{2\ell}\,du\wedge dr+\frac{\sqrt3}{2\ell}\,dx\wedge dy'
+orientation:
+  sign: 1
+  display: '$\epsilon_{01234}=+1$'
+notes: 'Gaussian null coordinates; the horizon is $r=0$. It is not known to arise as the near-horizon limit of an asymptotically AdS$_5$ black hole. The general near-horizon solution has 2 supercharges; this one has 4 (verified).'
+references:
+- GR
+code: solution.py

@@ -1,0 +1,28 @@
+# Einstein solution over H² × H²
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: h2xh2-einstein
+name: Einstein solution over H² × H²
+short_name: H²×H² Einstein
+aka: Gauntlett–Gutowski solution on a product Kähler base, β = 1
+theory: 5d-minimal-gauged
+type: other
+supercharges:
+  preserved: 2
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: written
+  base: '$H^2\times H^2$, $f=$ constant'
+isometry: '$\mathbb R_t\times SO(2,1)^2$'
+parameters: '$\ell$'
+fields:
+- 'ds^2=-\Big[dt+\frac{\ell}{3}\big(\cosh r\,d\theta-\cosh\rho\,d\phi\big)\Big]^2+\frac{\ell^2}{6}\big(dr^2+\sinh^2r\,d\theta^2+d\rho^2+\sinh^2\rho\,d\phi^2\big)'
+- F=0
+orientation:
+  sign: either
+  display: either
+notes: 'An Einstein metric with $F=0$; one member ($\beta=1$) of a family over $H^2\times H^2$ whose $\beta=1/\sqrt3$ member is AdS$_3\times H^2$.'
+references:
+- GG
+code: solution.py

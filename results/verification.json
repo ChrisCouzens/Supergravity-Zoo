@@ -112,6 +112,40 @@
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
+ "ads5-deformation": {
+  "status": "pass",
+  "residual": 3.4211388289180104e-49,
+  "residual_einstein": 3.4211388289180104e-49,
+  "residual_maxwell": 3.75857537356715e-50,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 2,
+  "samples": 6,
+  "seconds": 101.7,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "black-hole-bubble": {
+  "status": "pass",
+  "residual": 1.7372970615599272e-50,
+  "residual_einstein": 1.6036588260553174e-50,
+  "residual_maxwell": 1.7372970615599272e-50,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": 0.0,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 284.0,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
  "black-lens": {
   "status": "pass",
   "residual": 1.6036588260553174e-50,
@@ -391,6 +425,24 @@
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
+ "gauged-naked": {
+  "status": "pass",
+  "residual": 6.41463530422127e-50,
+  "residual_einstein": 6.41463530422127e-50,
+  "residual_maxwell": 2.0045735325691467e-51,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 19.8,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
  "godel": {
   "status": "pass",
   "residual": 8.980489425909777e-49,
@@ -422,6 +474,24 @@
   "supercharges_found": 2,
   "samples": 6,
   "seconds": 46.4,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "h2xh2-einstein": {
+  "status": "pass",
+  "residual": 7.884655894771977e-50,
+  "residual_einstein": 7.884655894771977e-50,
+  "residual_maxwell": 0.0,
+  "orientations_ok": [
+   1,
+   -1
+  ],
+  "orientation_declared": "either",
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 2,
+  "samples": 6,
+  "seconds": 20.5,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
@@ -558,6 +628,23 @@
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  },
+ "nil-horizon": {
+  "status": "pass",
+  "residual": 3.25008188747211e-48,
+  "residual_einstein": 3.25008188747211e-48,
+  "residual_maxwell": 7.483741188258148e-50,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 49.0,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
  "plane-wave": {
   "status": "pass",
   "residual": 6.681911775230489e-52,
@@ -664,6 +751,23 @@
   "supercharges_found": 2,
   "samples": 6,
   "seconds": 71.5,
+  "date": "2026-12-16",
+  "checker": "zoo.check (pointwise, 50 digits)"
+ },
+ "sl2r-horizon": {
+  "status": "pass",
+  "residual": 3.4211388289180104e-48,
+  "residual_einstein": 3.4211388289180104e-48,
+  "residual_maxwell": 1.0691058840368783e-49,
+  "orientations_ok": [
+   1
+  ],
+  "orientation_declared": 1,
+  "extra_residual": null,
+  "quotients": null,
+  "supercharges_found": 4,
+  "samples": 6,
+  "seconds": 21.7,
   "date": "2026-12-16",
   "checker": "zoo.check (pointwise, 50 digits)"
  }

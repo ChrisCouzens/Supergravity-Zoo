@@ -1,0 +1,27 @@
+# Near-horizon geometry with SL(2,ℝ) horizon
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: sl2r-horizon
+name: Near-horizon geometry with SL(2,ℝ) horizon
+short_name: SL(2,ℝ) horizon
+aka: Gutowski–Reall near-horizon solution with a homogeneous SL(2,ℝ) horizon
+theory: 5d-minimal-gauged
+type: near-horizon
+supercharges:
+  preserved: 4
+  of: 8
+  source: verified
+classification:
+  case: timelike
+  form: equivalent
+isometry: homogeneous horizon (SL(2,ℝ))
+parameters: '$\ell$, $0\le\Delta<\sqrt3/\ell$'
+fields:
+- 'ds^2=-r^2\Delta^2du^2+2\,du\,dr-\frac{6r}{\ell}\,du\,\sigma+\sigma^2+\frac{dx^2+dy^2}{(3\ell^{-2}-\Delta^2)\,x^2},\qquad\sigma=dz+\frac{\Delta}{3\ell^{-2}-\Delta^2}\frac{dy}{x}'
+- 'F=-\frac{\sqrt3}{2}\Delta\,du\wedge dr+\frac{\sqrt3}{2\ell(3\ell^{-2}-\Delta^2)x^2}\,dx\wedge dy'
+orientation:
+  sign: 1
+  display: '$\epsilon_{01234}=+1$'
+notes: 'Gaussian null coordinates; the horizon is $r=0$. Checked for $0<\Delta<\sqrt3/\ell$; it preserves 4 supercharges (verified).'
+references:
+- GR
+code: solution.py

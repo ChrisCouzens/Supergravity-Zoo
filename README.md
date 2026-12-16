@@ -5,7 +5,7 @@ twice: as data (`record.yaml`: fields in LaTeX, symmetries, parameters, referenc
 related solutions) and as code (`solution.py`: the metric and gauge potential in SymPy). On every
 change, CI checks each solution against the equations of motion and rebuilds the website.
 
-It currently covers 5d minimal supergravity, ungauged and gauged: 23 solutions, including
+It currently covers 5d minimal supergravity, ungauged and gauged: 29 solutions, including
 BMPV (also in Taub-NUT), single and concentric black rings (also in Taub-NUT), the black lens,
 a smooth bubbling solution, every known maximally supersymmetric solution (Minkowski,
 AdS₂×S³, AdS₃×S², near-horizon BMPV, the Gödel universe and the plane wave), the
