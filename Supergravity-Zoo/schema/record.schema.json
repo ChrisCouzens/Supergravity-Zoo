@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supergravity Zoo solution record",
+  "type": "object",
+  "required": ["id", "name", "theory", "type", "supercharges", "isometry", "parameters", "fields", "orientation", "references", "code"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Must equal the folder name."},
+    "name": {"type": "string"},
+    "aka": {"type": "string"},
+    "theory": {"type": "string", "description": "A key of theories.yaml."},
+    "type": {"enum": ["vacuum", "black hole", "black ring", "string", "near-horizon", "wave", "soliton", "domain wall", "other"]},
+    "supercharges": {
+      "type": "object", "required": ["preserved", "of", "source"], "additionalProperties": false,
+      "properties": {
+        "preserved": {"type": "integer", "minimum": 1},
+        "of": {"type": "integer"},
+        "source": {"enum": ["literature", "verified"]}
+      }
+    },
+    "isometry": {"type": "string", "description": "Inline LaTeX between $...$ allowed."},
+    "parameters": {"type": "string"},
+    "fields": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Display-mode LaTeX, one equation per item."},
+    "orientation": {
+      "type": "object", "required": ["sign", "display"], "additionalProperties": false,
+      "properties": {
+        "sign": {"enum": [1, -1, "either"], "description": "Sign of epsilon_{01234} in the coordinate order used by solution.py."},
+        "display": {"type": "string"}
+      }
+    },
+    "notes": {"type": "string"},
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["target", "relation", "direction"], "additionalProperties": false,
+        "properties": {
+          "target": {"type": "string"},
+          "relation": {"type": "string"},
+          "direction": {"enum": ["to", "from"], "description": "'to': this solution reduces to the target in the stated limit."}
+        }
+      }
+    },
+    "references": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "graph": {
+      "type": "object", "required": ["x", "y"], "additionalProperties": false,
+      "properties": {
+        "x": {"type": "number"}, "y": {"type": "number"}, "label": {"type": "string"},
+        "hide_edges": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "code": {"type": "string"}
+  }
+}

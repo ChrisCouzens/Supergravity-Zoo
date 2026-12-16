@@ -1,0 +1,87 @@
+# Reference metadata, taken from INSPIRE-HEP. Keys are cited from solutions/*/record.yaml.
+GGHPR:
+  authors: [J.P. Gauntlett, J.B. Gutowski, C.M. Hull, S. Pakis, H.S. Reall]
+  title: All supersymmetric solutions of minimal supergravity in five-dimensions
+  journal: Class. Quant. Grav.
+  volume: "20"
+  year: 2003
+  page: "4587"
+  arxiv: hep-th/0209114
+GG:
+  authors: [J.P. Gauntlett, J.B. Gutowski]
+  title: All supersymmetric solutions of minimal gauged supergravity in five-dimensions
+  journal: Phys. Rev. D
+  volume: "68"
+  year: 2003
+  page: "105009"
+  erratum: Phys. Rev. D 70 (2004) 089901
+  arxiv: hep-th/0304064
+BMPV:
+  authors: [J.C. Breckenridge, R.C. Myers, A.W. Peet, C. Vafa]
+  title: D-branes and spinning black holes
+  journal: Phys. Lett. B
+  volume: "391"
+  year: 1997
+  page: "93"
+  arxiv: hep-th/9602065
+GR:
+  authors: [J.B. Gutowski, H.S. Reall]
+  title: Supersymmetric AdS(5) black holes
+  journal: JHEP
+  volume: "02"
+  year: 2004
+  page: "006"
+  arxiv: hep-th/0401042
+CCLP:
+  authors: [Z.-W. Chong, M. Cvetic, H. Lu, C.N. Pope]
+  title: General non-extremal rotating black holes in minimal five-dimensional gauged supergravity
+  journal: Phys. Rev. Lett.
+  volume: "95"
+  year: 2005
+  page: "161301"
+  arxiv: hep-th/0506029
+EEMR:
+  authors: [H. Elvang, R. Emparan, D. Mateos, H.S. Reall]
+  title: A supersymmetric black ring
+  journal: Phys. Rev. Lett.
+  volume: "93"
+  year: 2004
+  page: "211302"
+  arxiv: hep-th/0407065
+CFS:
+  authors: [A. Chamseddine, J.M. Figueroa-O'Farrill, W. Sabra]
+  title: Supergravity vacua and Lorentzian Lie groups
+  arxiv: hep-th/0306278
+GHT:
+  authors: [G.W. Gibbons, G.T. Horowitz, P.K. Townsend]
+  title: Higher dimensional resolution of dilatonic black hole singularities
+  journal: Class. Quant. Grav.
+  volume: "12"
+  year: 1995
+  page: "297"
+  arxiv: hep-th/9410073
+GP:
+  authors: [D.J. Gross, M.J. Perry]
+  title: Magnetic monopoles in Kaluza-Klein theories
+  journal: Nucl. Phys. B
+  volume: "226"
+  year: 1983
+  page: "29"
+S:
+  authors: [R.D. Sorkin]
+  title: Kaluza-Klein monopole
+  journal: Phys. Rev. Lett.
+  volume: "51"
+  year: 1983
+  page: "87"
+M:
+  authors: [R.C. Myers]
+  title: Higher dimensional black holes in compactified space-times
+  journal: Phys. Rev. D
+  volume: "35"
+  year: 1987
+  page: "455"
+SX:
+  authors: [V. Dimitrov]
+  title: "SolutionsX: supergravity theories/solutions as code, with an agentic workflow for machine-verifiable physics"
+  arxiv: "2609.07826"

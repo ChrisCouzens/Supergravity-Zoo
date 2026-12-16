@@ -1,0 +1,30 @@
+# KK monopole × time
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: kk-monopole
+name: KK monopole × time
+aka: Gross–Perry–Sorkin monopole; Taub-NUT base
+theory: 5d-minimal-ungauged
+type: soliton
+supercharges:
+  preserved: 4
+  of: 8
+  source: literature
+isometry: '$\mathbb R_t\times U(2)$'
+parameters: '$m>0$'
+fields:
+- 'f=1,\quad\omega=0,\quad ds^2(\mathcal B)=V^{-1}(d\psi+m\cos\theta\,d\phi)^2+V\big(dr^2+r^2d\Omega_2^2\big)'
+- 'V=1+\frac{m}{r},\qquad ds^2=dt^2-ds^2(\mathcal B),\qquad F=0'
+orientation:
+  sign: either
+  display: either
+notes: 'The simplest solution with a Gibbons–Hawking base that is not flat. $\psi$ is periodic, with period $4\pi m$, for regularity at $r=0$.'
+relations: []
+references:
+- GP
+- S
+- GGHPR
+graph:
+  x: 350
+  y: 270
+  label: KK monopole
+code: solution.py

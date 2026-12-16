@@ -1,0 +1,39 @@
+# BMPV black hole
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: bmpv
+name: BMPV black hole
+aka: Breckenridge–Myers–Peet–Vafa; rotating BPS black hole
+theory: 5d-minimal-ungauged
+type: black hole
+supercharges:
+  preserved: 4
+  of: 8
+  source: literature
+isometry: '$\mathbb R_t\times U(1)\times SU(2)$'
+parameters: '$\mu>0,\ j$'
+fields:
+- 'f^{-1}=1+\frac{\mu}{r^2},\qquad \omega=\frac{j}{2r^2}\,\sigma_3'
+- 'ds^2=f^2(dt+\omega)^2-f^{-1}ds^2(\mathbb R^4)'
+- 'A=\tfrac{\sqrt3}{2}\,f\,(dt+\omega),\qquad G^+=0'
+orientation:
+  sign: -1
+  display: '$\epsilon_{tr\theta\phi\psi}=-1$'
+notes: 'Rotation in one SU(2) factor only, with $d\omega$ anti-self-dual. The horizon is a squashed $S^3$, and the solution has closed timelike curves if $j^2>\mu^3$.'
+relations:
+- target: rn
+  relation: j = 0
+  direction: to
+- target: nh-bmpv
+  relation: near-horizon
+  direction: to
+- target: black-ring
+  relation: R → 0 limit of
+  direction: from
+references:
+- BMPV
+- GGHPR
+graph:
+  x: 350
+  y: 62
+  label: BMPV
+code: solution.py

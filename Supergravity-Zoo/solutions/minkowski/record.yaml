@@ -1,0 +1,32 @@
+# Minkowski space
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: minkowski
+name: Minkowski space
+aka: Flat vacuum
+theory: 5d-minimal-ungauged
+type: vacuum
+supercharges:
+  preserved: 8
+  of: 8
+  source: literature
+isometry: '$ISO(1,4)$'
+parameters: none
+fields:
+- 'ds^2=dt^2-ds^2(\mathbb R^4)=dr^2+\tfrac{r^2}{4}\left(\sigma_1^2+\sigma_2^2+\sigma_3^2\right)'
+- F=0
+orientation:
+  sign: either
+  display: either
+notes: 'The trivial timelike solution: $f=1$, $\omega=0$, flat base.'
+relations:
+- target: godel
+  relation: γ → 0 limit of
+  direction: from
+references:
+- GGHPR
+- CFS
+graph:
+  x: 70
+  y: 270
+  label: Minkowski
+code: solution.py

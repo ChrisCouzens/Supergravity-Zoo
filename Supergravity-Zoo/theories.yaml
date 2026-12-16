@@ -1,0 +1,20 @@
+# Theories and the conventions every record is stored in.
+# Curvature: R^a_{bcd} = d_c Gamma^a_{bd} - d_d Gamma^a_{bc} + Gamma^a_{ce} Gamma^e_{bd} - Gamma^a_{de} Gamma^e_{bc},
+#            R_{bd} = R^a_{bad}.  Hodge: (*F)_{cde} = 1/2 sqrt|g| eps_{abcde} F^{ab}, eps_{01234} = sigma.
+5d-minimal-ungauged:
+  name: 5d minimal supergravity
+  supercharges: 8
+  signature: "(+,-,-,-,-)"
+  fields: [metric, U(1) gauge field A with F = dA]
+  einstein: 'R_{ab}+2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F_{cd}F^{cd}\Big)=0'
+  maxwell: 'd{\star}F+\tfrac{2}{\sqrt3}\,F\wedge F=0'
+  reference: GGHPR
+5d-minimal-gauged:
+  name: 5d minimal gauged supergravity
+  supercharges: 8
+  signature: "(+,-,-,-,-)"
+  fields: [metric, U(1) gauge field A with F = dA]
+  einstein: 'R_{ab}+2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F^2\Big)-\frac{4}{\ell^2}\,g_{ab}=0'
+  maxwell: 'd{\star}F+\tfrac{2}{\sqrt3}\,F\wedge F=0'
+  parameters: [ell, the AdS radius, ell = 1/g]
+  reference: GG

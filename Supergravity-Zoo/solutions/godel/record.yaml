@@ -1,0 +1,33 @@
+# Gödel universe
+# Fields are in the conventions of theories.yaml; solution.py holds the same solution as code.
+id: godel
+name: Gödel universe
+aka: Maximally supersymmetric Gödel-type solution
+theory: 5d-minimal-ungauged
+type: vacuum
+supercharges:
+  preserved: 8
+  of: 8
+  source: literature
+isometry: homogeneous
+parameters: '$\gamma$'
+fields:
+- 'f=1,\qquad \omega=\gamma\,(x_1dx_2-x_2dx_1-x_3dx_4+x_4dx_3)'
+- 'ds^2=(dt+\omega)^2-d\mathbf x\cdot d\mathbf x'
+- 'A=\tfrac{\sqrt3}{2}\,(dt+\omega)'
+orientation:
+  sign: 1
+  display: '$\epsilon_{t1234}=+1$'
+notes: 'Here $d\omega$ is anti-self-dual, so $G^+=0$. The solution has closed timelike curves, and lifts to an 11d solution preserving 20 supersymmetries [GGHPR].'
+relations:
+- target: minkowski
+  relation: γ → 0
+  direction: to
+references:
+- GGHPR
+- CFS
+graph:
+  x: 200
+  y: 270
+  label: Gödel
+code: solution.py
