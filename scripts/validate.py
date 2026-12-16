@@ -1,7 +1,8 @@
 """Check every record against the schema and cross-references (theories, references, relations)."""
 import sys
 import jsonschema
-from common import ROOT, load_yaml, load_records, load_classifications, item_checks
+import re
+from common import ROOT, load_yaml, load_records, load_classifications, load_ads, item_checks
 
 def main():
     schema = load_yaml(ROOT / 'schema' / 'record.schema.json')
@@ -44,6 +45,33 @@ def main():
                 for chk in item_checks(item):
                     if not (ROOT / 'classifications' / 'checks' / (chk['id'] + '.py')).exists():
                         errors.append(f'classifications/{th}.yaml: check file {chk["id"]}.py missing')
+    # AdS classifications by dimension: theory known, every reference key exists.
+    def cited(text):  # [KEY] or [KEY1, KEY2] in prose; only tokens shaped like keys (e.g. GuP14)
+        return [k for m in re.finditer(r'\[([A-Za-z0-9]+(?:, ?[A-Za-z0-9]+)*)\]', str(text or ''))
+                for k in re.split(r', ?', m.group(1)) if re.fullmatch(r'[A-Za-z]+[0-9]{2}', k)]
+    for th, ads in load_ads().items():
+        where = f'ads/{th}.yaml'
+        if ads.get('theory') not in theories:
+            errors.append(f'{where}: unknown theory "{ads.get("theory")}"')
+        listed = list(ads.get('counting', {}).get('references', []))
+        prose = [ads.get('summary'), ads.get('status'), ads.get('ansatz_notes'), ads.get('counting', {}).get('text')]
+        for g in ads.get('general', []):
+            listed += g.get('references', []); prose.append(g.get('text'))
+        ids = set()
+        for d in ads.get('dimensions', []):
+            if d['id'] in ids:
+                errors.append(f'{where}: duplicate dimension id {d["id"]}')
+            ids.add(d['id'])
+            if d.get('status') not in ('none', 'classified', 'partial'):
+                errors.append(f'{where}: {d["id"]}: status must be none, classified or partial')
+            listed += d.get('references', []); prose.append(d.get('summary'))
+            for c in d.get('cases', []):
+                listed += c.get('references', []); prose += [c.get('summary'), c.get('notes'), c.get('status')]
+            for e in d.get('examples', []):
+                listed += e.get('references', [])
+        for k in sorted(set(listed) | {k for t in prose for k in cited(t)}):
+            if k not in refs:
+                errors.append(f'{where}: reference "{k}" not in references.yaml')
     # Relations: no self-loops, no duplicates, and the 'reduces to' graph should have no cycles.
     edges = {(sid, rel['target'], rel['kind']) for sid, rec in recs.items() for rel in rec.get('relations', [])}
     for sid, rec in recs.items():

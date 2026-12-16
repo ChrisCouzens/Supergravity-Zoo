@@ -15,6 +15,11 @@ def load_classifications():
     d = ROOT / 'classifications'
     return {p.stem: load_yaml(p) for p in sorted(d.glob('*.yaml'))} if d.exists() else {}
 
+def load_ads():
+    """AdS classifications by dimension, one file per theory: ads/<theory>.yaml."""
+    d = ROOT / 'ads'
+    return {p.stem: load_yaml(p) for p in sorted(d.glob('*.yaml'))} if d.exists() else {}
+
 def item_checks(item):
     """Checks attached to a classification case or subclass ('check' or 'checks')."""
     return ([item['check']] if item.get('check') else []) + list(item.get('checks', []))

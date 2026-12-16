@@ -1,0 +1,254 @@
+# Supersymmetric AdS solutions of eleven-dimensional supergravity, organised by the dimension of the AdS factor.
+# Shown on the site under the "AdS in M-theory" tab (site/ads.html).
+#
+# Every bibliographic key is in references.yaml (data from INSPIRE-HEP). Equations are transcribed from the
+# cited papers in *their* conventions, with equation numbers; none is machine-checked yet. When solutions are
+# added they will be stored in the conventions of theories.yaml (11d), and the general forms below re-checked
+# there, as was done for 5d minimal supergravity.
+#
+# status (per dimension): none | classified | partial
+# status (per case):      a sentence saying where the result comes from and what has been checked.
+theory: 11d
+name: Supersymmetric AdS solutions of M-theory
+summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
+status: 'This tab so far gives the classifications. The general forms are transcribed from the papers cited, with equation numbers, and are not yet machine-checked; the AdS$_4\times S^7$ and AdS$_7\times S^4$ radii and fluxes were derived here from the field equations. Next: collate the known solutions in each dimension as records (fields, supersymmetry, relations), extend the verifier to eleven dimensions, and check the general forms on random data as was done for 5d.'
+ansatz:
+  - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
+  - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
+  - 'n=4:\ G=m\,\mathrm{vol}(\mathrm{AdS}_4)+F_4,\qquad n\ge5:\ G=F_4'
+ansatz_notes: 'This is the most general form compatible with the AdS isometries: $A$ and the $F_p$ live on $M_{11-n}$ (a flux with legs along AdS$_n$ must be proportional to its volume form, which a four-form allows only for $n\le4$). Supersymmetry then requires $dF_p=0$ for the internal forms by the Bianchi identity, and $m$ to be constant.'
+counting:
+  text: 'Solving the Killing spinor equations along AdS$_n$ fixes how many supercharges a warped AdS$_n$ solution can preserve [GuP14]: $N=2^{[n/2]}k$ for $n\le4$ and $N=2^{[n/2]+1}k$ for $4<n\le7$, with $N\le32$. The Killing spinors of a generic warped solution do not factorise into AdS and internal spinors, which this counting takes into account. Above 16 supercharges the answer is known in every dimension: the only solutions are locally AdS$_7\times S^4$ or AdS$_4\times S^7$ [GGP18].'
+  references: [GuP14, GGP18, FOP02, FOH12]
+general:
+  - title: Maximal supersymmetry
+    text: 'The maximally supersymmetric solutions of eleven-dimensional supergravity are flat space, the Kowalski-Glikman plane wave, AdS$_4\times S^7$ and AdS$_7\times S^4$ [FOP02]. So AdS$_4$ and AdS$_7$ are the only dimensions with 32 supercharges.'
+    references: [FOP02]
+  - title: More than 16 supercharges
+    text: 'Solutions preserving more than 16 supercharges are locally homogeneous [FOH12]. Using this, warped AdS$_4$ solutions with $N>16$ are locally AdS$_4\times S^7$ [HLP17] (this includes ABJM, AdS$_4\times S^7/\mathbb Z_k$ with 24 supercharges for $k>2$); warped AdS$_3$ solutions with $N>16$ and a smooth compact internal space do not exist [HLP18]; there is no AdS$_5$ solution with 24 supercharges [BGP16]. Since AdS$_6$ and AdS$_7$ solutions preserve 16 or 32, these results complete the picture above 16 [GGP18].'
+    references: [FOH12, HLP17, HLP18, BGP16, GGP18]
+  - title: Near-horizon geometries
+    text: 'Supersymmetric near-horizon geometries of M-theory preserve an even number of supercharges, and when the flux is non-zero they have an $\mathfrak{sl}(2,\mathbb R)$ symmetry, so they contain AdS$_2$ [GuP13]. This links the AdS$_2$ class to supersymmetric black holes.'
+    references: [GuP12, GuP11, GuP13]
+dimensions:
+  - id: ads-high
+    n: '\ge 8'
+    label: 'AdS$_{n\ge8}$'
+    status: none
+    status_text: None
+    allowed: '—'
+    realised: '—'
+    summary: 'There are no supersymmetric solutions with a compact internal space. The internal space has dimension at most 3, so the AdS-invariant four-form vanishes and the solution would be a Ricci-flat warped product. Tracing the Einstein equation along AdS$_n$ gives $\nabla^2 e^{nA}\propto-e^{(n-2)A}$, which cannot integrate to zero over a compact space. (Argument given here; the counting of [GuP14] is stated for $n\le7$.)'
+    cases: []
+    references: [GuP14]
+  - id: ads7
+    n: 7
+    label: 'AdS$_7$'
+    status: classified
+    status_text: Classified
+    allowed: '16, 32'
+    realised: '16, 32'
+    superalgebras: '$N=16$: $\mathfrak{osp}(8^*|2)$; $N=32$: $\mathfrak{osp}(8^*|4)$'
+    dual: '6d $(1,0)$ and $(2,0)$ SCFTs'
+    summary: 'The only supersymmetric AdS$_7$ solutions of M-theory are AdS$_7\times S^4$ and its orbifolds [AFRT13]. All the richness of AdS$_7$ (the massive IIA solutions dual to 6d $(1,0)$ theories) is in type IIA with Romans mass, which does not lift to eleven dimensions.'
+    cases:
+      - susy: 32
+        name: 'Maximal: AdS$_7\times S^4$'
+        summary: 'Unique up to local isometry [FOP02]. The AdS$_7$ radius is twice that of the $S^4$; the flux is $N$ units through the $S^4$ (M5-branes).'
+        form:
+          - 'ds^2_{11}=4L^2\,ds^2(\mathrm{AdS}_7)+L^2\,ds^2(S^4),\qquad G=\pm3L^3\,\mathrm{vol}(S^4)'
+        notes: 'Unit-radius AdS$_7$ and $S^4$, in the conventions $R_{MN}=\tfrac1{12}\big(G_{MPQR}G_N{}^{PQR}-\tfrac1{12}g_{MN}G^2\big)$ (see Theory below). The sign of $G$ is correlated with the orientation through the Chern–Simons term and the chirality of the Killing spinors.'
+        status: 'Radii and flux derived here from the Einstein equation; to be machine-checked when the solution is catalogued.'
+        references: [FOP02]
+      - susy: 16
+        name: 'Half-maximal: AdS$_7\times S^4/\mathbb Z_k$'
+        summary: '$\mathbb Z_k$ acts on $S^4\subset\mathbb C^2\oplus\mathbb R$ by rotating $\mathbb C^2$, fixing the two poles, where there are $A_{k-1}$ singularities. Dual to the 6d $(1,0)$ theories of M5-branes probing a $\mathbb C^2/\mathbb Z_k$ singularity. [AFRT13] show these orbifolds exhaust the M-theory solutions.'
+        status: 'From the abstract of [AFRT13].'
+        references: [AFRT13]
+    examples:
+      - {name: 'AdS$_7\times S^4$', references: [FOP02]}
+      - {name: 'AdS$_7\times S^4/\mathbb Z_k$', references: [AFRT13]}
+    references: [FOP02, AFRT13, GuP14, GGP18]
+  - id: ads6
+    n: 6
+    label: 'AdS$_6$'
+    status: none
+    status_text: None
+    allowed: '16, 32'
+    realised: none
+    superalgebras: '$N=16$: $\mathfrak f(4)$'
+    dual: '5d SCFTs (none from M-theory AdS$_6$)'
+    summary: 'There are no smooth supersymmetric AdS$_6$ solutions of M-theory with a compact internal space. 32 supercharges is excluded by the classification of maximally supersymmetric solutions [FOP02]; 16 by [GuP17], without assuming the Killing spinors factorise. The global assumptions matter: AdS$_7\times S^4$ can be rewritten as a warped AdS$_6$ with a non-compact internal space. In massless IIA (equivalently, M-theory with a circle isometry) there are none either; the only local IIA solution is the Brandhuber–Oz solution, which needs Romans mass [Pas12]. 5d SCFTs have holographic duals in massive IIA and IIB instead.'
+    cases:
+      - susy: 16
+        name: 'Excluded'
+        summary: '[GuP17] show the internal space would carry an $\mathfrak{so}(3)$ action preserving all the fields, with principal orbits of codimension two for smooth solutions, and that no internal space of topology $F\times S^2$ ($F$ an oriented surface) works; the non-existence theorem follows.'
+        status: 'From the abstract of [GuP17].'
+        references: [GuP17]
+    examples: []
+    references: [FOP02, GuP17, Pas12, GuP14]
+  - id: ads5
+    n: 5
+    label: 'AdS$_5$'
+    status: classified
+    status_text: Classified (local)
+    allowed: '8, 16, 24, 32'
+    realised: '8, 16'
+    superalgebras: '$N=8$: $\mathfrak{su}(2,2|1)$; $N=16$: $\mathfrak{su}(2,2|2)$'
+    dual: '4d $\mathcal N=1$ and $\mathcal N=2$ SCFTs (class $\mathcal S$ and relatives)'
+    summary: 'Both possible cases are classified locally. 4d $\mathcal N=2$ duals (16 supercharges) are governed by the Toda equation [LLM04]; 4d $\mathcal N=1$ duals (8 supercharges) by an SU(2)-structure on the six-dimensional internal space [GMSW04]. Nothing with more than 16 supercharges exists in eleven dimensions: 32 is excluded by [FOP02] and 24 by [BGP16].'
+    cases:
+      - susy: 16
+        name: '4d $\mathcal N=2$: Lin–Lunin–Maldacena'
+        summary: 'The internal space is an $S^2$ (the SU(2)$_R$) and a circle (the U(1)$_r$) fibred over a three-dimensional base with coordinates $(x_1,x_2,y)$. Everything is fixed by one function $D$ solving the three-dimensional Toda equation [LLM04]. [GMMW06] recover these conditions from M5-branes wrapped on Riemann surfaces.'
+        form:
+          - 'ds^2_{11}=\kappa^{2/3}e^{2\tilde\lambda}\Big[4\,ds^2(\mathrm{AdS}_5)+y^2e^{-6\tilde\lambda}d\Omega_2^2+ds^2_4\Big]'
+          - 'ds^2_4=\frac{4}{1-y\partial_yD}(d\chi+v)^2-\frac{\partial_yD}{y}\big(dy^2+e^D(dx_1^2+dx_2^2)\big)'
+          - 'e^{-6\tilde\lambda}=-\frac{\partial_yD}{y(1-y\partial_yD)},\qquad v=\tfrac12\big(\partial_{x_2}D\,dx_1-\partial_{x_1}D\,dx_2\big)'
+          - 'G=\kappa\,F_2\wedge d\Omega_2'
+        conditions:
+          - '\big(\partial_{x_1}^2+\partial_{x_2}^2\big)D+\partial_y^2e^D=0'
+          - 'e^D\ \text{finite and}\ \partial_yD=0\ \text{at}\ y=0\ \text{(away from punctures)}'
+        notes: 'Here $v_i=\tfrac12\epsilon_{ij}\partial_jD$ and the two-form $F_2$ is given in eq. (3.3c) of [GM09]. With an extra U(1) (the axially symmetric case), $r^2e^D=\rho^2$, $y=\rho\partial_\rho V$, $\log r=\partial_\eta V$ turn the Toda equation into the axisymmetric Laplace equation $\rho^{-1}\partial_\rho(\rho\partial_\rho V)+\partial_\eta^2V=0$, an electrostatics problem with line charges along $\rho=0$ [GM09].'
+        status: 'Transcribed from [GM09] eqs. (3.1), (3.3), (3.4), (3.15), (3.16), which restate [LLM04]. Not yet checked.'
+        references: [LLM04, GM09, GMMW06]
+      - susy: 8
+        name: '4d $\mathcal N=1$: Gauntlett–Martelli–Sparks–Waldram'
+        summary: 'The internal spinor defines a local SU(2)-structure on $M_6$, with a Killing vector $\partial_\psi$ dual to the U(1) R-symmetry. Locally $M_6$ is a two-parameter family of four-dimensional metrics, fibred over the $y$ direction with the $\psi$ circle on top; the warp factor is fixed by $y$ and an angle $\zeta$ [GMSW04]. Generic solutions are complex but not Kähler.'
+        form:
+          - 'ds^2_{11}=e^{2\lambda}\big[ds^2(\mathrm{AdS}_5)+ds^2(M_6)\big],\qquad R_{\alpha\beta}(\mathrm{AdS}_5)=-4m^2g_{\alpha\beta}'
+          - 'ds^2(M_6)=e^{-6\lambda}\big[\hat g_{ij}\,dx^idx^j+\sec^2\zeta\,dy^2\big]+\frac{1}{9m^2}\cos^2\zeta\,(d\psi+\rho)^2'
+          - '2my=e^{3\lambda}\sin\zeta'
+        conditions:
+          - 'd_4\hat J=0,\qquad \partial_y\hat J=-\tfrac23\,y\,d_4\rho,\qquad \partial_\psi\hat J=0'
+          - 'd_4\hat\Omega=\big(i\rho-d_4\log\cos\zeta\big)\wedge\hat\Omega,\qquad \partial_\psi\hat\Omega=i\hat\Omega'
+          - '\partial_y\hat\Omega=\big(-\tfrac32y^{-1}\tan^2\zeta-\partial_y\log\cos\zeta\big)\hat\Omega'
+        notes: '$\hat J$ and $\hat\Omega$ are the SU(2)-structure forms on the four-dimensional metric $\hat g$, with $\rho=\rho_i(x,y)dx^i$. The flux $G$ is fixed by eqs. (2.15)–(2.16) of [GMSW04] once these hold. Special cases solved there: a Kähler–Einstein four-dimensional base (regular compact solutions are $S^2$ bundles over $S^2\times S^2$, $\mathbb{CP}^2$ and $\mathbb{CP}^2\#_n\overline{\mathbb{CP}^2}$, $n=3,\dots,8$, explicit for the first two), a product of Riemann surfaces ($S^2\times S^2$, $S^2\times T^2$, and the Maldacena–Núñez $\mathcal N=1$ solution on $S^2\times H^2$), and complex $M_6$, which reduces to one non-linear ODE. The same conditions follow from exceptional generalised geometry, where the solutions are "exceptional Sasaki–Einstein" backgrounds [APW16].'
+        status: 'Transcribed from [GMSW04] eqs. (2.1), (2.2), (2.24), (2.33), (2.35)–(2.40). Not yet checked.'
+        references: [GMSW04, APW16, GMSW05]
+    examples:
+      - {name: 'Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ (M5-branes on $H^2$)', references: [MN00]}
+      - {name: 'GMSW $S^2$ bundles over Kähler–Einstein and product bases', references: [GMSW04]}
+      - {name: 'Gaiotto–Maldacena (M5-branes on punctured Riemann surfaces)', references: [GM09]}
+      - {name: 'BBBW (M5-branes on curves, $\mathcal N=1$)', references: [BBBW12]}
+    references: [LLM04, GM09, GMMW06, GMSW04, APW16, MN00, BBBW12, BGP16, FOP02]
+  - id: ads4
+    n: 4
+    label: 'AdS$_4$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$4k$, $1\le k\le8$'
+    realised: 'up to 32'
+    superalgebras: '$N=4k$: $\mathfrak{osp}(k|4)$, dual to 3d $\mathcal N=k$ SCFTs'
+    dual: '3d $\mathcal N=k$ SCFTs (M2-branes; M5-branes on three-manifolds)'
+    summary: 'Above 16 supercharges everything is locally AdS$_4\times S^7$ [HLP17]. The Freund–Rubin solutions, with flux only along AdS$_4$, are classified by the holonomy of the cone over the internal space [AFHS98]. With internal flux, the conditions are known for $\mathcal N=1$ and $\mathcal N=2$, but neither is reduced to a single equation in general.'
+    cases:
+      - susy: '20–32'
+        name: '$N>16$: locally AdS$_4\times S^7$'
+        summary: 'All warped AdS$_4$ solutions with more than 16 supercharges are locally isometric to AdS$_4\times S^7$ [HLP17]. Globally this allows $S^7/\Gamma$; ABJM, AdS$_4\times S^7/\mathbb Z_k$, preserves 24 supercharges for $k>2$ and 32 for $k=1,2$ [ABJM08].'
+        form:
+          - 'ds^2_{11}=L^2\,ds^2(\mathrm{AdS}_4)+4L^2\,ds^2(S^7),\qquad G=\pm3L^3\,\mathrm{vol}(\mathrm{AdS}_4)'
+        notes: 'Unit-radius factors, conventions as for AdS$_7\times S^4$.'
+        status: 'Classification from the abstract of [HLP17]; radii and flux derived here from the Einstein equation.'
+        references: [HLP17, FOP02, ABJM08]
+      - susy: '4k'
+        name: 'Freund–Rubin: AdS$_4\times Y_7$'
+        summary: 'With $F_4=0$ and constant warp factor, $Y_7$ is Einstein and Killing spinors on $Y_7$ are parallel spinors on the cone over it. So the amount of supersymmetry is set by the cone holonomy: weak $G_2$ ($\mathrm{Spin}(7)$ cone) gives $\mathcal N=1$, Sasaki–Einstein ($SU(4)$) $\mathcal N=2$, 3-Sasakian ($Sp(2)$) $\mathcal N=3$, and higher $\mathcal N$ only quotients of the round $S^7$ [AFHS98, DNP86].'
+        form:
+          - 'ds^2_{11}=L^2\,ds^2(\mathrm{AdS}_4)+4L^2\,ds^2(Y_7),\qquad G=\pm3L^3\,\mathrm{vol}(\mathrm{AdS}_4)'
+          - '\mathrm{Ric}(Y_7)=6\,g(Y_7)'
+        notes: 'Reversing the orientation of $Y_7$ (skew-whiffing) breaks all supersymmetry unless $Y_7$ is the round $S^7$ [DNP86].'
+        status: 'Structure from [AFHS98]; form derived here from the Einstein equation.'
+        references: [FR80, AFHS98, DNP86]
+      - susy: 8
+        name: '3d $\mathcal N=2$: Gabella–Martelli–Passias–Sparks'
+        summary: 'The most general $\mathcal N=2$ solutions with internal flux. The supersymmetry conditions are a local SU(2)-structure on $Y_7$ with an R-symmetry Killing vector; a symmetric subclass reduces to one non-linear ODE. Recovers Sasaki–Einstein Freund–Rubin and the Corrado–Pilch–Warner solution (the IR fixed point of a mass deformation of ABJM), and gives new solutions dual to cubic deformations [GMPS12].'
+        form:
+          - 'g_{11}=e^{2\Delta}\big(g_{\mathrm{AdS}_4}+g_7\big),\qquad G=m\,\mathrm{vol}_4+F'
+          - '\mathrm{Ric}(g_{\mathrm{AdS}_4})=-12\,g_{\mathrm{AdS}_4}'
+        notes: 'The conditions on the SU(2)-structure are in §2–3 of [GMPS12]. AdS$_4$ solutions from M5-branes wrapped on supersymmetric three-cycles are characterised in [GMMW06]; earlier examples are in [GKW00].'
+        status: 'Ansatz transcribed from [GMPS12] eqs. (2.2)–(2.3); conditions not yet transcribed.'
+        references: [GMPS12, GKW00, GMMW06]
+      - susy: 4
+        name: '3d $\mathcal N=1$'
+        summary: 'For a non-chiral internal spinor the structure on $Y_7$ is $SU(3)$; a non-zero cosmological constant needs the norms of the two internal spinors to differ. Explicit solutions are warped products of AdS$_4$, a circle and a nearly Kähler six-manifold [LS04]. Exceptional generalised geometry gives a uniform description of the $\mathcal N=1$ and $\mathcal N=2$ conditions [APW16]. AdS$_4$ from M5-branes on associative three-cycles also belongs here [GMMW06].'
+        status: 'From the abstracts of [LS04] and [APW16]; conditions not yet transcribed.'
+        references: [LS04, APW16, GMMW06]
+    examples:
+      - {name: 'AdS$_4\times S^7$ and ABJM AdS$_4\times S^7/\mathbb Z_k$', references: [FR80, ABJM08]}
+      - {name: 'Freund–Rubin on Sasaki–Einstein, 3-Sasakian and weak-$G_2$ spaces', references: [AFHS98, DNP86]}
+      - {name: 'Corrado–Pilch–Warner and cubic deformations', references: [GMPS12]}
+      - {name: 'M5-branes on supersymmetric three-cycles', references: [GKW00, GMMW06]}
+    references: [HLP17, AFHS98, DNP86, GMPS12, LS04, APW16, GKW00, GMMW06, ABJM08]
+  - id: ads3
+    n: 3
+    label: 'AdS$_3$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$2k$, $1\le k\le8$'
+    realised: 'up to 16'
+    superalgebras: '$N=2k$: a 2d $(p,q)$ superconformal algebra with $p+q=k$; for $(8,0)$, $\mathfrak f(4)$, $\mathfrak{su}(1,1|4)$ or $\mathfrak{osp}(4^*|4)$'
+    dual: '2d SCFTs (M5-branes on four-cycles, M-strings, surface defects)'
+    summary: 'Nothing with more than 16 supercharges and a smooth compact internal space [HLP18]. At 16 the $(8,0)$ solutions [LLMac21] and the large $(4,4)$ solutions with $D(2,1;\gamma)\oplus D(2,1;\gamma)$ symmetry [DEGK08, BDEK13] are known locally. Below that, the supersymmetry conditions are known as G-structures [MS03, FMO07, GMMW06], with many explicit families but no complete classification.'
+    cases:
+      - susy: 16
+        name: '$(8,0)$: Legramandi–Lo Monaco–Macpherson'
+        summary: 'All $\mathcal N=(8,0)$ AdS$_3$ solutions, found in local form [LLMac21]. In eleven dimensions: AdS$_3$ embedded in AdS$_4\times S^7$ and in AdS$_7/\mathbb Z_k\times S^4$, and new solutions on squashed seven-spheres realising $\mathfrak f(4)$, $\mathfrak{su}(1,1|4)$ and $\mathfrak{osp}(4^*|4)$, asymptotic to AdS$_4\times S^7$ (candidate duals of defects in Chern–Simons-matter theories).'
+        status: 'From the abstract of [LLMac21].'
+        references: [LLMac21]
+      - susy: 16
+        name: 'Large $(4,4)$: $D(2,1;\gamma)\oplus D(2,1;\gamma)$'
+        summary: 'Half-BPS solutions on AdS$_3\times S^3\times S^3$ warped over a Riemann surface $\Sigma$, solved exactly in local form [DEGK08]. Their building blocks are regions asymptotic to AdS$_4\times S^7$ (as AdS$_4/\mathbb Z_2$) or AdS$_7\times S^4$, M5-brane sources and caps; gluing them gives the known global solutions and new ones [BDEK13]. Solutions never interpolate between the two asymptotic types.'
+        form:
+          - 'ds^2_{11}=f_1^2\,ds^2(\mathrm{AdS}_3)+f_2^2\,ds^2(S^3)+f_3^2\,ds^2(S^3)+ds^2(\Sigma)'
+        notes: 'The functions $f_i$, the metric on $\Sigma$ and the flux are determined by a harmonic function and a complex function on $\Sigma$ obeying a first-order equation, with the real parameter $\gamma$ entering the superalgebra; see [DEGK08] and [BDEK13].'
+        status: 'Structure from the abstracts of [DEGK08] and [BDEK13]; equations not yet transcribed.'
+        references: [DEGK08, BDEK13]
+      - susy: 8
+        name: 'Small $(0,4)$'
+        summary: 'AdS$_3\times S^3/\mathbb Z_k\times CY_2$ solutions dual to M-strings; the central charge grows linearly with the number of M-strings [LNRS20]. A family of constructions rather than a complete classification.'
+        status: 'From the abstract of [LNRS20].'
+        references: [LNRS20]
+      - susy: '2, 4'
+        name: '$(0,1)$ and $(0,2)$'
+        summary: 'Necessary and sufficient conditions for AdS$_3\times_w M_8$ were given in terms of G-structures and intrinsic torsion [MS03]; truncating to frame bundles with $\mathrm{Spin}(7)$, $SU(4)$ or $Sp(2)$ structure gives the global geometry of the AdS$_3$ horizon and boundary [FMO07]. M5-branes on calibrated four-cycles give large classes of $(0,2)$ examples, with a G-structure characterisation in [GMMW06].'
+        status: 'From the abstracts of [MS03], [FMO07] and [GMMW06]; conditions not yet transcribed.'
+        references: [MS03, FMO07, GMMW06]
+    examples:
+      - {name: 'Half-BPS AdS$_3\times S^3\times S^3\times\Sigma$ (Janus and defect solutions)', references: [DEGK08, BDEK13]}
+      - {name: '$(8,0)$ solutions on squashed $S^7$', references: [LLMac21]}
+      - {name: 'M-string solutions AdS$_3\times S^3/\mathbb Z_k\times CY_2$', references: [LNRS20]}
+      - {name: 'M5-branes on calibrated four-cycles', references: [GMMW06]}
+    references: [HLP18, LLMac21, DEGK08, BDEK13, LNRS20, MS03, FMO07, GMMW06]
+  - id: ads2
+    n: 2
+    label: 'AdS$_2$'
+    status: partial
+    status_text: Partially classified
+    allowed: '$2k$, $1\le k\le8$'
+    realised: 'see cases'
+    superalgebras: '$N=2k$; dual to superconformal quantum mechanics'
+    dual: 'superconformal quantum mechanics; near-horizon limits of black holes, including AdS$_4$ black holes in M-theory'
+    summary: 'AdS$_2$ solutions are the near-horizon geometries of supersymmetric black holes and black strings. Nothing with more than 16 supercharges [GGP18]. The best-developed class is the electric one built from M2-branes, now called GK geometry: the internal space is a circle fibred over an eight-dimensional Kähler base, everything is fixed by the Kähler metric, and supersymmetry plus the equations of motion reduce to one fourth-order equation [KP06, GKW06, GK07]. Its extremal problem is the geometric dual of $\mathcal I$-extremization [CGMS18, GMS19].'
+    cases:
+      - susy: 4
+        name: 'Electric (M2-brane) class: GK geometry $Y_9$'
+        summary: 'If the internal space is compact it is a warped U(1) fibration over an eight-dimensional Kähler space [KP06]; the solutions are dual to superconformal quantum mechanics with two supercharges [GKW06] (superalgebra $\mathfrak{su}(1,1|1)$, so four supercharges in all, counting superconformal ones). The full geometry is determined by the transverse Kähler metric [GK07].'
+        form:
+          - 'ds^2_{11}=L^2e^{-2B/3}\big(ds^2(\mathrm{AdS}_2)+ds^2(Y_9)\big),\qquad G=L^3\,\mathrm{vol}(\mathrm{AdS}_2)\wedge F'
+          - 'ds^2(Y_9)=(dz+P)^2+e^B\,ds^2(K_8),\qquad e^B=\tfrac12R,\qquad dP=\rho'
+          - 'F=-J+d\big[e^{-B}(dz+P)\big]'
+        conditions:
+          - '\Box R=\tfrac12R^2-R_{ij}R^{ij}'
+        notes: '$ds^2(K_8)$ is the transverse Kähler metric, with Kähler form $J$, Ricci form $\rho$, Ricci tensor $R_{ij}$ and scalar curvature $R>0$; $\partial_z$ is the R-symmetry. These are the $n=4$ case of the general GK formulas of [CGMS18] (where $c=\tfrac12(n-2)=1$); sign conventions for $F$ differ between papers.'
+        status: 'Transcribed from [CGMS18] eqs. (2.2), (2.5)–(2.7), (2.9) with $n=4$. Not yet checked.'
+        references: [KP06, GKW06, GK07, CGMS18, GMS19]
+      - susy: 'even'
+        name: 'Wrapped M2-branes and near-horizon geometries'
+        summary: 'A systematic study of wrapped M2-branes with AdS$_2$ limits derives the AdS$_2$ conditions (matching the LLM bubbling geometries) and classifies minimally supersymmetric AdS$_2$ geometries in M-theory [MO06]. For horizons in general: static supersymmetric horizons are warped products of $\mathbb R^{1,1}$ or AdS$_2$ with a space of $\mathrm{Spin}(7)$ or $SU(4)$ structure [GuP11]; near-horizon geometries preserve an even number of supercharges and with flux contain AdS$_2$ [GuP13].'
+        status: 'From the abstracts of [MO06], [GuP11] and [GuP13].'
+        references: [MO06, GuP12, GuP11, GuP13]
+    examples:
+      - {name: 'GK geometries $Y_9$ (M2-branes on Riemann surfaces in Calabi–Yau four-folds)', references: [GKW06, GMS19]}
+      - {name: 'Near-horizon limits of supersymmetric AdS$_4$ black holes', references: [CGMS18]}
+    references: [KP06, GKW06, GK07, CGMS18, GMS19, MO06, GuP11, GuP13, GGP18]

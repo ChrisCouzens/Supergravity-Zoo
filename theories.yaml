@@ -20,3 +20,13 @@
   maxwell: 'd{\star}F+\tfrac{2}{\sqrt3}\,F\wedge F=0'
   parameters: [ell, the AdS radius, ell = 1/g]
   reference: GG
+11d:
+  name: 11d supergravity
+  supercharges: 32
+  signature: "(-,+,+,+,+,+,+,+,+,+,+)"
+  fields: [metric, closed four-form G = dC]
+  einstein: 'R_{MN}-\tfrac{1}{12}\Big(G_{MPQR}G_N{}^{PQR}-\tfrac{1}{12}\,g_{MN}G^2\Big)=0'
+  maxwell: 'd{\star}G+\tfrac12\,G\wedge G=0'
+  killing: '\begin{aligned}&\nabla_M\epsilon+\tfrac{1}{288}\Big(\Gamma_M{}^{N_1\cdots N_4}-8\,\delta_M^{N_1}\Gamma^{N_2N_3N_4}\Big)\\ &\qquad\times G_{N_1\cdots N_4}\,\epsilon=0\end{aligned}'
+  conventions_status: proposed (Gauntlett-Pakis); to be calibrated by the verifier before solutions are added
+  reference: GaP03

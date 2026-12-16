@@ -206,3 +206,338 @@ LNO22:
   year: 2022
   page: "245006"
   arxiv: "2208.00896"
+
+# ---- M-theory AdS (ads/m-theory.yaml); data from INSPIRE-HEP, fetched 2026-12-16 ----
+CJS78:
+  authors: [E. Cremmer, B. Julia, J. Scherk]
+  title: Supergravity theory in eleven dimensions
+  journal: Phys. Lett. B
+  volume: "76"
+  year: 1978
+  page: "409"
+FR80:
+  authors: [P.G.O. Freund, M.A. Rubin]
+  title: Dynamics of dimensional reduction
+  journal: Phys. Lett. B
+  volume: "97"
+  year: 1980
+  page: "233"
+DNP86:
+  authors: [M.J. Duff, B.E.W. Nilsson, C.N. Pope]
+  title: Kaluza-Klein supergravity
+  journal: Phys. Rept.
+  volume: "130"
+  year: 1986
+  page: "1"
+AFHS98:
+  authors: [B.S. Acharya, J.M. Figueroa-O'Farrill, C.M. Hull, B.J. Spence]
+  title: Branes at conical singularities and holography
+  journal: Adv. Theor. Math. Phys.
+  volume: "2"
+  year: 1999
+  page: "1249"
+  arxiv: hep-th/9808014
+MN00:
+  authors: [J.M. Maldacena, C. Nunez]
+  title: Supergravity description of field theories on curved manifolds and a no go theorem
+  journal: Int. J. Mod. Phys. A
+  volume: "16"
+  year: 2001
+  page: "822"
+  arxiv: hep-th/0007018
+GKW00:
+  authors: [J.P. Gauntlett, N. Kim, D. Waldram]
+  title: M-fivebranes wrapped on supersymmetric cycles
+  journal: Phys. Rev. D
+  volume: "63"
+  year: 2001
+  page: "126001"
+  arxiv: hep-th/0012195
+FOP02:
+  authors: [J.M. Figueroa-O'Farrill, G. Papadopoulos]
+  title: Maximally supersymmetric solutions of ten-dimensional and eleven-dimensional supergravities
+  journal: JHEP
+  volume: "03"
+  year: 2003
+  page: "048"
+  arxiv: hep-th/0211089
+GaP03:
+  authors: [J.P. Gauntlett, S. Pakis]
+  title: The geometry of D = 11 Killing spinors
+  journal: JHEP
+  volume: "04"
+  year: 2003
+  page: "039"
+  arxiv: hep-th/0212008
+MS03:
+  authors: [D. Martelli, J. Sparks]
+  title: G-structures, fluxes and calibrations in M-theory
+  journal: Phys. Rev. D
+  volume: "68"
+  year: 2003
+  page: "085014"
+  arxiv: hep-th/0306225
+GMSW04:
+  authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
+  title: Supersymmetric AdS(5) solutions of M theory
+  journal: Class. Quant. Grav.
+  volume: "21"
+  year: 2004
+  page: "4335"
+  arxiv: hep-th/0402153
+LS04:
+  authors: [A. Lukas, P.M. Saffin]
+  title: M theory compactification, fluxes and AdS(4)
+  journal: Phys. Rev. D
+  volume: "71"
+  year: 2005
+  page: "046005"
+  arxiv: hep-th/0403235
+LLM04:
+  authors: [H. Lin, O. Lunin, J.M. Maldacena]
+  title: Bubbling AdS space and 1/2 BPS geometries
+  journal: JHEP
+  volume: "10"
+  year: 2004
+  page: "025"
+  arxiv: hep-th/0409174
+GMSW05:
+  authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
+  title: Supersymmetric AdS backgrounds in string and M-theory
+  journal: IRMA Lect. Math. Theor. Phys.
+  volume: "8"
+  year: 2005
+  page: "217"
+  arxiv: hep-th/0411194
+GMMW06:
+  authors: [J.P. Gauntlett, O.A.P. Mac Conamhna, T. Mateos, D. Waldram]
+  title: AdS spacetimes from wrapped M5 branes
+  journal: JHEP
+  volume: "11"
+  year: 2006
+  page: "053"
+  arxiv: hep-th/0605146
+KP06:
+  authors: [N. Kim, J.-D. Park]
+  title: Comments on AdS(2) solutions of D=11 supergravity
+  journal: JHEP
+  volume: "09"
+  year: 2006
+  page: "041"
+  arxiv: hep-th/0607093
+MO06:
+  authors: [O.A.P. Mac Conamhna, E. Ó Colgáin]
+  title: Supersymmetric wrapped membranes, AdS(2) spaces, and bubbling geometries
+  journal: JHEP
+  volume: "03"
+  year: 2007
+  page: "115"
+  arxiv: hep-th/0612196
+GKW06:
+  authors: [J.P. Gauntlett, N. Kim, D. Waldram]
+  title: Supersymmetric AdS(3), AdS(2) and bubble solutions
+  journal: JHEP
+  volume: "04"
+  year: 2007
+  page: "005"
+  arxiv: hep-th/0612253
+FMO07:
+  authors: [P. Figueras, O.A.P. Mac Conamhna, E. Ó Colgáin]
+  title: Global geometry of the supersymmetric AdS(3)/CFT(2) correspondence in M-theory
+  journal: Phys. Rev. D
+  volume: "76"
+  year: 2007
+  page: "046007"
+  arxiv: hep-th/0703275
+GK07:
+  authors: [J.P. Gauntlett, N. Kim]
+  title: Geometries with Killing spinors and supersymmetric AdS solutions
+  journal: Commun. Math. Phys.
+  volume: "284"
+  year: 2008
+  page: "897"
+  arxiv: "0710.2590"
+DEGK08:
+  authors: [E. D'Hoker, J. Estes, M. Gutperle, D. Krym]
+  title: 'Exact half-BPS flux solutions in M-theory. I: Local solutions'
+  journal: JHEP
+  volume: "08"
+  year: 2008
+  page: "028"
+  arxiv: "0806.0605"
+ABJM08:
+  authors: [O. Aharony, O. Bergman, D.L. Jafferis, J. Maldacena]
+  title: N=6 superconformal Chern-Simons-matter theories, M2-branes and their gravity duals
+  journal: JHEP
+  volume: "10"
+  year: 2008
+  page: "091"
+  arxiv: "0806.1218"
+GM09:
+  authors: [D. Gaiotto, J. Maldacena]
+  title: The gravity duals of N=2 superconformal field theories
+  journal: JHEP
+  volume: "10"
+  year: 2012
+  page: "189"
+  arxiv: "0904.4466"
+GuP11:
+  authors: [J. Gutowski, G. Papadopoulos]
+  title: Static M-horizons
+  journal: JHEP
+  volume: "01"
+  year: 2012
+  page: "005"
+  arxiv: "1106.3085"
+GuP12:
+  authors: [J. Gutowski, G. Papadopoulos]
+  title: M-horizons
+  journal: JHEP
+  volume: "12"
+  year: 2012
+  page: "100"
+  arxiv: "1207.7086"
+BBBW12:
+  authors: [I. Bah, C. Beem, N. Bobev, B. Wecht]
+  title: Four-dimensional SCFTs from M5-branes
+  journal: JHEP
+  volume: "06"
+  year: 2012
+  page: "005"
+  arxiv: "1203.0303"
+GMPS12:
+  authors: [M. Gabella, D. Martelli, A. Passias, J. Sparks]
+  title: N=2 supersymmetric AdS4 solutions of M-theory
+  journal: Commun. Math. Phys.
+  volume: "325"
+  year: 2014
+  page: "487"
+  arxiv: "1207.3082"
+FOH12:
+  authors: [J. Figueroa-O'Farrill, N. Hustler]
+  title: The homogeneity theorem for supergravity backgrounds
+  journal: JHEP
+  volume: "10"
+  year: 2012
+  page: "014"
+  arxiv: "1208.0553"
+Pas12:
+  authors: [A. Passias]
+  title: A note on supersymmetric AdS6 solutions of massive type IIA supergravity
+  journal: JHEP
+  volume: "01"
+  year: 2013
+  page: "113"
+  arxiv: "1209.3267"
+GuP13:
+  authors: [J. Gutowski, G. Papadopoulos]
+  title: Index theory and dynamical symmetry enhancement of M-horizons
+  journal: JHEP
+  volume: "05"
+  year: 2013
+  page: "088"
+  arxiv: "1303.0869"
+AFRT13:
+  authors: [F. Apruzzi, M. Fazzi, D. Rosa, A. Tomasiello]
+  title: All AdS7 solutions of type II supergravity
+  journal: JHEP
+  volume: "04"
+  year: 2014
+  page: "064"
+  arxiv: "1309.2949"
+BDEK13:
+  authors: [C. Bachas, E. D'Hoker, J. Estes, D. Krym]
+  title: M-theory solutions invariant under D(2,1;γ) ⊕ D(2,1;γ)
+  journal: Fortsch. Phys.
+  volume: "62"
+  year: 2014
+  page: "207"
+  arxiv: "1312.5477"
+GuP14:
+  authors: [J.B. Gutowski, G. Papadopoulos]
+  title: Supersymmetry of AdS and flat backgrounds in M-theory
+  journal: JHEP
+  volume: "02"
+  year: 2015
+  page: "145"
+  arxiv: "1407.5652"
+BGP16:
+  authors: [S.W. Beck, J.B. Gutowski, G. Papadopoulos]
+  title: AdS5 backgrounds with 24 supersymmetries
+  journal: JHEP
+  volume: "06"
+  year: 2016
+  page: "126"
+  arxiv: "1601.06645"
+APW16:
+  authors: [A. Ashmore, M. Petrini, D. Waldram]
+  title: The exceptional generalised geometry of supersymmetric AdS flux backgrounds
+  journal: JHEP
+  volume: "12"
+  year: 2016
+  page: "146"
+  arxiv: "1602.02158"
+GuP17:
+  authors: [J.B. Gutowski, G. Papadopoulos]
+  title: On supersymmetric AdS6 solutions in 10 and 11 dimensions
+  journal: JHEP
+  volume: "12"
+  year: 2017
+  page: "009"
+  arxiv: "1702.06048"
+HLP17:
+  authors: [A.S. Haupt, S. Lautz, G. Papadopoulos]
+  title: AdS4 backgrounds with N>16 supersymmetries in 10 and 11 dimensions
+  journal: JHEP
+  volume: "01"
+  year: 2018
+  page: "087"
+  arxiv: "1711.08280"
+HLP18:
+  authors: [A.S. Haupt, S. Lautz, G. Papadopoulos]
+  title: A non-existence theorem for N>16 supersymmetric AdS3 backgrounds
+  journal: JHEP
+  volume: "07"
+  year: 2018
+  page: "178"
+  arxiv: "1803.08428"
+GGP18:
+  authors: [U. Gran, J. Gutowski, G. Papadopoulos]
+  title: Classification, geometry and applications of supersymmetric backgrounds
+  journal: Phys. Rept.
+  volume: "794"
+  year: 2019
+  page: "1"
+  arxiv: "1808.07879"
+CGMS18:
+  authors: [C. Couzens, J.P. Gauntlett, D. Martelli, J. Sparks]
+  title: A geometric dual of c-extremization
+  journal: JHEP
+  volume: "01"
+  year: 2019
+  page: "212"
+  arxiv: "1810.11026"
+GMS19:
+  authors: [J.P. Gauntlett, D. Martelli, J. Sparks]
+  title: Toric geometry and the dual of I-extremization
+  journal: JHEP
+  volume: "06"
+  year: 2019
+  page: "140"
+  arxiv: "1904.04282"
+LNRS20:
+  authors: [Y. Lozano, C. Nunez, A. Ramirez, S. Speziali]
+  title: M-strings and AdS3 solutions to M-theory with small N=(0,4) supersymmetry
+  journal: JHEP
+  volume: "08"
+  year: 2020
+  page: "118"
+  arxiv: "2005.06561"
+LLMac21:
+  authors: [A. Legramandi, G. Lo Monaco, N.T. Macpherson]
+  title: All N=(8,0) AdS3 solutions in 10 and 11 dimensions
+  journal: JHEP
+  volume: "05"
+  year: 2021
+  page: "263"
+  arxiv: "2012.10507"

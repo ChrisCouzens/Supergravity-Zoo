@@ -3,7 +3,7 @@
     python scripts/build.py [--results results/verification.json] [--repo URL]
 """
 import argparse, datetime, json, os, subprocess
-from common import ROOT, load_yaml, load_records, load_classifications
+from common import ROOT, load_yaml, load_records, load_classifications, load_ads
 
 def main():
     ap = argparse.ArgumentParser()
@@ -40,6 +40,22 @@ def main():
     (out / 'api' / 'solutions.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
     (out / '.nojekyll').write_text('')
     print(f'Built {out / "index.html"} with {len(recs)} solutions, {len(data["results"])} verification results.')
+    # AdS-by-dimension pages (one per theory with an ads/<theory>.yaml; currently M-theory).
+    theories = data['theories']
+    for th, ads in load_ads().items():
+        page = {
+            'ads': ads,
+            'theory': theories.get(ads.get('theory', th), {}),
+            'references': data['references'],
+            'solutions': [r for r in recs.values() if r.get('theory') == ads.get('theory', th)],
+            'build': data['build'],
+        }
+        blob = json.dumps(page, ensure_ascii=False).replace('</', '<\\/')
+        name = {'m-theory': 'm-theory-ads'}.get(th, th + '-ads')
+        html = (ROOT / 'site' / 'ads.html').read_text(encoding='utf-8').replace('__DATA__', blob)
+        (out / f'{name}.html').write_text(html, encoding='utf-8')
+        (out / 'api' / f'{name}.json').write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding='utf-8')
+        print(f'Built {out / (name + ".html")}: {len(ads.get("dimensions", []))} AdS dimensions.')
 
 if __name__ == '__main__':
     main()

@@ -21,6 +21,7 @@ solutions/<id>/solution.py   the same solution as code: build(params) -> (coords
 solutions/ORDER              display order on the site
 classifications/<theory>.yaml  general form of every supersymmetric solution, by class
 classifications/checks/*.py  checks of the general constructions (same interface as solution.py)
+ads/<theory>.yaml            supersymmetric AdS solutions by AdS dimension (shown on their own tab)
 theories.yaml                theories and the conventions all records use
 references.yaml              bibliographic data (from INSPIRE-HEP), cited by key
 schema/record.schema.json    JSON Schema every record.yaml must satisfy
@@ -36,7 +37,8 @@ scripts/verify.py            runs the checker, writes results/verification.json
 scripts/controls.py          negative controls: broken solutions the checkers must reject
 scripts/calibrate_killing.py reproduces how the supercovariant connection's coefficients were fixed
 scripts/build.py             builds the static site into _site/ (plus _site/api/solutions.json)
-site/template.html           the page template
+site/template.html           the page template (5d minimal tab)
+site/ads.html                the page template for the AdS-by-dimension tabs
 .github/workflows/ci.yml     validate → controls → verify → build → deploy to GitHub Pages
 ```
 
@@ -103,6 +105,18 @@ ungauged timelike class with a Gibbons–Hawking base; the ungauged null class i
 𝓕); the gauged timelike class on the Bergmann base and on Gutowski–Reall written in this form
 (checking f, G⁺, F and λ¹); and the gauged null class on the Siklos–Kaigorodov waves. Anything
 not yet checked is marked as transcribed on the site.
+
+## Supersymmetric AdS solutions of M-theory
+
+A second tab (`m-theory-ads.html`) organises supersymmetric AdS$_n$ solutions of eleven-dimensional
+supergravity by $n$, from `ads/m-theory.yaml`: how many supercharges each dimension allows
+(Gutowski–Papadopoulos), which are realised, the non-existence results (no AdS$_6$, nothing above 16
+supercharges except locally AdS$_4\times S^7$ and AdS$_7\times S^4$), and, where a classification
+exists, its general local form and conditions, transcribed with equation numbers from the papers
+cited. These forms are not yet machine-checked. Next: catalogue the known solutions in each
+dimension as records, calibrate 11d conventions in the verifier (`theories.yaml`, entry `11d`,
+currently the proposed Gauntlett–Pakis conventions), and check the general forms on random data.
+`scripts/validate.py` checks that every reference cited in `ads/*.yaml` is in `references.yaml`.
 
 ## Relations and the map
 
