@@ -35,7 +35,7 @@ iib:
   supercharges: 32
   signature: "(-,+,+,+,+,+,+,+,+,+)"
   fields: [metric, dilaton and axion, NS-NS two-form B_2, R-R two-form C_2, R-R four-form C_4 with self-dual F_5]
-  conventions_status: not yet fixed; to be chosen and calibrated before solutions are added
+  conventions_status: proposed - Einstein frame, Polchinski (12.1.26) action, eps_{0..9} = sigma recorded per solution; implemented and tested by zoo/iib.py (see iib/README.md)
   reference: Sch83
 iia:
   name: type IIA supergravity (with Romans mass)

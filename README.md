@@ -32,6 +32,9 @@ zoo/quotients.py             supercharges surviving a quotient by a U(1) isometr
 zoo/gh.py                    axisymmetric multi-centre Gibbons–Hawking solutions and their regularity
 zoo/gh3d.py                  multi-centre Gibbons–Hawking solutions with centres anywhere in R³
 zoo/symbolic.py              independent, fully symbolic checker (slower; for cross-checks)
+zoo/iib.py                   type IIB equations-of-motion checker for solutions written as JSON
+scripts/check_iib.py         runs it: python scripts/check_iib.py file.json (format: iib/README.md)
+iib/examples, iib/controls   IIB test solutions and negative controls (run in CI)
 scripts/validate.py          schema and cross-reference checks
 scripts/verify.py            runs the checker, writes results/verification.json
 scripts/controls.py          negative controls: broken solutions the checkers must reject
@@ -120,6 +123,16 @@ currently the proposed Gauntlett–Pakis conventions), and check the general for
 The IIB and IIA tabs follow the same pattern (counting of Beck–Gutowski–Papadopoulos, the results above 16
 supercharges, and each dimension's classifications); their storage conventions are not fixed yet, so every
 equation there is quoted in the conventions of the paper cited. `scripts/validate.py` checks that every reference cited in `ads/*.yaml` is in `references.yaml`.
+
+## Type IIB checker
+
+`scripts/check_iib.py` checks type IIB solutions written as JSON: coordinates, parameters, the metric as a
+line element, the dilaton and axion, and $H$, $F_3$, $F_5$ written as differential forms (`dX` for basis
+one-forms, `*` for the wedge product, `d(...)` for the exterior derivative). It checks the Einstein, dilaton,
+axion, $F_3$ and $H$ equations, all Bianchi identities and the self-duality of $F_5$, at random points, in
+both orientations, in the conventions of Polchinski's textbook in Einstein frame. It runs in CI on eleven
+test solutions (AdS$_5\times S^5$, D3, D5, NS5 and D7 branes, AdS$_3\times S^3\times T^4$, Klebanov–Tseytlin
+and SL(2,ℝ) transforms, which between them exercise every term) and six broken controls. See `iib/README.md`.
 
 ## Relations and the map
 

@@ -30,12 +30,16 @@ jobs:
         run: python scripts/controls.py
       - name: Check equations of motion for every solution
         run: python scripts/verify.py
+      - name: Check type IIB example solutions and controls
+        run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --out results/iib-verification.json
       - name: Build site
         run: python scripts/build.py --repo "${{ github.server_url }}/${{ github.repository }}"
       - uses: actions/upload-artifact@v4
         with:
           name: verification
-          path: results/verification.json
+          path: |
+            results/verification.json
+            results/iib-verification.json
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:

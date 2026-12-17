@@ -1,0 +1,85 @@
+{
+  "name": "Control: AdS5 x S5 with F5 off by 0.25%",
+  "notes": "NEGATIVE CONTROL: flux 3.99 instead of 4.",
+  "coordinates": [
+    {
+      "name": "t",
+      "range": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "x1",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x2",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x3",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "z",
+      "range": [
+        0.5,
+        2
+      ]
+    },
+    {
+      "name": "a1",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a2",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a3",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a4",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a5",
+      "range": [
+        0,
+        6
+      ]
+    }
+  ],
+  "parameters": {
+    "L": [
+      0.5,
+      2
+    ]
+  },
+  "metric": "L**2/z**2*(-dt**2 + dx1**2 + dx2**2 + dx3**2 + dz**2) + L**2*(da1**2 + sin(a1)**2*(da2**2 + sin(a2)**2*(da3**2 + sin(a3)**2*(da4**2 + sin(a4)**2*da5**2))))",
+  "F5_electric": "399*L**4/(100*z**5)*dt*dx1*dx2*dx3*dz",
+  "expect": "fail"
+}

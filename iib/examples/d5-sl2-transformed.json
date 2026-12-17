@@ -1,0 +1,99 @@
+{
+  "name": "D5-branes transformed by tau -> tau/(tau+1)",
+  "notes": "Einstein frame. Start from the D5 solution (tau = i h^(1/2), C2 with dC2 = *_4 dh, B2 = 0) and apply tau -> (a tau + b)/(c tau + d) with (a,b,c,d) = (1,0,1,1), (C2, B2) -> (a C2 + b B2, c C2 + d B2), Einstein metric unchanged. Then C0 = h/(1+h), e^{-phi} = h^(1/2)/(1+h), H = *_4 dh and F3 = dC2 - C0 H = *_4 dh/(1+h). The axion varies and both three-forms are on, so this tests the axion equation, the F1^*F3 term in the H equation and dF3 = -F1^H.",
+  "coordinates": [
+    {
+      "name": "t",
+      "range": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "x1",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x2",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x3",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x4",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x5",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "y1",
+      "range": [
+        0.3,
+        1.5
+      ]
+    },
+    {
+      "name": "y2",
+      "range": [
+        0.3,
+        1.5
+      ]
+    },
+    {
+      "name": "y3",
+      "range": [
+        -1.5,
+        -0.3
+      ]
+    },
+    {
+      "name": "y4",
+      "range": [
+        0.3,
+        1.5
+      ]
+    }
+  ],
+  "parameters": {
+    "Q1": [
+      0.5,
+      2
+    ],
+    "Q2": [
+      0.5,
+      2
+    ],
+    "b": [
+      1,
+      2
+    ]
+  },
+  "definitions": {
+    "h": "1 + Q1/(y1**2+y2**2+y3**2+y4**2) + Q2/(y1**2+(y2+b)**2+y3**2+y4**2)",
+    "s4dh": "(diff(h,y1)*dy2*dy3*dy4 - diff(h,y2)*dy1*dy3*dy4 + diff(h,y3)*dy1*dy2*dy4 - diff(h,y4)*dy1*dy2*dy3)"
+  },
+  "metric": "h**(-1/4)*(-dt**2 + dx1**2 + dx2**2 + dx3**2 + dx4**2 + dx5**2) + h**(3/4)*(dy1**2 + dy2**2 + dy3**2 + dy4**2)",
+  "dilaton": "log((1 + h)/sqrt(h))",
+  "C0": "h/(1 + h)",
+  "H": "s4dh",
+  "F3": "s4dh/(1 + h)"
+}

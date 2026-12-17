@@ -1,0 +1,12 @@
+{
+  "name": "AdS3 x S3 x T4 (D1-D5 near horizon)",
+  "notes": "Radius L for AdS3 and S3, constant dilaton, F3 = (2/L)(vol AdS3 + vol S3).",
+  "coordinates": [
+    {"name": "t", "range": [0, 2]}, {"name": "x", "range": [-1, 1]}, {"name": "z", "range": [0.5, 2]},
+    {"name": "a1", "range": [0.2, 2.9]}, {"name": "a2", "range": [0.2, 2.9]}, {"name": "a3", "range": [0, 6]},
+    {"name": "w1", "range": [0, 1]}, {"name": "w2", "range": [0, 1]}, {"name": "w3", "range": [0, 1]}, {"name": "w4", "range": [0, 1]}
+  ],
+  "parameters": {"L": [0.5, 2]},
+  "metric": "L**2/z**2*(-dt**2 + dx**2 + dz**2) + L**2*(da1**2 + sin(a1)**2*(da2**2 + sin(a2)**2*da3**2)) + dw1**2 + dw2**2 + dw3**2 + dw4**2",
+  "F3": "2*L**2/z**3*dt*dx*dz + 2*L**2*sin(a1)**2*sin(a2)*da1*da2*da3"
+}

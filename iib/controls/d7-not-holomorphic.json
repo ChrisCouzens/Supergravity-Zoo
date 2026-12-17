@@ -1,0 +1,86 @@
+{
+  "name": "Control: axion-dilaton with non-holomorphic tau",
+  "notes": "NEGATIVE CONTROL: C0 = 2u, so tau = 2u + i(a+v) is not holomorphic.",
+  "coordinates": [
+    {
+      "name": "t",
+      "range": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "x1",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x2",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x3",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x4",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x5",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x6",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x7",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "u",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "v",
+      "range": [
+        0,
+        1
+      ]
+    }
+  ],
+  "parameters": {
+    "a": [
+      1,
+      2
+    ]
+  },
+  "metric": "-dt**2 + dx1**2 + dx2**2 + dx3**2 + dx4**2 + dx5**2 + dx6**2 + dx7**2 + (a + v)*(du**2 + dv**2)",
+  "dilaton": "-log(a + v)",
+  "C0": "2*u",
+  "expect": "fail"
+}

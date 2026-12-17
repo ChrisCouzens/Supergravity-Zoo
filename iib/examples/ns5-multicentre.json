@@ -1,0 +1,16 @@
+{
+  "name": "Two-centre NS5-branes (string frame)",
+  "notes": "String frame: dx^2(R^{1,5}) + h dy^2(R^4), e^{2 phi} = h, H = *_4 dh with h harmonic on R^4.",
+  "coordinates": [
+    {"name": "t", "range": [0, 2]}, {"name": "x1", "range": [-1, 1]}, {"name": "x2", "range": [-1, 1]},
+    {"name": "x3", "range": [-1, 1]}, {"name": "x4", "range": [-1, 1]}, {"name": "x5", "range": [-1, 1]},
+    {"name": "y1", "range": [0.3, 1.5]}, {"name": "y2", "range": [0.3, 1.5]}, {"name": "y3", "range": [-1.5, -0.3]},
+    {"name": "y4", "range": [0.3, 1.5]}
+  ],
+  "parameters": {"Q1": [0.5, 2], "Q2": [0.5, 2], "b": [1, 2]},
+  "definitions": {"h": "1 + Q1/(y1**2+y2**2+y3**2+y4**2) + Q2/(y1**2+(y2+b)**2+y3**2+y4**2)"},
+  "frame": "string",
+  "metric": "-dt**2 + dx1**2 + dx2**2 + dx3**2 + dx4**2 + dx5**2 + h*(dy1**2 + dy2**2 + dy3**2 + dy4**2)",
+  "dilaton": "log(h)/2",
+  "H": "diff(h,y1)*dy2*dy3*dy4 - diff(h,y2)*dy1*dy3*dy4 + diff(h,y3)*dy1*dy2*dy4 - diff(h,y4)*dy1*dy2*dy3"
+}

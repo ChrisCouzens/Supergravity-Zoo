@@ -1,0 +1,14 @@
+{
+  "name": "Axion-dilaton string (D7-type, holomorphic tau)",
+  "notes": "Einstein frame. tau = C0 + i e^{-phi} = w + i a is holomorphic in w = u + i v; metric dx^2(R^{1,7}) + Im(tau) |dw|^2.",
+  "coordinates": [
+    {"name": "t", "range": [0, 2]}, {"name": "x1", "range": [-1, 1]}, {"name": "x2", "range": [-1, 1]},
+    {"name": "x3", "range": [-1, 1]}, {"name": "x4", "range": [-1, 1]}, {"name": "x5", "range": [-1, 1]},
+    {"name": "x6", "range": [-1, 1]}, {"name": "x7", "range": [-1, 1]},
+    {"name": "u", "range": [-1, 1]}, {"name": "v", "range": [0, 1]}
+  ],
+  "parameters": {"a": [1, 2]},
+  "metric": "-dt**2 + dx1**2 + dx2**2 + dx3**2 + dx4**2 + dx5**2 + dx6**2 + dx7**2 + (a + v)*(du**2 + dv**2)",
+  "dilaton": "-log(a + v)",
+  "C0": "u"
+}

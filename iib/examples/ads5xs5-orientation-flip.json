@@ -1,0 +1,86 @@
+{
+  "name": "Orientation test: AdS5 x S5 with the S5 half of F5 reversed",
+  "notes": "F5 = (4/L)(vol AdS5 - vol S5): reversing one half of F5 flips the orientation in which it is self-dual (sigma = +1 here, -1 for ads5xs5-full-F5.json); nothing else changes.",
+  "coordinates": [
+    {
+      "name": "t",
+      "range": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "x1",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x2",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x3",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "z",
+      "range": [
+        0.5,
+        2
+      ]
+    },
+    {
+      "name": "a1",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a2",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a3",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a4",
+      "range": [
+        0.2,
+        2.9
+      ]
+    },
+    {
+      "name": "a5",
+      "range": [
+        0,
+        6
+      ]
+    }
+  ],
+  "parameters": {
+    "L": [
+      0.5,
+      2
+    ]
+  },
+  "metric": "L**2/z**2*(-dt**2 + dx1**2 + dx2**2 + dx3**2 + dz**2) + L**2*(da1**2 + sin(a1)**2*(da2**2 + sin(a2)**2*(da3**2 + sin(a3)**2*(da4**2 + sin(a4)**2*da5**2))))",
+  "F5": "4*L**4/z**5*dt*dx1*dx2*dx3*dz - 4*L**4*sin(a1)**4*sin(a2)**3*sin(a3)**2*sin(a4)*da1*da2*da3*da4*da5",
+  "expect": "pass",
+  "orientation": 1
+}
