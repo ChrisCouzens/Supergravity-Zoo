@@ -1,0 +1,14 @@
+{
+  "name": "D3-branes with h from its radial ODE",
+  "notes": "Spherical D3-branes in polar coordinates on R^6, with h defined by the radial Laplace equation as a first-order system h' = q, q' = -5 q / r, from data at r = 1. The general solution is h = c1 + c2/r^4; tests ODE-defined functions, including second derivatives eliminated through the ODE.",
+  "coordinates": [
+    {"name": "t", "range": [0, 2]}, {"name": "x1", "range": [-1, 1]}, {"name": "x2", "range": [-1, 1]},
+    {"name": "x3", "range": [-1, 1]}, {"name": "r", "range": [0.6, 2]},
+    {"name": "a1", "range": [0.2, 2.9]}, {"name": "a2", "range": [0.2, 2.9]}, {"name": "a3", "range": [0.2, 2.9]},
+    {"name": "a4", "range": [0.2, 2.9]}, {"name": "a5", "range": [0, 6]}
+  ],
+  "parameters": {"h0": [2, 4], "q0": [-1, -0.2]},
+  "odes": [{"variable": "r", "equations": {"h": "q", "q": "-5*q/r"}, "initial": {"at": 1, "values": {"h": "h0", "q": "q0"}}}],
+  "metric": "h**(-1/2)*(-dt**2 + dx1**2 + dx2**2 + dx3**2) + h**(1/2)*(dr**2 + r**2*(da1**2 + sin(a1)**2*(da2**2 + sin(a2)**2*(da3**2 + sin(a3)**2*(da4**2 + sin(a4)**2*da5**2)))))",
+  "F5_electric": "d(1/h)*dt*dx1*dx2*dx3"
+}

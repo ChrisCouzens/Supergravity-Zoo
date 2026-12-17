@@ -23,10 +23,13 @@ same convention as the 5d checker, so that F^*F = |F|^2 vol. sigma is the sign o
 coordinate order; both signs are tried and the ones that work are reported.
 
 Method: as zoo/check.py. At random points and parameter values, the Ricci tensor and Box phi are built from
-exact (symbolic) derivatives of the metric and dilaton; exterior derivatives of forms (including the starred
-forms, whose components involve the metric) are taken by 4th-order central differences with step 1e-30 in
-120-digit arithmetic, so the truncation error is far below the pass threshold. A solution passes if every
-component of every equation is below TOL * max(1, size of the largest term in that equation).
+exact (symbolic) derivatives of the metric and dilaton, or, for large metrics ("derivatives": "numeric", or
+automatically above AUTO_NUMERIC_OPS operations), from nested central differences at 170 digits;
+exterior derivatives of forms (including the starred forms, whose components involve the metric) are taken
+by 4th-order central differences with step 1e-30 in 120-digit arithmetic, so the truncation error is far
+below the pass threshold. Functions defined by ODEs are solved by Gragg-Bulirsch-Stoer extrapolation to the
+working precision (class ODEs, gbs_integrate). A solution passes if every component of every equation is
+below TOL * max(1, size of the largest term in that equation).
 """
 import itertools, json, math, random
 import mpmath as mp
@@ -36,6 +39,9 @@ from sympy.parsing.sympy_parser import parse_expr, standard_transformations, rat
 N = 10
 TOL = mp.mpf(10) ** -30
 DPS = 120
+DPS_NUMERIC = 170   # working precision when the curvature is taken by finite differences
+FD_STEPS = (-45, -22)   # inner and outer steps 10**k for numerical second derivatives
+AUTO_NUMERIC_OPS = 3000   # 'auto' switches to numerical curvature above this many operations in g
 STEP_EXP = -30      # finite-difference step 10**STEP_EXP, built at working precision when used
 
 
@@ -168,25 +174,57 @@ def load_solution(spec):
     d = make_d(X)
     flocal = dict(base); flocal['d'] = d
     flocal.update({'d' + n: Form({(i,): sp.Integer(1)}, 1) for i, n in enumerate(names)})
+    # functions of one coordinate defined by first-order ODE systems: f' = rhs(x, f, ...)
+    systems = []
+    for sysd in spec.get('odes', []):
+        var = sysd['variable']
+        if var not in names:
+            raise ValueError(f'ODE variable {var} is not a coordinate')
+        xv = X[names.index(var)]
+        funcs = {}
+        for fn in sysd['equations']:
+            if fn in base or fn in flocal:
+                raise ValueError(f'ODE unknown {fn} clashes with another name')
+            funcs[fn] = sp.Function(fn)(xv)
+        base.update(funcs); flocal.update(funcs)
+        systems.append(dict(var=names.index(var), xv=xv, names=list(funcs), funcs=list(funcs.values()), spec=sysd))
     for k, v in spec.get('definitions', {}).items():   # in order; may be functions or forms
         val = _parse(v, flocal)
         flocal[k] = val
         if not isinstance(val, Form):
             base[k] = val
+    for sy in systems:
+        sd = sy['spec']
+        sy['rhs'] = [_parse(sd['equations'][n], base) for n in sy['names']]
+        ini = sd['initial']
+        sy['x0'] = _parse(ini['at'], base)
+        sy['y0'] = [_parse(ini['values'][n], base) for n in sy['names']]
+        for e in [sy['x0']] + sy['y0']:
+            if e.free_symbols - set(P.values()):
+                raise ValueError('ODE initial data may depend only on parameters')
     # metric: line element in commuting differentials dX, or an explicit matrix
     if isinstance(spec['metric'], list):
         g = sp.Matrix([[_parse(e, base) for e in row] for row in spec['metric']])
     else:
         dX = [sp.Symbol('_d_' + n) for n in names]
         mlocal = dict(base); mlocal.update({'d' + n: s for n, s in zip(names, dX)})
-        ds2 = sp.expand(_parse(spec['metric'], mlocal))
+        # one-form definitions (e.g. vielbeins g1..g5) can be used in the line element: re-read them
+        # with commuting differentials, where they become linear expressions in the dX
+        for k, v in spec.get('definitions', {}).items():
+            if isinstance(flocal.get(k), Form) and flocal[k].deg == 1:
+                mlocal[k] = _parse(v, mlocal)
+        ds2 = _parse(spec['metric'], mlocal)
+        # quadratic in the dX iff it vanishes at dX = 0 and all third dX-derivatives vanish (exact test;
+        # expanding the whole line element and subtracting can fail to cancel for large expressions)
+        zero = {s_: 0 for s_ in dX}
+        if (ds2.xreplace(zero) != 0 and sp.simplify(ds2.xreplace(zero)) != 0) or any(
+                sp.diff(ds2, dX[a], dX[b], dX[c]) != 0
+                for a in range(N) for b in range(a, N) for c in range(b, N) if ds2.has(dX[a], dX[b], dX[c])):
+            raise ValueError('metric is not a quadratic form in the coordinate differentials')
         g = sp.zeros(N)
         for a in range(N):
-            for b in range(N):
-                g[a, b] = sp.diff(ds2, dX[a], dX[b]) / 2
-        rest = sp.expand(ds2 - sum(g[a, b] * dX[a] * dX[b] for a in range(N) for b in range(N)))
-        if rest != 0:
-            raise ValueError('metric is not a quadratic form in the coordinate differentials')
+            for b in range(a, N):
+                g[a, b] = g[b, a] = sp.diff(ds2, dX[a], dX[b]) / 2   # ds2 = g_ab dX^a dX^b, summed over all a, b
     phi = _parse(spec.get('dilaton', 0), base)
     if spec.get('frame', 'einstein') == 'string':
         g = g * sp.exp(-phi / 2)
@@ -205,9 +243,153 @@ def load_solution(spec):
     for k, deg in (('F1', 1), ('H', 3), ('F3', 3), ('F5', 5)):
         if forms[k].c and forms[k].deg != deg:
             raise ValueError(f'{k} should be a {deg}-form, got a {forms[k].deg}-form')
+    deriv = spec.get('derivatives', 'auto')
+    if deriv not in ('auto', 'exact', 'numeric'):
+        raise ValueError('derivatives must be "auto", "exact" or "numeric"')
     return dict(name=spec.get('name', '?'), X=X, P=P, params=params, coords=coords, g=g, phi=phi,
                 forms=forms, f5_full=f5_full, orientation=spec.get('orientation', 'either'),
-                expect=spec.get('expect', 'pass'))
+                expect=spec.get('expect', 'pass'), odes=systems, derivatives=deriv)
+
+
+# ---------------------------------------------------------------- ODE-defined functions
+class ODEs:
+    """Functions defined by first-order ODE systems.
+
+    Symbolically, every derivative of an unknown is replaced using the ODE itself (f' = rhs, f'' = d rhs/dx
+    with f' replaced again, ...), and each unknown f(x) by a placeholder symbol, so exact derivatives of the
+    metric stay exact. Numerically, each system is integrated by Gragg-Bulirsch-Stoer extrapolation
+    (gbs_integrate) to the working precision, from the nearest point where the solution is already known,
+    so values at finite-difference stencil points cost a single short step."""
+
+    def __init__(self, systems, params):
+        self.sys = systems
+        self.Y = []
+        self.sym = {}
+        for sy in systems:
+            sy['ysyms'] = [sp.Symbol('_ode_' + n) for n in sy['names']]
+            self.Y += sy['ysyms']
+            self.sym.update(dict(zip(sy['funcs'], sy['ysyms'])))
+        self.params = params
+        self._D = {}
+        self._solvers = {}
+        for sy in systems:
+            sy['rhs_red'] = [self.reduce(r) for r in sy['rhs']]
+            sy['F'] = sp.lambdify([sy['xv']] + sy['ysyms'] + params, sy['rhs_red'], modules='mpmath')
+            sy['ini'] = sp.lambdify(params, [sy['x0']] + sy['y0'], modules='mpmath')
+
+    def _sys_of(self, f):
+        for sy in self.sys:
+            if f in sy['funcs']:
+                return sy
+        return None
+
+    def _deriv(self, f, k):
+        """k-th derivative of the unknown f, as an expression in x, the unknowns and parameters."""
+        key = (f, k)
+        if key not in self._D:
+            sy = self._sys_of(f)
+            if k == 1:
+                e = sy['rhs'][sy['funcs'].index(f)]
+            else:
+                e = sp.diff(self._deriv(f, k - 1), sy['xv'])
+            self._D[key] = self._replace_derivs(e)
+        return self._D[key]
+
+    def _replace_derivs(self, e):
+        for _ in range(50):
+            ders = [dv for dv in e.atoms(sp.Derivative) if dv.expr in self.sym]
+            if not ders:
+                return e
+            rep = {}
+            for dv in ders:
+                vs = dict(dv.variable_count)
+                sy = self._sys_of(dv.expr)
+                if set(vs) != {sy['xv']}:
+                    rep[dv] = 0
+                else:
+                    rep[dv] = self._deriv(dv.expr, vs[sy['xv']])
+            e = e.xreplace(rep)
+        raise ValueError('could not eliminate derivatives of ODE unknowns')
+
+    def reduce(self, e):
+        e = sp.sympify(e)
+        if not self.sys:
+            return e
+        return self._replace_derivs(e).xreplace(self.sym)
+
+    def values(self, x, p):
+        """Values of all unknowns at the point x (coordinates) for parameter values p."""
+        out = []
+        key = tuple(p)
+        for k, sy in enumerate(self.sys):
+            sk = (k, key)
+            if sk not in self._solvers:
+                vals = [mp.mpmathify(v) for v in sy['ini'](*p)]
+                F = lambda xx, yy, sy=sy: [mp.mpmathify(v) for v in sy['F'](xx, *yy, *p)]
+                self._solvers[sk] = (F, {vals[0]: vals[1:]})      # known points x -> y(x)
+            F, known = self._solvers[sk]
+            xv = x[sy['var']]
+            if xv not in known:
+                xs = min(known, key=lambda k: abs(k - xv))       # start from the nearest known point
+                known[xv] = gbs_integrate(F, xs, known[xs], xv)
+            out += list(known[xv])
+        return out
+
+
+def _midpoint(F, x, y, H, n):
+    """Gragg's modified midpoint rule with n substeps, with the final smoothing step."""
+    h = H / n
+    z0 = list(y)
+    f0 = F(x, z0)
+    z1 = [a + h * b for a, b in zip(z0, f0)]
+    for m in range(1, n):
+        fm = F(x + m * h, z1)
+        z0, z1 = z1, [a + 2 * h * b for a, b in zip(z0, fm)]
+    fn = F(x + H, z1)
+    return [(a + b + h * c) / 2 for a, b, c in zip(z1, z0, fn)]
+
+
+def gbs_step(F, x, y, H, tol, kmax=48):
+    """One Bulirsch-Stoer step: modified-midpoint solutions with n = 2, 4, 6, ... substeps, extrapolated
+    to zero step size in h^2 (Neville). Returns y(x + H), or None if not converged within kmax levels."""
+    ns, T = [], []
+    for j in range(1, kmax + 1):
+        n = 2 * j
+        ns.append(n)
+        row = [_midpoint(F, x, y, H, n)]
+        for k in range(1, j):
+            fac = (mp.mpf(ns[-1]) / ns[-1 - k]) ** 2 - 1
+            row.append([a + (a - b) / fac for a, b in zip(row[k - 1], T[-1][k - 1])])
+        T.append(row)
+        if j >= 3:
+            err = max(abs(a - b) for a, b in zip(row[-1], T[-2][-1]))
+            scale = max([abs(a) for a in row[-1]] + [mp.mpf(1)])
+            if err <= tol * scale:
+                return row[-1]
+    return None
+
+
+def gbs_integrate(F, x0, y0, x1, H0=mp.mpf(1) / 4):
+    """Integrate y' = F(x, y) from (x0, y0) to x1 to the working precision, with step control: steps are
+    halved until a Bulirsch-Stoer step converges, and grown again after successes. Works in either
+    direction. Uses 20 guard digits."""
+    with mp.workdps(mp.mp.dps + 20):
+        tol = mp.mpf(10) ** (-(mp.mp.dps - 15))
+        x, y = mp.mpf(x0), [mp.mpf(v) for v in y0]
+        x1 = mp.mpf(x1)
+        H = min(abs(H0), abs(x1 - x)) * mp.sign(x1 - x)
+        while x != x1:
+            if abs(H) > abs(x1 - x):
+                H = x1 - x
+            ynew = gbs_step(F, x, y, H, tol)
+            if ynew is None:
+                H /= 2
+                if abs(H) < mp.mpf(10) ** (-(mp.mp.dps // 2)):
+                    raise ValueError(f'ODE integration failed near x = {mp.nstr(x, 8)} (singular point?)')
+                continue
+            x, y = x + H, ynew
+            H *= mp.mpf(3) / 2
+    return [+v for v in y]
 
 
 # ---------------------------------------------------------------- numerical forms at a point
@@ -254,8 +436,7 @@ class Geo:
             choices = [itertools.combinations(self.blist[b], len(js)) for b, js in groups.items()]
             for combo in itertools.product(*choices):
                 I = tuple(sorted(sum(combo, ())))
-                m = mp.matrix([[self.gi[i][j] for j in J] for i in I])
-                out[I] = out.get(I, 0) + mp.det(m) * v
+                out[I] = out.get(I, 0) + det_small([[self.gi[i][j] for j in J] for i in I]) * v
         return out
 
     def star(self, F, sigma):
@@ -274,6 +455,28 @@ class Geo:
         up = [self.raise_(f) for f in io]
         f = math.factorial(p - 1)
         return [[f * sum(v * up[b].get(K, 0) for K, v in io[a].items()) for b in range(N)] for a in range(N)]
+
+
+def det_small(A):
+    """Determinant of a small square matrix (list of lists) by Gaussian elimination with partial pivoting.
+    (mpmath's det fails on some exactly singular matrices, which occur as minors of the inverse metric.)"""
+    A = [list(r) for r in A]
+    n = len(A)
+    det = mp.mpf(1)
+    for j in range(n):
+        piv = max(range(j, n), key=lambda i: abs(A[i][j]))
+        if A[piv][j] == 0:
+            return mp.mpf(0)
+        if piv != j:
+            A[j], A[piv] = A[piv], A[j]
+            det = -det
+        det *= A[j][j]
+        for i in range(j + 1, n):
+            f = A[i][j] / A[j][j]
+            if f:
+                for k in range(j + 1, n):
+                    A[i][k] -= f * A[j][k]
+    return det
 
 
 def interior(F, m):
@@ -315,27 +518,35 @@ class Compiled:
 
     def __init__(self, sol):
         X, Ps = sol['X'], list(sol['P'].values())
-        args = X + Ps
-        lam = lambda e: sp.lambdify(args, e, modules='mpmath')
+        self.ode = ODEs(sol['odes'], Ps)
+        args = X + Ps + self.ode.Y
+        lam = lambda e: sp.lambdify(args, self.ode.reduce(e), modules='mpmath')
         g = sol['g']
+        mode = sol['derivatives']
+        if mode == 'auto':
+            ops = sum(sp.count_ops(g[a, b]) for a in range(N) for b in range(a, N) if g[a, b] != 0)
+            mode = 'numeric' if ops > AUTO_NUMERIC_OPS else 'exact'
+        self.numeric = mode == 'numeric'
         self.blocks = blocks_of(g)
         self.g = {(a, b): lam(g[a, b]) for a in range(N) for b in range(a, N) if g[a, b] != 0}
         self.dg, self.ddg = {}, {}
-        for (a, b) in self.g:
-            for c in range(N):
-                e1 = sp.diff(g[a, b], X[c])
-                if e1 == 0:
-                    continue
-                self.dg[(a, b, c)] = lam(e1)
-                for dd in range(c, N):
-                    e2 = sp.diff(e1, X[dd])
-                    if e2 != 0:
-                        self.ddg[(a, b, c, dd)] = lam(e2)
         phi = sol['phi']
         self.phi = lam(phi)
-        self.dphi = {c: lam(sp.diff(phi, X[c])) for c in range(N) if sp.diff(phi, X[c]) != 0}
-        self.ddphi = {(c, dd): lam(sp.diff(phi, X[c], X[dd])) for c in range(N) for dd in range(c, N)
-                      if sp.diff(phi, X[c], X[dd]) != 0}
+        self.dphi, self.ddphi = {}, {}
+        if not self.numeric:
+            for (a, b) in self.g:
+                for c in range(N):
+                    e1 = sp.diff(g[a, b], X[c])
+                    if e1 == 0:
+                        continue
+                    self.dg[(a, b, c)] = lam(e1)
+                    for dd in range(c, N):
+                        e2 = sp.diff(e1, X[dd])
+                        if e2 != 0:
+                            self.ddg[(a, b, c, dd)] = lam(e2)
+            self.dphi = {c: lam(sp.diff(phi, X[c])) for c in range(N) if sp.diff(phi, X[c]) != 0}
+            self.ddphi = {(c, dd): lam(sp.diff(phi, X[c], X[dd])) for c in range(N) for dd in range(c, N)
+                          if sp.diff(phi, X[c], X[dd]) != 0}
         self.forms = {k: {I: lam(v) for I, v in sol['forms'][k].c.items()} for k in FORM_KEYS}
         self.f5_full = sol['f5_full']
         free = set(g.free_symbols) | phi.free_symbols
@@ -344,17 +555,25 @@ class Compiled:
                 free |= v.free_symbols
         self.active = [i for i in range(N) if X[i] in free]
 
+    def ev(self, f, x, p, ys=None):
+        """Evaluate a compiled function at the point x (ODE unknowns solved there unless given)."""
+        if ys is None:
+            ys = self.ode.values(x, p) if self.ode.sys else []
+        return mp.mpmathify(f(*x, *p, *ys))
+
     def metric(self, x, p):
+        ys = self.ode.values(x, p) if self.ode.sys else []
         G = [[mp.mpf(0)] * N for _ in range(N)]
         for (a, b), f in self.g.items():
-            G[a][b] = G[b][a] = mp.mpmathify(f(*x, *p))
+            G[a][b] = G[b][a] = self.ev(f, x, p, ys)
         return G
 
     def bundle(self, x, p, sigma):
         """All forms needed for the first-order equations, at the point x."""
         geo = Geo(self.metric(x, p), self.blocks)
-        ph = mp.mpmathify(self.phi(*x, *p))
-        F = {k: {I: mp.mpmathify(f(*x, *p)) for I, f in self.forms[k].items()} for k in FORM_KEYS}
+        ys = self.ode.values(x, p) if self.ode.sys else []
+        ph = self.ev(self.phi, x, p, ys)
+        F = {k: {I: self.ev(f, x, p, ys) for I, f in self.forms[k].items()} for k in FORM_KEYS}
         if not self.f5_full:
             F['F5'] = add(F['F5'], geo.star(F['F5'], sigma))
         s3 = geo.star(F['F3'], sigma)
@@ -393,19 +612,73 @@ def residual(*terms):
     return res, size
 
 
+def exact_derivs(cmp, x, p):
+    """dG[a][b][c] = d_c g_ab, ddG[a][b][c][d] = d_c d_d g_ab, and the same for phi, from exact derivatives."""
+    R = range(N)
+    ys = cmp.ode.values(x, p) if cmp.ode.sys else []
+    dG = [[[mp.mpf(0)] * N for _ in R] for _ in R]
+    ddG = [[[[mp.mpf(0)] * N for _ in R] for _ in R] for _ in R]
+    for (a, b, c), f in cmp.dg.items():
+        dG[a][b][c] = dG[b][a][c] = cmp.ev(f, x, p, ys)
+    for (a, b, c, dd), f in cmp.ddg.items():
+        v = cmp.ev(f, x, p, ys)
+        ddG[a][b][c][dd] = ddG[b][a][c][dd] = ddG[a][b][dd][c] = ddG[b][a][dd][c] = v
+    dph = [cmp.ev(cmp.dphi[c], x, p, ys) if c in cmp.dphi else mp.mpf(0) for c in R]
+    ddph = [[mp.mpf(0)] * N for _ in R]
+    for (c, dd), f in cmp.ddphi.items():
+        ddph[c][dd] = ddph[dd][c] = cmp.ev(f, x, p, ys)
+    return dG, ddG, dph, ddph
+
+
+def numeric_derivs(cmp, x, p):
+    """The same as exact_derivs, by nested 4th-order central differences: inner step 10**FD_STEPS[0],
+    outer 10**FD_STEPS[1], in DPS_NUMERIC-digit arithmetic (truncation ~1e-88, round-off ~1e-100)."""
+    R = range(N)
+    h1, h2 = (mp.mpf(10) ** k for k in FD_STEPS)
+    act = cmp.active
+    def vals(y):     # metric (upper triangle as flat list) and phi at y
+        G = cmp.metric(y, p)
+        ys = cmp.ode.values(y, p) if cmp.ode.sys else []
+        return [G[a][b] for a in R for b in R] + [cmp.ev(cmp.phi, y, p, ys)]
+    def first(y, h):
+        out = {}
+        for c in act:
+            acc = None
+            for k, w in stencil():
+                z = list(y); z[c] += k * h
+                v = [w * u / h for u in vals(z)]
+                acc = v if acc is None else [s + t for s, t in zip(acc, v)]
+            out[c] = acc
+        return out
+    d1 = first(x, h1)
+    d2 = {}
+    for e in act:
+        acc = None
+        for k, w in stencil():
+            z = list(x); z[e] += k * h2
+            fz = first(z, h1)
+            v = {c: [w * u / h2 for u in fz[c]] for c in act}
+            acc = v if acc is None else {c: [s + t for s, t in zip(acc[c], v[c])] for c in act}
+        d2[e] = acc
+    zero = mp.mpf(0)
+    dG = [[[d1[c][a * N + b] if c in d1 else zero for c in R] for b in R] for a in R]
+    ddG = [[[[(d2[dd][c][a * N + b] + d2[c][dd][a * N + b]) / 2 if (c in d1 and dd in d1) else zero
+              for dd in R] for c in R] for b in R] for a in R]
+    dph = [d1[c][N * N] if c in d1 else zero for c in R]
+    ddph = [[(d2[dd][c][N * N] + d2[c][dd][N * N]) / 2 if (c in d1 and dd in d1) else zero for dd in R] for c in R]
+    return dG, ddG, dph, ddph
+
+
 def check_point(cmp, x, p, sigma):
     """Residuals {equation: (max residual, size of largest term)} at one point."""
     R = range(N)
     B, geo, ph = cmp.bundle(x, p, sigma)
     G, gi = geo.G, geo.gi
     # exact metric derivatives -> Christoffels -> Ricci (index layout of zoo/check.py)
-    dG = [[[mp.mpf(0)] * N for _ in R] for _ in R]
-    ddG = [[[[mp.mpf(0)] * N for _ in R] for _ in R] for _ in R]
-    for (a, b, c), f in cmp.dg.items():
-        dG[a][b][c] = dG[b][a][c] = mp.mpmathify(f(*x, *p))
-    for (a, b, c, dd), f in cmp.ddg.items():
-        v = mp.mpmathify(f(*x, *p))
-        ddG[a][b][c][dd] = ddG[b][a][c][dd] = ddG[a][b][dd][c] = ddG[b][a][dd][c] = v   # d_dd d_c g_ab
+    if cmp.numeric:
+        dG, ddG, dph, ddph = numeric_derivs(cmp, x, p)
+    else:
+        dG, ddG, dph, ddph = exact_derivs(cmp, x, p)
     dgi = [[[-sum(gi[a][pp] * dG[pp][q][c] * gi[q][b] for pp in R for q in R if gi[a][pp] and gi[q][b])
              for c in R] for b in R] for a in R]
     Gam = [[[sum(gi[a][dd] * (dG[dd][b][c] + dG[dd][c][b] - dG[b][c][dd]) for dd in R if gi[a][dd]) / 2
@@ -417,10 +690,6 @@ def check_point(cmp, x, p, sigma):
     Ric = [[sum(dGam[a][b][dd][a] - dGam[a][b][a][dd]
                 + sum(Gam[a][a][e] * Gam[e][b][dd] - Gam[a][dd][e] * Gam[e][b][a] for e in R) for a in R)
             for dd in R] for b in R]
-    dph = [mp.mpmathify(cmp.dphi[c](*x, *p)) if c in cmp.dphi else mp.mpf(0) for c in R]
-    ddph = [[mp.mpf(0)] * N for _ in R]
-    for (c, dd), f in cmp.ddphi.items():
-        ddph[c][dd] = ddph[dd][c] = mp.mpmathify(f(*x, *p))
     F1, H, F3, F5 = B['F1'], B['H'], B['F3'], B['F5']
     f1 = [F1.get((m,), mp.mpf(0)) for m in R]
     CH, C3, C5 = geo.contract(H, 3), geo.contract(F3, 3), geo.contract(F5, 5)
@@ -463,14 +732,17 @@ def _draw(rng, spec):
 
 def check_solution(sol, nparam=2, npts=2, seed=7, verbose=False):
     """Worst normalised residual per equation and orientation: {sigma: {eq: (res, size)}}."""
-    with mp.workdps(DPS):
+    dps = DPS_NUMERIC if sol['derivatives'] == 'numeric' else DPS
+    with mp.workdps(dps):
         cmp = Compiled(sol)
+        if cmp.numeric and dps < DPS_NUMERIC:      # 'auto' chose numerical curvature
+            return check_solution(dict(sol, derivatives='numeric'), nparam, npts, seed, verbose)
         rng = random.Random(seed)
         worst = {1: {}, -1: {}}
         for _ in range(nparam):
-            p = [mp.mpf(sp.N(_draw(rng, v), DPS + 10)) for v in sol['params'].values()]
+            p = [mp.mpf(sp.N(_draw(rng, v), dps + 10)) for v in sol['params'].values()]
             for _ in range(npts):
-                x = [mp.mpf(sp.N(_draw(rng, c['range']), DPS + 10)) for c in sol['coords']]
+                x = [mp.mpf(sp.N(_draw(rng, c['range']), dps + 10)) for c in sol['coords']]
                 for sigma in (1, -1):
                     r = check_point(cmp, x, p, sigma)
                     for k, (res, size) in r.items():
@@ -479,6 +751,7 @@ def check_solution(sol, nparam=2, npts=2, seed=7, verbose=False):
                             worst[sigma][k] = (res, size)
                     if verbose:
                         print(f'  point done, sigma={sigma:+d}', flush=True)
+        worst['mode'] = 'numeric' if cmp.numeric else 'exact'
         return worst
 
 

@@ -4,6 +4,7 @@
 python scripts/check_iib.py iib/examples/klebanov-tseytlin.json
 python scripts/check_iib.py iib/examples/*.json iib/controls/*.json      # what CI runs (about a minute)
 python scripts/check_iib.py my-solution.json --nparam 3 --npts 3 --out results/my-check.json
+python scripts/check_iib.py my-solution.json --derivatives numeric     # force finite-difference curvature
 ```
 
 The checker reads a solution written as JSON, then checks every IIB field equation, Bianchi identity and
@@ -69,9 +70,13 @@ try flipping the sign of $H$ or of $F_5$.
   drawn, inside the chart.
 - **parameters**: a range to draw from, or a fixed number.
 - **definitions** (optional): evaluated in order. Each may be a function or a differential form and may use
-  earlier ones.
+  earlier ones. One-form definitions can also be used in the metric (e.g. `g1**2 + g2**2`).
+- **odes** (optional): functions of one coordinate defined by first-order ODE systems; see below.
 - **metric**: the line element, with `dX` the differential of coordinate `X`; products such as `dt*dx` are
   symmetrised. Alternatively, a 10×10 list of component strings.
+- **derivatives** (optional): how the curvature is computed: `"exact"` (symbolic derivatives), `"numeric"`
+  (finite differences, for metrics too large to differentiate symbolically) or `"auto"` (default: numeric
+  when the metric has more than 3000 operations). Both give the same verdicts on every example.
 - **frame**: `"einstein"` (default) or `"string"`. A string-frame metric is converted with
   $g_E=e^{-\phi/2}g_S$, using the full dilaton (no $g_s$ subtracted).
 - **dilaton**: $\phi$ (default 0). Give **C0** (the axion) or **F1** (a one-form), not both.
@@ -85,13 +90,42 @@ Forms are written with `dX` for the basis one-forms and `*` for the wedge produc
 `diff(f, X)` a partial derivative. All the SymPy functions are available. Decimal numbers are read as exact
 rationals.
 
+## Functions defined by ODEs
+
+Many solutions are known only up to an ODE or an integral. List each system under `odes`, as first-order
+equations $f'=\text{rhs}$ in one coordinate, with initial data at a point (which may depend on parameters):
+
+```json
+"odes": [{"variable": "tau",
+          "equations": {"h": "-4*M**2*l/(K**2*sinh(tau)**2)"},
+          "initial": {"at": 1, "values": {"h": "h0"}}}]
+```
+
+The unknowns (`h` here) can then be used anywhere, like any other function of that coordinate. A
+higher-order ODE is written as a first-order system (the D3 example uses $h'=q$, $q'=-5q/r$), and an integral
+$h(\tau)=\int^\tau F$ is the ODE $h'=F$. The right-hand sides may use definitions that do not themselves
+depend on the unknowns' derivatives.
+
+The checker solves each system at every point it needs, to the working precision, by Gragg–Bulirsch–Stoer
+extrapolation (modified-midpoint steps extrapolated to zero step size, with adaptive order and step), starting
+from the nearest point where the solution is already known; nearby finite-difference points then cost one
+short step. With exact curvature, derivatives of the unknowns are eliminated through the ODE itself
+($h''$ is the derivative of the right-hand side with $h'$ substituted, and so on), so they stay exact. The
+integrator reproduces $e^x$, the radial D3 solution and the Klebanov–Strassler warp factor (against
+independent quadrature) to all 120 digits.
+
+The solution must be regular on the sampled ranges and the path from the initial point; integration stops
+with an error near a singular point.
+
 ## Method and what "pass" means
 
 Same as the 5d verifier. At each point, the Ricci tensor and $\Box\phi$ come from exact SymPy derivatives
-of the metric and dilaton. Exterior derivatives of forms come from 4th-order central differences, with
+of the metric and dilaton, or, in numeric mode, from nested 4th-order central differences (steps $10^{-45}$
+and $10^{-22}$, in 170-digit arithmetic, so truncation is about $10^{-88}$). Exterior derivatives of forms come from 4th-order central differences, with
 step $10^{-30}$ in 120-digit arithmetic. That includes the starred forms, whose components involve the
 metric. A solution passes if every component of every equation is below $10^{-30}\times\max(1,\text{largest
-term})$. True solutions sit near $10^{-90}$. The negative controls fail at $10^{-3}$ to $1$.
+term})$. True solutions sit near $10^{-90}$ (exact curvature) or $10^{-86}$ (numeric). The negative controls
+fail at $10^{-4}$ to $1$ in both modes.
 
 ## Examples and controls
 
@@ -105,6 +139,9 @@ term})$. True solutions sit near $10^{-90}$. The negative controls fail at $10^{
 | `klebanov-tseytlin.json` | Chern–Simons terms: $dF_5=H\wedge F_3$ and $F_5\wedge F_3$ in the $H$ equation |
 | `klebanov-tseytlin-rotated.json` | $F_5\wedge H$ in the $F_3$ equation (SO(2) rotation of KT) |
 | `d5-sl2-transformed.json` | varying axion with both three-forms: the axion equation, $F_1\wedge\star F_3$, $dF_3=-F_1\wedge H$ |
+| `d3-radial-ode.json` | $h$ defined by a second-order ODE (as a system), including $h''$ eliminated through it |
+| `klebanov-strassler.json` | warp factor defined by its ODE (no closed form), dense metric in the angles, all fluxes and Chern–Simons terms; taken as published (Herzog–Klebanov–Ouyang, hep-th/0108101) and passes with $\sigma=+1$ |
 
 Each control in `controls/` breaks one thing: a flux off by 0.25% or 1%, a non-harmonic $h$, the KT log
-coefficient off by 1%, $dC_2$ used in place of $F_3=dC_2-C_0H$, and a non-holomorphic $\tau$.
+coefficient off by 1%, $dC_2$ used in place of $F_3=dC_2-C_0H$, a non-holomorphic $\tau$, the radial D3 ODE
+with the wrong power, and the Klebanov–Strassler ODE with its coefficient off by 1%.

@@ -29,13 +29,18 @@ def main():
     ap.add_argument('--npts', type=int, default=2, help='random points per draw (default 2)')
     ap.add_argument('--seed', type=int, default=7)
     ap.add_argument('--out', help='write the results as JSON to this file')
+    ap.add_argument('--derivatives', choices=['auto', 'exact', 'numeric'],
+                    help='override how the curvature is computed (default: as the file says, else auto)')
     a = ap.parse_args()
     unexpected, report = [], {}
     for path in a.files:
         for spec in load_json(path):
             t0 = time.time()
             sol = load_solution(spec)
+            if a.derivatives:
+                sol['derivatives'] = a.derivatives
             worst = check_solution(sol, a.nparam, a.npts, a.seed)
+            mode = worst.pop('mode')
             ok = [s for s in (1, -1) if passes(worst[s])]
             want = sol['orientation']
             if sol['expect'] == 'fail':
@@ -43,7 +48,8 @@ def main():
             else:
                 good = bool(ok) and (want == 'either' or want in ok)
             eqs = list(worst[1])
-            print(f"\n{sol['name']}  ({path}, {time.time() - t0:.0f} s)")
+            print(f"\n{sol['name']}  ({path}, {time.time() - t0:.0f} s, {mode} curvature"
+                  + (f", {len(sol['odes'])} ODE system(s)" if sol['odes'] else '') + ')')
             print(f"  {'equation':<16}{'sigma=+1':>12}{'sigma=-1':>12}")
             for k in eqs:
                 print(f"  {k:<16}{fmt(*worst[1][k]):>12}{fmt(*worst[-1][k]):>12}")
@@ -55,6 +61,7 @@ def main():
                 unexpected.append(sol['name'])
             report[sol['name']] = {
                 'file': str(path), 'expect': sol['expect'], 'passes_with_sigma': ok, 'as_expected': good,
+                'curvature': mode, 'ode_systems': len(sol['odes']),
                 'residuals': {str(s): {k: float(r / max(1, z)) for k, (r, z) in worst[s].items()} for s in (1, -1)},
                 'tolerance': float(TOL), 'nparam': a.nparam, 'npts': a.npts, 'seed': a.seed}
     if a.out:

@@ -32,6 +32,8 @@ jobs:
         run: python scripts/verify.py
       - name: Check type IIB example solutions and controls
         run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --out results/iib-verification.json
+      - name: Check them again with the curvature by finite differences (cross-check of the two methods)
+        run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --derivatives numeric
       - name: Build site
         run: python scripts/build.py --repo "${{ github.server_url }}/${{ github.repository }}"
       - uses: actions/upload-artifact@v4

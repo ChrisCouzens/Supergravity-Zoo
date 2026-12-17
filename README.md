@@ -130,9 +130,16 @@ equation there is quoted in the conventions of the paper cited. `scripts/validat
 line element, the dilaton and axion, and $H$, $F_3$, $F_5$ written as differential forms (`dX` for basis
 one-forms, `*` for the wedge product, `d(...)` for the exterior derivative). It checks the Einstein, dilaton,
 axion, $F_3$ and $H$ equations, all Bianchi identities and the self-duality of $F_5$, at random points, in
-both orientations, in the conventions of Polchinski's textbook in Einstein frame. It runs in CI on eleven
-test solutions (AdS$_5\times S^5$, D3, D5, NS5 and D7 branes, AdS$_3\times S^3\times T^4$, Klebanov–Tseytlin
-and SL(2,ℝ) transforms, which between them exercise every term) and six broken controls. See `iib/README.md`.
+both orientations, in the conventions of Polchinski's textbook in Einstein frame. It runs in CI on thirteen
+test solutions (AdS$_5\times S^5$, D3, D5, NS5 and D7 branes, AdS$_3\times S^3\times T^4$, Klebanov–Tseytlin, Klebanov–Strassler
+and SL(2,ℝ) transforms, which between them exercise every term) and eight broken controls. See `iib/README.md`.
+
+Functions known only through an ODE or an integral can be given as first-order ODE systems (`odes` in the
+JSON); the checker solves them to full working precision by Bulirsch–Stoer extrapolation and, for exact
+derivatives, eliminates derivatives of the unknowns through the ODE. Klebanov–Strassler, whose warp factor
+has no closed form, is checked this way. For metrics too large to differentiate symbolically, the
+curvature can be taken by high-precision finite differences instead (`"derivatives": "numeric"`, chosen
+automatically for large metrics); CI runs every example both ways.
 
 ## Relations and the map
 

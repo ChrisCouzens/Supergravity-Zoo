@@ -1,0 +1,122 @@
+{
+  "name": "Klebanov-Strassler",
+  "notes": "Warped deformed conifold in the notation of Herzog, Klebanov and Ouyang (hep-th/0108101, eqs. 21, 22, 48-50, 54-56, 61-63), with g_s = alpha' = epsilon = 1. The warp factor has no closed form: it is defined by its ODE h' = -4 M^2 l(tau)/(K^2 sinh^2 tau) (HKO eq. 61), from h(1) = h0; a constant shift of h is still a solution. B2 is given and H = dB2. Tests ODE-defined functions with a dense metric and all fluxes, including the Chern-Simons terms.",
+  "coordinates": [
+    {
+      "name": "t",
+      "range": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "x1",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x2",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "x3",
+      "range": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "tau",
+      "range": [
+        0.5,
+        2
+      ]
+    },
+    {
+      "name": "th1",
+      "range": [
+        0.3,
+        2.8
+      ]
+    },
+    {
+      "name": "ph1",
+      "range": [
+        0,
+        6
+      ]
+    },
+    {
+      "name": "th2",
+      "range": [
+        0.3,
+        2.8
+      ]
+    },
+    {
+      "name": "ph2",
+      "range": [
+        0,
+        6
+      ]
+    },
+    {
+      "name": "psi",
+      "range": [
+        0,
+        12
+      ]
+    }
+  ],
+  "parameters": {
+    "M": [
+      0.5,
+      1
+    ],
+    "h0": [
+      4,
+      8
+    ]
+  },
+  "definitions": {
+    "K": "(sinh(2*tau) - 2*tau)**(1/3)/(2**(1/3)*sinh(tau))",
+    "l": "(tau*coth(tau) - 1)*(sinh(2*tau) - 2*tau)/(4*sinh(tau)**2)",
+    "Ff": "(sinh(tau) - tau)/(2*sinh(tau))",
+    "f": "(tau*coth(tau) - 1)*(cosh(tau) - 1)/(2*sinh(tau))",
+    "k": "(tau*coth(tau) - 1)*(cosh(tau) + 1)/(2*sinh(tau))",
+    "e1": "-sin(th1)*dph1",
+    "e2": "dth1",
+    "e3": "cos(psi)*sin(th2)*dph2 - sin(psi)*dth2",
+    "e4": "sin(psi)*sin(th2)*dph2 + cos(psi)*dth2",
+    "e5": "dpsi + cos(th1)*dph1 + cos(th2)*dph2",
+    "g1": "(e1 - e3)/sqrt(2)",
+    "g2": "(e2 - e4)/sqrt(2)",
+    "g3": "(e1 + e3)/sqrt(2)",
+    "g4": "(e2 + e4)/sqrt(2)",
+    "g5": "e5"
+  },
+  "odes": [
+    {
+      "variable": "tau",
+      "equations": {
+        "h": "-4*M**2*l/(K**2*sinh(tau)**2)"
+      },
+      "initial": {
+        "at": 1,
+        "values": {
+          "h": "h0"
+        }
+      }
+    }
+  ],
+  "metric": "h**(-1/2)*(-dt**2 + dx1**2 + dx2**2 + dx3**2) + h**(1/2)*K/2*((dtau**2 + g5**2)/(3*K**3) + cosh(tau/2)**2*(g3**2 + g4**2) + sinh(tau/2)**2*(g1**2 + g2**2))",
+  "H": "d(M/2*(f*g1*g2 + k*g3*g4))",
+  "F3": "M/2*(g5*g3*g4 + d(Ff*(g1*g3 + g2*g4)))",
+  "F5_electric": "d(1/h)*dt*dx1*dx2*dx3",
+  "orientation": 1
+}

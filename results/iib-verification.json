@@ -7,12 +7,14 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 7.745183829698637e-121,
     "dilaton": 7.745183829698637e-121,
     "axion": 0.0,
-    "F3 equation": 1.8409100494866475e-91,
+    "F3 equation": 1.2272733663244316e-91,
     "H equation": 0.0,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
@@ -23,7 +25,7 @@
     "Einstein": 7.745183829698637e-121,
     "dilaton": 7.745183829698637e-121,
     "axion": 0.0,
-    "F3 equation": 1.8409100494866475e-91,
+    "F3 equation": 1.2272733663244316e-91,
     "H equation": 0.0,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
@@ -43,9 +45,11 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 1.2005228565628629e-120,
+    "Einstein": 1.4006099993233401e-120,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -57,7 +61,7 @@
     "self-duality": 2.0
    },
    "-1": {
-    "Einstein": 1.2005228565628629e-120,
+    "Einstein": 1.4006099993233401e-120,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -81,9 +85,11 @@
    1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 1.2005228565628629e-120,
+    "Einstein": 1.4006099993233401e-120,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -95,7 +101,7 @@
     "self-duality": 3.925895862054885e-121
    },
    "-1": {
-    "Einstein": 1.2005228565628629e-120,
+    "Einstein": 1.4006099993233401e-120,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -120,9 +126,11 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 1.2005228565628629e-120,
+    "Einstein": 1.6673928563373096e-120,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -133,7 +141,7 @@
     "Bianchi dF5": 4.909093465297727e-91
    },
    "-1": {
-    "Einstein": 1.2005228565628629e-120,
+    "Einstein": 1.6673928563373096e-120,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -157,9 +165,11 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 3.328008676823633e-121,
+    "Einstein": 2.4808791954503445e-121,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -167,10 +177,10 @@
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
     "Bianchi dF3": 0.0,
-    "Bianchi dF5": 1.5340917079055395e-91
+    "Bianchi dF5": 9.971596101386007e-92
    },
    "-1": {
-    "Einstein": 3.328008676823633e-121,
+    "Einstein": 2.4808791954503445e-121,
     "dilaton": 0.0,
     "axion": 0.0,
     "F3 equation": 0.0,
@@ -178,7 +188,46 @@
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
     "Bianchi dF3": 0.0,
-    "Bianchi dF5": 1.5340917079055395e-91
+    "Bianchi dF5": 9.971596101386007e-92
+   }
+  },
+  "tolerance": 1e-30,
+  "nparam": 2,
+  "npts": 2,
+  "seed": 7
+ },
+ "D3-branes with h from its radial ODE": {
+  "file": "iib/examples/d3-radial-ode.json",
+  "expect": "pass",
+  "passes_with_sigma": [
+   1,
+   -1
+  ],
+  "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 1,
+  "residuals": {
+   "1": {
+    "Einstein": 8.509869459759703e-120,
+    "dilaton": 0.0,
+    "axion": 0.0,
+    "F3 equation": 0.0,
+    "H equation": 0.0,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 0.0,
+    "Bianchi dF3": 0.0,
+    "Bianchi dF5": 5.752843904645773e-93
+   },
+   "-1": {
+    "Einstein": 8.509869459759703e-120,
+    "dilaton": 0.0,
+    "axion": 0.0,
+    "F3 equation": 0.0,
+    "H equation": 0.0,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 0.0,
+    "Bianchi dF3": 0.0,
+    "Bianchi dF5": 5.752843904645773e-93
    }
   },
   "tolerance": 1e-30,
@@ -194,12 +243,14 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 1.0286572273818502e-121,
-    "dilaton": 6.05092486695206e-122,
+    "Einstein": 1.210184973390412e-121,
+    "dilaton": 7.261109840342472e-122,
     "axion": 0.0,
-    "F3 equation": 2.0901999520212976e-91,
+    "F3 equation": 1.0738641955338777e-91,
     "H equation": 0.0,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
@@ -207,10 +258,10 @@
     "Bianchi dF5": 0.0
    },
    "-1": {
-    "Einstein": 1.0286572273818502e-121,
-    "dilaton": 6.05092486695206e-122,
+    "Einstein": 1.210184973390412e-121,
+    "dilaton": 7.261109840342472e-122,
     "axion": 0.0,
-    "F3 equation": 2.0901999520212976e-91,
+    "F3 equation": 1.0738641955338777e-91,
     "H equation": 0.0,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
@@ -231,10 +282,12 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 1.4522219680684944e-121,
-    "dilaton": 1.815277460085618e-122,
+    "Einstein": 1.0286572273818502e-121,
+    "dilaton": 9.07638730042809e-123,
     "axion": 2.221867542281541e-91,
     "F3 equation": 1.495739415207901e-91,
     "H equation": 6.903412685574928e-92,
@@ -244,8 +297,8 @@
     "Bianchi dF5": 0.0
    },
    "-1": {
-    "Einstein": 1.4522219680684944e-121,
-    "dilaton": 1.815277460085618e-122,
+    "Einstein": 1.0286572273818502e-121,
+    "dilaton": 9.07638730042809e-123,
     "axion": 2.221867542281541e-91,
     "F3 equation": 1.495739415207901e-91,
     "H equation": 6.903412685574928e-92,
@@ -268,6 +321,8 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 4.840739893561648e-122,
@@ -297,6 +352,44 @@
   "npts": 2,
   "seed": 7
  },
+ "Klebanov-Strassler": {
+  "file": "iib/examples/klebanov-strassler.json",
+  "expect": "pass",
+  "passes_with_sigma": [
+   1
+  ],
+  "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 1,
+  "residuals": {
+   "1": {
+    "Einstein": 1.261557325510835e-118,
+    "dilaton": 9.560461289784254e-121,
+    "axion": 1.2409123262304029e-123,
+    "F3 equation": 1.4704299932644574e-91,
+    "H equation": 4.236729833942252e-92,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 2.7565710376427664e-92,
+    "Bianchi dF3": 4.794036587204811e-92,
+    "Bianchi dF5": 2.4010518594425452e-93
+   },
+   "-1": {
+    "Einstein": 1.261557325510835e-118,
+    "dilaton": 9.560461289784254e-121,
+    "axion": 1.2409123262304029e-123,
+    "F3 equation": 0.00011681659579172863,
+    "H equation": 0.0006814326370905079,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 2.7565710376427664e-92,
+    "Bianchi dF3": 4.794036587204811e-92,
+    "Bianchi dF5": 0.010191740652521082
+   }
+  },
+  "tolerance": 1e-30,
+  "nparam": 2,
+  "npts": 2,
+  "seed": 7
+ },
  "Klebanov-Tseytlin, SO(2)-rotated": {
   "file": "iib/examples/klebanov-tseytlin-rotated.json",
   "expect": "pass",
@@ -304,22 +397,24 @@
    1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 6.2987884675566e-120,
+    "Einstein": 6.492597343481419e-120,
     "dilaton": 9.681479787123296e-122,
-    "axion": 4.538193650214045e-123,
-    "F3 equation": 9.212471311835678e-92,
-    "H equation": 3.771032795629517e-92,
+    "axion": 2.2690968251070224e-123,
+    "F3 equation": 9.22831344064056e-92,
+    "H equation": 5.221640343611185e-92,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 2.3011375618583093e-92,
     "Bianchi dF3": 3.331855428107344e-92,
-    "Bianchi dF5": 3.8516118818817545e-91
+    "Bianchi dF5": 4.4150319955280293e-91
    },
    "-1": {
-    "Einstein": 6.2987884675566e-120,
+    "Einstein": 6.492597343481419e-120,
     "dilaton": 9.681479787123296e-122,
-    "axion": 4.538193650214045e-123,
+    "axion": 2.2690968251070224e-123,
     "F3 equation": 0.2862623112802288,
     "H equation": 0.7722102736396133,
     "Bianchi dF1": 0.0,
@@ -340,23 +435,25 @@
    1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 5.9057026701452104e-120,
-    "dilaton": 1.815277460085618e-121,
+    "Einstein": 5.133840215847197e-120,
+    "dilaton": 1.4522219680684944e-121,
     "axion": 0.0,
-    "F3 equation": 7.758014236277329e-92,
-    "H equation": 2.2516958139981783e-92,
+    "F3 equation": 9.765852756411609e-92,
+    "H equation": 1.5856295103028692e-92,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 1.5340917079055395e-92,
     "Bianchi dF3": 2.3970182936024055e-92,
-    "Bianchi dF5": 1.14033555918105e-91
+    "Bianchi dF5": 1.7418242037123963e-91
    },
    "-1": {
-    "Einstein": 5.9057026701452104e-120,
-    "dilaton": 1.815277460085618e-121,
+    "Einstein": 5.133840215847197e-120,
+    "dilaton": 1.4522219680684944e-121,
     "axion": 0.0,
-    "F3 equation": 7.758014236277329e-92,
+    "F3 equation": 9.765852756411609e-92,
     "H equation": 0.10744054001898568,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 1.5340917079055395e-92,
@@ -377,24 +474,26 @@
    -1
   ],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
-    "Einstein": 2.541388444119865e-121,
+    "Einstein": 1.210184973390412e-121,
     "dilaton": 7.261109840342472e-122,
     "axion": 0.0,
     "F3 equation": 0.0,
-    "H equation": 1.0355119028362392e-91,
+    "H equation": 1.0738641955338777e-91,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 2.9531265377181636e-91,
     "Bianchi dF3": 0.0,
     "Bianchi dF5": 0.0
    },
    "-1": {
-    "Einstein": 2.541388444119865e-121,
+    "Einstein": 1.210184973390412e-121,
     "dilaton": 7.261109840342472e-122,
     "axion": 0.0,
     "F3 equation": 0.0,
-    "H equation": 1.0355119028362392e-91,
+    "H equation": 1.0738641955338777e-91,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 2.9531265377181636e-91,
     "Bianchi dF3": 0.0,
@@ -411,12 +510,14 @@
   "expect": "fail",
   "passes_with_sigma": [],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 0.01485111937541561,
     "dilaton": 0.05305038037584611,
     "axion": 0.0,
-    "F3 equation": 1.8409100494866475e-91,
+    "F3 equation": 6.136366831622158e-92,
     "H equation": 0.0,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
@@ -427,7 +528,7 @@
     "Einstein": 0.01485111937541561,
     "dilaton": 0.05305038037584611,
     "axion": 0.0,
-    "F3 equation": 1.8409100494866475e-91,
+    "F3 equation": 6.136366831622158e-92,
     "H equation": 0.0,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 0.0,
@@ -445,6 +546,8 @@
   "expect": "fail",
   "passes_with_sigma": [],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 0.00499375,
@@ -479,6 +582,8 @@
   "expect": "fail",
   "passes_with_sigma": [],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 0.09497365671810702,
@@ -508,17 +613,55 @@
   "npts": 2,
   "seed": 7
  },
+ "Control: D3 radial ODE with the wrong power": {
+  "file": "iib/controls/d3-wrong-ode.json",
+  "expect": "fail",
+  "passes_with_sigma": [],
+  "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 1,
+  "residuals": {
+   "1": {
+    "Einstein": 0.20123542799071165,
+    "dilaton": 0.0,
+    "axion": 0.0,
+    "F3 equation": 0.0,
+    "H equation": 0.0,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 0.0,
+    "Bianchi dF3": 0.0,
+    "Bianchi dF5": 0.00608630700899425
+   },
+   "-1": {
+    "Einstein": 0.20123542799071165,
+    "dilaton": 0.0,
+    "axion": 0.0,
+    "F3 equation": 0.0,
+    "H equation": 0.0,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 0.0,
+    "Bianchi dF3": 0.0,
+    "Bianchi dF5": 0.00608630700899425
+   }
+  },
+  "tolerance": 1e-30,
+  "nparam": 2,
+  "npts": 2,
+  "seed": 7
+ },
  "Control: transformed D5 with F3 = dC2 (C0 H term dropped)": {
   "file": "iib/controls/d5-sl2-gauge-invariance.json",
   "expect": "fail",
   "passes_with_sigma": [],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 0.4609356866145455,
     "dilaton": 0.39183586737310955,
     "axion": 0.6774305072441824,
-    "F3 equation": 3.758524684368572e-91,
+    "F3 equation": 3.29829717199691e-91,
     "H equation": 6.903412685574928e-92,
     "Bianchi dF1": 4.218752196740234e-92,
     "Bianchi dH": 2.9531265377181636e-91,
@@ -529,7 +672,7 @@
     "Einstein": 0.4609356866145455,
     "dilaton": 0.39183586737310955,
     "axion": 0.6774305072441824,
-    "F3 equation": 3.758524684368572e-91,
+    "F3 equation": 3.29829717199691e-91,
     "H equation": 6.903412685574928e-92,
     "Bianchi dF1": 4.218752196740234e-92,
     "Bianchi dH": 2.9531265377181636e-91,
@@ -547,6 +690,8 @@
   "expect": "fail",
   "passes_with_sigma": [],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 0.75,
@@ -576,18 +721,56 @@
   "npts": 2,
   "seed": 7
  },
+ "Control: Klebanov-Strassler with the warp-factor ODE off by 1%": {
+  "file": "iib/controls/ks-wrong-ode.json",
+  "expect": "fail",
+  "passes_with_sigma": [],
+  "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 1,
+  "residuals": {
+   "1": {
+    "Einstein": 0.00022329335851860286,
+    "dilaton": 3.630554920171236e-121,
+    "axion": 1.0872755620304482e-123,
+    "F3 equation": 1.2180658691684381e-91,
+    "H equation": 7.18756345957516e-92,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 2.7565710376427664e-92,
+    "Bianchi dF3": 4.794036587204811e-92,
+    "Bianchi dF5": 5.0958703262605406e-05
+   },
+   "-1": {
+    "Einstein": 0.00022329335851860286,
+    "dilaton": 3.630554920171236e-121,
+    "axion": 1.0872755620304482e-123,
+    "F3 equation": 0.00011566937483070873,
+    "H equation": 0.0006745875806625368,
+    "Bianchi dF1": 0.0,
+    "Bianchi dH": 2.7565710376427664e-92,
+    "Bianchi dF3": 4.794036587204811e-92,
+    "Bianchi dF5": 0.010140781949258475
+   }
+  },
+  "tolerance": 1e-30,
+  "nparam": 2,
+  "npts": 2,
+  "seed": 7
+ },
  "Control: Klebanov-Tseytlin with b off by 1%": {
   "file": "iib/controls/kt-wrong-log.json",
   "expect": "fail",
   "passes_with_sigma": [],
   "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
   "residuals": {
    "1": {
     "Einstein": 0.001619875433934845,
-    "dilaton": 2.0573144547637003e-121,
+    "dilaton": 7.261109840342472e-122,
     "axion": 0.0,
-    "F3 equation": 4.887256746661399e-92,
-    "H equation": 2.4449586594744537e-92,
+    "F3 equation": 1.7427034975898007e-92,
+    "H equation": 2.2531971959862612e-92,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 1.5340917079055395e-92,
     "Bianchi dF3": 2.3970182936024055e-92,
@@ -595,9 +778,9 @@
    },
    "-1": {
     "Einstein": 0.001619875433934845,
-    "dilaton": 2.0573144547637003e-121,
+    "dilaton": 7.261109840342472e-122,
     "axion": 0.0,
-    "F3 equation": 4.887256746661399e-92,
+    "F3 equation": 1.7427034975898007e-92,
     "H equation": 0.10725801453448561,
     "Bianchi dF1": 0.0,
     "Bianchi dH": 1.5340917079055395e-92,
