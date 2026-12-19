@@ -50,6 +50,28 @@ def main():
     print(f'Built {out / "index.html"} with {len(recs)} solutions, {len(data["results"])} verification results.')
     # AdS-by-dimension pages, one per ads/<theory>.yaml.
     theories = data['theories']
+    # Supersymmetry conditions transcribed from the classification papers: ads/conditions/<theory>/*.json.
+    code = {'m-theory': '11d'}
+    conds = {}
+    cdir = ROOT / 'ads' / 'conditions'
+    for f in sorted(cdir.glob('*/*.json')) if cdir.exists() else []:
+        c = json.loads(f.read_text(encoding='utf-8'))
+        c['file'] = f'conditions/{f.parent.name}/{f.name}'
+        conds.setdefault(f.parent.name, []).append(c)
+        (out / 'conditions' / f.parent.name).mkdir(parents=True, exist_ok=True)
+        (out / 'conditions' / f.parent.name / f.name).write_text(f.read_text(encoding='utf-8'), encoding='utf-8')
+    def conditions_for(th):
+        mine = list(conds.get(th, []))
+        have = {c['reference'] for c in mine}
+        for other, lst in conds.items():
+            if other == th:
+                continue
+            for c in lst:
+                for a in c.get('also') or []:
+                    if a.get('theory') == code.get(th, th) and c['reference'] not in have and not (ROOT / 'ads' / 'conditions' / th / (c['reference'] + '.json')).exists():
+                        mine.append(dict(c, ads=a.get('ads') or c.get('ads'), cross=a.get('note', '')))
+                        have.add(c['reference'])
+        return mine
     for th in ads_order:
         ads = ads_all[th]
         page = {
@@ -58,13 +80,14 @@ def main():
             'references': data['references'],
             'solutions': [r for r in recs.values() if r.get('theory') == ads.get('theory', th)],
             'build': data['build'],
+            'conditions': conditions_for(th),
         }
         blob = json.dumps(page, ensure_ascii=False).replace('</', '<\\/')
         name = ads['page']['file']
         html = (ROOT / 'site' / 'ads.html').read_text(encoding='utf-8').replace('__TABS__', tabs(name + '.html')).replace('__TITLE__', ads['page']['title']).replace('__DATA__', blob)
         (out / f'{name}.html').write_text(html, encoding='utf-8')
         (out / 'api' / f'{name}.json').write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding='utf-8')
-        print(f'Built {out / (name + ".html")}: {len(ads.get("dimensions", []))} AdS dimensions.')
+        print(f'Built {out / (name + ".html")}: {len(ads.get("dimensions", []))} AdS dimensions, {len(page["conditions"])} condition files.')
 
 if __name__ == '__main__':
     main()

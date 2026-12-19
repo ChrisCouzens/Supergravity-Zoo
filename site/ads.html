@@ -102,6 +102,18 @@ ol.refs li{margin-bottom:6px}
 .note{border-left:4px solid var(--red);background:var(--wash);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;max-width:85ch}
 @media(max-width:520px){dl.kv{grid-template-columns:minmax(0,1fr)}dl.kv dt{margin-top:6px}.ov th:nth-child(4),.ov td:nth-child(4){display:none}}
 
+.conds{margin-top:30px}
+.conds > h3{font-size:20px;margin:0 0 4px}
+.conds details{border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:10px 0;padding:0 16px}
+.conds summary{cursor:pointer;padding:12px 0;font-size:16px;list-style-position:outside}
+.conds summary small{color:var(--mute);margin-left:6px}
+.conds .cbody{padding:0 0 14px;font-size:15px}
+.conds .cbody h4{font-size:15px;margin:14px 0 4px}
+.conds .ceq{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:center;border-top:1px dashed var(--line);padding:2px 0}
+.conds .ceq > span{color:var(--mute);font-size:13.5px}
+.conds .ceq .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;font-size:.92em}
+.conds .ceq p{grid-column:2;margin:0 0 4px;color:var(--mute);font-size:13.5px}
+.conds .case{border-left:3px solid var(--line);padding-left:12px;margin:10px 0}
 .foot{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:15px}
 .foot ol{padding-left:1.4em}
 </style>
@@ -144,6 +156,7 @@ ol.refs li{margin-bottom:6px}
  <div class="chips" id="dimTabs" role="group" aria-label="AdS dimension"></div>
  <div id="dimHead"></div>
  <div class="cgrid" id="cases"></div>
+ <div class="conds" id="conds"></div>
  <div class="after" id="after"></div>
 </div></section>
 
@@ -197,6 +210,40 @@ for (const g of A.general) { scan(g.text); take(g.references); }
 for (const d of A.dimensions) { scan(d.summary); for (const c of d.cases) { scan(c.summary); scan(c.notes); scan(c.status); take(c.references); } for (const e of d.examples || []) take(e.references); take(d.references); }
 scan((A.theory_section || {}).lead); scan((A.theory_section || {}).fields);
 
+
+/* supersymmetry conditions transcribed from the classification papers (ads/conditions/<theory>/*.json) */
+const CONDS = DATA.conditions || [];
+const condDims = c => [].concat(c.ads ?? []);
+for (const c of CONDS) take([c.reference]);
+const ceq = e => `<div class="ceq"><span>${esc(e.eq || '')}</span><div>${e.latex ? tex(e.latex, true) : '<p style="margin:6px 0">Cited by number; not transcribed.</p>'}</div>${e.note ? `<p>${inl(e.note)}</p>` : ''}</div>`;
+const ceqs = l => (l || []).map(ceq).join('');
+function condBody(c) {
+  const S = c.supersymmetry || {}, C = c.conventions || {}, L = c.local_form, U = c.sufficiency || {};
+  const conds = (c.conditions || []).map(x => x.equations ? `<div class="case"><h4>${inl(x.case)} <small style="color:var(--mute);font-weight:400">${esc(x.where || '')}</small></h4>${ceqs(x.equations)}</div>` : ceq(x)).join('');
+  return `<p>${inl(c.scope)}</p>
+    <dl class="kv">${S.supercharges != null ? `<dt>Supercharges</dt><dd>${esc(S.supercharges)}</dd>` : ''}${S.dual ? `<dt>Duals</dt><dd>${inl(S.dual)}</dd>` : ''}${S.algebra ? `<dt>Algebra</dt><dd>${inl(S.algebra)}</dd>` : ''}${S.note ? `<dt>Note</dt><dd>${inl(S.note)}</dd>` : ''}</dl>
+    ${c.cross ? `<p class="small">Listed here from the ${esc(c.theory)} file: ${inl(c.cross)}</p>` : ''}
+    ${(C.notes || (C.equations || []).length) ? `<h4>Conventions ${C.where ? '<small style="color:var(--mute);font-weight:400">(' + esc(C.where) + ')</small>' : ''}</h4><p class="small">${inl(C.notes || '')}</p>${ceqs(C.equations)}` : ''}
+    ${(c.ansatz || []).length ? '<h4>Ansatz</h4>' + ceqs(c.ansatz) : ''}
+    ${(c.killing_spinor || []).length ? '<h4>Killing spinor equations</h4>' + ceqs(c.killing_spinor) : ''}
+    <h4>Conditions for supersymmetry</h4>${conds}
+    ${L ? `<h4>Local form ${L.where ? '<small style="color:var(--mute);font-weight:400">(' + esc(L.where) + ')</small>' : ''}</h4>${L.metric ? `<div class="ceq"><span></span><div>${tex(L.metric, true)}</div></div>` : ''}${ceqs(L.definitions)}${ceqs(L.conditions)}${L.also ? `<p class="small">${inl(L.also)}</p>` : ''}` : ''}
+    <h4>Sufficiency</h4><p>${inl(U.statement || '')} ${U.where ? '<span class="small">(' + esc(U.where) + ')</span>' : ''}</p>
+    <p class="small">${inl(c.status || '')} Equations as printed in the main text of <a href="#ref-${esc(c.reference)}">[${esc(c.reference)}]</a>, in its conventions and with its numbering. Data: <a href="${esc(c.file)}">${esc(c.file)}</a>.</p>`;
+}
+function drawConds(d) {
+  const list = CONDS.filter(c => condDims(c).includes(d.n));
+  const el = document.getElementById('conds');
+  if (!list.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<h3>Supersymmetry conditions from the classification papers</h3>
+    <p class="small" style="margin:0 0 6px">The local conditions for a supersymmetric ${inl(d.label)} solution, transcribed paper by paper from the main text. Open a paper to see its equations; each set is also available as JSON. Not machine-checked.</p>` +
+    list.map((c, i) => `<details data-i="${CONDS.indexOf(c)}"><summary><b>[${esc(c.reference)}]</b> ${esc(c.title)}<small>${condDims(c).length > 1 ? 'AdS dimensions ' + condDims(c).join(', ') : ''}${c.cross ? ' · from ' + esc(c.theory) : ''}</small></summary><div class="cbody"></div></details>`).join('');
+}
+document.getElementById('conds').addEventListener('toggle', e => {
+  const det = e.target; if (det.tagName !== 'DETAILS' || !det.open) return;
+  const body = det.querySelector('.cbody'); if (!body.innerHTML) body.innerHTML = condBody(CONDS[+det.dataset.i]);
+}, true);
+
 const DIMS = A.dimensions, byId = Object.fromEntries(DIMS.map(d => [d.id, d]));
 const solCount = id => (DATA.solutions || []).filter(s => s.dimension === id).length;
 document.getElementById('heroText').innerHTML = cite(A.summary);
@@ -230,6 +277,7 @@ function drawDim() {
       <div class="stat"><b>Status.</b> ${cite(c.status || '')}</div>
       ${(c.references || []).length ? `<div class="cref">References: ${c.references.map(k => `<a href="#ref-${k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">[${k}]</a>`).join(' ')}</div>` : ''}</article>`;
   }).join('');
+  drawConds(d);
   const n = solCount(d.id);
   document.getElementById('after').innerHTML = `<div><h4>Examples named in the classification papers</h4>${(d.examples || []).length ? `<div class="ex">${d.examples.map(e => `<span>${inl(e.name)} <small>${e.references.map(k => '[' + k + ']').join(' ')}</small></span>`).join('')}</div>` : '<p class="small" style="margin:0">None.</p>'}
     <p class="small" style="margin:10px 0 0">${n ? n + ' catalogued.' : 'Not yet catalogued: collating the known solutions in each dimension, with fields and machine checks, is the next step.'}</p></div>
