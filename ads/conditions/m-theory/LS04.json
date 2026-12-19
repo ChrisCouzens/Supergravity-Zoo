@@ -1,0 +1,218 @@
+{
+ "schema": 1,
+ "id": "m-theory/LS04",
+ "reference": "LS04",
+ "arxiv": "hep-th/0403235",
+ "title": "M theory compactification, fluxes and AdS(4)",
+ "theory": "11d",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "3d N=1 SCFTs",
+  "algebra": "\\mathfrak{osp}(1|4)",
+  "note": "One 4d Majorana Killing spinor theta, built on the two internal Majorana spinors of an SU(3) structure (3.13)."
+ },
+ "scope": "Warped products of AdS4 (or Minkowski4) with a seven-dimensional internal space carrying an SU(3) structure, with the most general flux compatible with maximal 4d symmetry (sec. 3). Crucially the two internal spinors are allowed different norms (parametrised by chi); equal norms (chi = n pi) force Lambda_2 = 0, so AdS4 requires a non-trivial phase chi (sec. 3.3). The general system is not solved; the SU(3)-singlet flux case is (sec. 4).",
+ "conventions": {
+  "where": "sec. 2 and Appendix A",
+  "signature": "(-,+,...,+)",
+  "notes": "The four-form is called F (not G). Note the sign of the F^F term in (2.2), opposite to GMSW04/GMPS12; compare orientation conventions in Appendix A before combining with other papers.",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "R_{MN}=\\frac{1}{12}\\Big(F_{MPQR}F_{N}{}^{PQR}-\\frac{1}{12}g_{MN}F^{2}\\Big)"
+   },
+   {
+    "eq": "(2.2)",
+    "latex": "{\\rm d}\\star F=-\\frac{1}{2}F\\wedge F"
+   },
+   {
+    "eq": "(2.3)",
+    "latex": "{\\rm d}F=0"
+   },
+   {
+    "eq": "(2.4)",
+    "latex": "\\nabla_{M}\\eta+\\frac{1}{288}\\Big[\\Gamma_{M}{}^{NPQR}-8\\delta_{M}^{N}\\Gamma^{PQR}\\Big]F_{NPQR}\\eta=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(3.6)",
+   "latex": "{\\rm d}s^{2}_{(11)}=e^{2A({\\bf y})}{\\rm d}s^{2}_{(4)}+e^{2B({\\bf y})}{\\rm d}s^{2}_{(7)}",
+   "note": "B is a gauge choice; B = 0 from sec. 3.3 on."
+  },
+  {
+   "eq": "(3.7)",
+   "latex": "F_{\\mu\\nu\\sigma\\rho}=f({\\bf y})\\epsilon_{\\mu\\nu\\sigma\\rho},\\qquad\\hat{F}_{mnpq}=\\text{arbitrary}\\ (3.8)"
+  },
+  {
+   "eq": "(3.13)",
+   "latex": "\\eta=\\theta\\otimes\\epsilon_{(1)}+i\\gamma\\theta\\otimes\\epsilon_{(2)}"
+  },
+  {
+   "eq": "(3.14)",
+   "latex": "\\nabla_{\\mu}\\theta=-\\frac{i}{2}\\Lambda_{1}\\gamma_{\\mu}\\gamma\\theta+\\frac{1}{2}\\Lambda_{2}\\gamma_{\\mu}\\theta,\\qquad R_{\\mu\\nu}=-3(\\Lambda_{1}^{2}+\\Lambda^{2}_{2})g_{\\mu\\nu}\\ (3.15)",
+   "note": "Only Lambda_2 can be non-zero (sec. 3.3)."
+  }
+ ],
+ "structure": "SU(3) structure (V, J, Psi_pm) on the internal seven-manifold (Appendix B); relative norm of the internal spinors lambda = cos(chi)/(1 + sin(chi)) (3.27). The internal flux is decomposed into SU(3) representations: singlets Q, c_1, c_2, vectors W, Y, and A, U, S (3.48).",
+ "definitions": [
+  {
+   "eq": "(3.27)",
+   "latex": "\\lambda=\\frac{\\cos(\\chi)}{1+\\sin(\\chi)}"
+  },
+  {
+   "eq": "(3.28)",
+   "latex": "\\Xi=|\\epsilon_{(1)}|^{2}+|\\epsilon_{(2)}|^{2}=e^{A},\\qquad\\tilde{\\Xi}=|\\epsilon_{(1)}|^{2}-|\\epsilon_{(2)}|^{2}=e^{A}\\sin(\\chi)\\ (3.29)"
+  },
+  {
+   "eq": "(3.42)",
+   "latex": "\\sigma=W\\lrcorner J"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.38)",
+   "latex": "f=0,\\qquad c_{2}=0",
+   "note": "No external flux."
+  },
+  {
+   "eq": "(3.39)",
+   "latex": "Y=(1-\\lambda^{2})W"
+  },
+  {
+   "eq": "(3.40)",
+   "latex": "c_{1}=-\\frac{1}{4}\\sin(\\chi)Q-\\frac{3}{2}e^{-A}\\Lambda_{2}"
+  },
+  {
+   "eq": "(3.41)",
+   "latex": "dA=\\frac{1}{6}\\cos(\\chi)QV-\\frac{\\lambda}{3}\\sigma"
+  },
+  {
+   "eq": "(3.43)",
+   "latex": "e^{-2A}{\\rm d}\\left[e^{3A}\\sin(\\chi)\\right]=-2\\Lambda_{2}\\cos(\\chi)V"
+  },
+  {
+   "eq": "(3.44)",
+   "latex": "{\\rm d}\\left[e^{2A}\\cos(\\chi)V\\right]=0"
+  },
+  {
+   "eq": "(3.45)",
+   "latex": "e^{-3A}{\\rm d}\\left[e^{4A}\\cos(\\chi)J\\right]=-e^{A}\\star\\hat{F}-3\\Lambda_{2}\\left[\\Psi_{-}-\\sin(\\chi)J\\wedge V\\right]"
+  },
+  {
+   "eq": "(3.46)",
+   "latex": "{\\rm d}\\left[e^{3A}(\\Psi_{-}-\\sin(\\chi)J\\wedge V)\\right]=0"
+  },
+  {
+   "eq": "(3.47)",
+   "latex": "e^{-2A}{\\rm d}\\left[e^{3A}\\cos(\\chi)\\Psi_{+}\\right]=-e^{A}\\sin(\\chi)\\hat{F}-\\Lambda_{2}\\left[2\\sin(\\chi)\\Psi_{+}\\wedge V+J\\wedge J\\right]",
+   "note": "Gauge B = 0; Hodge star on the internal metric ds^2_(7)."
+  },
+  {
+   "eq": "(3.51)",
+   "latex": "\\Lambda_{2}=\\text{const}"
+  }
+ ],
+ "fluxes": [
+  {
+   "eq": "(3.48)",
+   "latex": "\\hat{F}=-\\frac{1}{6}QJ\\wedge J+J\\wedge{\\cal A}+\\left[V\\wedge J+(1-\\lambda^{2})\\Psi_{-}\\right]\\wedge W-c_{1}\\Psi_{+}\\wedge V+V\\wedge U"
+  }
+ ],
+ "equations_of_motion": [
+  {
+   "eq": "(3.49)",
+   "latex": "d\\left[e^{4A}\\star\\hat{F}\\right]=0,\\qquad d\\hat{F}=0\\ (3.50)",
+   "note": "Still to be imposed in addition to the supersymmetry conditions."
+  }
+ ],
+ "sufficiency": {
+  "where": "secs. 2 and 3.3",
+  "statement": "A solution of the Killing spinor equation that also satisfies the F equation of motion (2.2) and Bianchi identity (2.3) solves the Einstein equations (integrability, sec. 2). The supersymmetry conditions are (3.40), (3.41), (3.43)-(3.47) with internal flux (3.48), to be supplemented by (3.49) and the Bianchi identity; the paper does not solve them in general."
+ },
+ "special_cases": [
+  {
+   "name": "Lambda_2 != 0 (AdS4): general properties",
+   "where": "sec. 3.4",
+   "conditions": [
+    {
+     "eq": "(3.58)",
+     "latex": "W=0",
+     "note": "Forced by the integrability of (3.47) when Lambda_2 != 0; then sigma = 0 and dV = 0."
+    },
+    {
+     "eq": "(3.59)",
+     "latex": "V={\\rm d}y,\\qquad A=A(y),\\ \\chi=\\chi(y),\\ Q=Q(y),\\ c_{1}=c_{1}(y)\\ (3.60)"
+    },
+    {
+     "eq": "(3.62)",
+     "latex": "A^{\\prime}=\\frac{1}{6}\\cos(\\chi)Q"
+    },
+    {
+     "eq": "(3.63)",
+     "latex": "\\chi^{\\prime}=-\\frac{1}{2}Q\\sin(\\chi)-2\\Lambda_{2}e^{-A}"
+    },
+    {
+     "eq": "(3.70)",
+     "latex": "\\hat{{\\rm d}}\\Psi_{-}=0,\\qquad\\hat{{\\rm d}}J\\wedge J=0",
+     "note": "Constant-y slices are half-flat."
+    }
+   ]
+  },
+  {
+   "name": "SU(3)-singlet flux: nearly-Kahler solutions",
+   "where": "sec. 4",
+   "conditions": [
+    {
+     "eq": "(4.71)",
+     "latex": "\\hat{F}=-\\frac{1}{6}QJ\\wedge J-c_{1}\\Psi_{+}\\wedge V"
+    },
+    {
+     "eq": "(4.74)",
+     "latex": "A^{\\prime}=\\frac{1}{6}Q\\cos(\\chi)"
+    },
+    {
+     "eq": "(4.75)",
+     "latex": "Q^{\\prime}=\\frac{1}{12\\cos(\\chi)}\\left[(7+\\cos^{2}(\\chi))Q^{2}-24\\sin(\\chi)\\Lambda_{2}e^{-A}Q-108(\\Lambda_{2}e^{-A})^{2}\\right]"
+    },
+    {
+     "eq": "(4.76)",
+     "latex": "\\chi^{\\prime}=-\\frac{1}{2}Q\\sin(\\chi)-2\\Lambda_{2}e^{-A}"
+    },
+    {
+     "eq": "(4.80)",
+     "latex": "h=\\frac{1}{3\\cos(\\chi)}\\left[\\frac{1}{4}Q\\sin(\\chi)-\\frac{3}{2}\\Lambda_{2}e^{-A}\\right],\\qquad g=\\frac{1}{2\\cos(\\chi)}\\left[\\frac{1}{6}Q(1+\\cos^{2}(\\chi))-\\Lambda_{2}e^{-A}\\sin(\\chi)\\right]\\ (4.81),\\qquad\\alpha^{\\prime}=g\\ (4.82)"
+    },
+    {
+     "eq": "(4.83)",
+     "latex": "he^{-\\alpha}=c"
+    },
+    {
+     "eq": "(4.89)",
+     "latex": "{\\rm d}s^{2}=e^{2A}{\\rm d}s^{2}_{4}+e^{-2\\alpha}{\\rm d}s^{2}_{({\\rm nK})}+{\\rm d}y^{2}"
+    },
+    {
+     "eq": "(4.90)",
+     "latex": "F=-\\frac{1}{6}Qe^{-4\\alpha}\\omega\\wedge\\omega-c_{1}e^{-3\\alpha}\\Omega_{+}\\wedge dy"
+    }
+   ],
+   "note": "(omega, Omega_pm) is a nearly-Kahler SU(3) structure: d omega = 3c Omega_-, d Omega_- = 0, d Omega_+ = 2c omega^omega (4.86)-(4.88). Numerical solutions exist on finite y-intervals with curvature singularities at the ends."
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,107 @@
+{
+ "schema": 1,
+ "id": "iia/LM19",
+ "reference": "LM19",
+ "arxiv": "1912.10509",
+ "title": "AdS3 solutions with N=(3,0) from S3 x S3 fibrations",
+ "theory": "iia",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 6,
+  "dual": "2d N=(3,0)",
+  "algebra": "\\mathfrak{osp}(3|2)",
+  "note": "SO(3)_D diagonal R-symmetry from fibred S3 x S3 (sec. 2). N=(1,0) case in sec. 3.2."
+ },
+ "scope": "Massive IIA AdS3 x S3 x S3 x I with the spheres fibred (parameter lambda), fluxes built from SO(3)_D-invariant forms, equal internal spinor norms. lambda = 0 enhances to N=(4,0); lambda != -1, 0, 1 assumed.",
+ "conventions": {
+  "where": "sec. 3",
+  "signature": "string frame",
+  "notes": "Mukai pairing (X,Y) = (lambda~(X) ^ Y)_7; unit mu.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(3.1)-(3.2)",
+   "latex": "\\chi_{1}\\otimes\\chi^{\\dagger}_{2}=\\Psi_{+}+i\\Psi_{-}"
+  },
+  {
+   "eq": "(3.4)",
+   "latex": "|\\chi_{1}|^{2}=|\\chi_{2}|^{2}=e^{A}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.3)",
+   "latex": "(d-H\\wedge)(e^{A-\\Phi}\\Psi_{-})=0,\\quad(d-H\\wedge)(e^{2A-\\Phi}\\Psi_{+})-2\\mu e^{A-\\Phi}\\Psi_{-}=\\frac{e^{3A}}{8}\\star_{7}\\tilde{\\lambda}(f),\\quad e^{-\\Phi}(f,\\Psi_{+})-\\frac{\\mu}{2}\\text{Vol}_{7}=0",
+   "note": "as printed (note (f, Psi_+))"
+  },
+  {
+   "eq": "(3.11)",
+   "latex": "e^{C_{1}}=e^{A}\\frac{\\sin\\alpha_{2}}{\\cos\\alpha_{1}},\\quad e^{C_{2}}=2e^{A}\\sin\\alpha_{1}\\sin\\alpha_{2},\\quad\\lambda=\\cos 2\\alpha_{1},\\quad c_{2}=-c_{1}=-c"
+  },
+  {
+   "eq": "(3.13)",
+   "latex": "p=-2c\\cos^{2}\\alpha_{1}+4e^{2A}\\cos\\alpha_{2}\\sin\\alpha_{2}\\tan\\alpha_{1}"
+  },
+  {
+   "eq": "(3.14)",
+   "latex": "\\partial_{\\rho}(e^{A-\\Phi}\\tan\\alpha_{1}\\sin\\alpha_{2})-F_{0}e^{A+k}\\tan\\alpha_{1}=0"
+  },
+  {
+   "eq": "(3.15)",
+   "latex": "\\partial_{\\rho}\\left(\\frac{e^{5A-\\Phi}\\sin\\alpha_{1}\\sin^{3}\\alpha_{2}}{\\cos^{3}\\alpha_{1}}\\right)-ce^{2A+k-\\Phi}\\sin\\alpha_{2}=0"
+  },
+  {
+   "eq": "(3.16)",
+   "latex": "\\partial_{\\rho}(\\cos 2\\alpha_{1})-4e^{k-A}\\cos^{2}\\alpha_{1}\\cot\\alpha_{2}+2ce^{k-3A}\\frac{\\cos^{5}\\alpha_{1}}{\\sin\\alpha_{1}\\sin^{2}\\alpha_{2}}=0"
+  },
+  {
+   "eq": "(3.17)",
+   "latex": "\\partial_{\\rho}(e^{2A}\\tan\\alpha_{2})+e^{A+k}\\frac{\\cos^{2}2\\alpha_{1}(1+\\cos^{2}\\alpha_{2})}{\\sin^{2}\\alpha_{1}\\cos^{2}\\alpha_{2}}-ce^{k-2A}\\frac{\\cos^{3}\\alpha_{1}}{\\sin^{3}\\alpha_{1}\\sin 2\\alpha_{2}}=0"
+  },
+  {
+   "eq": "(3.20)",
+   "latex": "cF_{0}=0",
+   "note": "Only Bianchi condition not implied"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 3.1",
+  "metric": "ds^{2}=e^{2A}\\bigg[ds^{2}(\\text{AdS}_{3})+\\frac{\\sin^{2}\\alpha_{2}}{4\\cos^{2}\\alpha_{1}}(K^{i}_{1}+\\cos 2\\alpha_{1}K^{i}_{2})^{2}+\\sin^{2}\\alpha_{1}\\sin^{2}\\alpha_{2}(K^{i}_{2})^{2}\\bigg]+e^{2k}d\\rho^{2}",
+  "definitions": [
+   {
+    "eq": "(3.18)",
+    "latex": "H=db_{2}-\\frac{c}{2}d\\omega_{2}+c\\big(\\text{vol}(\\text{S}^{3}_{1})-\\text{vol}(\\text{S}^{3}_{2})\\big),\\qquad b_{2}=e^{2A}\\sin 2\\alpha_{2}\\tan\\alpha_{1}\\omega_{2}"
+   },
+   {
+    "eq": "(3.19)",
+    "latex": "f_{2}=F_{0}b_{2}",
+    "note": "f4, f6 as printed in (3.19)"
+   }
+  ],
+  "also": "Metric equation number (3.12)."
+ },
+ "sufficiency": {
+  "where": "sec. 3.1",
+  "statement": "(3.3) are necessary and sufficient for N=(1,0) in massive IIA (ref. [33]); with (3.11)-(3.17) and (3.20) one has N=(3,0) solutions (remaining Bianchi identities implied)."
+ },
+ "special_cases": [
+  {
+   "name": "c = F0 = 0 closed form",
+   "where": "sec. 4.1"
+  },
+  {
+   "name": "N=(1,0) case",
+   "where": "secs. 3.2, 5"
+  }
+ ],
+ "source": {
+  "sections": [
+   "3",
+   "3.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

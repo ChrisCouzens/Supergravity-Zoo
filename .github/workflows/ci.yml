@@ -26,6 +26,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Validate records
         run: python scripts/validate.py
+      - name: Check AdS classification conditions
+        run: python scripts/check_conditions.py
       - name: Negative controls (the checker must reject broken solutions)
         run: python scripts/controls.py
       - name: Check equations of motion for every solution

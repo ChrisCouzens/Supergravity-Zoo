@@ -1,0 +1,186 @@
+{
+ "schema": 1,
+ "id": "m-theory/DEGK08",
+ "reference": "DEGK08",
+ "arxiv": "0806.0605",
+ "title": "Exact half-BPS flux solutions in M-theory. I: Local solutions",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "2d CFTs on line/surface defects; superalgebras of Table 1",
+  "algebra": "OSp(4|2,\\mathbb{R})^2\\ (\\text{I}),\\ OSp(2,2|2)\\times OSp(4|2)\\ (\\text{II, III}); D(2,1;\\gamma)\\times D(2,1;\\gamma) \\text{ generically}",
+  "note": "Half-BPS; for generic c_i the superalgebra may be a real form of D(2,1,a) x D(2,1,b) (Intro, stated as a possibility)."
+ },
+ "scope": "AdS3 x S^3 x S^3 warped over a Riemann surface Sigma with SO(2,2) x SO(4) x SO(4) invariant metric and 4-form (2.7)-(2.11). The reduced BPS equations are given for all c_i with c1+c2+c3 = 0; the complete local solution is given for the three cases where two c_i coincide (Table 1).",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "BPS equation (2.4) has +1/288, opposite sign convention to GMSW04-type papers.",
+  "equations": [
+   {
+    "eq": "(2.2)",
+    "latex": "R_{MN}-{1\\over 12}F_{MPQR}F_{N}^{\\;\\;PQR}+{1\\over 144}g_{MN}F_{PQRS}F^{PQRS}=0"
+   },
+   {
+    "eq": "(2.3)",
+    "latex": "dF=0\\qquad d*F+{1\\over 2}F\\wedge F=0"
+   },
+   {
+    "eq": "(2.4)",
+    "latex": "\\nabla_{M}\\varepsilon+{1\\over 288}\\Big(\\Gamma_{M}^{\\;\\;NPQR}-8\\delta_{M}{}^{N}\\Gamma^{PQR}\\Big)F_{NPQR}\\,\\varepsilon=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.7)",
+   "latex": "ds^{2}=f_{1}^{2}\\;ds_{AdS_{3}}^{2}+f_{2}^{2}\\;ds_{S^{3}_{2}}^{2}+f_{3}^{2}\\;ds_{S^{3}_{3}}^{2}+ds_{\\Sigma}^{2}"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "C=b_{1}\\hat{e}^{012}+b_{2}\\hat{e}^{345}+b_{3}\\hat{e}^{678}"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "F=g_{1a}e^{012a}+g_{2a}e^{345a}+g_{3a}e^{678a},\\qquad g_{ia}=-{1\\over f_{i}^{3}}D_{a}b_{i}\\ (2.11)"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.12)",
+   "latex": "0=\\bigg(\\hat{\\nabla}_{i_{1}}-{\\eta_{1}\\over 2}\\gamma_{i_{1}}\\bigg)\\chi,\\quad 0=\\bigg(\\hat{\\nabla}_{i_{2}}-i{\\eta_{2}\\over 2}\\gamma_{i_{2}}\\bigg)\\chi,\\quad 0=\\bigg(\\hat{\\nabla}_{i_{3}}-i{\\eta_{3}\\over 2}\\gamma_{i_{3}}\\bigg)\\chi",
+   "note": "Tensor-product structure suppressed."
+  },
+  {
+   "eq": "(2.13)",
+   "latex": "\\varepsilon=\\sum_{\\eta_{1},\\eta_{2},\\eta_{3}}\\chi^{\\eta_{1},\\eta_{2},\\eta_{3}}\\otimes\\zeta_{\\eta_{1},\\eta_{2},\\eta_{3}}"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(3.1)",
+   "latex": "\\lambda_{i}=\\xi^{\\dagger}\\sigma_{i}\\xi\\qquad\\mu_{i}=\\xi^{t}\\sigma_{i}\\xi"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.7)",
+   "latex": "f_{1}={\\lambda_{0}\\over c_{1}}\\qquad f_{2}=-{\\lambda_{3}\\over c_{2}}\\qquad f_{3}={\\lambda_{2}\\over c_{3}}"
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "0=c_{1}-{1\\over 3}g_{1z}\\mu_{3}+{1\\over 6}g_{2z}\\mu_{0}+{i\\over 6}g_{3z}\\mu_{1}"
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "0=c_{2}+{1\\over 6}g_{1z}\\mu_{3}-{1\\over 3}g_{2z}\\mu_{0}+{i\\over 6}g_{3z}\\mu_{1}"
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "0=c_{3}+{1\\over 6}g_{1z}\\mu_{3}+{1\\over 6}g_{2z}\\mu_{0}-{i\\over 3}g_{3z}\\mu_{1}"
+  },
+  {
+   "eq": "(3.9)",
+   "latex": "0=c_{1}+c_{2}+c_{3}"
+  },
+  {
+   "eq": "(3.10)",
+   "latex": "0=D_{z}\\xi-{i\\over 2}\\hat{\\omega}_{z}\\xi-{1\\over 12}\\,g_{1z}\\sigma^{1}\\xi+{i\\over 12}\\,g_{2z}\\sigma^{2}\\xi+{i\\over 12}\\,g_{3z}\\sigma^{3}\\xi"
+  },
+  {
+   "eq": "(3.10)",
+   "latex": "0=D_{z}\\xi^{\\dagger}+{i\\over 2}\\hat{\\omega}_{z}\\xi^{\\dagger}-{1\\over 4}\\,g_{1z}\\xi^{\\dagger}\\sigma^{1}-{i\\over 4}\\,g_{2z}\\xi^{\\dagger}\\sigma^{2}-{i\\over 4}\\,g_{3z}\\xi^{\\dagger}\\sigma^{3}"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 5 (case III), sec. 6 (case II), sec. 7 (case I), sec. 8",
+  "definitions": [
+   {
+    "eq": "(1.1)",
+    "latex": "4\\partial_{\\bar{w}}\\partial_{w}\\vartheta-\\partial_{\\bar{w}}\\bigg(ie^{2i\\vartheta}\\partial_{w}\\ln h\\bigg)+\\partial_{w}\\bigg(ie^{-2i\\vartheta}\\partial_{\\bar{w}}\\ln h\\bigg)=0",
+    "note": "Integrable system; h an arbitrary harmonic function on Sigma."
+   },
+   {
+    "eq": "(5.41)",
+    "latex": "\\partial_{w}G={1\\over 2}(G+\\bar{G})\\,\\partial_{w}\\ln h",
+    "note": "Case III, G = sin(mu) e^{-i theta} (5.40), |G| <= 1; case I identical (7.27) with G = ch(mu) e^{-i theta} (7.26), |G| >= 1."
+   }
+  ],
+  "case_III": [
+   {
+    "eq": "(5.43)",
+    "latex": "W^{2}=-4|G|^{4}-(G-\\bar{G})^{2}"
+   },
+   {
+    "eq": "(5.44)",
+    "latex": "\\rho^{6}={|\\partial_{w}h|^{6}\\over 16h^{4}}(1-|G|^{2})W^{2}",
+    "note": "rho is the Sigma metric factor."
+   },
+   {
+    "eq": "(5.45)",
+    "latex": "f_{3}^{3}=-{hW\\over 4(1-|G|^{2})}"
+   },
+   {
+    "eq": "(5.46)",
+    "latex": "f_{1}^{6}=4h^{2}{(1-|G|^{2})\\over W^{4}}\\bigg(|G-\\bar{G}|+2|G|^{2}\\bigg)^{3},\\qquad f_{2}^{6}=4h^{2}{(1-|G|^{2})\\over W^{4}}\\bigg(|G-\\bar{G}|-2|G|^{2}\\bigg)^{3}"
+   },
+   {
+    "eq": "(5.47)",
+    "latex": "f_{1}f_{2}f_{3}=\\pm h"
+   }
+  ],
+  "case_I": [
+   {
+    "eq": "(7.29)",
+    "latex": "W^{2}\\equiv 4|G|^{4}+(G-\\bar{G})^{2}"
+   },
+   {
+    "eq": "(7.31)",
+    "latex": "\\rho^{6}={|\\partial_{w}h|^{6}\\over(4h)^{4}}(|G|^{2}-1)W^{2}"
+   },
+   {
+    "eq": "(7.32)",
+    "latex": "f_{1}^{3}={hW\\over 16(|G|^{2}-1)}"
+   },
+   {
+    "eq": "(7.33)",
+    "latex": "f_{2}^{6}={2h^{2}(|G|^{2}-1)\\over W^{4}}\\Big(|G|^{2}\\pm{1\\over 2}|G-\\bar{G}|\\Big)^{3},\\qquad f_{3}^{6}={2h^{2}(|G|^{2}-1)\\over W^{4}}\\Big(|G|^{2}\\mp{1\\over 2}|G-\\bar{G}|\\Big)^{3}"
+   }
+  ],
+  "also": "Case II follows from case III by exchanging the two spheres (sec. 6). Fluxes g_iz are given in sec. 9."
+ },
+ "sufficiency": {
+  "where": "sec. 9",
+  "statement": "Bianchi identities and field equations are analysed separately in sec. 9 (not transcribed here)."
+ },
+ "special_cases": [
+  {
+   "name": "Case I: c2 = c3",
+   "where": "Table 1, sec. 7",
+   "note": "Includes AdS4 x S7."
+  },
+  {
+   "name": "Case II: c3 = c1",
+   "where": "Table 1, sec. 6",
+   "note": "Includes AdS7 x S4."
+  },
+  {
+   "name": "Case III: c1 = c2",
+   "where": "Table 1, sec. 5",
+   "note": "Includes AdS7 x S4; c1 = c2 = 1, c3 = -2."
+  }
+ ],
+ "source": {
+  "sections": [
+   "1",
+   "2",
+   "3",
+   "5",
+   "7"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked. Sec. 9 (fluxes, EOM) not transcribed."
+}

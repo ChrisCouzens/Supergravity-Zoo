@@ -1,0 +1,116 @@
+{
+ "schema": 1,
+ "id": "iib/CMP21",
+ "reference": "CMP21",
+ "arxiv": "2107.13562",
+ "title": "N=(2,2) AdS3 from D3-branes wrapped on Riemann surfaces",
+ "theory": "iib",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "2d N=(2,2) SCFTs",
+  "algebra": null,
+  "note": "R-symmetry U(1)_L x U(1)_R from d/dpsi_1 -+ d/dpsi_2."
+ },
+ "scope": "N=(2,2) AdS3 solutions of IIB supported by five-form flux only. The torsion conditions (2.3)-(2.12) are those classified in ref. [20] (quoted here in the main text); sec. 2.2 adds the assumption of a further U(1) (T^3 fibration).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Unit-radius AdS3; L a constant.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.2)",
+   "latex": "\\frac{1}{L^{2}}\\mathrm{d}s^{2}=\\frac{\\sqrt{y}}{\\sin\\zeta}\\left[\\mathrm{d}s^{2}(\\text{AdS}_{3})+\\mathrm{d}s^{2}(X_{7})\\right]"
+  },
+  {
+   "eq": "(2.11)",
+   "latex": "\\frac{1}{L^{4}}F_{5}=(1+\\star)\\mathrm{d}\\mathrm{vol}(\\mathrm{AdS}_{3})\\wedge F^{(2)}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.3)",
+   "latex": "\\mathrm{d}s^{2}(X_{7})=\\cos^{2}\\zeta(\\mathrm{d}\\psi_{1}+\\sigma)^{2}+\\sin^{2}\\zeta\\mathrm{d}\\psi_{2}^{2}+\\frac{\\sin^{2}\\zeta}{4y^{2}\\cos^{2}\\zeta}\\mathrm{d}y^{2}+\\frac{\\sin^{2}\\zeta}{y}g^{(4)}(y,x)_{ij}\\mathrm{d}x^{i}\\mathrm{d}x^{j}"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "\\partial_{\\psi_{1}}J=\\partial_{\\psi_{2}}J=0"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\partial_{y}J=\\frac{1}{2}\\mathrm{d}_{4}\\sigma"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\mathrm{d}_{4}J=0"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "\\partial_{\\psi_{1}}\\Omega=-\\mathrm{i}\\Omega"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "\\partial_{\\psi_{2}}\\Omega=0"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "\\partial_{y}\\Omega=\\frac{1}{2}\\tan^{2}\\zeta\\partial_{y}\\left(\\log\\left(\\frac{\\sin^{2}\\zeta}{y}\\right)\\right)\\Omega"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "\\mathrm{d}_{4}\\Omega=-\\left[\\mathrm{i}\\sigma+\\mathrm{d}_{4}(\\log\\cos\\zeta)\\right]\\wedge\\Omega"
+  }
+ ],
+ "fluxes": [
+  {
+   "eq": "(2.12)",
+   "latex": "F^{(2)}=y\\mathrm{d}\\sigma-2J_{4}-\\mathrm{d}\\left(\\frac{y}{\\sin^{2}\\zeta}(\\mathrm{d}\\psi_{1}+\\sigma)\\right)"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 2.2, App. A (assumes a flavour U(1) in g^(4))",
+  "metric": "\\frac{1}{L^{2}}\\mathrm{d}s^{2}=\\sqrt{\\frac{yg}{h}}\\left[\\mathrm{d}s^{2}(\\text{AdS}_{3})+\\frac{h}{g}\\mathrm{d}\\psi_{2}^{2}+\\frac{h\\mathrm{e}^{2A}}{yg}(\\mathrm{d}X_{1}^{2}+\\mathrm{d}X_{2}^{2})+\\frac{h}{yg}\\mathrm{d}s^{2}(\\mathcal{M}_{4})\\right]",
+  "definitions": [
+   {
+    "eq": "(2.21)",
+    "latex": "\\mathrm{d}s^{2}(\\mathcal{M}_{4})=\\frac{1}{4}g_{ij}\\mathrm{d}u^{i}\\mathrm{d}u^{j}+h^{ij}\\eta_{i}\\eta_{j},\\ \\mathrm{e}^{2A}=4y^{2}\\mathrm{e}^{\\partial_{y}D}g,\\ g_{ij}\\equiv-\\partial_{i}\\partial_{j}D,\\ h_{ij}\\equiv-\\partial_{i}\\partial_{j}\\left(D+y(\\log y-1)\\right),\\ \\eta_{1}\\equiv\\mathrm{d}\\psi_{1}+\\star_{2}\\mathrm{d}_{2}(\\partial_{y}D),\\ \\eta_{2}\\equiv\\frac{1}{2}\\left(\\mathrm{d}\\phi+\\star_{2}\\mathrm{d}_{2}(\\partial_{\\Theta}D)\\right)"
+   },
+   {
+    "eq": "(2.22)",
+    "latex": "u^{i}=\\{y,\\Theta\\},\\quad g\\equiv\\det(g_{ij}),\\quad h\\equiv\\det(h_{ij})"
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(2.20)",
+    "latex": "\\square D=16y^{2}\\Big(\\partial_{y}^{2}D\\partial_{\\Theta}D-(\\partial_{y}\\partial_{\\Theta}D)^{2}\\Big)\\mathrm{e}^{\\partial_{y}D},\\qquad\\square\\equiv\\partial_{X_{1}}^{2}+\\partial_{X_{2}}^{2}",
+    "note": "As printed."
+   }
+  ],
+  "also": "Embeds in the N=(0,2) class (Cou19/GK) via (2.13)-(2.19): dJ_6 = 0, dOmega_6 = -2i eta ^ Omega_6."
+ },
+ "sufficiency": {
+  "where": "sec. 2",
+  "statement": "Supersymmetry implies all equations of motion once the torsion conditions hold (unlike N=(0,2), the Maxwell equation for F^(2) is implied)."
+ },
+ "special_cases": [
+  {
+   "name": "D3 on constant-curvature Riemann surface",
+   "where": "sec. 3"
+  },
+  {
+   "name": "D3 on topological disk",
+   "where": "sec. 4"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

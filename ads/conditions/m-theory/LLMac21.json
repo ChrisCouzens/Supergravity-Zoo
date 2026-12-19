@@ -1,0 +1,162 @@
+{
+ "schema": 1,
+ "id": "m-theory/LLMac21",
+ "reference": "LLMac21",
+ "arxiv": "2012.10507",
+ "title": "All N=(8,0) AdS3 solutions in 10 and 11 dimensions",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "2d N=(8,0)",
+  "algebra": "\\mathfrak{osp}(8|2),\\ \\mathfrak{f}(4),\\ \\mathfrak{su}(1,1|4),\\ \\mathfrak{osp}(4^{*}|4)",
+  "note": "An N=1 sub-sector plus R-symmetry covariance (2.3) implies the full N=(8,0) (sec. 2.1)."
+ },
+ "scope": "All AdS3 solutions of 11d supergravity with N=(8,0): internal space containing a round S^4 (sec. 5) or one of three squashed S^7 with U(4), Spin(7) or Sp(2) x Sp(1) isometry (sec. 6). The type II results (secs. 3-4) are filed under iib/iia.",
+ "conventions": {
+  "where": "sec. 5.1, App. A",
+  "signature": "mostly plus",
+  "notes": "AdS3 of radius m (the text says radius m; m enters as the Killing-spinor constant). N=1 conditions (5.3) derived in App. A from the general 11d N=1 conditions of refs. [63,64].",
+  "equations": [
+   {
+    "eq": "(2.2)",
+    "latex": "\\nabla_{\\mu}\\zeta=\\pm\\frac{1}{2}\\gamma_{\\mu}\\zeta"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(5.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{8}),\\qquad G=e^{3A}\\text{vol}(\\text{AdS}_{3})\\wedge F_{1}+F_{4}"
+  },
+  {
+   "eq": "(5.7)",
+   "latex": "ds^{2}(\\text{M}_{8})=e^{2C}ds^{2}(\\text{S}^{4})+ds^{2}(\\text{M}_{4}),\\qquad F=g_{4}+e^{4C}g_{0}\\text{vol}(\\text{S}^{4})",
+   "note": "Round S^4 case."
+  },
+  {
+   "eq": "(6.1)",
+   "latex": "ds^{2}(\\text{M}_{8})=e^{2B}ds^{2}(\\mathbb{CP}^{3})+e^{2C}(V^{0})^{2}+e^{2k}dr^{2},\\quad e^{3A}F_{1}=f_{1}dr+g_{0}V^{0},\\quad F_{4}=\\frac{1}{2}f_{2}J^{0}\\wedge J^{0}+\\frac{1}{4}f_{3}dr\\wedge V^{0}\\wedge J^{0}",
+   "note": "U(4)-squashed S^7 case."
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(5.2)",
+   "latex": "2e^{A}=|\\chi|^{2},\\ 2e^{A}f=\\chi^{\\dagger}\\hat{\\gamma}^{(8)}\\chi,\\ 2e^{A}K=\\chi^{\\dagger}_{+}\\gamma^{(8)}_{a}\\chi_{-}e^{a},\\ 2e^{A}\\Psi_{3}=\\frac{1}{3!}\\chi^{\\dagger}\\gamma^{(8)}_{abc}\\hat{\\gamma}^{(8)}\\chi e^{abc},\\ 2e^{A}\\Psi_{4}=\\frac{1}{4!}\\chi^{\\dagger}\\gamma^{(8)}_{abcd}\\chi e^{abcd}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(5.3a)",
+   "latex": "d(e^{2A}K)=0"
+  },
+  {
+   "eq": "(5.3b)",
+   "latex": "d(e^{3A}f)-e^{3A}F_{1}-2me^{2A}K=0"
+  },
+  {
+   "eq": "(5.3c)",
+   "latex": "d(e^{3A}\\Psi_{3})-e^{3A}(-\\star_{8}F_{4}+fF_{4})+2me^{2A}\\Psi_{4}=0"
+  },
+  {
+   "eq": "(5.3d)",
+   "latex": "d(e^{2A}\\Psi_{4})-e^{2A}K\\wedge F_{4}=0"
+  },
+  {
+   "eq": "(5.3e)",
+   "latex": "6\\star_{8}dA-2f\\star_{8}F_{1}+\\Psi_{3}\\wedge F_{4}=0"
+  },
+  {
+   "eq": "(5.3f)",
+   "latex": "6e^{-A}m\\star_{8}K-6f\\star_{8}dA+2\\star_{8}F_{1}+\\Psi_{3}\\wedge\\star_{8}F_{4}=0"
+  }
+ ],
+ "equations_of_motion": [
+  {
+   "eq": "(5.4)",
+   "latex": "d(F_{4})=0,\\qquad d(\\star_{8}F_{1})-\\frac{1}{2}F_{4}\\wedge F_{4}=0"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 5.1",
+  "statement": "(5.3a)-(5.3f) are necessary and sufficient for N=1 supersymmetry of AdS3 x M8; the Bianchi identity and flux equation (5.4) must be imposed in addition (away from sources) to solve all equations of motion."
+ },
+ "classification": {
+  "where": "Table 1, secs. 5-6",
+  "result": "In M-theory the N=(8,0) AdS3 solutions are: AdS4 x S7 (osp(8|2)); AdS7/Z_k x S4 (osp(4*|4)); and one new solution for each squashed S7 foliated over an interval, realising su(1,1|4) (6.27), f(4) (6.49) and osp(4*|4) (6.67), each asymptoting to AdS4 x S7.",
+  "note": "Table 1 lists AdS4 x S7 at (5.24) and AdS7/Z_k x S4 at (5.29); in the text (5.24) is AdS7/Z_k x S4 and (5.29) is AdS4 x S7."
+ },
+ "special_cases": [
+  {
+   "name": "Purely electric (F4 = 0)",
+   "where": "(5.5)-(5.6)",
+   "conditions": [
+    {
+     "eq": "(5.5)",
+     "latex": "\\tilde{K}=\\frac{e^{A}}{m}d\\theta,\\quad F_{1}=3\\sec\\theta d\\theta,\\quad e^{-A}=\\cos\\theta"
+    },
+    {
+     "eq": "(5.6)",
+     "latex": "\\sec\\theta=\\cosh(mr)"
+    }
+   ],
+   "note": "Locally AdS4 with a 7-manifold conformally of weak G2 holonomy (result of [11])."
+  },
+  {
+   "name": "AdS7/Z_k x S4",
+   "where": "(5.24)",
+   "conditions": [
+    {
+     "eq": "(5.24)",
+     "latex": "ds^{2}=L^{2}\\bigg[\\cosh^{2}rds^{2}(\\text{AdS}_{3})+\\sinh^{2}rds^{2}(\\text{S}^{3}/\\mathbb{Z}_{k})+dr^{2}+\\frac{1}{4}ds^{2}(\\text{S}^{4})\\bigg],\\quad G=\\frac{3L^{2}}{8}\\text{vol}(\\text{S}^{4})"
+    }
+   ]
+  },
+  {
+   "name": "su(1,1|4), U(4)-squashed S7",
+   "where": "(6.27)",
+   "conditions": [
+    {
+     "eq": "(6.27)",
+     "latex": "ds^{2}=L^{2}\\bigg[\\cosh^{2}(2mr)ds^{2}(\\text{AdS}_{3})+dr^{2}+\\frac{1}{m^{2}}\\bigg(ds^{2}(\\mathbb{CP}^{3})+\\tanh^{2}(2mr)(V^{0})^{2}\\bigg)\\bigg]"
+    },
+    {
+     "eq": "(6.27)",
+     "latex": "G=6m\\tanh(2mr)\\text{vol}(\\text{AdS}_{3})\\wedge dr-\\frac{2L^{2}}{m^{3}\\cosh(2mr)}J^{0}\\wedge J^{0}-\\frac{2L^{2}\\sinh(2mr)}{m^{2}\\cosh^{2}(2mr)}dr\\wedge V^{0}\\wedge J^{0}"
+    }
+   ]
+  },
+  {
+   "name": "f(4), Spin(7)-squashed S7",
+   "where": "(6.49)",
+   "conditions": [
+    {
+     "eq": "(6.49)",
+     "latex": "ds^{2}=\\frac{L^{2}}{\\cos^{2}(r/2)\\sin^{4/3}(r/2)}\\left((5+3\\cos r)ds^{2}(\\text{AdS}_{3})+\\frac{9}{4m^{2}}\\frac{\\sin^{4}(r/2)}{5+3\\cos r}dr^{2}+\\frac{9}{2m^{2}}\\sin^{2}r\\,ds^{2}(\\text{S}^{7})\\right)",
+     "note": "S^7 metric is the squashed one of sec. 6.2."
+    },
+    {
+     "eq": "(6.49)",
+     "latex": "G=-L^{3}\\frac{(5+3\\cos r)(1+7\\cos r)}{2\\sqrt{2}\\sin^{3}(r/2)\\cos^{4}(r/2)}\\text{vol}(\\text{AdS}_{3})\\wedge dr+\\frac{54\\sqrt{2}L^{3}}{m^{3}}\\,d\\left(\\cos(r/2)\\Phi^{0}\\right)"
+    }
+   ]
+  },
+  {
+   "name": "osp(4*|4), Sp(2) x Sp(1)-squashed S7",
+   "where": "(6.67)",
+   "note": "Explicit but lengthy; see (6.67)."
+  }
+ ],
+ "source": {
+  "sections": [
+   "1",
+   "2.1",
+   "5",
+   "6"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,192 @@
+{
+ "schema": 1,
+ "id": "iib/Cou16",
+ "reference": "Cou16",
+ "arxiv": "1609.05039",
+ "title": "Supersymmetric AdS5 solutions of type IIB supergravity without D3 branes",
+ "theory": "iib",
+ "ads": 5,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "4d N=1 SCFTs",
+  "algebra": "\\mathfrak{su}(2,2|1)",
+  "note": "K5 generates a U(1) R-symmetry."
+ },
+ "scope": "Most general minimally supersymmetric AdS5 solutions of IIB with SO(4,2) symmetry and F5 = 0 (no D3-branes); generic case G != 0, both xi_i non-zero (identity structure).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Conventions of GMSW06 [2].",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "G=\\mathrm{i}\\mathrm{e}^{\\Phi/2}(\\tau\\,\\mathrm{d}B-\\,\\mathrm{d}C^{(2)})"
+   },
+   {
+    "eq": "(2.2)-(2.3)",
+    "latex": "P=\\frac{\\mathrm{i}}{2}\\mathrm{e}^{\\Phi}\\,\\mathrm{d}C^{(0)}+\\frac{1}{2}\\,\\mathrm{d}\\Phi,\\qquad Q=-\\frac{1}{2}\\mathrm{e}^{\\Phi}\\,\\mathrm{d}C^{(0)}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.5)",
+   "latex": "F_{5}=0"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\mathrm{d}s_{10}^{2}=\\mathrm{e}^{2\\Delta}\\left(\\mathrm{d}s^{2}_{\\text{AdS}_{5}}+\\mathrm{d}s_{M_{5}}^{2}\\right)"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "\\epsilon=\\mathrm{e}^{\\Delta/2}(\\psi\\otimes\\xi_{1}\\otimes\\theta+\\psi^{c}\\otimes\\xi_{2}^{c}\\otimes\\theta)"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.8)",
+   "latex": "D_{m}\\xi_{1}+\\frac{1}{8}\\mathrm{e}^{-2\\Delta}\\gamma^{m_{1}m_{2}}G_{mm_{1}m_{2}}\\xi_{2}-\\frac{\\mathrm{i}}{2}m\\gamma_{m}\\xi_{1}=0"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "\\bar{D}_{m}\\xi_{2}+\\frac{1}{8}\\mathrm{e}^{-2\\Delta}\\gamma^{m_{1}m_{2}}G_{mm_{1}m_{2}}^{*}\\xi_{1}-\\frac{\\mathrm{i}}{2}m\\gamma_{m}\\xi_{2}=0"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "\\gamma^{m}\\partial_{m}\\Delta\\xi_{1}+\\mathrm{i}m\\xi_{1}-\\frac{1}{48}\\mathrm{e}^{-2\\Delta}G_{m_{1}..m_{3}}\\gamma^{m_{1}..m_{3}}\\xi_{2}=0"
+  },
+  {
+   "eq": "(2.11)",
+   "latex": "\\gamma^{m}\\partial_{m}\\Delta\\xi_{2}+\\mathrm{i}m\\xi_{2}-\\frac{1}{48}\\mathrm{e}^{-2\\Delta}G^{*}_{m_{1}..m_{3}}\\gamma^{m_{1}..m_{3}}\\xi_{1}=0"
+  },
+  {
+   "eq": "(2.12)",
+   "latex": "P_{m}\\gamma^{m}\\xi_{2}+\\frac{1}{24}\\mathrm{e}^{-2\\Delta}\\gamma^{m_{1}..m_{3}}G_{m_{1}..m_{3}}\\xi_{1}=0"
+  },
+  {
+   "eq": "(2.13)",
+   "latex": "P_{m}^{*}\\gamma^{m}\\xi_{1}+\\frac{1}{24}\\mathrm{e}^{-2\\Delta}\\gamma^{m_{1}..m_{3}}G^{*}_{m_{1}..m_{3}}\\xi_{2}=0"
+  }
+ ],
+ "structure": "Identity structure; bilinears as in GMSW06 (App. A).",
+ "conditions": [
+  {
+   "eq": "(3.1)",
+   "latex": "\\mathrm{e}^{-4\\Delta}\\,\\mathrm{d}(\\mathrm{e}^{4\\Delta}S)=3\\mathrm{i}mK"
+  },
+  {
+   "eq": "(3.2)",
+   "latex": "\\mathrm{e}^{-6\\Delta}D(\\mathrm{e}^{6\\Delta}K_{3})=P\\wedge K_{3}^{*}-4\\mathrm{i}mW-\\mathrm{e}^{-2\\Delta}*G"
+  },
+  {
+   "eq": "(3.3)",
+   "latex": "\\mathrm{e}^{-4\\Delta}\\,\\mathrm{d}(\\mathrm{e}^{4\\Delta}K_{4})=-2mV"
+  },
+  {
+   "eq": "(3.4)",
+   "latex": "\\mathrm{e}^{-8\\Delta}\\,\\mathrm{d}(\\mathrm{e}^{8\\Delta}K_{5})=-6mU"
+  },
+  {
+   "eq": "(3.5)",
+   "latex": "Z=0=\\sin\\zeta,\\quad A=1"
+  },
+  {
+   "eq": "(3.6)",
+   "latex": "2i_{K_{3}}\\,\\mathrm{d}\\Delta=i_{K^{*}_{3}}P"
+  },
+  {
+   "eq": "(3.7)",
+   "latex": "i_{K_{5}}\\,\\mathrm{d}\\Delta=0=i_{K_{5}}P"
+  }
+ ],
+ "fluxes": [
+  {
+   "eq": "(3.8)",
+   "latex": "(1-|S|^{2})\\mathrm{e}^{-2\\Delta}*G=2P\\wedge K_{3}^{*}-(4\\,\\mathrm{d}\\Delta+4\\mathrm{i}mK_{4})\\wedge K_{3}+2*(P\\wedge K_{3}^{*}\\wedge K_{5}-2\\,\\mathrm{d}\\Delta\\wedge K_{3}\\wedge K_{5})"
+  },
+  {
+   "eq": "(4.21)",
+   "latex": "B-\\omega_{B}=\\frac{\\mathrm{e}^{\\Phi/2}\\mu}{9m^{2}}\\mathrm{Re}\\,[\\sigma]\\wedge\\,\\mathrm{d}\\psi"
+  },
+  {
+   "eq": "(4.22)",
+   "latex": "C^{(2)}-\\omega_{C}=C^{(0)}\\frac{\\mathrm{e}^{\\Phi/2}\\mu}{9m^{2}}\\mathrm{Re}\\,[\\sigma]\\wedge\\,\\mathrm{d}\\psi+\\frac{\\mathrm{e}^{-\\Phi/2}\\mu}{9m^{2}}\\mathrm{Im}\\,[\\sigma]\\wedge\\,\\mathrm{d}\\psi"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 4",
+  "metric": "9m^{2}\\,\\mathrm{d}s^{2}=\\frac{1}{1-\\eta^{2}\\mu^{2}}\\left(\\mu^{3}\\sigma\\otimes\\sigma^{*}+\\mu^{2}\\beta^{2}+\\mu^{2}\\,\\mathrm{d}\\eta^{2}\\right)+\\eta^{2}\\mu^{2}\\,\\mathrm{d}\\psi^{2}",
+  "definitions": [
+   {
+    "eq": "(4.5)",
+    "latex": "\\mu=\\mathrm{e}^{-4\\Delta},\\quad\\eta=\\mathrm{e}^{4\\Delta}|S|"
+   },
+   {
+    "eq": "(4.7)",
+    "latex": "K_{5}=\\frac{\\eta^{2}\\mu^{2}}{3m}\\,\\mathrm{d}\\psi",
+    "note": "Hypersurface-orthogonal Killing vector (unlike F5 != 0)."
+   },
+   {
+    "eq": "(4.8)",
+    "latex": "K_{3}=\\frac{\\mu^{3/2}}{3m}\\sigma,\\quad K_{4}=\\frac{\\mu}{3m}\\beta"
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(4.15)",
+    "latex": "\\mathrm{d}_{3}\\beta=\\frac{\\mathrm{i}\\mu^{2}}{3(1-\\eta^{2}\\mu^{2})}\\sigma^{*}\\wedge\\sigma"
+   },
+   {
+    "eq": "(4.16)",
+    "latex": "\\partial_{\\eta}\\beta=-\\frac{2\\eta\\mu^{2}}{3(1-\\eta^{2}\\mu^{2})}\\beta"
+   },
+   {
+    "eq": "(4.17)",
+    "latex": "\\mathrm{d}_{3}\\sigma-\\mathrm{i}Q_{3}\\wedge\\sigma=\\frac{1}{\\eta^{2}\\mu^{2}-1}\\left[(1+\\eta^{2}\\mu^{2})P_{3}\\wedge\\sigma^{*}+\\mathrm{d}_{3}\\ln\\mu\\wedge\\sigma-3m\\eta\\sqrt{1-\\eta^{2}\\mu^{2}}*_{3}\\left(2P_{\\eta}\\sigma^{*}+\\partial_{\\eta}\\ln\\mu\\sigma\\right)\\right]"
+   },
+   {
+    "eq": "(4.18)",
+    "latex": "\\partial_{\\eta}\\sigma-\\mathrm{i}Q_{\\eta}\\sigma=\\frac{1}{\\eta^{2}\\mu^{2}-1}\\left[(1+\\eta^{2}\\mu^{2})P_{\\eta}\\sigma^{*}+\\frac{4\\mu^{2}\\eta}{3}\\sigma+\\partial_{\\eta}\\ln\\mu~\\sigma-\\frac{\\mu^{2}\\eta}{3m\\sqrt{1-\\eta^{2}\\mu^{2}}}*_{3}\\left(2P_{3}\\wedge\\sigma^{*}+\\mathrm{d}_{3}\\ln\\mu\\wedge\\sigma\\right)\\right]"
+   },
+   {
+    "eq": "(4.12)",
+    "latex": "2i_{\\sigma^{*}}P=-i_{\\sigma}\\,\\mathrm{d}\\ln\\mu"
+   },
+   {
+    "eq": "(4.13)",
+    "latex": "\\mathcal{L}_{\\partial_{\\psi}}\\mu=\\mathcal{L}_{\\partial_{\\psi}}\\Phi=\\mathcal{L}_{\\partial_{\\psi}}C^{0}=0"
+   }
+  ],
+  "also": "Solve (4.15)-(4.18) subject to (4.12); integrability of (4.15)-(4.16) is then automatic."
+ },
+ "sufficiency": {
+  "where": "end of sec. 3",
+  "statement": "All equations of motion and Bianchi identities are implied by supersymmetry (new argument for the G Bianchi identity, (3.11)-(3.13))."
+ },
+ "special_cases": [
+  {
+   "name": "SU(2) structure (xi_2 = 0)",
+   "where": "(2.14)",
+   "note": "No solutions when F5 = 0."
+  },
+  {
+   "name": "G = 0 (pure D7)",
+   "where": "sec. 2",
+   "note": "No supersymmetric solutions."
+  },
+  {
+   "name": "Complex M4 and P = 0",
+   "where": "sec. 5"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

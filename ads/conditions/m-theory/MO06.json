@@ -1,0 +1,280 @@
+{
+ "schema": 1,
+ "id": "m-theory/MO06",
+ "reference": "MO06",
+ "arxiv": "hep-th/0612196",
+ "title": "Supersymmetric wrapped membranes, AdS(2) spaces, and bubbling geometries",
+ "theory": "11d",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": "per case",
+  "dual": "superconformal quantum mechanics",
+  "algebra": null,
+  "note": "Killing spinors of the wrapped-brane (calibration) class; the AdS limit doubles supersymmetry."
+ },
+ "scope": "AdS2 limits of M5-branes on SLAG 5-cycles in SU(5)-holonomy manifolds and of M2-branes on holomorphic curves in CY5, CY3 and CY2. For CY3 and CY2 the overall-transverse part of the AdS radial direction is assumed to lie along its radial direction (sec. 4).",
+ "conventions": {
+  "where": "sec. 2, 4",
+  "signature": "mostly plus",
+  "notes": "See secs. 2.2, 3.2 for the wrapped-brane conditions.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.16)",
+   "latex": "\\frac{1}{m^{2}}\\mathrm{d}s^{2}(AdS_{2})=-e^{-2mr}\\mathrm{d}t^{2}+\\mathrm{d}r^{2}"
+  },
+  {
+   "eq": "(2.17)",
+   "latex": "\\Delta=e^{-mr}\\lambda^{-1/2}"
+  },
+  {
+   "eq": "(4.4)",
+   "latex": "\\lambda^{-1/2}\\mathrm{d}r=\\sin\\theta\\hat{u}+\\cos\\theta\\hat{v}"
+  },
+  {
+   "eq": "(4.6)",
+   "latex": "\\hat{\\rho}=\\frac{2\\lambda^{1/4}}{m\\sin\\theta}\\mathrm{d}(\\lambda^{-3/4}\\cos\\theta),\\qquad \\rho=\\lambda^{-3/4}\\cos\\theta"
+  }
+ ],
+ "conditions": [
+  {
+   "case": "Fivebranes on SLAG 5-cycles in SU(5) manifolds",
+   "where": "sec. 2.3.1",
+   "equations": [
+    {
+     "eq": "(2.22)",
+     "latex": "\\mathrm{d}(\\lambda^{-1/2}J)=0"
+    },
+    {
+     "eq": "(2.22)",
+     "latex": "\\mathrm{d}\\mbox{Im}\\Omega=\\mathcal{W}_{2}^{(\\mathbf{20}+\\bar{\\mathbf{20}})}\\wedge J+\\frac{1}{4}\\mbox{Im}\\Omega\\wedge\\mathcal{W}_{5}^{(\\mathbf{4}+\\bar{\\mathbf{4}})}+\\Big[\\lambda^{1/2}m\\mbox{Re}\\Omega+\\mbox{Im}\\Omega\\partial_{9}\\log\\lambda+\\mathcal{W}_{6}^{(\\mathbf{10}+\\bar{\\mathbf{10}})}\\Big]\\wedge e^{9}"
+    },
+    {
+     "eq": "(2.22)",
+     "latex": "\\mathrm{d}e^{9}=\\mathcal{W}_{7}^{(\\mathbf{6}+\\bar{\\mathbf{6}})}+\\mathcal{W}_{8}^{\\mathbf{15}}+\\frac{1}{4}\\mathcal{W}_{9}^{\\mathbf{1}}J+\\frac{1}{2}(3\\tilde{\\mathrm{d}}\\log\\lambda-\\mathcal{W}_{5}^{(\\mathbf{4}+\\bar{\\mathbf{4}})})\\wedge e^{9}"
+    }
+   ]
+  },
+  {
+   "case": "Membranes on holomorphic curves in CY5",
+   "where": "sec. 2.3.2",
+   "equations": [
+    {
+     "eq": "(2.25)",
+     "latex": "\\mathcal{R}=\\mathrm{d}\\sigma"
+    },
+    {
+     "eq": "(2.26)",
+     "latex": "R=2\\lambda^{3/2}"
+    }
+   ]
+  },
+  {
+   "case": "Membranes in CY3, AdS radial direction in overall transverse space",
+   "where": "sec. 4.1.1",
+   "equations": [
+    {
+     "eq": "(4.11)",
+     "latex": "\\mathrm{d}J_{SU(3)}=\\mathrm{d}\\Omega_{SU(3)}=0"
+    }
+   ]
+  },
+  {
+   "case": "Membranes in CY3, generic",
+   "where": "sec. 4.2",
+   "equations": [
+    {
+     "eq": "(4.14)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}J^{2}\\right)=0"
+    },
+    {
+     "eq": "(4.15)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}J^{3}\\right)=0"
+    },
+    {
+     "eq": "(4.16)",
+     "latex": "\\mathrm{d}(\\lambda^{-1/2}J^{1}+\\lambda^{1/4}\\rho\\hat{w}\\wedge\\hat{\\rho})=0"
+    },
+    {
+     "eq": "(4.17)",
+     "latex": "J^{3}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{w}\\right)=J^{2}\\wedge\\mathrm{d}\\left(\\frac{1}{\\lambda^{1/4}\\rho\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{\\rho}\\right)"
+    },
+    {
+     "eq": "(4.18)",
+     "latex": "J^{2}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{w}\\right)=-J^{3}\\wedge\\mathrm{d}\\left(\\frac{1}{\\lambda^{1/4}\\rho\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{\\rho}\\right)"
+    }
+   ]
+  },
+  {
+   "case": "Membranes in CY2 (twofolds)",
+   "where": "sec. 4.3",
+   "equations": [
+    {
+     "eq": "(4.21)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/4}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}e^{1}\\right)=-\\frac{m\\lambda^{1/4}}{2}\\left(\\lambda^{3/4}\\rho e^{1}\\wedge\\hat{\\rho}+e^{23}\\right)"
+    },
+    {
+     "eq": "(4.22)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/4}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}e^{2}\\right)=-\\frac{m\\lambda^{1/4}}{2}\\left(\\lambda^{3/4}\\rho e^{2}\\wedge\\hat{\\rho}-e^{13}\\right)"
+    },
+    {
+     "eq": "(4.23)",
+     "latex": "\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}e^{3}\\right)=-\\frac{2m\\lambda}{1-\\lambda^{3/2}\\rho^{2}}e^{12}-\\frac{3\\lambda^{1/4}\\rho}{2(1-\\lambda^{3/2}\\rho^{2})^{3/2}}(\\partial_{\\hat{\\rho}}\\lambda e^{12}-\\partial_{2}\\lambda e^{1}\\wedge\\hat{\\rho}+\\partial_{1}\\lambda e^{2}\\wedge\\hat{\\rho})"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "Fivebranes on SLAG 5-cycles in SU(5) manifolds",
+   "where": "sec. 2.3.1",
+   "structure": "SU(4) in nine dimensions (e^9, J, Im Omega)",
+   "metric": {
+    "eq": "(2.19)",
+    "latex": "\\mathrm{d}s^{2}=\\frac{1}{\\lambda m^{2}}\\mathrm{d}s^{2}(AdS_{2})+\\mathrm{d}s^{2}(\\mathcal{M}_{8})+e^{9}\\otimes e^{9}"
+   },
+   "conditions": [
+    {
+     "eq": "(2.22)",
+     "latex": "\\mathrm{d}(\\lambda^{-1/2}J)=0"
+    },
+    {
+     "eq": "(2.22)",
+     "latex": "\\mathrm{d}\\mbox{Im}\\Omega=\\mathcal{W}_{2}^{(\\mathbf{20}+\\bar{\\mathbf{20}})}\\wedge J+\\frac{1}{4}\\mbox{Im}\\Omega\\wedge\\mathcal{W}_{5}^{(\\mathbf{4}+\\bar{\\mathbf{4}})}+\\Big[\\lambda^{1/2}m\\mbox{Re}\\Omega+\\mbox{Im}\\Omega\\partial_{9}\\log\\lambda+\\mathcal{W}_{6}^{(\\mathbf{10}+\\bar{\\mathbf{10}})}\\Big]\\wedge e^{9}"
+    },
+    {
+     "eq": "(2.22)",
+     "latex": "\\mathrm{d}e^{9}=\\mathcal{W}_{7}^{(\\mathbf{6}+\\bar{\\mathbf{6}})}+\\mathcal{W}_{8}^{\\mathbf{15}}+\\frac{1}{4}\\mathcal{W}_{9}^{\\mathbf{1}}J+\\frac{1}{2}(3\\tilde{\\mathrm{d}}\\log\\lambda-\\mathcal{W}_{5}^{(\\mathbf{4}+\\bar{\\mathbf{4}})})\\wedge e^{9}"
+    }
+   ],
+   "flux": {
+    "eq": "(2.23)",
+    "latex": "F=\\frac{1}{m^{2}}\\mbox{Vol}_{AdS_{2}}\\wedge[\\mathrm{d}(\\lambda^{-1}e^{9})-m\\lambda^{-1/2}J]-\\frac{1}{2}[\\mathcal{W}_{6}+(\\mathcal{W}_{7}\\lrcorner\\mbox{Re}\\Omega)\\wedge J]+\\frac{1}{4}(\\mathcal{W}_{9}-m\\lambda^{1/2})\\mbox{Re}\\Omega+\\frac{3}{8}\\mbox{Im}\\Omega\\partial_{9}\\log\\lambda+F^{\\mathbf{20}}-\\Big[J\\cdot\\mathcal{W}_{2}+\\frac{1}{4}(\\mathcal{W}_{5}-4\\tilde{\\mathrm{d}}\\log\\lambda)\\lrcorner\\mbox{Im}\\Omega\\Big]\\wedge e^{9}",
+    "note": "F^20 primitive (2,2), unfixed."
+   },
+   "note": "Stated to be the most general AdS limit of this wrapped-brane class (transitive SU(5) action)."
+  },
+  {
+   "name": "Membranes on holomorphic curves in CY5",
+   "where": "sec. 2.3.2",
+   "metric": {
+    "eq": "(2.24)",
+    "latex": "ds^{2}=\\frac{1}{\\lambda m^{2}}[ds^{2}(AdS_{2})+\\lambda^{3/2}ds^{2}(\\mathcal{M}_{8})+(dz+\\sigma)^{2}]",
+    "note": "M8 Kahler"
+   },
+   "conditions": [
+    {
+     "eq": "(2.25)",
+     "latex": "\\mathcal{R}=\\mathrm{d}\\sigma"
+    },
+    {
+     "eq": "(2.26)",
+     "latex": "R=2\\lambda^{3/2}"
+    }
+   ],
+   "flux": {
+    "eq": "(2.27)",
+    "latex": "F=\\mbox{Vol}_{AdS_{2}}\\wedge[\\mathrm{d}(\\lambda^{-1}e^{9})-m\\lambda^{-1/2}J_{SU(4)}]"
+   },
+   "note": "Identical to KP06 [43], but valid also for non-compact M8."
+  },
+  {
+   "name": "Membranes in CY3, AdS radial direction in overall transverse space",
+   "where": "sec. 4.1.1",
+   "metric": {
+    "eq": "(4.10)",
+    "latex": "\\mathrm{d}s^{2}=\\frac{1}{m^{2}}[\\mathrm{d}s^{2}(AdS_{2})+4\\mathrm{d}s^{2}(S^{3})]+\\mathrm{d}s^{2}(\\mathcal{M}_{SU(3)})"
+   },
+   "conditions": [
+    {
+     "eq": "(4.11)",
+     "latex": "\\mathrm{d}J_{SU(3)}=\\mathrm{d}\\Omega_{SU(3)}=0"
+    }
+   ],
+   "flux": {
+    "eq": "-",
+    "latex": "F=-\\mbox{Vol}_{AdS_{2}}\\wedge J_{SU(3)}/m"
+   },
+   "note": "AdS2 x S3 x CY3."
+  },
+  {
+   "name": "Membranes in CY3, generic",
+   "where": "sec. 4.2",
+   "structure": "SU(2) structure (J^1,J^2,J^3) plus w",
+   "metric": {
+    "eq": "(4.12)",
+    "latex": "\\mathrm{d}s^{2}=\\frac{1}{\\lambda m^{2}}\\Big(\\mathrm{d}s^{2}(AdS_{2})+4\\lambda^{3/2}\\Big[\\frac{\\mathrm{d}\\rho^{2}}{1-\\lambda^{3/2}\\rho^{2}}+\\rho^{2}\\mathrm{d}s^{2}(S^{3})\\Big]\\Big)+\\mathrm{d}s^{2}(\\mathcal{M}_{SU(2)})+w\\otimes w"
+   },
+   "conditions": [
+    {
+     "eq": "(4.14)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}J^{2}\\right)=0"
+    },
+    {
+     "eq": "(4.15)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}J^{3}\\right)=0"
+    },
+    {
+     "eq": "(4.16)",
+     "latex": "\\mathrm{d}(\\lambda^{-1/2}J^{1}+\\lambda^{1/4}\\rho\\hat{w}\\wedge\\hat{\\rho})=0"
+    },
+    {
+     "eq": "(4.17)",
+     "latex": "J^{3}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{w}\\right)=J^{2}\\wedge\\mathrm{d}\\left(\\frac{1}{\\lambda^{1/4}\\rho\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{\\rho}\\right)"
+    },
+    {
+     "eq": "(4.18)",
+     "latex": "J^{2}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{w}\\right)=-J^{3}\\wedge\\mathrm{d}\\left(\\frac{1}{\\lambda^{1/4}\\rho\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}\\hat{\\rho}\\right)"
+    }
+   ],
+   "flux": {
+    "eq": "(4.19)",
+    "latex": "F=\\frac{1}{m^{2}}\\mbox{Vol}_{AdS_{2}}\\wedge\\left[\\mathrm{d}\\left(\\lambda^{-1}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}\\hat{w}\\right)-m(\\lambda^{-1/2}J^{1}+\\lambda^{1/4}\\rho\\hat{w}\\wedge\\hat{\\rho})\\right]"
+   },
+   "note": "Analytic continuation of GMMW06 sec. 6.2; isometry SO(4) x U(1)."
+  },
+  {
+   "name": "Membranes in CY2 (twofolds)",
+   "where": "sec. 4.3",
+   "structure": "identity structure e^1,e^2,e^3 = w",
+   "metric": {
+    "eq": "(4.20)",
+    "latex": "\\mathrm{d}s^{2}=\\frac{1}{\\lambda m^{2}}\\Big(\\mathrm{d}s^{2}(AdS_{2})+4\\lambda^{3/2}\\Big[\\frac{\\mathrm{d}\\rho^{2}}{1-\\lambda^{3/2}\\rho^{2}}+\\rho^{2}\\mathrm{d}s^{2}(S^{5})\\Big]\\Big)+e^{1}\\otimes e^{1}+e^{2}\\otimes e^{2}+e^{3}\\otimes e^{3}"
+   },
+   "conditions": [
+    {
+     "eq": "(4.21)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/4}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}e^{1}\\right)=-\\frac{m\\lambda^{1/4}}{2}\\left(\\lambda^{3/4}\\rho e^{1}\\wedge\\hat{\\rho}+e^{23}\\right)"
+    },
+    {
+     "eq": "(4.22)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/4}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}e^{2}\\right)=-\\frac{m\\lambda^{1/4}}{2}\\left(\\lambda^{3/4}\\rho e^{2}\\wedge\\hat{\\rho}-e^{13}\\right)"
+    },
+    {
+     "eq": "(4.23)",
+     "latex": "\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3/2}\\rho^{2}}}e^{3}\\right)=-\\frac{2m\\lambda}{1-\\lambda^{3/2}\\rho^{2}}e^{12}-\\frac{3\\lambda^{1/4}\\rho}{2(1-\\lambda^{3/2}\\rho^{2})^{3/2}}(\\partial_{\\hat{\\rho}}\\lambda e^{12}-\\partial_{2}\\lambda e^{1}\\wedge\\hat{\\rho}+\\partial_{1}\\lambda e^{2}\\wedge\\hat{\\rho})"
+    }
+   ],
+   "flux": {
+    "eq": "(4.24)",
+    "latex": "F=\\frac{1}{m^{2}}\\mbox{Vol}_{AdS_{2}}\\wedge\\left[\\mathrm{d}\\left(\\lambda^{-1}\\sqrt{1-\\lambda^{3/2}\\rho^{2}}e^{3}\\right)-m\\lambda^{-1/2}\\left(e^{12}+\\lambda^{3/4}\\rho e^{3}\\wedge\\hat{\\rho}\\right)\\right]"
+   },
+   "note": "Analytic continuation gives the LLM conditions."
+  }
+ ],
+ "sufficiency": {
+  "where": "secs. 2.3, 4",
+  "statement": "Not stated separately in these sections for the AdS limits (see the wrapped-brane analysis of secs. 2.2, 3.2)."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.3",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

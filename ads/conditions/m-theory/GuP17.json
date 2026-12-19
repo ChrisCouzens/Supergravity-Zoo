@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "id": "m-theory/GuP17",
+ "reference": "GuP17",
+ "arxiv": "1702.06048",
+ "title": "On supersymmetric AdS6 solutions in 10 and 11 dimensions",
+ "theory": "11d",
+ "ads": 6,
+ "also": [
+  {
+   "theory": "iia",
+   "ads": 6,
+   "note": "No smooth closed AdS6 in standard or massive IIA (sec. 3)."
+  },
+  {
+   "theory": "iib",
+   "ads": 6,
+   "note": "Necessary conditions (4.47)-(4.49) for smooth closed IIB AdS6 (sec. 4.6)."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": "16 or 32",
+  "dual": "5d SCFTs",
+  "algebra": "F(4)",
+  "note": "AdS6 backgrounds preserve 16 or 32 supersymmetries (refs. [15-17]); Killing spinors not assumed to factorise."
+ },
+ "scope": "Warped AdS6 x_w M5 in D=11 in near-horizon form (2.1); the theorem assumes smooth fields and M5 closed (compact, no boundary).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "light-cone (u,r) frame",
+  "notes": "Conventions of ref. [15].",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=2du(dr+rh)+A^{2}(dz^{2}+e^{2z/\\ell}\\sum_{a=1}^{3}(dx^{a})^{2})+ds^{2}(M^{5}),\\qquad F=X"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "h=-{2\\over\\ell}dz-2A^{-1}dA"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.4)",
+   "latex": "\\epsilon=\\sigma_{+}-\\ell^{-1}\\sum_{a=1}^{3}x^{a}\\Gamma_{az}\\tau_{+}+e^{-{z\\over\\ell}}\\tau_{+}+\\sigma_{-}+e^{{z\\over\\ell}}(\\tau_{-}-\\ell^{-1}\\sum_{a=1}^{3}x^{a}\\Gamma_{az}\\sigma_{-})-\\ell^{-1}uA^{-1}\\Gamma_{+z}\\sigma_{-}-\\ell^{-1}rA^{-1}e^{-{z\\over\\ell}}\\Gamma_{-z}\\tau_{+}"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\Gamma_{\\pm}\\sigma_{\\pm}=0,\\qquad\\Gamma_{\\pm}\\tau_{\\pm}=0"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.7)",
+   "latex": "D^{(\\pm)}_{i}\\sigma_{\\pm}=0,\\qquad D^{(\\pm)}_{i}\\tau_{\\pm}=0"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "{\\Xi}^{(\\pm)}\\sigma_{\\pm}=0,\\qquad{\\Xi}^{(\\mp)}\\tau_{\\pm}=0"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "D^{(\\pm)}_{i}=D_{i}\\pm{1\\over 2}\\partial_{i}\\log A-{1\\over 288}\\not{\\Gamma X}_{i}+{1\\over 36}\\not{X}_{i},\\qquad \\Xi^{(\\pm)}=-{1\\over 2}\\Gamma_{z}\\Gamma^{i}\\partial_{i}\\log A\\mp{1\\over 2\\ell}A^{-1}+{1\\over 288}\\Gamma_{z}\\not{X}"
+  }
+ ],
+ "equations_of_motion": [
+  {
+   "eq": "(2.3)",
+   "latex": "D^{k}\\partial_{k}\\log A=-{5\\over\\ell^{2}}A^{-2}-6\\partial^{k}\\log A\\,\\partial_{k}\\log A+{1\\over 144}X^{2}"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.1",
+  "statement": "(2.7)-(2.8) are the remaining independent KSEs after integrating along AdS6."
+ },
+ "classification": {
+  "where": "sec. 2.3.2",
+  "result": "No smooth warped AdS6 solutions of D=11 supergravity with closed internal space: supersymmetry forces dA = 0 and X = 0 (2.26), incompatible with (2.3). The smoothness/compactness assumptions can be replaced by constancy of the length of Lambda (2.17). Non-compact counterexamples exist, e.g. AdS7 x S4 written as AdS6 x_w (R x S4)."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "1",
+   "2",
+   "4.6"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

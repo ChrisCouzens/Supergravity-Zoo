@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "id": "iib/PST17",
+ "reference": "PST17",
+ "arxiv": "1709.09669",
+ "title": "N=2 supersymmetric AdS4 solutions of type IIB supergravity",
+ "theory": "iib",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "3d N=2 SCFTs",
+  "algebra": "\\mathfrak{osp}(2|4)",
+  "note": "U(1) R-symmetry from Killing vector along psi."
+ },
+ "scope": "General N=2 AdS4 x M6 in IIB, from the ten-dimensional system of Tomasiello [11] with the spinor ansatz (2.7).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "string frame, democratic formulation",
+  "notes": "F = *lambda(F), lambda(F_p) = (-1)^{[p/2]} F_p, d_H = d - H ^.",
+  "equations": [
+   {
+    "eq": "(2.1a)",
+    "latex": "d_{H}(e^{-\\phi}\\Phi)=-(\\widetilde{K}\\wedge+\\iota_{K})F_{(10d)}"
+   },
+   {
+    "eq": "(2.1b)",
+    "latex": "d\\widetilde{K}=\\iota_{K}H"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.4)",
+   "latex": "ds^{2}_{10}=e^{2A}ds^{2}_{\\mathrm{AdS}_{4}}+ds^{2}_{M_{6}}"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "F_{(10d)}=e^{4A}\\mathrm{vol}_{4}\\wedge*\\lambda(F)+F,\\qquad F=F_{1}+F_{3}+F_{5}"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "\\epsilon_{i}=\\sum_{I=1}^{2}\\chi_{+}^{I}\\otimes\\eta_{i+}^{I}+\\sum_{J=1}^{2}\\chi_{-}^{J}\\otimes\\eta_{i-}^{J}"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "\\nabla_{\\mu}\\chi^{I}_{\\pm}=\\frac{1}{2}\\gamma_{\\mu}\\chi^{I}_{\\mp}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(4.1a)",
+   "latex": "d_{H}\\left[e^{2A-\\phi}\\phi^{++}_{-}\\right]+e^{A-\\phi}(\\phi^{+-}_{+}+\\overline{\\phi^{-+}_{+}})=0"
+  },
+  {
+   "eq": "(4.1b)",
+   "latex": "d_{H}\\left[e^{2A-\\phi}(\\phi^{+-}_{-}+\\phi^{-+}_{-})\\right]+2e^{A-\\phi}\\mathrm{Re}(\\phi^{++}_{+}+\\phi^{--}_{+})=0"
+  },
+  {
+   "eq": "(4.1c)",
+   "latex": "d_{H}\\left[e^{2A-\\phi}\\phi^{--}_{-}\\right]+e^{A-\\phi}(\\overline{\\phi^{+-}_{+}}+\\phi^{-+}_{+})=0"
+  },
+  {
+   "eq": "(4.1d)",
+   "latex": "d_{H}\\left[e^{3A-\\phi}\\mathrm{Im}(\\phi^{++}_{+}-\\phi^{--}_{+})\\right]=0"
+  },
+  {
+   "eq": "(4.1e)",
+   "latex": "d_{H}\\left[e^{3A-\\phi}(\\phi^{+-}_{+}-\\overline{\\phi^{-+}_{+}})\\right]+3e^{2A-\\phi}(\\phi^{++}_{-}-\\overline{\\phi^{--}_{-}})=0"
+  },
+  {
+   "eq": "(4.1f)",
+   "latex": "d_{H}\\left[e^{A-\\phi}\\mathrm{Re}(\\phi^{++}_{+}-\\phi^{--}_{+})\\right]+e^{-\\phi}\\mathrm{Re}(\\phi^{+-}_{-}-\\phi^{-+}_{-})=-\\frac{1}{4}e^{A}fF"
+  },
+  {
+   "eq": "(4.3)",
+   "latex": "\\mathrm{Im}(\\xi)=0,\\quad d(e^{A}f)+\\frac{1}{2}\\mathrm{Im}(\\tilde{\\xi})=0,\\quad d\\tilde{\\xi}-i_{\\xi}H=0,\\quad \\nabla_{(n}\\xi_{m)}=0"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 6",
+  "metric": "ds^{2}_{6}=e^{-6A+2\\phi}U^{-1}\\left\\{y\\left[\\frac{1}{4}(d\\psi+\\rho)^{2}+(v)^{2}\\right]+Ud\\lambda_{1}^{2}+y^{2}e^{4A}Ud\\lambda_{2}^{2}-2\\Sigma_{,\\lambda_{2}}\\,dy\\,d\\lambda_{2}-\\Sigma_{,y}\\,dy^{2}\\right\\}+\\frac{1}{4}y^{-1}Ue^{4\\Sigma+2A}(dx_{1}^{2}+dx_{2}^{2})",
+  "definitions": [
+   {
+    "eq": "(6.4)",
+    "latex": "e^{4A}=\\frac{\\Lambda}{U}+y^{2},\\qquad e^{2\\phi}=-\\frac{(\\Lambda+y^{2}U)^{2}}{(y^{-1}\\Sigma_{,\\lambda_{2}})^{2}+\\Sigma_{,y}(\\Lambda+y^{2}U)}"
+   },
+   {
+    "eq": "-",
+    "latex": "v=\\Sigma_{,y}dy+\\Sigma_{,\\lambda_{1}}d\\lambda_{1}+\\Sigma_{,\\lambda_{2}}d\\lambda_{2},\\qquad \\rho=-2\\Sigma_{,x_{2}}dx^{1}+2\\Sigma_{,x_{1}}dx^{2}"
+   },
+   {
+    "eq": "(6.2)",
+    "latex": "\\Delta_{x}=\\partial^{2}_{x_{1}}+\\partial^{2}_{x_{2}},\\qquad\\Delta_{\\lambda}=y^{2}\\partial^{2}_{\\lambda_{1}}+y^{-2}\\partial^{2}_{\\lambda_{2}}"
+   },
+   {
+    "eq": "(6.5)",
+    "latex": "H=-\\frac{1}{4}d\\left((d\\psi+\\rho)\\wedge\\mathrm{Re}(\\tilde{\\xi})\\right)+\\frac{1}{2}dy\\wedge*_{\\lambda}d_{\\lambda}\\rho-d\\lambda_{1}\\wedge d\\lambda_{2}\\wedge*_{x}d_{x}\\Lambda+\\left[\\frac{1}{16}y^{-2}(e^{4\\Sigma})_{,\\lambda_{2}\\lambda_{1}}dy-\\frac{1}{4}*_{\\lambda}d_{\\lambda}(e^{4\\Sigma}U)-\\frac{1}{4}\\left(e^{4\\Sigma}\\Lambda\\right)_{,\\lambda_{1}}d\\lambda_{2}\\right]\\wedge dx_{1}\\wedge dx_{2}"
+   },
+   {
+    "eq": "(6.7)",
+    "latex": "F_{1}=df_{0}+d\\lambda_{2},\\quad F_{3}=d_{+}f_{2}-H_{+}f_{0}+f_{3},\\quad F_{5}=d_{+}f_{4}-H_{+}\\wedge f_{2}",
+    "note": "f_i in (6.9), d_+ and H_+ in (6.8)."
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(6.1a)",
+    "latex": "\\Delta_{\\lambda}\\Sigma=-\\Lambda_{,y}"
+   },
+   {
+    "eq": "(6.1b)",
+    "latex": "\\Delta_{x}\\Sigma+\\frac{1}{16}(e^{4\\Sigma})_{,\\lambda_{1}\\lambda_{1}}=\\frac{1}{4}y^{2}\\left(e^{4\\Sigma}y^{-2}U\\right)_{,y}"
+   },
+   {
+    "eq": "(6.1c)",
+    "latex": "\\Delta_{x}\\Lambda=-\\frac{1}{4}\\Delta_{\\lambda}(e^{4\\Sigma}U)-\\frac{1}{4}(e^{4\\Sigma}\\Lambda)_{,\\lambda_{1}\\lambda_{1}}",
+    "note": "Bianchi identity of H (5.20)."
+   },
+   {
+    "eq": "(6.1d)",
+    "latex": "U\\equiv-y^{-1}(\\Sigma_{,y}\\Lambda+(y\\Sigma_{,\\lambda_{1}})^{2}+(y^{-1}\\Sigma_{,\\lambda_{2}})^{2})"
+   }
+  ],
+  "also": "Two functions Sigma, Lambda of five variables (y, lambda_1, lambda_2, x_1, x_2). M6 has a transversely holomorphic foliation of codimension 1; d/dpsi is the R-symmetry."
+ },
+ "sufficiency": {
+  "where": "sec. 4.7, 6",
+  "statement": "Supersymmetry plus dH = 0 (which gives (6.1c)); the RR Bianchi identities follow from supersymmetry (sec. 4.6)."
+ },
+ "special_cases": [
+  {
+   "name": "AdS5 x S5",
+   "where": "sec. 7.1"
+  },
+  {
+   "name": "Separation of variables",
+   "where": "sec. 7.2"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "4.1",
+   "4.7",
+   "5.2",
+   "6"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

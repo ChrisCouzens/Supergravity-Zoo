@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "id": "iia/DLPPT18",
+ "reference": "DLPPT18",
+ "arxiv": "1807.06602",
+ "title": "AdS3 solutions with exceptional supersymmetry",
+ "theory": "iia",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": "16 (F(4)), 14 (G(3)), 2 (N=1 with G2 flavour)",
+  "dual": "2d SCFTs with exceptional superalgebras",
+  "algebra": "F(4),\\ G(3)",
+  "note": "Supersymmetry imposed on one supercharge; R-symmetry (SO(7) or G2) generates the rest."
+ },
+ "scope": "Massive IIA AdS3 x S6 x I with SO(7) (F(4)) or G2 (G(3), and N=1 with G2 flavour) symmetry, fluxes built from the G2-invariant nearly-Kahler forms on S6.",
+ "conventions": {
+  "where": "sec. 3",
+  "signature": "string frame",
+  "notes": "Pairing (A,B) = (A ^ lambda(B))_7/vol_7; F0 != 0 assumed in (3.12) (general system in App. A).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(3.1)",
+   "latex": "\\mathrm{d}s^{2}=e^{2A}\\mathrm{d}s^{2}_{{\\rm AdS}_{3}}+e^{2Z}\\mathrm{d}z^{2}+e^{2Q}\\mathrm{d}s^{2}_{S^{6}}"
+  },
+  {
+   "eq": "(3.3)",
+   "latex": "\\frac{4}{3}J^{3}=i\\Omega\\wedge\\bar{\\Omega},\\quad J\\wedge\\Omega=0,\\quad\\mathrm{d}J=3{\\rm Re}\\Omega,\\quad\\mathrm{d}\\Omega=-2iJ^{2}"
+  },
+  {
+   "eq": "(3.5)",
+   "latex": "H=\\mathrm{d}(\\beta J)"
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "F=F_{0}\\,e^{\\beta J}+\\mathrm{d}_{H}\\,(\\varphi\\,{\\rm Im}\\Omega)+f_{42}\\mathrm{d}z\\wedge{\\rm Re}\\Omega+\\kappa J^{3}",
+   "note": "after Bianchi (3.7); kappa constant"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(3.10)",
+   "latex": "\\eta_{1}\\otimes\\eta_{2}^{\\dagger}\\equiv\\psi_{+}=i\\psi_{-},\\qquad\\psi_{-}=-*\\lambda\\psi_{+}\\ (3.11)"
+  },
+  {
+   "eq": "(3.13)",
+   "latex": "\\psi_{+}=e^{Z}\\mathrm{d}z\\wedge{\\rm Re}\\phi_{-}+{\\rm Re}\\phi_{+},\\qquad\\psi_{-}=-e^{Z}\\mathrm{d}z\\wedge{\\rm Im}\\phi_{+}-{\\rm Im}\\phi_{-}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.12a)",
+   "latex": "\\mathrm{d}_{H}(e^{A-\\phi}\\psi_{-})=0,\\qquad\\mathrm{d}_{H}(e^{2A-\\phi}\\psi_{+})-2\\mu e^{A-\\phi}\\psi_{-}=\\frac{1}{8}e^{3A}*\\lambda F"
+  },
+  {
+   "eq": "(3.12b)",
+   "latex": "(\\psi_{-},F)=\\frac{\\mu}{2}e^{-\\phi},\\qquad(\\psi_{+},\\psi_{-})=\\frac{1}{8}e^{2A}"
+  },
+  {
+   "eq": "(3.14a)",
+   "latex": "\\mathrm{d}_{H}^{6}(e^{A+Z}{\\rm Im}\\phi_{+})=\\partial_{z}(e^{A}{\\rm Im}\\phi_{-})"
+  },
+  {
+   "eq": "(3.14b)",
+   "latex": "\\mathrm{d}_{H}^{6}(e^{A}{\\rm Im}\\phi_{-})=0"
+  },
+  {
+   "eq": "(3.14c)",
+   "latex": "\\mathrm{d}_{H}^{6}(e^{2A}{\\rm Re}\\phi_{+})=-2\\mu e^{A}{\\rm Im}\\phi_{-}-\\dfrac{e^{3A-Z}}{8}\\ast_{6}\\lambda F_{z}"
+  },
+  {
+   "eq": "(3.14d)",
+   "latex": "\\mathrm{d}_{H}^{6}(e^{2A+Z}{\\rm Re}\\phi_{-})=\\partial_{z}(e^{2A}{\\rm Re}\\phi_{+})+2\\mu e^{A+Z}{\\rm Im}\\phi_{+}-\\dfrac{e^{3A+Z}}{8}\\ast_{6}\\lambda F_{\\star}"
+  },
+  {
+   "eq": "(3.16)",
+   "latex": "(F_{\\star},{\\rm Im}\\phi_{+})+e^{-Z}(F_{z},{\\rm Im}\\phi_{-})=\\frac{\\mu}{2}e^{-\\phi},\\qquad({\\rm Re}\\phi_{+},{\\rm Im}\\phi_{+})+({\\rm Re}\\phi_{-},{\\rm Im}\\phi_{-})=\\frac{1}{8}e^{2A}"
+  }
+ ],
+ "cases": [
+  {
+   "name": "F(4), SO(7)",
+   "where": "sec. 4.2",
+   "conditions": [
+    {
+     "eq": "(4.11)",
+     "latex": "\\varphi=\\beta=f_{42}=0"
+    },
+    {
+     "eq": "(4.17)",
+     "latex": "\\phi_{+}=\\frac{1}{8}e^{A}\\,e^{i\\theta_{+}}e^{-ie^{2Q}J},\\qquad\\phi_{-}=\\frac{1}{8}e^{A}e^{i\\theta_{-}}\\,e^{3Q}\\,\\Omega",
+     "note": "theta_- = pi/2, gauge Z = -A"
+    },
+    {
+     "eq": "(4.18a)",
+     "latex": "6\\sin\\theta+4e^{-A+Q}\\mu=0"
+    },
+    {
+     "eq": "(4.18b)-(4.18f)",
+     "latex": "\\partial_{z}(e^{2A+3Q-\\phi})+3\\cos\\theta e^{A+2Q-\\phi}=0,\\ \\ldots,\\ \\partial_{z}(\\sin\\theta\\,e^{3A+6Q-\\phi})-F_{0}e^{2A+6Q}-2\\mu e^{A+6Q-\\phi}\\cos\\theta=0",
+     "note": "see paper for (4.18c)-(4.18e)"
+    }
+   ],
+   "note": "Locally the unique F(4) solution is (4.7)."
+  },
+  {
+   "name": "G(3), G2",
+   "where": "sec. 5.2",
+   "conditions": [
+    {
+     "eq": "(5.14a)",
+     "latex": "e^{2A}=\\left(\\dfrac{q}{p}\\right)^{1/3}\\dfrac{(1+9y^{2})(1+y^{2})^{1/3}}{4y^{5/3}},\\ e^{2Q}=\\left(\\dfrac{q}{p}\\right)^{1/3}\\dfrac{y^{1/3}}{(1+y^{2})^{2/3}},\\ e^{2Y}=\\left(\\dfrac{q}{p}\\right)^{1/3}\\dfrac{4}{9(1+9y^{2})(1+y^{2})^{5/3}y^{5/3}},\\ e^{\\phi}=\\dfrac{y^{5/6}}{q^{1/6}p^{5/6}(1+y^{2})^{2/3}}"
+    },
+    {
+     "eq": "(5.14b)",
+     "latex": "F_{0}=2p,\\ \\varphi=-\\left(\\dfrac{p}{q}\\right)^{1/3}\\dfrac{qy^{2/3}}{(1+y^{2})^{1/3}},\\ f_{42}=0,\\ \\kappa=-\\frac{5}{6}q,\\ \\beta=\\left(\\dfrac{q}{p}\\right)^{1/3}\\dfrac{y^{4/3}}{(1+y^{2})^{2/3}}"
+    }
+   ],
+   "note": "Unique solution."
+  },
+  {
+   "name": "N=1 with G2 flavour",
+   "where": "sec. 6.1",
+   "conditions": [
+    {
+     "eq": "(6.1)-(6.2)",
+     "latex": "\\tau=\\beta+ie^{2Q},\\qquad\\xi\\equiv\\beta+i\\alpha,\\qquad\\varphi\\equiv\\dfrac{F_{0}}{4}\\alpha^{2}"
+    },
+    {
+     "eq": "(6.3a)",
+     "latex": "f_{42}=0,\\qquad\\dfrac{e^{2A}F_{0}}{4}\\partial_{z}(\\alpha^{2})-2\\mu e^{3Q-\\phi}+3e^{A-\\phi}{\\rm Re}[\\tau e^{i\\theta}]=0"
+    },
+    {
+     "eq": "(6.3b)",
+     "latex": "3{\\rm Im}[\\tau e^{i\\theta}]e^{A-\\phi}+\\partial_{z}(e^{3Q+2A-\\phi})=0"
+    },
+    {
+     "eq": "(6.3d)",
+     "latex": "\\mathrm{Im}\\left[(F_{0}\\tau^{3}-12\\varphi\\tau+6\\kappa)e^{i\\theta}\\right]+F_{0}\\,e^{3Q+A}\\partial_{z}\\alpha^{2}-4\\mu e^{6Q-A-\\phi}=0",
+     "note": "plus the four ODEs (6.3c)"
+    }
+   ],
+   "note": "Solved numerically (O8, O2 boundary conditions, sec. 6.3)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3.2, App. A",
+  "statement": "(3.12) is the N=1 AdS3 system (generalising the Mink3 system of [25]); derived from [26] in App. A."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "3",
+   "4.2",
+   "5.2",
+   "6.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

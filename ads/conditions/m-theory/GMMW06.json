@@ -1,0 +1,407 @@
+{
+ "schema": 1,
+ "id": "m-theory/GMMW06",
+ "reference": "GMMW06",
+ "arxiv": "hep-th/0605146",
+ "title": "AdS spacetimes from wrapped M5 branes",
+ "theory": "11d",
+ "ads": [
+  3,
+  4,
+  5
+ ],
+ "supersymmetry": {
+  "supercharges": "per case",
+  "dual": "see cases",
+  "algebra": null,
+  "note": "Killing spinors obey the projections of a probe M5-brane on a calibrated cycle (sec. 2, Table 1, App. A)."
+ },
+ "scope": "AdS_{d+2} limits of wrapped M5-brane geometries (2.1) with purely magnetic flux on M_{10-d} and Killing spinors obeying the probe-brane calibration projections. Assumes the overall-transverse part of the AdS radial one-form lies along the radial direction t (5.5) and that theta is independent of r (shown necessary for q = 1, App. B). The AdS5 Kahler 2-cycle in SU(3) holonomy case is GMSW04 and is not repeated.",
+ "conventions": {
+  "where": "sec. 2, 5, App. A",
+  "signature": "mostly plus",
+  "notes": "Projections and structure forms in App. A.",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "\\mathrm{d}s^{2}=L^{-1}\\,\\mathrm{d}s^{2}(\\mathbb{R}^{1,d})+\\mathrm{d}s^{2}(\\mathcal{M}_{10-d})"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(5.2)",
+   "latex": "\\mathrm{d}s^{2}=\\lambda^{-1}\\left[\\mathrm{e}^{-2mr}\\mathrm{d}s^{2}(\\mathbb{R}^{1,d})+\\mathrm{d}r^{2}\\right]+\\mathrm{d}s^{2}(\\mathcal{N}_{9-d}),\\qquad L=\\mathrm{e}^{2mr}\\lambda",
+   "note": "Number inferred: the text refers to this reduction as (5.2)."
+  },
+  {
+   "eq": "(5.3)",
+   "latex": "\\mathrm{d}s^{2}(\\mathcal{M}_{10-d})=\\mathrm{d}s^{2}(\\mathcal{M}_{G})+L^{2}\\left(\\mathrm{d}t^{2}+t^{2}\\mathrm{d}\\Omega_{q-1}^{2}\\right)"
+  },
+  {
+   "eq": "(5.4)",
+   "latex": "\\lambda^{-1/2}\\mathrm{d}r=\\sin\\theta\\,\\hat{u}+\\cos\\theta\\,\\hat{v}"
+  },
+  {
+   "eq": "(5.5)",
+   "latex": "\\hat{v}=L\\mathrm{d}t"
+  },
+  {
+   "eq": "(5.7)",
+   "latex": "\\hat{\\rho}=\\frac{\\lambda}{2m\\sin\\theta}\\mathrm{d}(\\lambda^{-3/2}\\cos\\theta),\\qquad \\rho=\\lambda^{-3/2}\\cos\\theta"
+  },
+  {
+   "eq": "(5.9)",
+   "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{9-d})=\\mathrm{d}s^{2}(\\mathcal{M}_{G^{\\prime}})+\\frac{\\lambda^{2}}{4m^{2}}\\left(\\frac{\\mathrm{d}\\rho^{2}}{1-\\lambda^{3}\\rho^{2}}+\\rho^{2}\\mathrm{d}\\Omega_{q-1}^{2}\\right)"
+  },
+  {
+   "eq": "(5.11)",
+   "latex": "\\operatorname{\\widehat{vol}}(S^{q-1})=\\left(\\frac{\\lambda\\rho}{2m}\\right)^{q-1}\\operatorname{vol}(S^{q-1})"
+  }
+ ],
+ "conditions": [
+  {
+   "case": "AdS3, co-associative cycle in G2 holonomy",
+   "where": "sec. 6.1",
+   "equations": [
+    {
+     "eq": "(6.3)",
+     "latex": "\\mathrm{d}\\left(\\frac{1}{\\lambda^{3/2}\\rho}J\\wedge\\hat{\\rho}-\\operatorname{Im}\\Omega\\right)=0"
+    },
+    {
+     "eq": "(6.4)",
+     "latex": "\\mathrm{d}\\left(\\frac{1}{2\\lambda}J\\wedge J+\\lambda^{1/2}\\rho\\operatorname{Re}\\Omega\\wedge\\hat{\\rho}\\right)=0"
+    }
+   ]
+  },
+  {
+   "case": "AdS3, Kahler 4-cycle in SU(3) holonomy, AdS radial direction in the overall transverse space",
+   "where": "sec. 6.2",
+   "equations": [
+    {
+     "eq": "(6.7)",
+     "latex": "\\mathrm{d}J=\\mathrm{d}\\Omega=0"
+    }
+   ]
+  },
+  {
+   "case": "AdS3, Kahler 4-cycle in SU(3) holonomy, generic AdS radial direction",
+   "where": "sec. 6.2",
+   "equations": [
+    {
+     "eq": "(6.10)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3}\\rho^{2}}J^{2}\\right)=0"
+    },
+    {
+     "eq": "(6.11)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3}\\rho^{2}}J^{3}\\right)=0"
+    },
+    {
+     "eq": "(6.12)",
+     "latex": "\\mathrm{d}\\left(\\lambda\\rho J^{1}+\\lambda^{-1/2}\\hat{w}\\wedge\\hat{\\rho}\\right)=0"
+    },
+    {
+     "eq": "(6.13)",
+     "latex": "J^{3}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{w}\\right)=J^{2}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{2}\\rho}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{\\rho}\\right)"
+    },
+    {
+     "eq": "(6.14)",
+     "latex": "J^{2}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{w}\\right)=-J^{3}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{2}\\rho}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{\\rho}\\right)"
+    }
+   ]
+  },
+  {
+   "case": "AdS4, associative cycle in G2 holonomy",
+   "where": "sec. 7.1",
+   "equations": [
+    {
+     "eq": "(7.3)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-3/2}\\operatorname{Im}\\Omega-\\rho J\\wedge\\hat{\\rho}\\right)=0"
+    },
+    {
+     "eq": "(7.4)",
+     "latex": "\\mathrm{d}\\left(\\frac{1}{\\lambda\\rho}J\\wedge J+\\frac{2}{\\lambda^{5/2}\\rho^{2}}\\operatorname{Re}\\Omega\\wedge\\hat{\\rho}\\right)=0"
+    }
+   ]
+  },
+  {
+   "case": "AdS4, SLAG 3-cycle in SU(3) holonomy",
+   "where": "sec. 7.2",
+   "equations": [
+    {
+     "eq": "(7.8)",
+     "latex": "\\mathrm{d}[\\lambda^{-1}\\sqrt{1-\\lambda^{3}\\rho^{2}}\\hat{w}]=m\\lambda^{-1/2}J^{1}+m\\lambda\\rho\\hat{w}\\wedge\\hat{\\rho}"
+    },
+    {
+     "eq": "(7.9)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-3/2}J^{3}\\wedge\\hat{w}-\\rho J^{2}\\wedge\\hat{\\rho}\\right)=0"
+    },
+    {
+     "eq": "(7.10)",
+     "latex": "\\mathrm{d}\\left(J^{2}\\wedge\\hat{w}+\\lambda^{-3/2}\\rho^{-1}J^{3}\\wedge\\hat{\\rho}\\right)=0"
+    }
+   ]
+  },
+  {
+   "case": "AdS5, Kahler 2-cycle in SU(2) holonomy",
+   "where": "sec. 8.1",
+   "equations": [
+    {
+     "eq": "(8.3)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1}\\sqrt{1-\\lambda^{3}\\rho^{2}}e^{1}\\right)=m\\lambda^{-1/2}\\left(\\lambda^{3/2}\\rho e^{1}\\wedge\\hat{\\rho}+e^{23}\\right)",
+     "note": "equation number not printed on the line; set referred to as (8.3)"
+    },
+    {
+     "eq": "(8.3)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1}\\sqrt{1-\\lambda^{3}\\rho^{2}}e^{2}\\right)=m\\lambda^{-1/2}\\left(\\lambda^{3/2}\\rho e^{2}\\wedge\\hat{\\rho}-e^{13}\\right)"
+    },
+    {
+     "eq": "(8.3)",
+     "latex": "\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}e^{3}\\right)=-\\frac{2m\\lambda}{1-\\lambda^{3}\\rho^{2}}e^{12}-\\frac{3\\lambda\\rho}{(1-\\lambda^{3}\\rho^{2})^{3/2}}\\left(\\partial_{\\hat{\\rho}}\\lambda e^{12}-\\partial_{2}\\lambda e^{1}\\wedge\\hat{\\rho}+\\partial_{1}\\lambda e^{2}\\wedge\\hat{\\rho}\\right)"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "AdS3, co-associative cycle in G2 holonomy",
+   "where": "sec. 6.1",
+   "ads": 3,
+   "dual": "2d N=(2,0)",
+   "structure": "SU(3) on M_SU(3), q = 2",
+   "metric": {
+    "eq": "(6.1)",
+    "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{8})=\\mathrm{d}s^{2}(\\mathcal{M}_{\\operatorname{SU}(3)})+\\frac{\\lambda^{2}}{4m^{2}}\\left(\\frac{\\mathrm{d}\\rho^{2}}{1-\\lambda^{3}\\rho^{2}}+\\rho^{2}\\mathrm{d}\\phi^{2}\\right)"
+   },
+   "orientation": {
+    "eq": "(6.2)",
+    "latex": "\\epsilon=\\tfrac{1}{6}J\\wedge J\\wedge J\\wedge\\hat{\\rho}\\wedge\\operatorname{\\widehat{vol}}(S^{1})"
+   },
+   "conditions": [
+    {
+     "eq": "(6.3)",
+     "latex": "\\mathrm{d}\\left(\\frac{1}{\\lambda^{3/2}\\rho}J\\wedge\\hat{\\rho}-\\operatorname{Im}\\Omega\\right)=0"
+    },
+    {
+     "eq": "(6.4)",
+     "latex": "\\mathrm{d}\\left(\\frac{1}{2\\lambda}J\\wedge J+\\lambda^{1/2}\\rho\\operatorname{Re}\\Omega\\wedge\\hat{\\rho}\\right)=0"
+    }
+   ],
+   "flux": {
+    "eq": "(6.5)",
+    "latex": "F=-\\frac{1}{\\lambda\\rho}\\operatorname{\\widehat{vol}}(S^{1})\\wedge\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3}\\rho^{2}}J\\right)"
+   },
+   "note": "Supersymmetry implies the S^1 rotation is a symmetry of the full solution (U(1) R-symmetry)."
+  },
+  {
+   "name": "AdS3, Kahler 4-cycle in SU(3) holonomy, AdS radial direction in the overall transverse space",
+   "where": "sec. 6.2",
+   "ads": 3,
+   "dual": "2d N=(4,0)",
+   "structure": "Calabi-Yau 3-fold",
+   "metric": {
+    "eq": "(6.6)",
+    "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{8})=\\mathrm{d}s^{2}(\\mathcal{M}_{\\operatorname{SU}(3)})+\\frac{1}{4m^{2}}\\mathrm{d}\\Omega^{2}_{2}",
+    "note": "lambda constant, set to 1"
+   },
+   "conditions": [
+    {
+     "eq": "(6.7)",
+     "latex": "\\mathrm{d}J=\\mathrm{d}\\Omega=0"
+    }
+   ],
+   "flux": {
+    "eq": "-",
+    "latex": "F=-\\operatorname{vol}(S^{2})\\wedge J/2m"
+   },
+   "note": "AdS3 x S2 x CY3."
+  },
+  {
+   "name": "AdS3, Kahler 4-cycle in SU(3) holonomy, generic AdS radial direction",
+   "where": "sec. 6.2",
+   "ads": 3,
+   "dual": "2d N=(4,0)",
+   "structure": "SU(2) in five dimensions (J^i, w), q = 3",
+   "metric": {
+    "eq": "(6.8)",
+    "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{8})=\\mathrm{d}s^{2}(\\mathcal{M}_{\\operatorname{SU}(2)})+\\hat{w}\\otimes\\hat{w}+\\frac{\\lambda^{2}}{4m^{2}}\\left(\\frac{\\mathrm{d}\\rho^{2}}{1-\\lambda^{3}\\rho^{2}}+\\rho^{2}\\mathrm{d}\\Omega_{2}^{2}\\right)"
+   },
+   "orientation": {
+    "eq": "(6.9)",
+    "latex": "\\epsilon=\\tfrac{1}{6}J^{i}\\wedge J^{i}\\wedge\\hat{w}\\wedge\\hat{\\rho}\\wedge\\operatorname{\\widehat{vol}}(S^{2})"
+   },
+   "conditions": [
+    {
+     "eq": "(6.10)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3}\\rho^{2}}J^{2}\\right)=0"
+    },
+    {
+     "eq": "(6.11)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3}\\rho^{2}}J^{3}\\right)=0"
+    },
+    {
+     "eq": "(6.12)",
+     "latex": "\\mathrm{d}\\left(\\lambda\\rho J^{1}+\\lambda^{-1/2}\\hat{w}\\wedge\\hat{\\rho}\\right)=0"
+    },
+    {
+     "eq": "(6.13)",
+     "latex": "J^{3}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{w}\\right)=J^{2}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{2}\\rho}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{\\rho}\\right)"
+    },
+    {
+     "eq": "(6.14)",
+     "latex": "J^{2}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{w}\\right)=-J^{3}\\wedge\\mathrm{d}\\left(\\frac{\\lambda^{2}\\rho}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}\\hat{\\rho}\\right)"
+    }
+   ],
+   "flux": {
+    "eq": "(6.15)",
+    "latex": "F=-\\frac{1}{\\lambda^{2}\\rho^{2}}\\operatorname{\\widehat{vol}}(S^{2})\\wedge\\left[\\mathrm{d}\\left(\\lambda^{1/2}\\rho\\sqrt{1-\\lambda^{3}\\rho^{2}}\\hat{w}\\right)+2m\\left(\\lambda\\rho J^{1}+\\lambda^{-1/2}\\hat{w}\\wedge\\hat{\\rho}\\right)\\right]"
+   },
+   "note": "Generic isometry SU(2) x U(1); the authors know no explicit solutions in this class."
+  },
+  {
+   "name": "AdS4, associative cycle in G2 holonomy",
+   "where": "sec. 7.1",
+   "ads": 4,
+   "dual": "3d N=1",
+   "structure": "SU(3), q = 1",
+   "metric": {
+    "eq": "(7.1)",
+    "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{7})=\\mathrm{d}s^{2}(\\mathcal{M}_{\\operatorname{SU}(3)})+\\frac{\\lambda^{2}\\mathrm{d}\\rho^{2}}{4m^{2}(1-\\lambda^{3}\\rho^{2})}"
+   },
+   "orientation": {
+    "eq": "(7.2)",
+    "latex": "\\epsilon=\\tfrac{1}{6}J\\wedge J\\wedge J\\wedge\\hat{\\rho}"
+   },
+   "conditions": [
+    {
+     "eq": "(7.3)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-3/2}\\operatorname{Im}\\Omega-\\rho J\\wedge\\hat{\\rho}\\right)=0"
+    },
+    {
+     "eq": "(7.4)",
+     "latex": "\\mathrm{d}\\left(\\frac{1}{\\lambda\\rho}J\\wedge J+\\frac{2}{\\lambda^{5/2}\\rho^{2}}\\operatorname{Re}\\Omega\\wedge\\hat{\\rho}\\right)=0"
+    }
+   ],
+   "flux": {
+    "eq": "(7.5)",
+    "latex": "F=-\\mathrm{d}\\left(\\frac{\\sqrt{1-\\lambda^{3}\\rho^{2}}}{\\lambda^{3/2}\\rho}\\operatorname{Re}\\Omega\\right)+m\\left(\\frac{1}{\\lambda\\rho}J\\wedge J+\\frac{2}{\\lambda^{5/2}\\rho^{2}}\\operatorname{Re}\\Omega\\wedge\\hat{\\rho}\\right)"
+   },
+   "note": "Stated to be the most general N=1 AdS4 in M-theory with purely magnetic flux. Implies LS04 (3.40), (3.43)-(3.47) but differs slightly from LS04 (3.41), (3.48)."
+  },
+  {
+   "name": "AdS4, SLAG 3-cycle in SU(3) holonomy",
+   "where": "sec. 7.2",
+   "ads": 4,
+   "dual": "3d N=2",
+   "structure": "SU(2) in five dimensions, q = 2",
+   "metric": {
+    "eq": "(7.6)",
+    "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{7})=\\mathrm{d}s^{2}(\\mathcal{M}_{\\operatorname{SU}(2)})+\\hat{w}\\otimes\\hat{w}+\\frac{\\lambda^{2}}{4m^{2}}\\left(\\frac{\\mathrm{d}\\rho^{2}}{1-\\lambda^{3}\\rho^{2}}+\\rho^{2}\\mathrm{d}\\phi^{2}\\right)"
+   },
+   "orientation": {
+    "eq": "(7.7)",
+    "latex": "\\epsilon=\\tfrac{1}{2}J^{1}\\wedge J^{1}\\wedge\\hat{w}\\wedge\\hat{\\rho}\\wedge\\operatorname{\\widehat{vol}}(S^{1})"
+   },
+   "conditions": [
+    {
+     "eq": "(7.8)",
+     "latex": "\\mathrm{d}[\\lambda^{-1}\\sqrt{1-\\lambda^{3}\\rho^{2}}\\hat{w}]=m\\lambda^{-1/2}J^{1}+m\\lambda\\rho\\hat{w}\\wedge\\hat{\\rho}"
+    },
+    {
+     "eq": "(7.9)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-3/2}J^{3}\\wedge\\hat{w}-\\rho J^{2}\\wedge\\hat{\\rho}\\right)=0"
+    },
+    {
+     "eq": "(7.10)",
+     "latex": "\\mathrm{d}\\left(J^{2}\\wedge\\hat{w}+\\lambda^{-3/2}\\rho^{-1}J^{3}\\wedge\\hat{\\rho}\\right)=0"
+    }
+   ],
+   "flux": {
+    "eq": "(7.11)",
+    "latex": "F=\\frac{1}{\\lambda\\rho}\\operatorname{\\widehat{vol}}(S^{1})\\wedge\\mathrm{d}\\left(\\lambda^{-1/2}\\sqrt{1-\\lambda^{3}\\rho^{2}}J^{3}\\right)"
+   },
+   "note": "d/dphi is a symmetry (U(1) R-symmetry)."
+  },
+  {
+   "name": "AdS5, Kahler 2-cycle in SU(2) holonomy",
+   "where": "sec. 8.1",
+   "ads": 5,
+   "dual": "4d N=2",
+   "structure": "identity structure in three dimensions (e^1,e^2,e^3), q = 3",
+   "metric": {
+    "eq": "(8.1)",
+    "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{6})=e^{1}\\otimes e^{1}+e^{2}\\otimes e^{2}+e^{3}\\otimes e^{3}+\\frac{\\lambda^{2}}{4m^{2}}\\left(\\frac{\\mathrm{d}\\rho^{2}}{1-\\lambda^{3}\\rho^{2}}+\\rho^{2}\\mathrm{d}\\Omega_{2}^{2}\\right)"
+   },
+   "orientation": {
+    "eq": "(8.2)",
+    "latex": "\\epsilon=e^{123}\\wedge\\hat{\\rho}\\wedge\\operatorname{\\widehat{vol}}(S^{2})"
+   },
+   "conditions": [
+    {
+     "eq": "(8.3)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1}\\sqrt{1-\\lambda^{3}\\rho^{2}}e^{1}\\right)=m\\lambda^{-1/2}\\left(\\lambda^{3/2}\\rho e^{1}\\wedge\\hat{\\rho}+e^{23}\\right)",
+     "note": "equation number not printed on the line; set referred to as (8.3)"
+    },
+    {
+     "eq": "(8.3)",
+     "latex": "\\mathrm{d}\\left(\\lambda^{-1}\\sqrt{1-\\lambda^{3}\\rho^{2}}e^{2}\\right)=m\\lambda^{-1/2}\\left(\\lambda^{3/2}\\rho e^{2}\\wedge\\hat{\\rho}-e^{13}\\right)"
+    },
+    {
+     "eq": "(8.3)",
+     "latex": "\\mathrm{d}\\left(\\frac{\\lambda^{1/2}}{\\sqrt{1-\\lambda^{3}\\rho^{2}}}e^{3}\\right)=-\\frac{2m\\lambda}{1-\\lambda^{3}\\rho^{2}}e^{12}-\\frac{3\\lambda\\rho}{(1-\\lambda^{3}\\rho^{2})^{3/2}}\\left(\\partial_{\\hat{\\rho}}\\lambda e^{12}-\\partial_{2}\\lambda e^{1}\\wedge\\hat{\\rho}+\\partial_{1}\\lambda e^{2}\\wedge\\hat{\\rho}\\right)"
+    }
+   ],
+   "flux": {
+    "eq": "(8.4)",
+    "latex": "F=-\\frac{1}{\\lambda^{2}\\rho^{2}}\\operatorname{\\widehat{vol}}(S^{2})\\wedge\\left[\\mathrm{d}\\left(\\lambda^{1/2}\\rho\\sqrt{1-\\lambda^{3}\\rho^{2}}e^{3}\\right)+2m\\left(\\lambda\\rho e^{12}+\\lambda^{-1/2}e^{3}\\wedge\\hat{\\rho}\\right)\\right]"
+   },
+   "local_form": [
+    {
+     "eq": "(8.5)",
+     "latex": "\\mathrm{d}s^{2}(\\mathcal{N}_{6})=\\frac{\\lambda^{2}}{4m^{2}}\\left[\\frac{1}{1-\\lambda^{3}\\rho^{3}}(\\mathrm{d}\\rho^{2}+\\mathrm{e}^{D}\\mathrm{d}x^{i}\\mathrm{d}x^{i})+\\rho^{2}\\mathrm{d}\\Omega_{2}^{2}\\right]+\\frac{1-\\lambda^{3}\\rho^{2}}{\\lambda m^{2}}\\left(dx^{3}+V_{i}dx^{i}\\right)^{2}",
+     "note": "As printed (rho^3 in the first denominator; elsewhere 1 - lambda^3 rho^2). Number inferred from sequence."
+    },
+    {
+     "eq": "(8.6)",
+     "latex": "\\left(\\partial_{x^{1}}^{2}+\\partial_{x^{2}}^{2}\\right)D+\\partial_{\\rho}^{2}\\mathrm{e}^{D}=0"
+    },
+    {
+     "eq": "(8.7)",
+     "latex": "\\lambda^{3}=-\\frac{\\partial_{\\rho}D}{\\rho(1-\\rho\\partial_{\\rho}D)}"
+    },
+    {
+     "eq": "(8.8)",
+     "latex": "V=\\tfrac{1}{2}\\star_{2}\\mathrm{d}_{2}D"
+    }
+   ],
+   "note": "Equivalent to LLM04 (Appendix D); SU(2) x U(1) isometry is derived, not assumed."
+  }
+ ],
+ "sufficiency": {
+  "where": "end of sec. 5",
+  "statement": "For all these AdS limits the supersymmetry conditions are necessary and sufficient for all equations of motion and the Bianchi identity (the Bianchi identity was checked to hold identically in the AdS limit)."
+ },
+ "special_cases": [
+  {
+   "name": "AdS3 x S2 x CY3",
+   "where": "sec. 6.2"
+  },
+  {
+   "name": "LLM N=2 AdS5",
+   "where": "sec. 8.1, App. D",
+   "note": "Toda form (8.5)-(8.8)."
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

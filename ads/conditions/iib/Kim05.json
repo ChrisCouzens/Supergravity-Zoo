@@ -1,0 +1,114 @@
+{
+ "schema": 1,
+ "id": "iib/Kim05",
+ "reference": "Kim05",
+ "arxiv": "hep-th/0511029",
+ "title": "AdS(3) solutions of IIB supergravity from D3-branes",
+ "theory": "iib",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "2d N=(0,2) SCFTs",
+  "algebra": null,
+  "note": "One 7d Dirac Killing spinor: 1/8 of D3-brane supersymmetry, i.e. D3-branes on a Kahler 2-cycle in CY4 (sec. 2)."
+ },
+ "scope": "AdS3 x M7 in IIB with only metric and self-dual F5 turned on (pure D3-brane backgrounds).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Only the gravitino variation (2.3) is non-trivial; the dilatino variation vanishes identically.",
+  "equations": [
+   {
+    "eq": "(2.3)",
+    "latex": "\\nabla_{M}\\epsilon+\\frac{i}{480}\\Gamma^{M_{1}\\ldots M_{5}}F^{(5)}_{M_{1}\\ldots M_{5}}\\Gamma_{M}\\epsilon=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}(AdS_{3})+g_{ab}dx^{a}dx^{b}"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "F^{(5)}=(1+*){\\rm Vol}_{AdS_{3}}\\wedge F"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\nabla_{\\mu}\\epsilon=\\frac{a}{2}\\gamma_{\\mu}\\epsilon,\\qquad a=\\pm 1"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.7)",
+   "latex": "\\nabla_{a}\\eta-\\frac{e^{-3A}}{4}F\\!\\!\\!/\\gamma_{a}\\eta=0"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "\\Big(\\partial\\!\\!\\!/A+\\frac{e^{-3A}}{2}F\\!\\!\\!/-iae^{-A}\\Big)\\eta=0"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "-",
+   "latex": "\\eta^{\\dagger}\\eta=e^{A},\\qquad \\nabla_{(a}K_{b)}=0,\\qquad K^{2}=e^{2A}"
+  },
+  {
+   "eq": "(3.13)",
+   "latex": "d(e^{2A}K)=-4F-2ae^{A}Y"
+  },
+  {
+   "eq": "(3.14)",
+   "latex": "d(e^{A}Y)=0"
+  },
+  {
+   "eq": "(3.19)",
+   "latex": "d(e^{2A}\\Omega)=2aiK\\wedge\\Omega"
+  },
+  {
+   "eq": "(3.21)",
+   "latex": "F=\\bar{F}+K\\wedge e^{2A}dA"
+  },
+  {
+   "eq": "(3.22)",
+   "latex": "ae^{4A}{\\cal R}=-8\\bar{F}+4aJ"
+  },
+  {
+   "eq": "(3.23)",
+   "latex": "R=8e^{-4A}"
+  }
+ ],
+ "local_form": {
+  "where": "(3.25)-(3.26)",
+  "metric": "ds^{2}=e^{2A}ds^{2}(AdS_{3})+e^{2A}(d\\psi+B)^{2}+e^{-2A}ds^{2}_{{\\rm Kahler}}",
+  "definitions": [
+   {
+    "eq": "(3.26)",
+    "latex": "F^{(5)}=(1+*){\\rm Vol}_{AdS_{3}}\\wedge\\left(\\frac{a}{2}J-\\frac{1}{4}d(e^{4A}(d\\psi+B))\\right)",
+    "note": "dB = 2 R (Ricci form) per the text."
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(3.24)",
+    "latex": "\\Box R-\\frac{1}{2}R^{2}+R_{ij}R^{ij}=0",
+    "note": "With respect to the rescaled Kahler metric; from d(e^{-3A} *F) = 0."
+   }
+  ],
+  "also": "Base is Kahler with J = -e^A Y, omega = e^{2A} e^{2ai psi} Omega; d omega = 2ai B ^ omega."
+ },
+ "sufficiency": {
+  "where": "sec. 3",
+  "statement": "dF = 0 follows from (3.13)-(3.14); imposing the flux equation gives (3.24); then all field equations hold (citing [13])."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

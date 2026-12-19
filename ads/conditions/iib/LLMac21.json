@@ -1,0 +1,99 @@
+{
+ "schema": 1,
+ "id": "iib/LLMac21",
+ "reference": "LLMac21",
+ "arxiv": "2012.10507",
+ "title": "All N=(8,0) AdS3 solutions in 10 and 11 dimensions",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "2d N=(8,0)",
+  "algebra": "\\mathfrak{f}(4),\\ \\mathfrak{su}(1,1|4),\\ \\mathfrak{osp}(4^{*}|4)",
+  "note": "An N=1 sub-sector plus R-symmetry covariance implies N=(8,0) (sec. 2.1)."
+ },
+ "conventions": {
+  "where": "sec. 3.1",
+  "signature": "string frame, democratic RR",
+  "notes": "Upper sign IIA, lower IIB; mu = 1; electric H set to zero (duality frame in IIB; in IIA it forces F0 = 0 and lifts to 11d).",
+  "equations": [
+   {
+    "eq": "(3.4)",
+    "latex": "\\nabla_{\\nu}\\,\\zeta=\\frac{\\mu}{2}\\,\\gamma_{\\nu}\\,\\zeta"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(3.1)",
+   "latex": "\\text{d}s^{2}=e^{2A}\\,\\text{d}s^{2}(\\text{AdS}_{3})+\\text{d}s^{2}(\\text{M}_{7})"
+  },
+  {
+   "eq": "(3.2)",
+   "latex": "F_{\\pm}=f_{\\pm}+e^{3A}\\text{vol}(\\text{AdS}_{3})\\wedge\\star_{7}\\lambda f_{\\pm}"
+  },
+  {
+   "eq": "(3.3)",
+   "latex": "\\epsilon_{1}=\\zeta\\otimes\\chi_{1}\\otimes|+\\rangle,\\quad\\epsilon_{2}=\\zeta\\otimes\\chi_{2}\\otimes|\\mp\\rangle"
+  },
+  {
+   "eq": "(3.10)",
+   "latex": "\\text{d}s^{2}=e^{2A}\\,\\text{d}s^{2}(\\text{AdS}_{3})+e^{2Q}\\,\\text{d}s^{2}(\\text{S}^{5})+\\text{d}s^{2}(\\text{M}_{2})",
+   "note": "osp(8|2), f(4), su(1,1|4) case"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(3.5)",
+   "latex": "\\chi_{1}\\otimes\\chi_{2}^{\\dagger}=\\Psi_{+}+i\\,\\Psi_{-},\\qquad \\Psi_{-}=-\\star_{7}\\,\\lambda\\Psi_{+}\\ (3.6)"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.7)",
+   "latex": "\\text{d}_{H}\\left(e^{A-\\phi}\\Psi_{\\mp}\\right)=0,\\quad\\text{d}_{H}\\left(e^{2A-\\phi}\\Psi_{\\pm}\\right)-2\\mu\\,e^{A-\\phi}\\Psi_{\\mp}=\\frac{1}{8}e^{3A}\\star\\lambda f_{\\pm}"
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "\\left(\\Psi_{\\mp},f_{\\pm}\\right)=\\frac{\\mu}{2}e^{-\\phi},\\qquad\\left(\\Psi_{+},\\Psi_{-}\\right)=\\frac{1}{8}e^{2A}"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3.1",
+  "statement": "(3.7)-(3.8) are the N=1 AdS3 conditions of ref. [1] for a G2 x G2 structure; R-symmetry covariance lifts them to N=(8,0)."
+ },
+ "source": {
+  "sections": [
+   "1",
+   "3",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked.",
+ "theory": "iib",
+ "also": [
+  {
+   "theory": "11d",
+   "ads": 3,
+   "note": "M-theory part in m-theory/LLMac21."
+  }
+ ],
+ "scope": "Type IIB N=(8,0) AdS3 solutions with a round S5 (sec. 3.2): only AdS5 x S5 (su(1,1|4)).",
+ "classification": {
+  "where": "Table 1, sec. 3.2",
+  "result": "In IIB the only N=(8,0) AdS3 solution is AdS5 x S5 (locally)."
+ },
+ "special_cases": [
+  {
+   "name": "AdS5 x S5",
+   "where": "(3.29)",
+   "conditions": [
+    {
+     "eq": "(3.29)",
+     "latex": "\\text{d}s^{2}=L^{2}\\left(\\frac{\\mu^{2}}{\\cos\\rho^{2}}\\text{d}s^{2}(\\text{AdS}_{3})+\\text{d}s^{2}(\\text{S}^{5})+\\frac{1}{\\cos\\rho^{2}}\\left(\\text{d}\\rho^{2}+\\sin\\rho^{2}\\,\\text{d}\\alpha^{2}\\right)\\right),\\quad\\phi=\\phi_{0},\\quad f_{-}=4\\,L^{4}\\,e^{-\\phi_{0}}\\,\\text{vol}(\\text{S}^{5})"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "id": "m-theory/CGMS18",
+ "reference": "CGMS18",
+ "arxiv": "1810.11026",
+ "title": "A geometric dual of c-extremization",
+ "theory": "11d",
+ "ads": 2,
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 3,
+   "note": "n = 3 case, (2.1)."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "SQM with 2 supercharges (AdS2); 2d N=(0,2) (AdS3)",
+  "algebra": null,
+  "note": "Killing spinors of GK07."
+ },
+ "scope": "Same GK geometries as GK07: AdS3 x Y7 in IIB with only metric and F5 (most general such ansatz), and AdS2 x Y9 in D=11 with purely electric flux. Y_{2n+1} smooth and compact. Adds the off-shell supersymmetric action, whose extremization (with flux quantization) gives the central charge (sec. 2.3-2.5).",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "Explicit overall length scale L; unit-radius AdS factors.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "\\mathrm{d}s^{2}_{10}=L^{2}\\mathrm{e}^{-B/2}\\left(\\mathrm{d}s^{2}_{\\mathrm{AdS}_{3}}+\\mathrm{d}s^{2}_{7}\\right),\\qquad F_{5}=-L^{4}\\left(\\mathrm{vol}_{\\mathrm{AdS}_{3}}\\wedge F+*_{7}F\\right)"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "\\mathrm{d}s^{2}_{11}=L^{2}\\mathrm{e}^{-2B/3}\\left(\\mathrm{d}s^{2}_{\\mathrm{AdS}_{2}}+\\mathrm{d}s^{2}_{9}\\right),\\qquad G=L^{3}\\mathrm{vol}_{\\mathrm{AdS}_{2}}\\wedge F"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.4)",
+   "latex": "\\xi=\\frac{1}{c}\\partial_{z},\\qquad c\\equiv\\frac{1}{2}(n-2)",
+   "note": "Unit-norm Killing R-symmetry vector."
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\mathrm{d}s^{2}_{2n+1}=c^{2}(\\mathrm{d}z+P)^{2}+\\mathrm{e}^{B}\\mathrm{d}s^{2}",
+   "note": "ds^2 transverse Kahler; dP = rho, the Ricci form."
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\mathrm{e}^{B}=\\frac{c^{2}}{2}R",
+   "note": "R > 0 required."
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "F=-\\frac{1}{c}J+c\\,\\mathrm{d}\\left[\\mathrm{e}^{-B}(\\mathrm{d}z+P)\\right]"
+  }
+ ],
+ "equations_of_motion": [
+  {
+   "eq": "(2.8)",
+   "latex": "\\mathrm{d}\\left[\\mathrm{e}^{(3-n)B}*_{2n+1}F\\right]=0"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "\\Box R=\\frac{1}{2}R^{2}-R_{ij}R^{ij}"
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "S=\\int_{Y_{2n+1}}\\mathrm{e}^{(1-n)B}\\left[R_{2n+1}-\\frac{2n}{(n-2)^{2}}+\\frac{n(2n-3)}{2}(\\mathrm{d}B)^{2}+\\frac{1}{4}\\mathrm{e}^{2B}F^{2}\\right]\\mathrm{vol}_{2n+1}"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.1",
+  "statement": "(2.5)-(2.7) are equivalent to the Killing spinor equations (\"supersymmetric geometries\"); adding (2.8), equivalently (2.9), gives supersymmetric solutions of all the equations of motion from (2.3)."
+ },
+ "special_cases": [
+  {
+   "name": "Off-shell supersymmetric action",
+   "where": "(2.19)",
+   "conditions": [
+    {
+     "eq": "(2.19)",
+     "latex": "S_{\\mathrm{SUSY}}=\\int_{Y_{2n+1}}\\eta\\wedge\\rho\\wedge\\frac{J^{n-1}}{(n-1)!},\\qquad \\eta\\equiv c(\\mathrm{d}z+P)\\ (2.10)"
+    }
+   ],
+   "note": "Depends only on xi and the basic class [J]."
+  },
+  {
+   "name": "Sasakian Y",
+   "where": "sec. 2.4",
+   "note": "Sasakian manifolds never solve (2.9)."
+  }
+ ],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

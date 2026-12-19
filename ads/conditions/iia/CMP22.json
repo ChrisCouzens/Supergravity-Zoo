@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "id": "iia/CMP22",
+ "reference": "CMP22",
+ "arxiv": "2203.09532",
+ "title": "On type IIA AdS3 solutions and massive GK geometries",
+ "theory": "iia",
+ "ads": 3,
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 3,
+   "note": "General N=(2,0) system (2.8) holds for IIB (lower signs); classification in IIA."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "2d N=(2,0) SCFTs",
+  "algebra": null,
+  "note": "U(1) R-symmetry from xi; (2.10)."
+ },
+ "scope": "Type II AdS3 x M7 with N=(2,0) (sec. 2); then IIA with c = 0 and the ten-dimensional Killing vector K null (xi_+ = 0, sec. 3); massive GK geometries in sec. 5.",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "string frame, democratic RR",
+  "notes": "Upper signs IIA, lower IIB; Ric(AdS3) = -2 m^2 g.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{7})"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "H^{(10{\\rm d})}=e^{3A}h_{0}\\text{vol}(\\text{AdS}_{3})+H,\\qquad F=f_{\\pm}+e^{3A}\\text{vol}(\\text{AdS}_{3})\\wedge\\star_{7}\\lambda(f_{\\pm})"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "\\chi^{I\\dagger}_{1}\\chi^{J}_{1}+\\chi^{I\\dagger}_{2}\\chi^{J}_{2}=2e^{A}\\delta^{IJ},\\qquad\\chi^{I\\dagger}_{1}\\chi^{J}_{1}-\\chi^{I\\dagger}_{2}\\chi^{J}_{2}=ce^{-A}\\delta^{IJ}"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(2.5)",
+   "latex": "\\xi=-i(\\chi^{1}_{1}\\gamma_{a}\\chi^{2}_{1}\\mp\\chi^{1}_{2}\\gamma_{a}\\chi^{2}_{2})\\mathrm{e}^{a},\\quad\\tilde{\\xi}=-i(\\chi^{1}_{1}\\gamma_{a}\\chi^{2}_{1}\\pm\\chi^{1}_{2}\\gamma_{a}\\chi^{2}_{2})\\mathrm{e}^{a}"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\Psi^{IJ}\\equiv\\chi_{1}^{I}\\otimes\\chi_{2}^{J\\dagger}=\\frac{e^{A}}{2}\\left(\\delta^{IJ}\\Psi^{(0)}+\\sigma_{1}^{IJ}\\Psi^{(1)}+i\\sigma_{2}^{IJ}\\Psi^{(2)}+\\sigma^{IJ}_{3}\\Psi^{(3)}\\right)"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.8a)",
+   "latex": "d\\tilde{\\xi}=\\iota_{\\xi}H,\\qquad e^{3A}h_{0}=-mc"
+  },
+  {
+   "eq": "(2.8b)",
+   "latex": "d_{H}(e^{2A-\\Phi}(\\Psi^{(1)}_{\\mp}+i\\Psi^{(3)}_{\\mp}))=0"
+  },
+  {
+   "eq": "(2.8c)",
+   "latex": "d_{H}(e^{3A-\\Phi}(\\Psi^{(1)}_{\\pm}+i\\Psi^{(3)}_{\\pm}))\\mp 2me^{2A-\\Phi}(\\Psi^{(1)}_{\\mp}+i\\Psi^{(3)}_{\\mp})=0"
+  },
+  {
+   "eq": "(2.8d)",
+   "latex": "d_{H}(e^{3A-\\Phi}\\Psi^{(0)}_{\\pm})\\mp 2me^{2A-\\Phi}\\Psi^{(0)}_{\\mp}=\\frac{1}{4}e^{3A}\\star_{7}\\lambda f_{\\pm}"
+  },
+  {
+   "eq": "(2.8e)",
+   "latex": "d_{H}(e^{A-\\Phi}\\Psi^{(2)}_{\\pm})=\\frac{1}{8}(\\tilde{\\xi}\\wedge+\\iota_{\\xi})f_{\\pm}"
+  },
+  {
+   "eq": "(2.8f)",
+   "latex": "e^{A}(\\Psi^{(0)}_{\\mp},f_{\\pm})_{7}=\\mp\\left(m+\\frac{1}{2}e^{-A}ch_{0}\\right)e^{-\\Phi}\\text{vol}(\\text{M}_{7})"
+  }
+ ],
+ "cases": [
+  {
+   "name": "IIA null case (xi_+ = 0, c = 0, m != 0)",
+   "where": "sec. 3",
+   "conditions": [
+    {
+     "eq": "(3.7)",
+     "latex": "\\cos\\beta=0"
+    },
+    {
+     "eq": "(3.9)-(3.10)",
+     "latex": "\\frac{1}{2}\\xi_{-}=e^{C}(d\\psi+{\\cal A}),\\quad e^{C}=-\\frac{e^{A}}{2m},\\quad d(e^{3A-\\Phi}\\omega_{2})=i{\\cal A}\\wedge(e^{3A-\\Phi}\\omega_{2})"
+    },
+    {
+     "eq": "(3.11)",
+     "latex": "\\big(H+id(u\\wedge v)\\big)\\wedge\\omega_{2}=0"
+    },
+    {
+     "eq": "(3.12)",
+     "latex": "d(e^{2A-\\Phi}v)=0"
+    },
+    {
+     "eq": "(3.13)",
+     "latex": "d(e^{2A-\\Phi}u\\wedge j_{2})+e^{2A-\\Phi}H\\wedge v=0"
+    },
+    {
+     "eq": "(3.14)",
+     "latex": "(dj_{2}\\wedge v-H\\wedge u)\\wedge j_{2}=0"
+    },
+    {
+     "eq": "(3.18)",
+     "latex": "{\\cal F}=2m^{2}e^{-2A}(j_{2}+{\\cal F}^{(1,1)}),\\qquad{\\cal F}=d{\\cal A}"
+    }
+   ],
+   "note": "Torsion-class form (3.23) and fluxes (3.26) as printed."
+  },
+  {
+   "name": "Massive GK geometries",
+   "where": "sec. 5.1",
+   "metric": {
+    "eq": "(5.33)",
+    "latex": "ds^{2}=e^{2A}\\bigg[ds^{2}(\\text{AdS}_{3})+\\frac{1}{4m^{2}}(d\\psi+P_{K})^{2}+(d\\varphi+t_{1}\\Sigma)^{2}+e^{\\Phi-5A}\\Big(e^{\\Phi-A}dy^{2}+ds^{2}(\\mathcal{M}_{4})\\Big)\\bigg]"
+   },
+   "conditions": [
+    {
+     "eq": "(5.34)",
+     "latex": "e^{-4A}=\\frac{R_{K}}{8m^{2}}\\sqrt{2f_{0}y+c},\\qquad e^{-2\\Phi}=\\frac{(2f_{0}y+c)^{5/4}\\sqrt{R_{K}}}{2\\sqrt{2}m}"
+    },
+    {
+     "eq": "(5.35)",
+     "latex": "\\square_{K}R_{K}-\\tfrac{1}{2}R_{K}^{2}+R^{mn}R_{mn}=8m^{2}t_{1}^{2}|d\\Sigma|^{2}",
+     "note": "M4 Kahler"
+    },
+    {
+     "eq": "(5.36)",
+     "latex": "H=0,\\quad f_{2}=0,\\quad f_{4}=t_{1}D\\varphi\\wedge dy\\wedge\\nu_{2}+\\frac{1}{4m^{2}}\\Big((d\\psi+P_{K})\\wedge dP_{K}-\\frac{1}{2}\\star_{4}dR_{K}\\Big)\\wedge dy,\\quad f_{6}=-\\frac{1}{4m^{2}}(d\\psi+P_{K})\\wedge D\\varphi\\wedge J\\wedge dP_{K}"
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2, App. B",
+  "statement": "(2.8) are the N=(2,0) conditions derived in App. B; xi generates the R-symmetry."
+ },
+ "special_cases": [
+  {
+   "name": "Extra Killing vector / Riemann surface products",
+   "where": "sec. 4"
+  },
+  {
+   "name": "Arbitrary extended chiral supersymmetry",
+   "where": "sec. 6"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "5.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

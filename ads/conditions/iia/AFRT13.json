@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "id": "iia/AFRT13",
+ "reference": "AFRT13",
+ "arxiv": "1309.2949",
+ "title": "All AdS7 solutions of type II supergravity",
+ "theory": "iia",
+ "ads": 7,
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 7,
+   "note": "No supersymmetric AdS7 x M3 in IIB (4.1)."
+  },
+  {
+   "theory": "11d",
+   "ads": 7,
+   "note": "F0 = 0 lifts to AdS7 x S4 or AdS7 x S4/Gamma (sec. 4.1)."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "6d N=(1,0) SCFTs",
+  "algebra": "\\mathfrak{osp}(8^{*}|2)",
+  "note": "SU(2)_R realised on the round S2 of (4.15)."
+ },
+ "scope": "All supersymmetric AdS7 x M3 in type II (string frame), viewed as Mink6 x M4 via a cone construction; fluxes on M3 only (F4 = 0 in IIA).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "string frame",
+  "notes": "Upper sign IIA, lower IIB in (2.11); unit AdS7 radius absorbed in e^{2A_3}.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.6)",
+   "latex": "ds^{2}_{10}=e^{2A_{3}}ds^{2}_{{\\rm AdS}_{7}}+ds^{2}_{M_{3}}"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "\\psi^{1}=\\chi_{1}\\otimes\\chi_{2}^{\\dagger},\\qquad\\psi^{2}=\\chi_{1}\\otimes\\chi_{2}^{c\\,\\dagger}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.11a)",
+   "latex": "d_{H}{\\rm Im}(e^{3A_{3}-\\phi}\\psi^{1}_{\\pm})=-2e^{2A_{3}-\\phi}{\\rm Re}\\psi^{1}_{\\mp}"
+  },
+  {
+   "eq": "(2.11b)",
+   "latex": "d_{H}{\\rm Re}(e^{5A_{3}-\\phi}\\psi^{1}_{\\pm})=4e^{4A_{3}-\\phi}{\\rm Im}\\psi^{1}_{\\mp}"
+  },
+  {
+   "eq": "(2.11c)",
+   "latex": "d_{H}(e^{5A_{3}-\\phi}\\psi^{2}_{\\pm})=-4ie^{4A_{3}-\\phi}\\psi^{2}_{\\mp}"
+  },
+  {
+   "eq": "(2.11d)",
+   "latex": "\\pm\\frac{1}{8}e^{\\phi}*_{3}\\lambda F=dA_{3}\\wedge{\\rm Im}\\psi^{1}_{\\pm}+e^{-A_{3}}{\\rm Re}\\psi^{1}_{\\mp}"
+  },
+  {
+   "eq": "(2.11e)",
+   "latex": "dA_{3}\\wedge{\\rm Re}\\psi^{1}_{\\mp}=0"
+  },
+  {
+   "eq": "(2.11f)",
+   "latex": "(\\psi^{1,2}_{+},\\overline{\\psi^{1,2}_{-}})=-\\frac{i}{2}"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 4 (IIA)",
+  "metric": "ds^{2}_{M_{3}}=e^{2A}(1-x^{2})\\left[\\frac{16}{(4x-e^{A+\\phi}F_{0})^{2}}\\,dA^{2}+\\frac{1}{16}\\,ds^{2}_{S^{2}}\\right]",
+  "definitions": [
+   {
+    "eq": "(4.4)",
+    "latex": "x\\equiv\\cos(\\psi)\\sin(\\theta_{1})"
+   },
+   {
+    "eq": "(4.7)",
+    "latex": "F_{0}=4xe^{-A-\\phi}\\frac{3-\\partial_{A}\\phi}{5-2x^{2}-\\partial_{A}\\phi}"
+   },
+   {
+    "eq": "(4.9)",
+    "latex": "F_{2}=\\frac{1}{16}\\sqrt{1-x^{2}}e^{A-\\phi}(xe^{A+\\phi}F_{0}-4)\\mathrm{vol}_{S^{2}}"
+   },
+   {
+    "eq": "(4.11)",
+    "latex": "H=\\frac{1}{8}e^{2A}\\sqrt{1-x^{2}}\\,\\frac{6+xF_{0}e^{A+\\phi}}{4+xF_{0}e^{A+\\phi}}\\,dx\\wedge\\mathrm{vol}_{S^{2}}"
+   },
+   {
+    "eq": "(4.16)",
+    "latex": "ds^{2}_{M_{3}}=dr^{2}+\\frac{1}{16}e^{2A}(1-x^{2})ds^{2}_{S^{2}}"
+   },
+   {
+    "eq": "(4.18)",
+    "latex": "H=-(6e^{-A}+xF_{0}e^{\\phi}){\\rm vol}_{3}"
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(4.6)",
+    "latex": "\\phi=\\phi(A)",
+    "note": "from dA ^ dphi = 0 (4.5)"
+   },
+   {
+    "eq": "(4.13a)",
+    "latex": "\\partial_{A}\\phi=5-2x^{2}+\\frac{8x(x^{2}-1)}{4x-F_{0}e^{A+\\phi}}"
+   },
+   {
+    "eq": "(4.13b)",
+    "latex": "\\partial_{A}x=2(x^{2}-1)\\,\\frac{xe^{A+\\phi}F_{0}+4}{4x-F_{0}e^{A+\\phi}}"
+   },
+   {
+    "eq": "(4.17)",
+    "latex": "\\partial_{r}\\phi=\\frac{1}{4}\\frac{e^{-A}}{\\sqrt{1-x^{2}}}(12x+(2x^{2}-5)F_{0}e^{A+\\phi}),\\quad\\partial_{r}x=-\\frac{1}{2}e^{-A}\\sqrt{1-x^{2}}(4+xF_{0}e^{A+\\phi}),\\quad\\partial_{r}A=\\frac{1}{4}\\frac{e^{-A}}{\\sqrt{1-x^{2}}}(4x-F_{0}e^{A+\\phi})"
+   }
+  ],
+  "also": "M3 is an S2 fibration over an interval; compact (M3 = S3) when the S2 shrinks at both ends, boundary conditions (4.25); D8-branes allowed at r_D8 satisfying (4.45)."
+ },
+ "sufficiency": {
+  "where": "sec. 2.2, 4.2, App. C",
+  "statement": "(2.11) is equivalent to supersymmetry; the F2 equation of motion follows from (2.11d), its Bianchi identity from the explicit fluxes, the H equation of motion is automatic, and then the dilaton and Einstein equations follow."
+ },
+ "special_cases": [
+  {
+   "name": "F0 = 0",
+   "where": "sec. 5.1",
+   "note": "Reduction of AdS7 x S4 (or S4/Z_k)."
+  },
+  {
+   "name": "Massive without D8",
+   "where": "sec. 5.2"
+  },
+  {
+   "name": "Regular massive with D8",
+   "where": "sec. 5.3"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2.2",
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.9"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

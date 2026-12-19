@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "id": "iia/LT04",
+ "reference": "LT04",
+ "arxiv": "hep-th/0412250",
+ "title": "Supersymmetric AdS(4) compactifications of IIA supergravity",
+ "theory": "iia",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "3d N=1 SCFTs",
+  "algebra": "\\mathfrak{osp}(1|4)",
+  "note": "One globally defined complex internal spinor eta: SU(3) structure."
+ },
+ "scope": "N=1 AdS4 x_w X6 compactifications of (massive) IIA (Einstein frame) with an SU(3) structure on X6 and the spinor ansatz (3.4). The |alpha| != |beta| branch gives only Minkowski; results are for |alpha| = |beta|.",
+ "conventions": {
+  "where": "sec. 2-3",
+  "signature": "mostly plus, Romans' massive IIA, Einstein frame",
+  "notes": "m Romans mass, B' massive 2-form; superscripts (0), (1,0) denote SU(3) components (sec. 3.2). Supersymmetry + Bianchi + form EOM imply dilaton and Einstein equations (sec. 2).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(3.1)",
+   "latex": "g_{MN}(x,y)=\\left(\\begin{array}{cc}\\Delta^{2}(y)\\hat{g}_{\\mu\\nu}(x)&0\\\\ 0&g_{mn}(y)\\end{array}\\right)"
+  },
+  {
+   "eq": "(3.2)",
+   "latex": "G_{\\mu\\nu\\kappa\\lambda}=\\sqrt{g_{4}}f(y)\\varepsilon_{\\mu\\nu\\kappa\\lambda}"
+  },
+  {
+   "eq": "(3.3)",
+   "latex": "\\hat{\\nabla}_{\\mu}\\theta_{+}=W\\hat{\\gamma}_{\\mu}\\theta_{-},\\qquad\\hat{\\nabla}_{\\mu}\\theta_{-}=W^{*}\\hat{\\gamma}_{\\mu}\\theta_{+}",
+   "note": "hat R = -24 |W|^2"
+  },
+  {
+   "eq": "(3.4)",
+   "latex": "\\epsilon=(\\alpha\\theta_{+}\\otimes\\eta_{+}-\\alpha^{*}\\theta_{-}\\otimes\\eta_{-})+(\\beta\\theta_{+}\\otimes\\eta_{-}-\\beta^{*}\\theta_{-}\\otimes\\eta_{+})"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(4.8)",
+   "latex": "\\alpha=\\beta\\neq 0"
+  },
+  {
+   "eq": "(4.19)",
+   "latex": "mB=\\frac{f}{18}e^{-\\phi/2}J+m\\tilde{B},\\quad H=\\frac{4m}{5}e^{7\\phi/4}Re(\\Omega),\\quad G=fdVol_{4}+\\frac{3m}{5}e^{\\phi}J\\wedge J,\\quad W=\\Delta\\Big(\\frac{\\alpha}{|\\alpha|}\\Big)^{-2}(-\\frac{1}{5}me^{5\\phi/4}+\\frac{i}{6}fe^{\\phi/4}),\\quad \\phi,\\Delta,f,Arg(\\alpha)=constant",
+   "note": "Summary block; number inferred from text references."
+  },
+  {
+   "eq": "(4.21)",
+   "latex": "dJ=-J\\wedge dln|\\alpha|^{2}+\\frac{2}{3}fe^{\\phi/4}Re(\\Omega)"
+  },
+  {
+   "eq": "(4.22)",
+   "latex": "d\\Omega=-\\Omega\\wedge dln|\\alpha|^{2}-2ime^{3\\phi/4}J\\wedge\\tilde{B}-\\frac{4i}{9}fe^{\\phi/4}J\\wedge J"
+  },
+  {
+   "eq": "(4.24)",
+   "latex": "|\\alpha|=constant",
+   "note": "from dH = 0 (4.23)"
+  },
+  {
+   "eq": "(4.25)",
+   "latex": "md\\tilde{B}=\\frac{e^{-\\phi/4}}{27}(\\frac{108m^{2}}{5}e^{2\\phi}-f^{2})Re(\\Omega)",
+   "note": "from the Bianchi identity (2.2); number inferred"
+  },
+  {
+   "eq": "(4.28)",
+   "latex": "m^{2}|\\tilde{B}|^{2}=-\\frac{4e^{-\\phi}}{27}(\\frac{108m^{2}}{5}e^{2\\phi}-f^{2}),\\qquad f^{2}\\geq\\frac{108m^{2}}{5}e^{2\\phi}"
+  }
+ ],
+ "structure": "SU(3) structure, half-flat: W1+ = W2+ = W3 = W4 = W5 = 0, W1- = -(4i/9) f e^{phi/4}, W2- = -2i m e^{3 phi/4} B~ (4.29).",
+ "sufficiency": {
+  "where": "sec. 4.2-4.3",
+  "statement": "With (4.19), (4.24), torsion classes (4.29) and (4.25), the form equations of motion are satisfied with no further restrictions (dilaton equation checked too)."
+ },
+ "special_cases": [
+  {
+   "name": "Nearly Kahler",
+   "where": "(4.30)",
+   "conditions": [
+    {
+     "eq": "(4.30)",
+     "latex": "f^{2}=\\frac{108m^{2}}{5}e^{2\\phi}"
+    }
+   ],
+   "note": "B~ = W2 = 0."
+  },
+  {
+   "name": "Massless limit",
+   "where": "(4.31)-(4.33)",
+   "conditions": [
+    {
+     "eq": "(4.32)",
+     "latex": "d\\tilde{F}=-\\frac{2}{27}f^{2}e^{-\\phi/4}Re(\\Omega)"
+    }
+   ],
+   "note": "Lifts to 11d as a twisted circle over half-flat X6."
+  }
+ ],
+ "source": {
+  "sections": [
+   "1",
+   "3.1",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

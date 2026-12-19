@@ -1,0 +1,180 @@
+{
+ "schema": 1,
+ "id": "iia/PPT18",
+ "reference": "PPT18",
+ "arxiv": "1805.03661",
+ "title": "A massive class of N=2 AdS4 IIA solutions",
+ "theory": "iia",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "3d N=2 SCFTs",
+  "algebra": "\\mathfrak{osp}(2|4)",
+  "note": "xi = 4 d/dpsi is the U(1) R-symmetry."
+ },
+ "scope": "General N=2 AdS4 x M6 in (massive) IIA from the ten-dimensional system [15]; two classes: K (b = 0) and HK (b != 0), with an SU(2) structure on a 4d base.",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "string frame, democratic RR",
+  "notes": "Conventions of the IIB analogue PST17 [14].",
+  "equations": [
+   {
+    "eq": "(2.1a)",
+    "latex": "d_{H}(e^{-\\phi}\\Phi)=-(\\widetilde{K}\\wedge+\\iota_{K})F_{(10d)}"
+   },
+   {
+    "eq": "(2.1b)",
+    "latex": "d\\widetilde{K}=\\iota_{K}H,\\qquad\\nabla_{(M}K_{N)}=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.3)",
+   "latex": "ds^{2}_{10}=e^{2A}ds^{2}_{\\mathrm{AdS}_{4}}+ds^{2}_{M_{6}}"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "F_{(10d)}=e^{4A}\\mathrm{vol}_{4}\\wedge\\star_{6}\\lambda(F)+F,\\qquad F=F_{0}+F_{2}+F_{4}+F_{6}"
+  },
+  {
+   "eq": "(2.5a)",
+   "latex": "\\epsilon_{1}=\\sum_{I=1}^{2}\\chi_{+}^{I}\\otimes\\eta_{1+}^{I}+\\sum_{J=1}^{2}\\chi_{-}^{J}\\otimes\\eta_{1-}^{J}"
+  },
+  {
+   "eq": "(2.5b)",
+   "latex": "\\epsilon_{2}=\\sum_{I=1}^{2}\\chi_{+}^{I}\\otimes\\eta_{2-}^{I}+\\sum_{J=1}^{2}\\chi_{-}^{J}\\otimes\\eta_{2+}^{J}"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\nabla_{\\mu}\\chi^{I}_{\\pm}=\\frac{1}{2}\\gamma_{\\mu}\\chi^{I}_{\\mp}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.28a)",
+   "latex": "d_{H}\\left[e^{2A-\\phi}\\phi_{+}^{+-}\\right]-e^{A-\\phi}(\\phi_{-}^{++}+\\overline{\\phi_{-}^{--}})=0"
+  },
+  {
+   "eq": "(2.28b)",
+   "latex": "d_{H}\\left[e^{2A-\\phi}(\\phi_{+}^{++}+\\phi_{+}^{--})\\right]-2e^{A-\\phi}\\mathrm{Re}(\\phi_{-}^{+-}+\\phi_{-}^{-+})=0"
+  },
+  {
+   "eq": "(2.28c)",
+   "latex": "d_{H}\\left[e^{2A-\\phi}\\phi_{+}^{-+}\\right]-e^{A-\\phi}(\\overline{\\phi_{-}^{++}}+\\phi_{-}^{--})=0"
+  },
+  {
+   "eq": "(2.28d)",
+   "latex": "d_{H}\\left[e^{3A-\\phi}\\mathrm{Im}(\\phi_{-}^{+-}-\\phi_{-}^{-+})\\right]=0"
+  },
+  {
+   "eq": "(2.28e)",
+   "latex": "d_{H}\\left[e^{3A-\\phi}(\\phi_{-}^{++}-\\overline{\\phi_{-}^{--}})\\right]-3e^{2A-\\phi}(\\phi_{+}^{+-}-\\overline{\\phi_{+}^{-+}})=0"
+  },
+  {
+   "eq": "(2.28f)",
+   "latex": "d_{H}\\left[e^{A-\\phi}\\mathrm{Re}(\\phi_{-}^{+-}-\\phi_{-}^{-+})\\right]-e^{-\\phi}\\mathrm{Re}(\\phi_{+}^{++}-\\phi_{+}^{--})=\\frac{1}{4}e^{A}fF"
+  },
+  {
+   "eq": "(2.30)",
+   "latex": "\\mathrm{Im}(\\xi)=0,\\quad d(e^{A}f)+\\frac{1}{2}\\mathrm{Im}(\\tilde{\\xi})=0,\\quad d\\tilde{\\xi}-i_{\\xi}H=0,\\quad\\nabla_{(n}\\xi_{m)}=0"
+  }
+ ],
+ "cases": [
+  {
+   "name": "Class K (b = 0)",
+   "where": "sec. 3.1",
+   "metric": {
+    "eq": "(3.11)",
+    "latex": "ds^{2}_{M_{6}}=\\frac{1}{e^{2A}-e^{-2A}y^{2}}dy^{2}+\\frac{1}{4}(e^{2A}-e^{-2A}y^{2})(d\\psi+\\rho)^{2}+g^{(4)}_{ij}(y,x^{i})dx^{i}dx^{j}"
+   },
+   "definitions": [
+    {
+     "eq": "-",
+     "latex": "y\\equiv e^{A}f"
+    },
+    {
+     "eq": "(3.7)",
+     "latex": "a=e^{-A+\\phi}(-yF_{0}+ie^{-2A}\\ell),\\qquad\\ell={\\rm constant}"
+    },
+    {
+     "eq": "(3.14)",
+     "latex": "j=y|\\hat{a}|^{-2}\\hat{\\jmath},\\quad\\omega=y|\\hat{a}|^{-2}e^{-i(\\psi+\\theta)}\\hat{\\omega},\\quad g^{(4)}_{ij}=y|\\hat{a}|^{-2}\\hat{g}^{(4)}_{ij},\\quad \\hat{a}\\equiv-F_{0}e^{A}y+ie^{-A}\\ell\\ (3.13)"
+    },
+    {
+     "eq": "(3.16)",
+     "latex": "\\hat{P}\\equiv-\\rho+i\\frac{2e^{4A}(\\ell^{2}+F_{0}^{2}y^{4})}{(e^{4A}-y^{2})(\\ell^{2}+F_{0}^{2}e^{4A}y^{2})}d_{4}A,\\qquad T\\equiv\\frac{\\partial_{y}(e^{4A}y^{2})}{(e^{4A}-y^{2})(\\ell^{2}+F_{0}^{2}e^{4A}y^{2})}"
+    },
+    {
+     "eq": "(3.21)",
+     "latex": "e^{2\\phi}=\\frac{e^{2A}}{y^{2}F_{0}^{2}+e^{-4A}\\ell^{2}}"
+    },
+    {
+     "eq": "(3.22)",
+     "latex": "F_{2}=\\ell(\\alpha_{2}+e^{-2A}y^{-1}j),\\quad F_{4}=-F_{0}(e^{2A}yj+\\tfrac{1}{2}y^{2}dy\\wedge D\\psi)\\wedge\\alpha_{2}-\\frac{1}{2}F_{0}j\\wedge j,\\quad F_{6}=-3\\ell e^{-4A}\\mathrm{vol}_{6}",
+     "note": "alpha_2 in (3.23); H from (3.8a) or (3.8b)"
+    }
+   ],
+   "conditions": [
+    {
+     "eq": "(3.15)",
+     "latex": "\\partial_{\\psi}\\hat{\\jmath}=0,\\ \\partial_{y}\\hat{\\jmath}=\\frac{1}{2}(F_{0}^{2}y^{2}+\\ell^{2}y^{-2})d_{4}\\rho,\\ d_{4}\\hat{\\jmath}=0,\\ \\partial_{\\psi}\\hat{\\omega}=0,\\ \\partial_{y}\\hat{\\omega}=-\\frac{1}{2}(F_{0}^{2}y^{2}+\\ell^{2}y^{-2})T\\hat{\\omega},\\ d_{4}\\hat{\\omega}=i\\hat{P}\\wedge\\hat{\\omega}",
+     "note": "M4 complex, y-family of Kahler metrics"
+    },
+    {
+     "eq": "(3.19)",
+     "latex": "(d_{4}\\rho)^{+}=-T\\hat{\\jmath}"
+    },
+    {
+     "eq": "(3.20)",
+     "latex": "d_{4}\\rho\\wedge\\hat{\\omega}=0,\\qquad\\left[\\frac{8y}{(e^{2A}-e^{-2A}y^{2})^{2}}d_{4}A+i\\partial_{y}\\rho\\right]\\wedge\\hat{\\omega}=0"
+    }
+   ]
+  },
+  {
+   "name": "Class HK (b != 0)",
+   "where": "sec. 3.2",
+   "metric": {
+    "eq": "(3.31)",
+    "latex": "ds^{2}_{M_{6}}=\\frac{1}{4}e^{2A}(d\\alpha^{2}+\\sin^{2}(\\alpha)D\\psi^{2})+ds^{2}_{\\rm HK}(x),\\qquad e^{2A}=\\frac{L}{\\cos^{1/2}(\\alpha)}"
+   },
+   "conditions": [
+    {
+     "eq": "(3.29)",
+     "latex": "\\rho=d\\varphi,\\qquad dj=0,\\qquad d(e^{i(\\psi+\\varphi)}\\omega)=0",
+     "note": "base hyper-Kahler"
+    },
+    {
+     "eq": "(3.30)",
+     "latex": "e^{A}=Ly^{-1/2},\\qquad e^{\\phi}=g_{s}y^{-3/2}"
+    },
+    {
+     "eq": "-",
+     "latex": "L^{-2}g_{s}^{2}(F_{0}^{2}+L^{-4}\\ell^{2})+b^{2}=1"
+    }
+   ],
+   "note": "H = 0; RR fluxes (3.32)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.2, 3.1",
+  "statement": "(2.28)-(2.30) are necessary and sufficient for N=2; they imply the RR EOM (2.31) and Bianchi identities (2.32) given dH = 0, which in class K holds manifestly."
+ },
+ "special_cases": [
+  {
+   "name": "Complex ansatz: Kahler-Einstein or product base",
+   "where": "sec. 4"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "2.2",
+   "3.1",
+   "3.2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

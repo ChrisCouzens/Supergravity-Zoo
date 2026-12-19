@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "id": "iib/Cou19",
+ "reference": "Cou19",
+ "arxiv": "1911.04439",
+ "title": "N=(0,2) AdS3 solutions of type IIB and F-theory with generic fluxes",
+ "theory": "iib",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "2d N=(0,2) SCFTs",
+  "algebra": null,
+  "note": "Two Killing spinors with alpha_1 = alpha_2; Im K_12 is then the R-symmetry Killing vector (2.42)."
+ },
+ "scope": "N=(0,2) AdS3 x X7 in IIB with all fluxes (F5, complex G including G_AdS component, axio-dilaton), G != 0. General torsion conditions in sec. 2; reduced for an SU(3) structure in sec. 3, split into A = 0 (G_AdS = 0) and A != 0.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus, Einstein frame",
+  "notes": "Ric(AdS3) = -2 m^2 g.",
+  "equations": [
+   {
+    "eq": "(2.3)",
+    "latex": "\\mathrm{d}F=\\mathrm{Im}[G_{\\text{AdS}}G^{*}],\\quad\\mathrm{d}\\star F=\\frac{\\mathrm{i}}{2}G\\wedge G^{*},\\quad\\mathcal{D}G=-P\\wedge G^{*},\\quad\\mathcal{D}G_{\\text{AdS}}=-G_{\\text{AdS}}^{*}P,\\quad\\mathcal{D}(\\mathrm{e}^{4\\Delta}\\star G)=\\mathrm{e}^{4\\Delta}P\\wedge\\star G^{*}+\\mathrm{i}G_{\\text{AdS}}\\star F-\\mathrm{i}F\\wedge G"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "\\mathrm{d}s^{2}_{10}=\\mathrm{e}^{2\\Delta}\\big(\\mathrm{d}s^{2}(\\text{AdS}_{3})+\\mathrm{d}s^{2}(X_{7})\\big)"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "F^{(5)}=(1+\\star_{10})F\\wedge\\mathrm{d}\\mathrm{vol}(\\text{AdS}_{3}),\\qquad G^{(3)}=G_{\\text{AdS}}\\mathrm{d}\\mathrm{vol}(\\text{AdS}_{3})+G"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\epsilon=\\epsilon_{1}+\\mathrm{i}\\epsilon_{2}\\equiv\\psi\\otimes\\mathrm{e}^{\\frac{\\Delta}{2}}\\xi\\otimes\\theta"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\nabla_{\\mu}\\psi=\\frac{\\alpha m}{2}\\gamma_{\\mu}\\psi,\\qquad\\alpha=\\pm 1"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.7)",
+   "latex": "0=\\gamma^{\\mu}P_{\\mu}\\xi^{c}+\\frac{\\mathrm{e}^{-2\\Delta}}{4}\\left(\\not{G}-\\mathrm{i}G_{\\text{AdS}}\\right)\\xi"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "0=\\left(\\frac{1}{2}\\partial_{\\mu}\\Delta\\gamma^{\\mu}-\\frac{\\mathrm{i}\\alpha m}{2}+\\frac{\\mathrm{e}^{-4\\Delta}}{8}\\not{F}\\right)\\xi-\\frac{\\mathrm{e}^{-2\\Delta}}{16}\\left(3\\mathrm{i}G_{\\text{AdS}}+\\not{G}\\right)\\xi^{c}"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "0=\\left(\\mathcal{D}_{\\mu}+\\frac{\\mathrm{i}\\alpha m}{2}\\gamma_{\\mu}-\\frac{\\mathrm{e}^{-4\\Delta}}{8}F_{\\nu_{1}\\nu_{2}}\\gamma^{\\nu_{1}\\nu_{2}}{}_{\\mu}\\right)\\xi+\\frac{\\mathrm{e}^{-2\\Delta}}{4}\\left(\\mathrm{i}G_{\\text{AdS}}\\gamma_{\\mu}+\\frac{1}{2}G_{\\mu\\nu_{1}\\nu_{2}}\\gamma^{\\nu_{1}\\nu_{2}}\\right)\\xi^{c}",
+   "note": "gamma index placement reconstructed from garbled HTML (stacked indices)."
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "Table 1",
+   "latex": "S_{ij}\\equiv\\bar{\\xi}_{i}\\xi_{j},\\ A_{ij}\\equiv\\bar{\\xi}_{i}^{c}\\xi_{j},\\ K_{ij}\\equiv\\bar{\\xi}_{i}\\gamma_{(1)}\\xi_{j},\\ B_{ij}\\equiv\\bar{\\xi}_{i}^{c}\\gamma_{(1)}\\xi_{j},\\ U_{ij}\\equiv\\bar{\\xi}_{i}\\gamma_{(2)}\\xi_{j},\\ V_{ij}\\equiv\\bar{\\xi}_{i}^{c}\\gamma_{(2)}\\xi_{j},\\ X_{ij}\\equiv\\bar{\\xi}_{i}\\gamma_{(3)}\\xi_{j},\\ Y_{ij}\\equiv\\bar{\\xi}_{i}^{c}\\gamma_{(3)}\\xi_{j}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.10)",
+   "latex": "\\mathrm{d}\\mathrm{Re}\\,[S_{ij}]=-\\frac{m}{2}(\\alpha_{i}-\\alpha_{j})\\mathrm{Im}\\,[K_{ij}]"
+  },
+  {
+   "eq": "(2.11)",
+   "latex": "\\mathrm{e}^{-4\\Delta}\\mathrm{d}(\\mathrm{e}^{4\\Delta}\\mathrm{Im}\\,[S_{ij}])=-\\frac{3m}{2}(\\alpha_{i}-\\alpha_{j})\\mathrm{Re}\\,[K_{ij}]-\\mathrm{e}^{-2\\Delta}\\mathrm{Re}\\,[G_{\\text{AdS}}B_{ij}^{*}]+\\mathrm{e}^{-4\\Delta}i_{\\mathrm{Im}[K_{ij}]}F"
+  },
+  {
+   "eq": "(2.12)",
+   "latex": "\\mathrm{e}^{-2\\Delta}\\mathcal{D}(\\mathrm{e}^{2\\Delta}A_{ij})=-\\frac{\\mathrm{i}m}{2}(\\alpha_{i}-\\alpha_{j})B_{ij}-A_{ij}^{*}P"
+  },
+  {
+   "eq": "(2.13)",
+   "latex": "\\mathrm{e}^{-4\\Delta}\\mathrm{d}\\left(\\mathrm{e}^{4\\Delta}\\mathrm{Re}\\,[K_{ij}]\\right)=m(\\alpha_{i}+\\alpha_{j})\\mathrm{Im}\\,[U_{ij}]-\\mathrm{e}^{-4\\Delta}\\mathrm{Re}[S_{ij}]F"
+  },
+  {
+   "eq": "(2.14)",
+   "latex": "\\mathrm{e}^{-4\\Delta}\\mathrm{d}\\left(\\mathrm{e}^{4\\Delta}\\mathrm{Im}[K_{ij}]\\right)=-m(\\alpha_{i}+\\alpha_{j})\\mathrm{Re}[U_{ij}]-\\mathrm{e}^{-4\\Delta}\\mathrm{Im}[S_{ij}]F-\\frac{\\mathrm{e}^{-2\\Delta}}{2}\\mathrm{Re}[G_{\\text{AdS}}^{*}V_{ij}]-\\frac{\\mathrm{e}^{-2\\Delta}}{2}\\mathrm{Im}[i_{B_{ij}}G^{*}]-\\frac{\\mathrm{e}^{-2\\Delta}}{2}\\mathrm{Re}[i_{V_{ij}}\\star G^{*}]"
+  },
+  {
+   "eq": "(2.15)",
+   "latex": "\\mathrm{e}^{-2\\Delta}\\mathcal{D}(\\mathrm{e}^{2\\Delta}B_{ij})=P\\wedge B_{ij}^{*}-\\mathrm{i}\\mathrm{e}^{-2\\Delta}i_{\\mathrm{Im}[K_{ij}]}G"
+  },
+  {
+   "eq": "(2.16)-(2.41)",
+   "latex": null,
+   "note": "Two- to six-form torsion conditions (2.16)-(2.30) and algebraic conditions (2.31)-(2.41) as printed in sec. 2.2; not repeated here."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 3 (SU(3) structure)",
+  "metric": "m^{2}\\mathrm{d}s^{2}(X_{7})=\\frac{1}{4}(\\mathrm{d}\\psi+\\sigma)^{2}+\\mathrm{d}s^{2}(\\mathcal{M}_{6})",
+  "definitions": [
+   {
+    "eq": "(3.1)",
+    "latex": "\\frac{1}{3!}J^{3}=\\mathrm{d}\\mathrm{vol}_{6},\\quad\\Omega\\wedge\\bar{\\Omega}=-8\\mathrm{i}~\\mathrm{d}\\mathrm{vol}_{6},\\quad J\\wedge\\Omega=0"
+   },
+   {
+    "eq": "(3.2)-(3.3)",
+    "latex": "|A|^{2}+S^{2}=1,\\qquad A=\\mathrm{e}^{\\mathrm{i}\\varphi}\\sin\\Theta,\\ S=\\cos\\Theta"
+   },
+   {
+    "eq": "(3.8)",
+    "latex": "K=-\\frac{1}{2m}(\\mathrm{d}\\psi+\\sigma)"
+   }
+  ],
+  "case_A_zero": [
+   {
+    "eq": "(3.33)",
+    "latex": "R=2|P|^{2}+8\\mathrm{e}^{-4\\Delta}",
+    "note": "M6 Kahler; G-hat primitive (2,1)."
+   },
+   {
+    "eq": "(3.34)",
+    "latex": "\\hat{G}=\\frac{\\mathrm{i}}{\\sqrt{\\tau_{2}}}(\\tau\\mathrm{d}B-\\mathrm{d}C^{2})\\in\\Omega^{(2,1)}(\\mathcal{M}_{6})"
+   },
+   {
+    "eq": "(3.35)",
+    "latex": "\\square(R-2|P|^{2})-\\frac{1}{2}R^{2}+R_{\\mu\\nu}R^{\\mu\\nu}+2|P|^{2}R-4R_{\\mu\\nu}P^{\\mu}P^{*\\nu}-4|G|^{2}=0",
+    "note": "Master equation (F equation of motion), imposed separately."
+   }
+  ],
+  "case_A_nonzero": [
+   {
+    "eq": "(3.46)",
+    "latex": "j=m^{2}\\mathrm{e}^{4\\Delta}J,\\qquad\\omega=m^{3}\\mathrm{e}^{6\\Delta}\\Omega"
+   },
+   {
+    "eq": "(3.42)",
+    "latex": "\\mathcal{G}^{I}-\\frac{1}{2}J\\wedge i_{J}\\mathcal{G}^{I}=S\\left(\\star_{6}\\mathcal{G}^{R}-\\frac{1}{2}J\\wedge i_{J}\\star_{6}\\mathcal{G}^{R}\\right)",
+    "note": "G^R, G^I defined in (3.38)"
+   },
+   {
+    "eq": "(3.47)",
+    "latex": "\\mathrm{d}j=\\star_{6}\\mathcal{G}^{R}-\\frac{1}{2}j\\wedge i_{j}\\star_{6}\\mathcal{G}^{R}"
+   },
+   {
+    "eq": "(3.48)",
+    "latex": "\\mathrm{d}\\omega=\\left(-2\\mathrm{i}mK-\\frac{\\mathrm{e}^{-2\\Delta}}{|A|}\\mathrm{d}(\\mathrm{e}^{2\\Delta}|A|)\\right)\\wedge\\omega"
+   },
+   {
+    "eq": "(3.49)",
+    "latex": "\\mathrm{d}j\\wedge j=0",
+    "note": "Base complex and balanced."
+   },
+   {
+    "eq": "(3.53)",
+    "latex": "mF=-2Sj-m\\mathrm{d}(\\mathrm{e}^{4\\Delta}SK),\\quad G=-A\\mathrm{e}^{2\\Delta}K\\wedge\\mathrm{d}K+\\frac{\\mathrm{e}^{-2\\Delta}A}{|A|^{2}}(\\mathcal{G}^{R}-\\mathrm{i}\\mathcal{G}^{I}),\\quad G_{\\text{AdS}}=-2m\\mathrm{e}^{2\\Delta}A"
+   },
+   {
+    "eq": "(3.54)",
+    "latex": "\\mathrm{d}S^{2}=-\\mathrm{d}|A|^{2}=m^{2}S\\,i_{j}\\mathcal{G}^{I},\\quad\\mathrm{d}\\Delta=\\frac{m^{2}}{8|A|^{2}}\\,i_{j}(\\star_{6}\\mathcal{G}^{R}+S\\mathcal{G}^{I}),\\quad \\mathrm{Re}[A^{*2}P]=-\\frac{m^{2}}{4}i_{j}(\\star_{6}\\mathcal{G}^{R}-S\\mathcal{G}^{I}),\\quad\\mathrm{Im}[A^{*2}P]=\\frac{m^{2}}{4}i_{j}i_{j}^{(1)}(S\\star_{6}\\mathcal{G}^{R}-\\mathcal{G}^{I})"
+   },
+   {
+    "eq": "(3.55)",
+    "latex": null,
+    "note": "G Bianchi identity in terms of j, K, S, Delta; imposed separately (see paper)."
+   }
+  ],
+  "also": "A = 0 is the unique N=(0,2), G_AdS = 0, SU(3)-structure class (recovers [13])."
+ },
+ "sufficiency": {
+  "where": "sec. 2.4",
+  "statement": "Einstein and axio-dilaton equations follow from supersymmetry. If G_AdS != 0, imposing the G Bianchi identity gives all remaining equations; if G_AdS = 0, the F equation of motion (master equation) must also be imposed."
+ },
+ "special_cases": [
+  {
+   "name": "S = 0",
+   "where": "sec. 3.5, 4.1",
+   "note": "Includes AdS3 x S3 x S3 x S1."
+  },
+  {
+   "name": "beta-deformed solution",
+   "where": "sec. 4.2"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,116 @@
+{
+ "schema": 1,
+ "id": "iia/BC04",
+ "reference": "BC04",
+ "arxiv": "hep-th/0407263",
+ "title": "General N=1 supersymmetric fluxes in massive type IIA string theory",
+ "theory": "iia",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "3d N=1",
+  "algebra": "\\mathfrak{osp}(1|4)",
+  "note": "4d Killing spinor with superpotential W (2.11)."
+ },
+ "scope": "N=1 vacua of massive IIA (string frame) on warped X_{1,3} x Y6, Minkowski or AdS4, with SU(3) or SU(2) structure. The AdS4 solution found requires the Majorana spinor case with constant dilaton and warp factor, giving nearly Kahler Y6.",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus, string frame",
+  "notes": "Romans conventions with massive 2-form F = mB + dC1 (2.1); G = dC3 + F^F/(2m) (2.2).",
+  "equations": [
+   {
+    "eq": "(2.4)",
+    "latex": "\\delta\\psi_{M}=\\Big\\{D_{M}+{1\\over 8}H_{M}\\Gamma_{11}+{1\\over 8}\\,e^{\\phi}\\Big[\\,m\\,\\Gamma_{M}+F\\Gamma_{M}\\,\\Gamma_{11}+\\,G\\,\\Gamma_{M}\\Big]\\Big\\}\\epsilon,\\quad \\delta\\lambda=\\Big\\{\\partial\\phi+{1\\over 12}\\,H\\,\\Gamma_{11}+{1\\over 4}e^{\\phi}\\Big[5\\,m+3F\\,\\Gamma_{11}+G\\Big]\\Big\\}\\epsilon"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.6)",
+   "latex": "ds^{2}=e^{2A(y)}\\,\\Big[g_{\\mu\\nu}dx^{\\mu}dx^{\\nu}+h_{mn}(y)\\,dy^{m}dy^{n}\\,\\Big]"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "G=\\lambda\\,dx^{0}\\wedge dx^{1}\\wedge dx^{2}\\wedge dx^{3}+{1\\over 4}\\,G_{mnpq}\\,dy^{m}\\wedge dy^{n}\\wedge dy^{p}\\wedge dy^{q}",
+   "note": "F, H internal"
+  },
+  {
+   "eq": "(2.11)",
+   "latex": "\\nabla_{\\mu}\\theta=\\hat{\\gamma}_{\\mu}\\bar{W}\\theta^{\\star},\\qquad\\Lambda=-|W|^{2}"
+  },
+  {
+   "eq": "-",
+   "latex": "\\epsilon=\\theta\\otimes\\chi+\\theta^{\\star}\\otimes\\chi^{\\star},\\qquad\\chi=a\\eta+b^{\\star}\\eta^{\\star}",
+   "note": "SU(3) case"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(3.19)",
+   "latex": "-\\partial A\\chi+2\\,e^{A}\\,W\\chi^{\\star}={1\\over 4}e^{\\phi+A}\\Big[m-\\underline{F}\\gamma_{7}+\\underline{G}+4i\\,\\underline{\\lambda}\\Big]\\chi"
+  },
+  {
+   "eq": "(3.20)",
+   "latex": "-\\Big[\\partial\\phi-{1\\over 12}\\,\\underline{H}\\,\\gamma^{7}\\Big]\\chi={1\\over 4}e^{\\phi+A}\\Big[5m-3\\,\\underline{F}\\gamma^{7}+\\underline{G}-4i\\,\\underline{\\lambda}\\Big]\\chi"
+  },
+  {
+   "eq": "(3.21)",
+   "latex": "\\Big[\\nabla_{m}+{1\\over 8}\\,\\underline{H}_{m}\\gamma^{7}\\Big]\\chi-e^{A}\\,W\\,\\gamma_{m}\\chi^{\\star}=-e^{\\phi+A}\\Big[{1\\over 2}\\,\\underline{F}_{m}\\gamma^{7}-\\underline{G}_{m}-i\\,\\underline{\\lambda}\\,\\gamma_{m}\\Big]\\chi",
+   "note": "underlined fields rescaled as in (2.9)"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(4.3)",
+   "latex": "F_{mn}=G_{mnpq}=W=dA=m=0",
+   "note": "Weyl case (ab = 0): Minkowski only"
+  },
+  {
+   "eq": "(4.9)",
+   "latex": "W_{1}=-{m\\over 10},\\qquad G_{0}={m\\over 20},\\qquad H_{0}=-{2m\\over 5}\\,e^{\\phi}",
+   "note": "Majorana case a = b*"
+  },
+  {
+   "eq": "(4.13)",
+   "latex": "F_{0}=-{2\\over 9}\\,\\lambda\\,e^{-4A},\\qquad W_{2}=-{2\\over 3}\\lambda\\,e^{\\phi-3A}"
+  },
+  {
+   "eq": "(4.15)",
+   "latex": "d\\phi=dA=0,\\qquad F=F_{0}J",
+   "note": "Only solution found after imposing EOM/Bianchi (citing [23])."
+  },
+  {
+   "eq": "(4.16)",
+   "latex": "e^{\\phi}=-{H_{0}\\over 8\\,G_{0}}"
+  },
+  {
+   "eq": "(4.17)",
+   "latex": "\\nabla_{m}\\eta=i\\,{17\\over 9}\\,e^{\\phi}\\lambda\\gamma_{m}\\eta^{\\star}",
+   "note": "Y6 nearly Kahler"
+  },
+  {
+   "eq": "-",
+   "latex": "\\sqrt{85\\over 2}\\,\\lambda=9m"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 4",
+  "statement": "The Majorana-case AdS4 solution (nearly Kahler, constant dilaton) is the only one found that also solves the G, H equations of motion and Bianchi identities; the generic |a| = |b| case reduces to the Majorana case."
+ },
+ "special_cases": [
+  {
+   "name": "SU(2) structure",
+   "where": "sec. 5"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

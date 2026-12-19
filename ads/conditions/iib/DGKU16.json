@@ -1,0 +1,139 @@
+{
+ "schema": 1,
+ "id": "iib/DGKU16",
+ "reference": "DGKU16",
+ "arxiv": "1606.01254",
+ "title": "Warped AdS6 x S2 in type IIB supergravity I: Local solutions",
+ "theory": "iib",
+ "ads": 6,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "5d SCFTs",
+  "algebra": "F(4)",
+  "note": "SO(2,5) x SO(3) invariant BPS configurations."
+ },
+ "scope": "General local solution of IIB with SO(2,5) x SO(3) symmetry: AdS6 x S2 warped over a Riemann surface Sigma, F5 = 0, complex three-form flux along S2 and Sigma.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "SU(1,1) formalism of Schwarz with axion-dilaton B: P = f^2 dB, f^2 = (1-|B|^2)^{-1}; B = (1+i tau)/(1-i tau), tau = chi + i e^{-2phi} (2.7).",
+  "equations": [
+   {
+    "eq": "(2.4)",
+    "latex": "\\delta\\lambda=i(\\Gamma\\cdot P){\\cal B}^{-1}\\varepsilon^{*}-{i\\over 24}(\\Gamma\\cdot G)\\varepsilon,\\qquad \\delta\\psi_{M}=D_{M}\\varepsilon+{i\\over 480}(\\Gamma\\cdot F_{(5)})\\Gamma_{M}\\varepsilon-{1\\over 96}\\left(\\Gamma_{M}(\\Gamma\\cdot G)+2(\\Gamma\\cdot G)\\Gamma_{M}\\right){\\cal B}^{-1}\\varepsilon^{*}"
+   },
+   {
+    "eq": "(2.6)",
+    "latex": "G=f\\left(F_{(3)}-B\\bar{F}_{(3)}\\right),\\qquad F_{(3)}=dC_{(2)}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.13)",
+   "latex": "ds^{2}=f_{6}^{2}\\,ds^{2}_{AdS_{6}}+f_{2}^{2}\\,ds^{2}_{S^{2}}+ds^{2}_{\\Sigma}"
+  },
+  {
+   "eq": "(2.16)",
+   "latex": "P=p_{a}\\,e^{a},\\quad Q=q_{a}\\,e^{a},\\quad G=g_{a}\\,e^{a}\\wedge e^{67},\\quad F_{(5)}=0"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.45)",
+   "latex": "4ip_{z}\\,\\alpha-g_{z}\\,\\beta=0,\\qquad 4ip_{\\bar{z}}\\,\\bar{\\beta}+g_{\\bar{z}}\\,\\bar{\\alpha}=0"
+  },
+  {
+   "eq": "(3.46)",
+   "latex": "f_{6}=c_{6}\\,\\left(\\alpha\\bar{\\alpha}+\\beta\\bar{\\beta}\\right),\\qquad f_{2}=-{\\nu\\over 3}\\,c_{6}\\,\\left(\\alpha\\bar{\\alpha}-\\beta\\bar{\\beta}\\right)"
+  },
+  {
+   "eq": "(3.47)",
+   "latex": "{1\\over 2c_{6}}-{i\\over 16}g_{z}\\alpha^{2}+{i\\over 16}(g_{\\bar{z}})^{*}\\beta^{2}=0"
+  },
+  {
+   "eq": "(3.48)",
+   "latex": "\\left(D_{z}-{i\\over 2}\\hat{\\omega}_{z}+{i\\over 2}q_{z}\\right)\\alpha+{i\\over 8}(g_{\\bar{z}})^{*}\\beta=0,\\quad \\left(D_{z}-{i\\over 2}\\hat{\\omega}_{z}-{i\\over 2}q_{z}\\right)\\beta+{i\\over 8}g_{z}\\,\\alpha=0"
+  },
+  {
+   "eq": "(3.48)",
+   "latex": "\\left(D_{z}+{i\\over 2}\\hat{\\omega}_{z}-{i\\over 2}q_{z}\\right)\\bar{\\alpha}-{i\\over 4}g_{z}\\,\\bar{\\beta}=0,\\quad \\left(D_{z}+{i\\over 2}\\hat{\\omega}_{z}+{i\\over 2}q_{z}\\right)\\bar{\\beta}-{i\\over 4}(g_{\\bar{z}})^{*}\\bar{\\alpha}=0",
+   "note": "plus complex conjugates"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 5.1-5.2",
+  "metric": "ds^{2}=f_{6}^{2}\\,ds^{2}_{\\mathrm{AdS}_{6}}+f_{2}^{2}\\,ds^{2}_{\\mathrm{S}^{2}}+4\\rho^{2}dwd\\bar{w},\\qquad F_{(3)}=d({\\cal C}\\,\\hat{e}^{67})",
+  "definitions": [
+   {
+    "eq": "(5.2)",
+    "latex": "\\partial_{w}{\\cal B}={\\cal A}_{+}\\partial_{w}{\\cal A}_{-}-{\\cal A}_{-}\\partial_{w}{\\cal A}_{+}",
+    "note": "A_+, A_- arbitrary holomorphic functions on Sigma"
+   },
+   {
+    "eq": "(5.3)",
+    "latex": "\\kappa_{\\pm}=\\partial_{w}\\mathcal{A}_{\\pm},\\qquad\\kappa_{+}=\\lambda\\kappa_{-}"
+   },
+   {
+    "eq": "(5.4)",
+    "latex": "\\kappa^{2}=-|\\kappa_{+}|^{2}+|\\kappa_{-}|^{2}"
+   },
+   {
+    "eq": "(5.5)",
+    "latex": "{\\cal G}=|{\\cal A}_{+}|^{2}-|{\\cal A}_{-}|^{2}+{\\cal B}+\\bar{{\\cal B}},\\qquad \\kappa^{2}=-\\partial_{w}\\partial_{\\bar{w}}{\\cal G}"
+   },
+   {
+    "eq": "(5.7)",
+    "latex": "W=R+\\frac{1}{R}=2+6\\,\\frac{\\kappa^{2}\\,{\\cal G}}{|\\partial_{w}{\\cal G}|^{2}}"
+   },
+   {
+    "eq": "(5.8)",
+    "latex": "f_{2}^{2}=\\frac{c_{6}^{2}\\kappa^{2}(1-R)}{9\\,\\rho^{2}(1+R)},\\quad f_{6}^{2}=\\frac{c_{6}^{2}\\kappa^{2}(1+R)}{\\rho^{2}\\,(1-R)},\\quad \\rho^{2}=\\frac{c_{6}(R+R^{2})^{1\\over 2}}{|\\partial_{w}{\\cal G}|}\\left(\\frac{\\kappa^{2}}{1-R}\\right)^{3\\over 2}"
+   },
+   {
+    "eq": "(5.9)",
+    "latex": "B=\\frac{\\kappa_{+}\\partial_{\\bar{w}}{\\cal G}-\\bar{\\kappa}_{-}R\\,\\partial_{w}{\\cal G}}{\\bar{\\kappa}_{+}R\\,\\partial_{w}{\\cal G}-\\kappa_{-}\\partial_{\\bar{w}}{\\cal G}}"
+   },
+   {
+    "eq": "(5.10)",
+    "latex": "{\\cal C}=\\frac{4ic_{6}}{9}\\left(\\frac{\\bar{\\kappa}_{-}W\\partial_{w}{\\cal G}-2\\kappa_{+}\\partial_{\\bar{w}}\\bar{{\\cal G}}}{(W+2)\\,\\kappa^{2}}-\\bar{{\\cal A}}_{-}-2{\\cal A}_{+}-{\\cal K}_{0}\\right)"
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(5.26)",
+    "latex": "\\kappa^{2}\\geq 0,\\qquad R\\leq 1,\\qquad{\\cal G}\\geq 0",
+    "note": "Positivity (one branch; the other is its complex conjugate (5.22))."
+   },
+   {
+    "eq": "(5.27)",
+    "latex": "\\kappa^{2}>0,\\qquad R<1,\\qquad{\\cal G}>0",
+    "note": "Regularity in the interior of Sigma."
+   }
+  ],
+  "also": "Regular boundaries of Sigma have f_2 = 0, f_6 > 0 (sec. 5.5)."
+ },
+ "sufficiency": {
+  "where": "sec. 5.2, App. D",
+  "statement": "The local solution of the reduced BPS equations gives the general local solution to IIB with this symmetry; Bianchi identities verified in App. D."
+ },
+ "special_cases": [
+  {
+   "name": "T-dual of D4/D8",
+   "where": "sec. 5.6"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3.8",
+   "5.1",
+   "5.2",
+   "5.4",
+   "5.5"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,234 @@
+{
+ "schema": 1,
+ "id": "m-theory/GMPS12",
+ "reference": "GMPS12",
+ "arxiv": "1207.3082",
+ "title": "N=2 supersymmetric AdS4 solutions of M-theory",
+ "theory": "11d",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "3d N=2 SCFTs",
+  "algebra": "\\mathfrak{osp}(2|4)",
+  "note": "Two internal spinors chi_1, chi_2 solving (2.8); chi_pm = (chi_1 pm i chi_2)/sqrt2 have charges pm 2 under the U(1) R-symmetry (2.12)."
+ },
+ "scope": "Most general N=2 warped AdS4 x Y7 solutions with G = m vol_4 + F (sec. 2). In the generic case K, Re S*L, Im S*L are linearly independent and define a canonical frame (sec. 2.5). Where they are linearly dependent on an open set and m != 0, Y7 is Sasaki-Einstein with F = 0 (Appendix C). m = 0 (M5-brane solutions) is treated in sec. 2.7; the component analysis of sec. 2.8 assumes m != 0.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "(-,+,...,+)",
+  "notes": "Gamma_0 ... Gamma_10 = 1; gamma_1 ... gamma_7 = i 1 on Y7. AdS4 normalised as Ric = -12 g (radius 1/2).",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "S=\\frac{1}{(2\\pi)^{8}\\ell_{p}^{9}}\\int R*_{11}\\mathbf{1}-\\frac{1}{2}G\\wedge*_{11}G-\\frac{1}{6}C\\wedge G\\wedge G"
+   },
+   {
+    "eq": "(2.2)",
+    "latex": "R_{MN}-\\frac{1}{12}\\Big[G_{MPQR}G_{N}{}^{PQR}-\\frac{1}{12}(g_{11})_{MN}G^{2}\\Big]=0,\\qquad\\mathrm{d}*_{11}G+\\frac{1}{2}G\\wedge G=0"
+   },
+   {
+    "eq": "(2.4)",
+    "latex": "\\nabla_{M}\\epsilon+\\frac{1}{288}\\big(\\Gamma_{M}{}^{NPQR}-8\\delta_{M}^{N}\\Gamma^{PQR}\\big)G_{NPQR}\\,\\epsilon=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.3)",
+   "latex": "g_{11}=\\mathrm{e}^{2\\Delta}\\big(g_{\\mathrm{AdS}_{4}}+g_{7}\\big),\\qquad G=m\\,\\mathrm{vol}_{4}+F",
+   "note": "Ric_AdS4 = -12 g_AdS4; Delta and F live on Y7; dG = 0 requires m constant."
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "\\epsilon=\\sum_{i=1,2}\\psi_{i}^{+}\\otimes\\mathrm{e}^{\\Delta/2}\\chi_{i}+(\\psi^{+}_{i})^{c}\\otimes\\mathrm{e}^{\\Delta/2}\\chi^{c}_{i}",
+   "note": "With nabla_mu psi^+ = rho_mu (psi^+)^c (2.7)."
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.13)",
+   "latex": "\\frac{1}{2}\\gamma^{n}\\partial_{n}\\Delta\\chi_{\\pm}-\\frac{\\mathrm{i}m}{6}\\mathrm{e}^{-3\\Delta}\\chi_{\\pm}+\\frac{1}{288}\\mathrm{e}^{-3\\Delta}F_{npqr}\\gamma^{npqr}\\chi_{\\pm}+\\chi_{\\mp}^{c}=0"
+  },
+  {
+   "eq": "(2.13)",
+   "latex": "\\nabla_{m}\\chi_{\\pm}+\\frac{\\mathrm{i}m}{4}\\mathrm{e}^{-3\\Delta}\\gamma_{m}\\chi_{\\pm}-\\frac{1}{24}\\mathrm{e}^{-3\\Delta}F_{mpqr}\\gamma^{pqr}\\chi_{\\pm}-\\gamma_{m}\\chi_{\\mp}^{c}=0"
+  }
+ ],
+ "structure": "Local SU(2)-structure on Y7 (stabiliser of chi_pm), with canonical orthonormal three-frame E_1, E_2, E_3 (2.33) built from the bilinears K, Re S*L, Im S*L, and g_7 = g_SU(2) + E_1^2 + E_2^2 + E_3^2 (2.35). xi = 4 d/dpsi is the R-symmetry (Reeb) Killing vector; rho and tau are further coordinates defined by S (2.32).",
+ "definitions": [
+  {
+   "eq": "(2.16)",
+   "latex": "\\bar{\\chi}_{+}^{c}\\chi_{+}\\equiv S=(\\bar{\\chi}_{-}^{c}\\chi_{-})^{*},\\qquad\\bar{\\chi}_{+}^{c}\\chi_{-}=-\\mathrm{i}\\zeta"
+  },
+  {
+   "eq": "(2.17)",
+   "latex": "\\zeta\\equiv\\frac{m}{6}\\mathrm{e}^{-3\\Delta}"
+  },
+  {
+   "eq": "(2.18)",
+   "latex": "K\\equiv\\mathrm{i}\\bar{\\chi}_{+}^{c}\\gamma_{(1)}\\chi_{-},\\qquad L\\equiv\\bar{\\chi}_{-}\\gamma_{(1)}\\chi_{+},\\qquad\\bar{\\chi}_{+}\\gamma_{(1)}\\chi_{+}\\equiv-P=-\\bar{\\chi}_{-}\\gamma_{(1)}\\chi_{-}"
+  },
+  {
+   "eq": "(2.31)",
+   "latex": "\\xi\\equiv4\\frac{\\partial}{\\partial\\psi}"
+  },
+  {
+   "eq": "(2.32)",
+   "latex": "S=\\mathrm{e}^{-3\\Delta}\\rho\\,\\mathrm{e}^{\\mathrm{i}(\\psi-\\tau)}"
+  },
+  {
+   "eq": "(2.33)",
+   "latex": "E_{1}=\\frac{1}{4}\\|\\xi\\|(\\mathrm{d}\\psi+\\mathcal{A}),\\qquad E_{2}=\\frac{\\mathrm{e}^{-3\\Delta}}{4\\sqrt{1-\\|\\xi\\|^{2}}}\\mathrm{d}\\rho,\\qquad E_{3}=\\frac{|S|\\|\\xi\\|}{4\\zeta\\sqrt{1-\\|\\xi\\|^{2}}}(\\mathrm{d}\\tau+\\mathcal{A})",
+   "note": "The frame as given in terms of coordinates; A is basic for the Reeb foliation."
+  },
+  {
+   "eq": "(2.34)",
+   "latex": "\\|\\xi\\|^{2}\\equiv g_{Y_{7}}(\\xi,\\xi)=\\zeta^{2}+|S|^{2}=\\zeta^{2}+\\mathrm{e}^{-6\\Delta}\\rho^{2}=\\frac{\\mathrm{e}^{-6\\Delta}}{36}(m^{2}+36\\rho^{2})"
+  },
+  {
+   "eq": "(2.36)",
+   "latex": "J\\equiv J_{3}\\equiv e_{1}\\wedge e_{2}+e_{3}\\wedge e_{4},\\qquad\\Omega\\equiv J_{1}+\\mathrm{i}J_{2}\\equiv(e_{1}+\\mathrm{i}e_{2})\\wedge(e_{3}+\\mathrm{i}e_{4})"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.37)",
+   "latex": "\\mathrm{e}^{-3\\Delta}\\mathrm{d}\\Big[\\|\\xi\\|^{-1}\\Big(\\frac{m}{6}E_{1}+\\mathrm{e}^{3\\Delta}|S|\\sqrt{1-\\|\\xi\\|^{2}}E_{3}\\Big)\\Big]=2J_{3}-2\\|\\xi\\|E_{2}\\wedge E_{3}"
+  },
+  {
+   "eq": "(2.37)",
+   "latex": "\\mathrm{d}(\\|\\xi\\|^{2}\\mathrm{e}^{9\\Delta}J_{2}\\wedge E_{2})-\\mathrm{e}^{3\\Delta}|S|\\,\\mathrm{d}(\\|\\xi\\|\\mathrm{e}^{6\\Delta}|S|^{-1}J_{1}\\wedge E_{3})=0"
+  },
+  {
+   "eq": "(2.37)",
+   "latex": "\\mathrm{d}(\\mathrm{e}^{6\\Delta}J_{1}\\wedge E_{2})+\\mathrm{e}^{3\\Delta}|S|\\,\\mathrm{d}(\\|\\xi\\|\\mathrm{e}^{3\\Delta}|S|^{-1}J_{2}\\wedge E_{3})=0",
+   "note": "The three equations (2.37), with the frame (2.33), are necessary and sufficient for supersymmetry (sec. 2.6). Only one independent function: the warp factor Delta (rho a coordinate)."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 2.8 (m != 0)",
+  "definitions": [
+   {
+    "eq": "(2.49)",
+    "latex": "\\mathcal{B}\\equiv\\frac{\\|\\xi\\|^{2}}{\\zeta^{2}}\\left(\\mathrm{d}\\tau+\\mathcal{A}\\right),\\qquad\\mathcal{B}\\equiv\\mathcal{B}_{\\tau}\\mathrm{d}\\tau+\\hat{\\mathcal{B}}\\ (2.51)"
+   },
+   {
+    "eq": "(2.52)",
+    "latex": "\\hat{J}_{I}\\equiv\\frac{4}{\\zeta}J_{I},\\quad I=1,2,3"
+   },
+   {
+    "eq": "(2.55)",
+    "latex": "\\kappa\\equiv\\frac{\\mathrm{e}^{-6\\Delta}}{1-\\|\\xi\\|^{2}}"
+   },
+   {
+    "eq": "(2.61)",
+    "latex": "u\\equiv\\zeta\\mathcal{B}_{\\tau}\\Big(\\frac{1}{2}\\rho\\partial_{\\rho}\\log\\kappa-\\rho^{2}\\kappa\\Big)"
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(2.59)",
+    "latex": "\\partial_{\\tau}\\Delta=0=\\hat{\\mathrm{d}}\\Delta",
+    "note": "The warp factor, and kappa, zeta, |S|, ||xi||, depend only on rho."
+   },
+   {
+    "eq": "(2.60)",
+    "latex": "\\partial_{\\rho}\\mathcal{B}=-\\frac{1}{2}\\rho\\kappa\\mathcal{B},\\qquad\\big[\\partial_{\\rho}\\hat{\\Omega}\\big]_{+}=-\\frac{1}{2}\\rho\\kappa\\hat{\\Omega}"
+   },
+   {
+    "eq": "(2.60)",
+    "latex": "\\hat{\\mathrm{d}}\\hat{\\mathcal{B}}=2\\hat{J}_{3},\\qquad\\big[\\partial_{\\tau}\\hat{\\Omega}\\big]_{+}=-\\mathrm{i}u\\hat{\\Omega},\\qquad\\hat{\\mathrm{d}}\\hat{\\Omega}=\\big(\\big[\\partial_{\\tau}\\hat{\\Omega}\\big]_{-}-\\mathrm{i}u\\hat{\\Omega}\\big)\\wedge\\frac{\\hat{\\mathcal{B}}}{\\mathcal{B}_{\\tau}}"
+   },
+   {
+    "eq": "(2.60)",
+    "latex": "\\partial_{\\tau}\\hat{\\mathcal{B}}=\\hat{\\mathrm{d}}\\mathcal{B}_{\\tau},\\qquad\\big[\\partial_{\\tau}\\hat{\\Omega}\\big]_{-}=\\zeta\\mathcal{B}_{\\tau}\\Big(\\big[\\rho\\partial_{\\rho}\\hat{J}_{2}\\big]_{-}-\\frac{\\mathrm{i}}{\\|\\xi\\|^{2}}\\big[\\rho\\partial_{\\rho}\\hat{J}_{1}\\big]_{-}\\Big)",
+    "note": "With hat Omega = hat J_1 + i hat J_2 and [.]_pm the (anti-)self-dual parts on the four-dimensional SU(2)-structure space; (2.60) is equivalent to (2.37)."
+   }
+  ]
+ },
+ "fluxes": [
+  {
+   "eq": "(2.40)",
+   "latex": "F=\\frac{1}{\\|\\xi\\|}E_{1}\\wedge\\mathrm{d}\\Big(\\mathrm{e}^{3\\Delta}\\sqrt{1-\\|\\xi\\|^{2}}J_{1}\\Big)-m\\frac{\\sqrt{1-\\|\\xi\\|^{2}}}{\\|\\xi\\|}J_{1}\\wedge E_{2}\\wedge E_{3}"
+  },
+  {
+   "eq": "(2.64)",
+   "latex": "F=\\frac{1}{\\|\\xi\\|}\\big(12\\mathrm{e}^{6\\Delta}\\|\\xi\\|^{2}\\partial_{\\rho}\\Delta-6\\rho\\big)E_{12}\\wedge J_{1}-12\\mathrm{e}^{6\\Delta}\\partial_{\\rho}\\Delta\\,E_{13}\\wedge J_{2}-m\\frac{\\sqrt{1-\\|\\xi\\|^{2}}}{\\|\\xi\\|}E_{23}\\wedge J_{1}+\\frac{m}{6}\\mathrm{e}^{3\\Delta}(1-\\|\\xi\\|^{2})E_{13}\\wedge\\big[\\partial_{\\rho}\\hat{J}_{2}\\big]_{-}+\\frac{m}{6}\\mathrm{e}^{3\\Delta}\\frac{(1-\\|\\xi\\|^{2})}{\\|\\xi\\|}E_{12}\\wedge\\big[\\partial_{\\rho}\\hat{J}_{1}\\big]_{-}",
+   "note": "Explicit form of (2.40) in components (m != 0)."
+  }
+ ],
+ "equations_of_motion": [
+  {
+   "eq": "(2.27)",
+   "latex": "\\mathrm{d}\\left(\\mathrm{e}^{3\\Delta}\\star F\\right)=-mF,\\qquad\\mathrm{d}F=0",
+   "note": "G equation of motion and Bianchi identity on Y7."
+  }
+ ],
+ "sufficiency": {
+  "where": "secs. 2.4 and 2.6 (Proof of sufficiency)",
+  "statement": "Equations (2.37), with the frame (2.33), are necessary and sufficient for the Killing spinor equations (2.13) (sec. 2.6; they also imply the algebraic Killing spinor equations). Supersymmetry and the Bianchi identity dF = 0 imply the G equation of motion and the Einstein equations; for m != 0 the Bianchi identity is also implied (sec. 2.4), and sec. 2.7 shows the same for m = 0."
+ },
+ "special_cases": [
+  {
+   "name": "d/dtau Killing: reduction to an ODE",
+   "where": "sec. 4.1",
+   "conditions": [
+    {
+     "eq": "(4.9)",
+     "latex": "\\zeta=\\frac{m}{6}\\mathrm{e}^{-3\\Delta},\\qquad\\kappa=\\frac{\\mathrm{e}^{-6\\Delta}}{1-\\mathrm{e}^{-6\\Delta}\\left[\\left(\\frac{m}{6}\\right)^{2}+\\rho^{2}\\right]}"
+    },
+    {
+     "eq": "(4.10)",
+     "latex": "r\\equiv\\frac{6}{m}\\rho,\\qquad\\alpha^{2}(r)\\equiv\\Big(\\frac{m}{6}\\Big)^{2}\\kappa"
+    },
+    {
+     "eq": "(4.11)",
+     "latex": "f^{\\prime}=-\\frac{1}{2}r\\alpha^{2}f,\\qquad\\frac{\\left(r\\alpha^{\\prime}-r^{2}\\alpha^{3}\\right)f}{\\sqrt{1+(1+r^{2})\\alpha^{2}}}=-\\gamma"
+    },
+    {
+     "eq": "(4.13)",
+     "latex": "g_{7}=\\frac{f\\alpha}{4\\sqrt{1+(1+r^{2})\\alpha^{2}}}g_{\\mathrm{KE}}+\\frac{\\alpha^{2}}{16}\\Bigg[\\mathrm{d}r^{2}+\\frac{r^{2}f^{2}}{1+r^{2}}(\\mathrm{d}\\tau+A_{\\mathrm{KE}})^{2}+\\frac{1+r^{2}}{1+(1+r^{2})\\alpha^{2}}\\Big(\\mathrm{d}\\psi+\\frac{f}{1+r^{2}}(\\mathrm{d}\\tau+A_{\\mathrm{KE}})\\Big)^{2}\\Bigg]"
+    },
+    {
+     "eq": "(4.14)",
+     "latex": "F=\\frac{m^{2}\\mathrm{e}^{-3\\Delta}\\alpha}{3^{3}\\cdot2^{7}}\\Big(\\gamma m\\mathrm{e}^{-3\\Delta}\\alpha(1+r^{2})-9r^{2}f\\Big)(\\mathrm{d}\\psi-\\mathrm{d}\\tau)\\wedge\\frac{\\mathrm{d}r}{r}\\wedge\\mathbb{J}_{1}+\\frac{\\gamma m^{3}\\mathrm{e}^{-6\\Delta}\\alpha^{2}f}{3^{3}\\cdot2^{7}}(\\mathrm{d}\\tau+A_{\\mathrm{KE}})\\wedge\\Big(\\frac{\\mathrm{d}r}{r}\\wedge\\mathbb{J}_{1}+(\\mathrm{d}\\psi-\\mathrm{d}\\tau)\\wedge\\mathbb{J}_{2}\\Big)"
+    },
+    {
+     "eq": "(4.15)",
+     "latex": "\\mathrm{e}^{6\\Delta}=\\Big(\\frac{m}{6}\\Big)^{2}\\big(1+r^{2}+\\alpha^{-2}\\big)"
+    },
+    {
+     "eq": "(4.16)",
+     "latex": "3rf^{\\prime2}+f(rf^{\\prime\\prime}-f^{\\prime})=\\gamma\\sqrt{-2f^{\\prime}\\left[rf-2(1+r^{2})f^{\\prime}\\right]}",
+     "note": "Single second-order ODE after eliminating alpha."
+    }
+   ],
+   "note": "g_KE is any Kahler-Einstein four-metric with Ric = 2 gamma g_KE (gamma > 0 can be set to 3); A_KE = hat B with B_tau = 1. Contains the Corrado-Pilch-Warner solution (sec. 4.2, 4.4) and new cubic deformations (sec. 4.5)."
+  },
+  {
+   "name": "Sasaki-Einstein",
+   "where": "Appendix C",
+   "note": "If the one-forms are linearly dependent on an open set and m != 0, Y7 is Sasaki-Einstein with F = 0."
+  },
+  {
+   "name": "m = 0 (M5-brane solutions)",
+   "where": "sec. 2.7",
+   "note": "Treated separately."
+  }
+ ],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "2.5",
+   "2.6",
+   "2.8",
+   "4.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,199 @@
+{
+ "schema": 1,
+ "id": "iib/GMSW06",
+ "reference": "GMSW06",
+ "arxiv": "hep-th/0510125",
+ "title": "Supersymmetric AdS(5) solutions of type IIB supergravity",
+ "theory": "iib",
+ "ads": 5,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "4d N=1 SCFTs",
+  "algebra": "\\mathfrak{su}(2,2|1)",
+  "note": "Minimal supersymmetry in AdS5: two Spin(5) spinors xi_1, xi_2 combined with one AdS5 Killing spinor."
+ },
+ "scope": "Most general bosonic supersymmetric IIB solution with SO(4,2) symmetry: Einstein-frame warped AdS5 x M5 with all fluxes, F5 = f (vol_AdS5 + vol_5) with f constant. Generic case: xi_1, xi_2 linearly independent (identity structure).",
+ "conventions": {
+  "where": "sec. 2, App. A",
+  "signature": "mostly plus",
+  "notes": "SU(1,1) realised linearly, U(1) composite connection Q; conventions of Schwarz [24] with metric signature changed. In string variables P = (i/2) e^phi dC0 + dphi/2, Q = -e^phi dC0/2 (2.6), G = i e^{phi/2}(tau dB - dC2) (2.7).",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "\\delta\\psi_{M}\\approx D_{M}\\epsilon-\\frac{1}{96}\\left(\\Gamma_{M}{}^{P_{1}P_{2}P_{3}}G_{P_{1}P_{2}P_{3}}-9\\Gamma^{P_{1}P_{2}}G_{MP_{1}P_{2}}\\right)\\epsilon^{c}+\\frac{\\mathrm{i}}{192}\\Gamma^{P_{1}P_{2}P_{3}P_{4}}F_{MP_{1}P_{2}P_{3}P_{4}}\\epsilon=0"
+   },
+   {
+    "eq": "(2.1)",
+    "latex": "\\delta\\lambda\\approx\\mathrm{i}\\Gamma^{M}P_{M}\\epsilon^{c}+\\frac{\\mathrm{i}}{24}\\Gamma^{P_{1}P_{2}P_{3}}G_{P_{1}P_{2}P_{3}}\\epsilon=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(3.1)",
+   "latex": "\\mathrm{d}s^{2}_{10}=\\mathrm{e}^{2\\Delta}\\left[\\mathrm{d}s^{2}(AdS_{5})+\\mathrm{d}s^{2}_{5}\\right]",
+   "note": "Ric(AdS5) = -4 m^2 g"
+  },
+  {
+   "eq": "(3.2)",
+   "latex": "F=(\\operatorname{vol}_{AdS_{5}}+\\operatorname{vol}_{5})f"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(3.3)",
+   "latex": "D_{m}\\xi_{1}+\\frac{\\mathrm{i}}{4}\\left(\\mathrm{e}^{-4\\Delta}f-2m\\right)\\gamma_{m}\\xi_{1}+\\frac{1}{8}\\mathrm{e}^{-2\\Delta}G_{mnp}\\gamma^{np}\\xi_{2}=0"
+  },
+  {
+   "eq": "(3.4)",
+   "latex": "\\bar{D}_{m}\\xi_{2}-\\frac{\\mathrm{i}}{4}\\left(\\mathrm{e}^{-4\\Delta}f+2m\\right)\\gamma_{m}\\xi_{2}+\\frac{1}{8}\\mathrm{e}^{-2\\Delta}G_{mnp}^{*}\\gamma^{np}\\xi_{1}=0"
+  },
+  {
+   "eq": "(3.5)",
+   "latex": "\\gamma^{m}\\partial_{m}\\Delta\\xi_{1}-\\frac{1}{48}\\mathrm{e}^{-2\\Delta}\\gamma^{mnp}G_{mnp}\\xi_{2}-\\frac{\\mathrm{i}}{4}\\left(\\mathrm{e}^{-4\\Delta}f-4m\\right)\\xi_{1}=0"
+  },
+  {
+   "eq": "(3.6)",
+   "latex": "\\gamma^{m}\\partial_{m}\\Delta\\xi_{2}-\\frac{1}{48}\\mathrm{e}^{-2\\Delta}\\gamma^{mnp}G_{mnp}^{*}\\xi_{1}+\\frac{\\mathrm{i}}{4}\\left(\\mathrm{e}^{-4\\Delta}f+4m\\right)\\xi_{2}=0"
+  },
+  {
+   "eq": "(3.7)",
+   "latex": "\\gamma^{m}P_{m}\\xi_{2}+\\frac{1}{24}\\mathrm{e}^{-2\\Delta}\\gamma^{mnp}G_{mnp}\\xi_{1}=0"
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "\\gamma^{m}P_{m}^{*}\\xi_{1}+\\frac{1}{24}\\mathrm{e}^{-2\\Delta}\\gamma^{mnp}G_{mnp}^{*}\\xi_{2}=0"
+  }
+ ],
+ "structure": "Identity structure on M5 from (xi_1, xi_2).",
+ "definitions": [
+  {
+   "eq": "(3.10)",
+   "latex": "K^{m}\\equiv\\bar{\\xi}_{1}^{c}\\gamma^{m}\\xi_{2},\\ K^{m}_{3}\\equiv\\bar{\\xi_{2}}\\gamma^{m}\\xi_{1},\\ K^{m}_{4}\\equiv\\tfrac{1}{2}\\left(\\bar{\\xi}_{1}\\gamma^{m}\\xi_{1}-\\bar{\\xi}_{2}\\gamma^{m}\\xi_{2}\\right),\\ K^{m}_{5}\\equiv\\tfrac{1}{2}\\left(\\bar{\\xi}_{1}\\gamma^{m}\\xi_{1}+\\bar{\\xi}_{2}\\gamma^{m}\\xi_{2}\\right)",
+   "note": "Number inferred from text references."
+  },
+  {
+   "eq": "(3.12)",
+   "latex": "A\\equiv\\tfrac{1}{2}\\left(\\bar{\\xi}_{1}\\xi_{1}+\\bar{\\xi}_{2}\\xi_{2}\\right),\\ A\\sin\\zeta\\equiv\\tfrac{1}{2}\\left(\\bar{\\xi}_{1}\\xi_{1}-\\bar{\\xi}_{2}\\xi_{2}\\right),\\ S\\equiv\\bar{\\xi}^{c}_{2}\\xi_{1},\\ Z\\equiv\\bar{\\xi}_{2}\\xi_{1}",
+   "note": "Number inferred from text references."
+  },
+  {
+   "eq": "-",
+   "latex": "\\mathrm{i}U_{mn}\\equiv\\tfrac{1}{2}\\left(\\bar{\\xi}_{1}\\gamma_{mn}\\xi_{1}+\\bar{\\xi}_{2}\\gamma_{mn}\\xi_{2}\\right),\\ \\mathrm{i}V_{mn}\\equiv\\tfrac{1}{2}\\left(\\bar{\\xi}_{1}\\gamma_{mn}\\xi_{1}-\\bar{\\xi}_{2}\\gamma_{mn}\\xi_{2}\\right),\\ W_{mn}\\equiv-\\bar{\\xi}_{2}\\gamma_{mn}\\xi_{1}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "-",
+   "latex": "A=1,\\qquad Z=0",
+   "note": "sec. 3.6 summary"
+  },
+  {
+   "eq": "(3.47)",
+   "latex": "\\mathrm{e}^{-4\\Delta}\\mathrm{d}(\\mathrm{e}^{4\\Delta}S)=3\\mathrm{i}mK"
+  },
+  {
+   "eq": "(3.48)",
+   "latex": "\\mathrm{e}^{-6\\Delta}D(\\mathrm{e}^{6\\Delta}K_{3})=P\\wedge K_{3}^{*}-4\\mathrm{i}mW-\\mathrm{e}^{-2\\Delta}*G"
+  },
+  {
+   "eq": "(3.49)",
+   "latex": "\\mathrm{e}^{-8\\Delta}\\mathrm{d}(\\mathrm{e}^{8\\Delta}K_{5})=4m\\sin\\zeta V-6mU"
+  },
+  {
+   "eq": "(3.50)",
+   "latex": "i_{K_{3}^{*}}P=2\\,i_{K_{3}}\\mathrm{d}\\Delta"
+  }
+ ],
+ "fluxes": [
+  {
+   "eq": "(3.51)",
+   "latex": "f=4m\\mathrm{e}^{4\\Delta}\\sin\\zeta"
+  },
+  {
+   "eq": "(3.52)",
+   "latex": "\\left(\\cos^{2}\\zeta-|S|^{2}\\right)\\mathrm{e}^{-2\\Delta}*G=2P\\wedge K_{3}^{*}-\\left(4\\mathrm{d}\\Delta+4\\mathrm{i}mK_{4}-4\\mathrm{i}m\\sin\\zeta K_{5}\\right)\\wedge K_{3}+2*\\left(P\\wedge K_{3}^{*}\\wedge K_{5}-2\\mathrm{d}\\Delta\\wedge K_{3}\\wedge K_{5}\\right)",
+   "note": "Number inferred (printed without a number on the split lines)."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 3.6, sec. 4",
+  "metric": "\\mathrm{d}s^{2}=\\frac{(K_{5})^{2}}{\\sin^{2}\\zeta+|S|^{2}}+\\frac{K_{3}\\otimes K_{3}^{*}}{\\cos^{2}\\zeta-|S|^{2}}+\\frac{|S|^{2}}{\\cos^{2}\\zeta-|S|^{2}}\\left(\\operatorname{Im}{S^{-1}K}\\right)^{2}+\\frac{|S|^{2}}{\\sin^{2}\\zeta}\\;\\frac{\\sin^{2}\\zeta+|S|^{2}}{\\cos^{2}\\zeta-|S|^{2}}\\left(\\operatorname{Re}{S^{-1}K}+\\frac{1}{\\sin^{2}\\zeta+|S|^{2}}K_{5}\\right)^{2}",
+  "definitions": [
+   {
+    "eq": "(4.2)",
+    "latex": "K_{5}=\\frac{1}{3m}\\cos^{2}\\eta\\;(\\mathrm{d}\\psi+\\rho),\\qquad \\cos^{2}\\eta=\\sin^{2}\\zeta+|S|^{2}"
+   },
+   {
+    "eq": "(4.3)",
+    "latex": "S=\\sin\\zeta\\,\\lambda\\,\\mathrm{e}^{-\\mathrm{i}\\psi}"
+   },
+   {
+    "eq": "(4.5)",
+    "latex": "\\sin\\zeta=\\frac{\\cos\\eta}{(1+\\lambda^{2})^{1/2}}"
+   },
+   {
+    "eq": "(4.6)",
+    "latex": "K_{3}=\\sigma/3m"
+   },
+   {
+    "eq": "(4.8)",
+    "latex": "9m^{2}\\,\\mathrm{d}s^{2}_{5}=\\cos^{2}\\eta\\,(\\mathrm{d}\\psi+\\rho)^{2}+\\frac{\\cot^{2}\\eta}{1+\\lambda^{2}}\\,\\mathrm{d}\\lambda^{2}+\\tilde{g}_{ij}(\\lambda,x^{i})\\,\\mathrm{d}x^{i}\\mathrm{d}x^{j}"
+   },
+   {
+    "eq": "(4.9)",
+    "latex": "\\tilde{g}_{ij}\\,\\mathrm{d}x^{i}\\mathrm{d}x^{j}=\\lambda^{2}\\cot^{2}\\eta\\,\\rho^{2}+\\frac{\\sigma\\otimes\\sigma^{*}}{\\sin^{2}\\eta}"
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(4.12)",
+    "latex": "\\partial_{\\lambda}\\rho=-\\frac{2(1+2\\sin^{2}\\eta)\\lambda}{3\\sin^{2}\\eta(1+\\lambda^{2})}\\,\\rho,\\qquad \\tilde{\\mathrm{d}}\\rho=-\\frac{\\mathrm{i}}{3\\sin^{2}\\eta\\cos\\eta(1+\\lambda^{2})^{1/2}}\\,\\sigma\\wedge\\sigma^{*}",
+    "note": "Number inferred: text says solve (4.12) and (4.13) subject to (4.14)."
+   },
+   {
+    "eq": "(4.13)",
+    "latex": "\\sin^{2}\\eta\\,\\mathrm{e}^{-6\\Delta}D_{\\lambda}(\\mathrm{e}^{6\\Delta}\\sigma)=\\left(4\\partial_{\\lambda}\\Delta-\\frac{4\\lambda\\cos^{2}\\eta}{3(1+\\lambda^{2})}\\right)\\sigma-\\left(1+\\cos^{2}\\eta\\right)P_{\\lambda}\\sigma^{*}-\\frac{2\\cos^{2}\\eta}{\\sin\\eta(1+\\lambda^{2})^{1/2}}\\,\\tilde{*}\\left(2\\tilde{\\mathrm{d}}\\Delta\\wedge\\sigma-\\tilde{P}\\wedge\\sigma^{*}\\right)"
+   },
+   {
+    "eq": "(4.13)",
+    "latex": "\\sin^{2}\\eta\\,\\mathrm{e}^{-6\\Delta}\\tilde{D}(\\mathrm{e}^{6\\Delta}\\sigma)=4\\tilde{\\mathrm{d}}\\Delta\\wedge\\sigma-\\left(1+\\cos^{2}\\eta\\right)\\tilde{P}\\wedge\\sigma^{*}-2\\mathrm{i}\\lambda(1+\\lambda^{2})^{1/2}\\cos\\eta\\,\\rho\\wedge\\left(2\\partial_{\\lambda}\\Delta\\,\\sigma+P_{\\lambda}\\,\\sigma^{*}\\right)"
+   },
+   {
+    "eq": "(4.14)",
+    "latex": "i_{\\sigma^{*}}P=2i_{\\sigma}\\mathrm{d}\\Delta"
+   }
+  ],
+  "also": "K_5 is Killing (R-symmetry) and preserves all fields."
+ },
+ "sufficiency": {
+  "where": "sec. 3.6",
+  "statement": "(3.47)-(3.50) with the fluxes (3.51)-(3.52) are necessary and sufficient for supersymmetry, and all equations of motion and Bianchi identities are then satisfied."
+ },
+ "special_cases": [
+  {
+   "name": "xi_2 = 0",
+   "where": "(3.9)",
+   "note": "Direct product AdS5 x X5 with G = 0; for compact X5 constant axion-dilaton and X5 Sasaki-Einstein."
+  },
+  {
+   "name": "xi_i linearly dependent, both non-zero",
+   "where": "App. C",
+   "note": "No solutions (title of App. C)."
+  },
+  {
+   "name": "Pilch-Warner",
+   "where": "sec. 5.1"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

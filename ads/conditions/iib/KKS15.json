@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "id": "iib/KKS15",
+ "reference": "KKS15",
+ "arxiv": "1506.05480",
+ "title": "Supersymmetric AdS6 solutions of type IIB supergravity",
+ "theory": "iib",
+ "ads": 6,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "5d SCFTs",
+  "algebra": "F(4)",
+  "note": "The Killing vectors K_i close into SU(2)_R (2.16) and act on an S2."
+ },
+ "scope": "Most general supersymmetric AdS6 x M4 in IIB (Einstein frame), F5 = 0, complex three-form on M4, assuming a nowhere-vanishing solution of the KSE.",
+ "conventions": {
+  "where": "sec. 2.1, App. A-B",
+  "signature": "mostly plus",
+  "notes": "Einstein frame; matches AFPRT14 under (2.42).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2U}ds_{AdS_{6}}^{2}+ds_{M_{4}}^{2}"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.2)",
+   "latex": "D_{m}\\xi_{1\\pm}+\\frac{1}{96}G_{npq}(\\gamma_{m}\\gamma^{npq}+2\\gamma^{npq}\\gamma_{m})\\xi_{2\\pm}=0"
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "\\bar{D}_{m}\\xi_{2\\pm}+\\frac{1}{96}G^{*}_{npq}(\\gamma_{m}\\gamma^{npq}+2\\gamma^{npq}\\gamma_{m})\\xi_{1\\pm}=0"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "ime^{-U}\\xi_{1\\mp}+\\partial_{n}U\\gamma^{n}\\xi_{1\\pm}-\\frac{1}{48}G_{npq}\\gamma^{npq}\\xi_{2\\pm}=0"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "ime^{-U}\\xi_{2\\mp}+\\partial_{n}U\\gamma^{n}\\xi_{2\\pm}-\\frac{1}{48}G^{*}_{npq}\\gamma^{npq}\\xi_{1\\pm}=0"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "P_{n}\\gamma^{n}\\xi_{2\\pm}+\\frac{1}{24}G_{npq}\\gamma^{npq}\\xi_{1\\pm}=0"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "P^{*}_{n}\\gamma^{n}\\xi_{1\\pm}+\\frac{1}{24}G^{*}_{npq}\\gamma^{npq}\\xi_{2\\pm}=0"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(2.23)",
+   "latex": "z=-3mi\\,e^{U-\\frac{1}{2}\\phi}(\\overline{\\xi}_{1+}\\xi_{2+}-\\overline{\\xi}_{2+}\\xi_{1+}),\\qquad y=3m\\,e^{U+\\frac{1}{2}\\phi}(\\overline{\\xi}_{1+}\\xi_{2+}+\\overline{\\xi}_{2+}\\xi_{1+})"
+  },
+  {
+   "eq": "(2.35)",
+   "latex": "x^{2}=e^{8U}-e^{4U-\\phi}y^{2}-e^{4U+\\phi}z^{2}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.38)",
+   "latex": "4e^{\\phi}x=12\\Big(e^{8U+\\phi}+e^{\\phi}x^{2}-2e^{4U}y^{2}\\Big)\\partial_{x}U+8e^{\\phi}xy\\,\\partial_{y}U-3e^{\\phi}\\Big(e^{8U}-x^{2}\\Big)\\partial_{x}\\phi+2e^{\\phi}xy\\,\\partial_{y}\\phi"
+  },
+  {
+   "eq": "(2.39)",
+   "latex": "-4e^{4U+\\phi}xy=12e^{4U}y\\Big(e^{8U+\\phi}-3e^{\\phi}x^{2}-2e^{4U}y^{2}\\Big)\\partial_{x}U+4e^{2\\phi}x\\Big(e^{8U}+x^{2}\\Big)\\partial_{y}U+e^{\\phi}x\\Big(-e^{8U+\\phi}+e^{\\phi}x^{2}+2e^{4U}y^{2}\\Big)\\partial_{y}\\phi-3ye^{4U+\\phi}\\Big(e^{8U}-x^{2}\\Big)\\partial_{x}\\phi"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 2.3",
+  "metric": "ds^{2}_{4}=\\frac{1}{9m^{2}}\\Big[e^{-6U}x^{2}ds^{2}_{S^{2}}+\\frac{e^{-2U}}{e^{8U+\\phi}-e^{\\phi}x^{2}-e^{4U}y^{2}}\\Big[(e^{4U+\\phi}-y^{2})dx^{2}+9(e^{8U}-x^{2})dy^{2}+6xy\\,dx\\,dy\\Big]\\Big]",
+  "definitions": [
+   {
+    "eq": "(2.37)",
+    "latex": "dC=\\frac{e^{-2U-\\phi}}{y\\sqrt{e^{8U+\\phi}-e^{\\phi}x^{2}-e^{4U}y^{2}}}\\Big[2(e^{8U+\\phi}+e^{\\phi}x^{2})dU-\\frac{1}{2}(e^{8U+\\phi}-e^{\\phi}x^{2}-2e^{4U}y^{2})d\\phi-\\frac{2}{3}e^{\\phi}xdx\\Big]"
+   },
+   {
+    "eq": "(2.40)",
+    "latex": "*\\textrm{Re}\\,G=-\\frac{2}{y}e^{-6U-\\phi/2}\\left[(e^{8U+\\phi}+e^{\\phi}x^{2}+2e^{4U}y^{2})dU-\\frac{1}{4}(e^{8U+\\phi}-e^{\\phi}x^{2})d\\phi-\\frac{1}{3}e^{\\phi}xdx-2e^{4U}ydy\\right]"
+   },
+   {
+    "eq": "(2.41)",
+    "latex": "*\\textrm{Im}\\,G=2\\frac{e^{-4U-\\phi/2}}{\\sqrt{e^{8U+\\phi}-e^{\\phi}x^{2}-e^{4U}y^{2}}}\\left[(3e^{8U+\\phi}-e^{\\phi}x^{2}-2e^{4U}y^{2})dU+\\frac{1}{4}(e^{8U+\\phi}-e^{\\phi}x^{2})d\\phi+\\frac{1}{3}e^{\\phi}xdx+2e^{4U}ydy\\right]"
+   }
+  ],
+  "also": "Metric equation number (2.36). Map to AFPRT14: (2.42), with (x, y) <-> (p, q) of AFPRT14 (4.17)."
+ },
+ "equations_of_motion": [
+  {
+   "eq": "(2.46)",
+   "latex": "\\square U+6(\\partial U)^{2}+5e^{-2U}-\\frac{1}{8}e^{-12U-\\phi}(\\partial f)^{2}-\\frac{1}{32}e^{-12U+\\phi}(\\partial g+2C\\partial f)^{2}=0",
+   "note": "Others (2.45), (2.47)-(2.50)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.3-2.4",
+  "statement": "Any solution (U, phi) of the two PDEs (2.38)-(2.39) determines the metric and fluxes; the authors checked the equations of motion (2.45)-(2.50) are satisfied."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,177 @@
+{
+ "schema": 1,
+ "id": "iib/AFPRT14",
+ "reference": "AFPRT14",
+ "arxiv": "1406.0852",
+ "title": "AdS6 solutions of type II supergravity",
+ "theory": "iib",
+ "ads": 6,
+ "also": [
+  {
+   "theory": "iia",
+   "ads": 6,
+   "note": "Massive IIA: only the Brandhuber-Oz solution (from Pas12, checked in App. C); massless IIA via 11d (App. B)."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "5d SCFTs",
+  "algebra": "F(4)",
+  "note": "SU(2)_R acts on the internal spinor doublets."
+ },
+ "scope": "General supersymmetric AdS6 x M4 in IIB via pure spinors on M4 with the spinor ansatz (2.3).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "string frame",
+  "notes": "d_H = d - H ^; lambda the sign operator; F = F1 + F3 internal RR flux; superscripts 0 / alpha denote SU(2)_R singlet / triplet.",
+  "equations": [
+   {
+    "eq": "(2.9)",
+    "latex": "F_{(10)}=F+e^{6A}{\\rm vol}_{6}\\wedge*_{4}\\lambda F"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.5)",
+   "latex": "ds^{2}_{10}=e^{2A}ds^{2}_{{\\rm AdS}_{6}}+ds^{2}_{M_{4}}"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "\\nabla_{\\mu}\\zeta_{6}=\\frac{1}{2}\\gamma^{(6)}_{\\mu}\\zeta_{6}"
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "\\epsilon_{1}=\\zeta_{+}\\eta^{1}_{+}+\\zeta_{+}^{c}{\\eta^{1}_{+}}^{c}+\\zeta_{-}\\eta^{1}_{-}+\\zeta_{-}^{c}{\\eta^{1}_{-}}^{c},\\quad \\epsilon_{2}=\\zeta_{+}\\eta^{2}_{\\mp}+\\zeta_{+}^{c}{\\eta^{2}_{\\mp}}^{c}+\\zeta_{-}\\eta^{2}_{\\pm}+\\zeta_{-}^{c}{\\eta^{2}_{\\pm}}^{c}"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(2.4a)",
+   "latex": "\\phi^{1}_{\\pm}=e^{-A}\\eta^{1}_{\\pm}\\otimes\\eta_{\\pm}^{2\\,\\dagger},\\qquad\\phi^{2}_{\\pm}=e^{-A}\\eta^{1}_{\\pm}\\otimes\\overline{\\eta^{2}_{\\pm}}"
+  },
+  {
+   "eq": "(2.4b)",
+   "latex": "\\psi^{1}_{\\pm}=e^{-A}\\eta^{1}_{\\pm}\\otimes\\eta_{\\mp}^{2\\,\\dagger},\\qquad\\psi^{2}_{\\pm}=e^{-A}\\eta^{1}_{\\pm}\\otimes\\overline{\\eta^{2}_{\\mp}}"
+  },
+  {
+   "eq": "(2.6a)",
+   "latex": "\\Phi_{\\pm}=\\mathrm{Re}\\phi^{1}_{\\pm}\\mathrm{Id}_{2}+i(\\mathrm{Im}\\phi^{2}_{\\pm}\\sigma_{1}+\\mathrm{Re}\\phi^{2}_{\\pm}\\sigma_{2}+\\mathrm{Im}\\phi^{1}_{\\pm}\\sigma_{3})\\equiv\\Phi_{\\pm}^{0}\\mathrm{Id}_{2}+i\\Phi_{\\pm}^{\\alpha}\\sigma_{\\alpha}"
+  },
+  {
+   "eq": "(2.6b)",
+   "latex": "\\Psi_{\\pm}=\\mathrm{Re}\\psi^{1}_{\\pm}\\mathrm{Id}_{2}+i(\\mathrm{Im}\\psi^{2}_{\\pm}\\sigma_{1}+\\mathrm{Re}\\psi^{2}_{\\pm}\\sigma_{2}+\\mathrm{Im}\\psi^{1}_{\\pm}\\sigma_{3})\\equiv\\Psi^{0}_{\\pm}\\mathrm{Id}_{2}+i\\Psi_{\\pm}^{\\alpha}\\sigma_{\\alpha}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.8a)",
+   "latex": "d_{H}\\left[e^{3A-\\phi}(\\Psi_{-}-\\Psi_{+})^{0}\\right]-2e^{2A-\\phi}(\\Phi_{-}+\\Phi_{+})^{0}=0"
+  },
+  {
+   "eq": "(2.8b)",
+   "latex": "d_{H}\\left[e^{4A-\\phi}(\\Phi_{-}-\\Phi_{+})^{\\alpha}\\right]-3e^{3A-\\phi}(\\Psi_{-}+\\Psi_{+})^{\\alpha}=0"
+  },
+  {
+   "eq": "(2.8c)",
+   "latex": "d_{H}\\left[e^{5A-\\phi}(\\Psi_{-}-\\Psi_{+})^{\\alpha}\\right]-4e^{4A-\\phi}(\\Phi_{-}+\\Phi_{+})^{\\alpha}=0"
+  },
+  {
+   "eq": "(2.8d)",
+   "latex": "d_{H}\\left[e^{6A-\\phi}(\\Phi_{-}-\\Phi_{+})^{0}\\right]-5e^{5A-\\phi}(\\Psi_{-}+\\Psi_{+})^{0}=-\\frac{1}{4}e^{6A}\\ast_{4}\\lambda F"
+  },
+  {
+   "eq": "(2.8e)",
+   "latex": "d_{H}\\left[e^{5A-\\phi}(\\Psi_{-}+\\Psi_{+})^{0}\\right]=0"
+  },
+  {
+   "eq": "(2.8f)",
+   "latex": "||\\eta^{1}||^{2}=||\\eta^{2}||^{2}=e^{A}"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 4.2-4.3",
+  "metric": "ds^{2}=\\frac{\\cos\\alpha}{\\sin^{2}(\\alpha)}\\frac{dq^{2}}{q}+\\frac{1}{9}q(1-x^{2})\\frac{\\sin^{2}(\\alpha)}{\\cos\\alpha}\\left(\\frac{1}{x^{2}}\\left(\\frac{dp}{p}+3\\cot^{2}(\\alpha)\\frac{dq}{q}\\right)^{2}+ds^{2}_{S^{2}}\\right)",
+  "definitions": [
+   {
+    "eq": "(4.17)",
+    "latex": "q\\equiv e^{2A}\\cos\\alpha,\\qquad p\\equiv e^{4A-\\phi}\\sin\\alpha\\sqrt{1-x^{2}}",
+    "note": "Metric is (4.16); |x| <= 1."
+   },
+   {
+    "eq": "(4.18)",
+    "latex": "H=-\\frac{1}{9x}e^{2A}\\sqrt{1-x^{2}}\\sin\\alpha\\left[-\\frac{6dA}{\\sin\\alpha}+2e^{-A}(1+x^{2})d(e^{A}\\sin\\alpha)+\\sin\\alpha\\,d(\\phi+x^{2})\\right]\\wedge\\mathrm{vol}_{S^{2}}"
+   },
+   {
+    "eq": "(4.19a)",
+    "latex": "F_{1}=\\frac{e^{-\\phi}}{6x\\cos\\alpha}\\left[\\frac{12dA}{\\sin\\alpha}+4e^{-A}(x^{2}-1)d(e^{A}\\sin\\alpha)+e^{2\\phi}\\sin\\alpha\\,d(e^{-2\\phi}(1+2x^{2}))\\right]"
+   },
+   {
+    "eq": "(4.19b)",
+    "latex": "F_{3}=\\frac{e^{2A-\\phi}}{54}\\sqrt{1-x^{2}}\\frac{\\sin^{2}(\\alpha)}{\\cos\\alpha}\\left[\\frac{36dA}{\\sin\\alpha}+4e^{-A}(x^{2}-7)d(e^{A}\\sin\\alpha)+e^{2\\phi}\\sin\\alpha\\,d(e^{-2\\phi}(1+2x^{2}))\\right]\\wedge\\mathrm{vol}_{S^{2}}"
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(4.12a)",
+    "latex": "d\\left(\\frac{e^{4A-\\phi}}{x}\\cot\\alpha\\,d(e^{2A}\\cos\\alpha)+\\frac{1}{3x}e^{2A}\\sqrt{1-x^{2}}d\\left(e^{4A-\\phi}\\sqrt{1-x^{2}}\\sin\\alpha\\right)\\right)=0"
+   },
+   {
+    "eq": "(4.13)",
+    "latex": "e^{-8A}d(e^{6A}\\cos\\alpha)\\wedge dz=d(xe^{2A-\\phi}\\sin\\alpha)\\wedge d(e^{2A}\\cos\\alpha)",
+    "note": "z defined locally by (4.12b)"
+   },
+   {
+    "eq": "(4.12b)",
+    "latex": "xdz=e^{4A-\\phi}\\cot\\alpha\\,d(e^{2A}\\cos\\alpha)+\\frac{1}{3}e^{2A}\\sqrt{1-x^{2}}d\\left(e^{4A-\\phi}\\sqrt{1-x^{2}}\\sin\\alpha\\right)"
+   },
+   {
+    "eq": "(4.14)",
+    "latex": "3\\sin(2\\alpha)dA\\wedge d\\phi=d\\alpha\\wedge\\Big(6dA+\\sin^{2}(\\alpha)\\left(-dx^{2}-2(x^{2}+5)dA+(1+2x^{2})d\\phi\\right)\\Big)",
+    "note": "dz eliminated"
+   },
+   {
+    "eq": "(5.1a)",
+    "latex": "3\\sin(2\\alpha)(A_{\\alpha}\\phi_{x}-A_{x}\\phi_{\\alpha})=6A_{x}+\\sin^{2}\\alpha\\left(-2x-2(x^{2}+5)A_{x}+(1+2x^{2})\\phi_{x}\\right)",
+    "note": "with A = A(alpha, x), phi = phi(alpha, x)"
+   },
+   {
+    "eq": "(5.1b)",
+    "latex": "\\cos\\alpha(2+3x\\phi_{x})+\\sin\\alpha\\phi_{\\alpha}=2x\\left(\\frac{3}{\\sin\\alpha}+(x^{2}-4)\\sin\\alpha\\right)(A_{\\alpha}\\phi_{x}-A_{x}\\phi_{\\alpha})-2x\\cos\\alpha\\left(\\frac{3}{\\sin^{2}\\alpha}-(5+x^{2})\\right)A_{x}+2\\left(\\frac{3}{\\sin\\alpha}-(1+x^{2})\\sin\\alpha\\right)A_{\\alpha}"
+   }
+  ],
+  "also": "M4 is an S2 fibration over Sigma(alpha, x). By Cartan-Kahler the general solution depends on two functions of one variable."
+ },
+ "equations_of_motion": [
+  {
+   "eq": "(4.20)",
+   "latex": "dH=0,\\quad dF_{1}=0,\\quad dF_{3}+H\\wedge F_{1}=0",
+   "note": "Automatically satisfied given (4.12a), (4.13), for smooth functions."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2, 4.3",
+  "statement": "(2.8) is equivalent to supersymmetry and implies the flux, metric, dilaton and H equations of motion; the Bianchi identities follow from the PDEs."
+ },
+ "special_cases": [
+  {
+   "name": "x = 0",
+   "where": "sec. 4.4"
+  },
+  {
+   "name": "Non-abelian T-dual of Brandhuber-Oz",
+   "where": "sec. 5.2"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "4.2",
+   "4.3",
+   "5.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

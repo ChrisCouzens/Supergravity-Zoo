@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "id": "iib/MR22",
+ "reference": "MR22",
+ "arxiv": "2202.00352",
+ "title": "AdS3 x S2 in IIB with small N=(4,0) supersymmetry",
+ "theory": "iib",
+ "ads": 3,
+ "also": [
+  {
+   "theory": "iia",
+   "ads": 3,
+   "note": "General type II N=(1,0) AdS3 conditions (2.5); in IIA no-isometry case reduces to SU(2) structure (ref. [10]); IIA class with fibred S3 in sec. 3.2.1."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "2d small N=(4,0) SCFTs",
+  "algebra": "\\mathfrak{su}(1,1|2)",
+  "note": "SU(2)_R realised on a round S2; spinors in the 2 + 2bar (2.6)-(2.9)."
+ },
+ "scope": "AdS3 x S2 x M5 in type II with small N=(4,0), round S2 not enhanced to S3, c = 0, and no a priori isometry in M5 (sec. 3). In IIB M5 has an identity structure; two classes I and II.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "string frame, democratic RR",
+  "notes": "lambda X_n = (-1)^{[n/2]} X_n; conventions of ref. [33]; |chi_1|^2 = |chi_2|^2 = e^A.",
+  "equations": [
+   {
+    "eq": "(2.2)",
+    "latex": "d_{H}f_{\\pm}=0,\\qquad d_{H}(e^{3A}\\star_{7}\\lambda(f_{\\pm}))=cf_{\\pm}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{7}),\\quad H_{10}=c\\text{vol}(\\text{AdS}_{3})+H,\\quad F_{10}=f_{\\pm}+e^{3A}\\text{vol}(\\text{AdS}_{3})\\wedge\\star_{7}\\lambda(f_{\\pm})"
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "c=0"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "ds^{2}(\\text{M}_{7})=e^{2C}ds^{2}(\\text{S}^{2})+ds^{2}(\\text{M}_{5}),\\quad H=e^{2C}H_{1}\\wedge\\text{vol}(\\text{S}^{2})+H_{3},\\quad f_{+}=g_{1\\pm}+e^{2C}g_{2\\pm}\\wedge\\text{vol}(\\text{S}^{2})"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "\\chi^{I}_{1}=\\frac{e^{\\frac{A}{2}}}{\\sqrt{2}}({\\cal M}^{I})_{\\alpha\\beta}\\bigg(\\xi^{\\alpha}\\otimes\\eta^{\\beta}_{11}+i\\sigma_{3}\\xi^{\\alpha}\\otimes\\eta^{\\beta}_{12}\\bigg),\\quad\\chi^{I}_{2}=\\frac{e^{\\frac{A}{2}}}{\\sqrt{2}}({\\cal M}^{I})_{\\alpha\\beta}\\bigg(\\xi^{\\alpha}\\otimes\\eta^{\\beta}_{21}+i\\sigma_{3}\\xi^{\\alpha}\\otimes\\eta^{\\beta}_{22}\\bigg)"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(2.4)",
+   "latex": "\\Psi_{+}+i\\Psi_{-}=\\chi_{1}\\otimes\\chi_{2}^{\\dagger}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.5a)",
+   "latex": "d_{H}(e^{A-\\Phi}\\Psi_{\\mp})=0",
+   "note": "N=(1,0) AdS3 conditions, upper sign IIA, lower IIB"
+  },
+  {
+   "eq": "(2.5b)",
+   "latex": "d_{H}(e^{2A-\\Phi}\\Psi_{\\pm})\\mp 2me^{A-\\Phi}\\Psi_{\\mp}=\\frac{e^{3A}}{8}\\star_{7}\\lambda(f_{\\pm})"
+  },
+  {
+   "eq": "(2.5c)",
+   "latex": "(\\Psi_{-},f_{\\pm})_{7}=\\mp\\frac{m}{2}e^{-\\Phi}\\text{vol}(\\text{M}_{7})"
+  },
+  {
+   "eq": "(2.11)",
+   "latex": "\\eta^{c\\dagger}_{12}\\eta_{11}=\\text{Im}(\\eta^{\\dagger}_{12}\\eta_{11})=\\eta^{c\\dagger}_{22}\\eta_{21}=\\text{Im}(\\eta^{\\dagger}_{22}\\eta_{21})=0,\\quad|\\eta_{11}|^{2}+|\\eta_{12}|^{2}=|\\eta_{21}|^{2}+|\\eta_{22}|^{2}=1"
+  },
+  {
+   "eq": "(2.21)",
+   "latex": "\\eta_{22}^{c\\dagger}\\eta_{11}=\\eta_{21}^{c\\dagger}\\eta_{12},\\ \\text{Im}(\\eta_{22}^{\\dagger}\\eta_{11})=\\text{Im}(\\eta_{21}^{\\dagger}\\eta_{12}),\\ (1+me^{C-A})\\eta_{21}^{\\dagger}\\eta_{11}=(1-me^{C-A})\\eta_{22}^{\\dagger}\\eta_{12},\\ (1+me^{C-A})\\text{Im}(\\eta_{21}^{c\\dagger}\\eta_{11})=(1-me^{C-A})\\text{Im}(\\eta_{22}^{c\\dagger}\\eta_{12})",
+   "note": "IIB algebraic conditions"
+  }
+ ],
+ "cases": [
+  {
+   "name": "Class I (sin beta != 0)",
+   "where": "sec. 3.2",
+   "note": "dF_1 = 0 globally: no D7-like sources. u = u(x) linear (u'' = 0).",
+   "metric": {
+    "eq": "(3.29)",
+    "latex": "ds^{2}=2m\\sqrt{1+\\frac{(u^{\\prime})^{2}}{G}}\\bigg[\\sqrt{\\frac{u}{P\\Delta_{1}}}\\bigg(ds^{2}(\\text{AdS}_{3})+\\frac{1}{4m^{2}}\\frac{\\Delta_{1}}{\\Delta_{2}}ds^{2}(\\text{S}^{2})\\bigg)+\\frac{1}{4m^{2}}\\bigg(\\sqrt{\\frac{P}{u\\Delta_{1}}}Dy^{2}+G\\sqrt{\\frac{\\Delta_{1}}{u}}\\left(\\frac{1}{\\sqrt{P}u}dx^{2}+\\sqrt{P}dz_{i}^{2}\\right)\\bigg)\\bigg],\\quad e^{-\\Phi}=\\frac{\\sqrt{\\frac{Pu}{G}}\\sqrt{\\Delta_{2}}}{1+\\frac{(u^{\\prime})^{2}}{G}}"
+   },
+   "definitions": [
+    {
+     "eq": "(3.30)",
+     "latex": "\\Delta_{1}=1-\\frac{uQ^{2}}{GP},\\quad\\Delta_{2}=\\Delta_{1}+\\frac{(u^{\\prime})^{2}}{G},\\quad Dy=dy+\\frac{Q}{P}dx,\\quad dz_{123}=dz_{1}\\wedge dz_{2}\\wedge dz_{3}"
+    },
+    {
+     "eq": "(3.31)",
+     "latex": "F_{1}=dC_{0},\\quad C_{0}=-\\frac{Qu}{(G+(u^{\\prime})^{2})},\\quad F_{5}=(1+\\star_{10})f_{5}",
+     "note": "F3, f5 as printed in (3.31); H in (3.29)"
+    }
+   ],
+   "conditions": [
+    {
+     "eq": "(3.27)",
+     "latex": "\\partial_{y}Q=\\partial_{x}P,\\qquad\\partial_{y}G=u\\partial_{x}Q",
+     "note": "supersymmetry"
+    },
+    {
+     "eq": "(3.32)",
+     "latex": "\\partial_{z_{i}}^{2}Q+\\partial_{x}\\partial_{y}(GP\\Delta_{1})=0,\\quad\\partial_{z_{i}}^{2}G+u\\partial^{2}_{x}(GP\\Delta_{1})=0,\\quad\\partial_{z_{i}}^{2}P+\\partial^{2}_{y}(GP\\Delta_{1})=0",
+     "note": "Bianchi identities away from sources"
+    }
+   ],
+   "sufficiency": "Solutions in 1-to-1 correspondence with solutions of (3.27) and (3.32)."
+  },
+  {
+   "name": "Class II (sin beta = 0)",
+   "where": "sec. 3.3",
+   "note": "dF_1 = 0 only away from sources: compatible with D7-like sources.",
+   "metric": {
+    "eq": "(3.47)",
+    "latex": "ds^{2}=\\sqrt{\\frac{g}{h}}u\\bigg(ds^{2}(\\text{AdS}_{3})+\\frac{1}{4m^{2}\\Xi}ds^{2}(\\text{S}^{2})\\bigg)+\\sqrt{\\frac{h}{g}}\\frac{dx^{2}}{u}+\\frac{g^{\\frac{3}{2}}}{4m^{2}\\sqrt{h}}\\left(dy+\\frac{\\lambda}{g}dx\\right)^{2}+\\frac{1}{4m^{2}}\\sqrt{gh}(dz_{i})^{2},\\quad e^{-\\Phi}=\\frac{2m}{g}\\sqrt{\\frac{h\\Xi}{u}}",
+    "note": "NS sector printed just above (3.47); Xi defined in sec. 3.3."
+   },
+   "definitions": [
+    {
+     "eq": "(3.43)",
+     "latex": "C_{0}=w-\\frac{\\lambda}{g}"
+    },
+    {
+     "eq": "(3.44)",
+     "latex": "{\\cal S}=w\\partial_{y}h-\\partial_{x}h,\\quad{\\cal T}=\\lambda-wg,\\quad{\\cal X}=\\frac{4m^{2}hu^{-1}+\\lambda{\\cal T}}{g}"
+    }
+   ],
+   "conditions": [
+    {
+     "eq": "(3.48)",
+     "latex": "\\partial_{y}\\lambda=\\partial_{x}g",
+     "note": "supersymmetry"
+    },
+    {
+     "eq": "(3.49)",
+     "latex": "w^{\\prime}=\\partial_{x}\\left(\\frac{\\lambda}{g}\\right)-\\frac{1}{2}\\partial_{y}\\left(\\frac{\\lambda^{2}}{g^{2}}\\right)-\\frac{4m^{2}u}{g}\\partial_{y}\\left(\\frac{h}{g^{2}u^{2}}\\right),\\quad\\partial_{z_{i}}^{2}g+\\partial_{y}^{2}h=0,\\quad\\partial_{z_{i}}^{2}\\lambda+\\partial_{x}\\partial_{y}h=0,\\quad\\partial_{z_{i}}^{2}{\\cal X}=\\partial_{x}{\\cal S}",
+     "note": "Bianchi identities away from sources"
+    }
+   ],
+   "sufficiency": "Solutions in 1-to-1 correspondence with solutions of (3.48)-(3.49)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.1, 3",
+  "statement": "(2.5a)-(2.5c) are necessary and sufficient for N=(1,0); with the flux Bianchi identities (and supersymmetric sources) all EOM follow. The R-symmetry covariance (2.6) lifts N=(1,0) to small N=(4,0)."
+ },
+ "special_cases": [
+  {
+   "name": "cos beta = 0 sub-class of I",
+   "where": "sec. 3.1",
+   "note": "D5-NS5 on AdS3 x S2, or T-dual of IIA round S3."
+  },
+  {
+   "name": "Diagonal metric in class II",
+   "where": "sec. 3.3.1"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.2",
+   "3.2",
+   "3.3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

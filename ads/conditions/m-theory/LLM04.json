@@ -1,0 +1,102 @@
+{
+ "schema": 1,
+ "id": "m-theory/LLM04",
+ "reference": "LLM04",
+ "arxiv": "hep-th/0409174",
+ "title": "Bubbling AdS space and 1/2 BPS geometries",
+ "theory": "11d",
+ "ads": 5,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "4d N=2 SCFTs",
+  "algebra": "\\mathfrak{su}(2,2|2)",
+  "note": "Bosonic symmetry includes SU(2) x U(1) R-symmetry: an S^2 (SU(2)_R) and the chi circle (U(1)_r)."
+ },
+ "scope": "All 11d solutions with an AdS5 factor preserving 16 supercharges (4d N=2 superconformal symmetry), obtained from the local analysis of 1/2-BPS geometries with SO(6) x SO(3) symmetry (Appendix F) by the analytic continuation (3.21)-(3.22) (sec. 3.1). Assumptions made in the derivation: the flux I_1 of (3.3) vanishes, and the chi circle is trivially fibred over the S^2 (both discussed in sec. 3.1 and Appendix F; adding I_1 infinitesimally breaks supersymmetry).",
+ "conventions": {
+  "where": "Appendix F.1 (Killing spinor equation (F.5)); follows the conventions of GMSW (ref. [19])",
+  "signature": "(-,+,...,+)",
+  "notes": "Same 11d Killing spinor equation as GMSW04, eq. (F.5). AdS5 appears with radius 2 (in units of e^{lambda}) in (3.23).",
+  "equations": [
+   {
+    "eq": "(F.5)",
+    "latex": "\\nabla_{m}\\eta+\\frac{1}{288}\\Big[{\\Gamma_{m}}^{npqr}-8\\delta_{m}^{n}{\\Gamma}^{pqr}\\Big]G_{npqr}\\eta=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(3.23)",
+   "latex": "ds_{11}^{2}=e^{2\\tilde{\\lambda}}\\Big(4ds_{AdS_{5}}^{2}+y^{2}e^{-6\\tilde{\\lambda}}d\\tilde{\\Omega}_{2}^{2}+ds_{4}^{2}\\Big),\\qquad G_{(4)}=F\\wedge d^{2}\\tilde{\\Omega}",
+   "note": "Full ansatz after the analytic continuation (3.21)-(3.22) of the 1/2-BPS bubbling solutions; chi is a compact spacelike coordinate."
+  }
+ ],
+ "structure": "The S^2 realises SU(2)_R and d/dchi the U(1)_r; the solution is fixed by one function D(x_1, x_2, y) solving the 3d Toda equation.",
+ "conditions": [
+  {
+   "eq": "(3.23)",
+   "latex": "ds_{4}^{2}=4(1-y^{2}e^{-6\\tilde{\\lambda}})(d\\chi+V_{i}dx^{i})^{2}+\\frac{e^{-6\\tilde{\\lambda}}}{1-y^{2}e^{-6\\tilde{\\lambda}}}\\big[dy^{2}+e^{D}(dx_{1}^{2}+dx_{2}^{2})\\big]"
+  },
+  {
+   "eq": "(3.24)",
+   "latex": "e^{-6\\tilde{\\lambda}}=-\\frac{\\partial_{y}D}{y(1-y\\partial_{y}D)}"
+  },
+  {
+   "eq": "(3.25)",
+   "latex": "V_{i}=\\frac{1}{2}\\epsilon_{ij}\\partial_{j}D\\qquad\\text{or}\\qquad dV=\\frac{1}{2}*_{3}\\big[d(\\partial_{y}D)+(\\partial_{y}D)^{2}dy\\big]"
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "(\\partial_{1}^{2}+\\partial_{2}^{2})D+\\partial_{y}^{2}e^{D}=0",
+   "note": "The 3d continuous Toda equation; sec. 3.1 states that D obeys the same equation (3.8). It implies that dB-hat in (3.26) is closed."
+  }
+ ],
+ "fluxes": [
+  {
+   "eq": "(3.26)",
+   "latex": "F=dB_{\\chi}\\wedge(d\\chi+V)+B_{\\chi}dV+d\\hat{B},\\qquad B_{\\chi}=4y^{3}e^{-6\\tilde{\\lambda}}"
+  },
+  {
+   "eq": "(3.26)",
+   "latex": "d\\hat{B}=2*_{3}\\big[(y\\partial_{y}^{2}D+y(\\partial_{y}D)^{2}-\\partial_{y}D)dy+y\\partial_{i}\\partial_{y}D\\,dx^{i}\\big]=2\\tilde{*}_{3}\\big[y^{2}(\\partial_{y}\\tfrac{1}{y}\\partial_{y}e^{D})dy+y\\,dx^{i}\\partial_{i}\\partial_{y}D\\big]",
+   "note": "*_3 is the epsilon symbol of the 3d metric dy^2 + e^D dx_i^2; tilde *_3 the flat-space epsilon symbol (definitions given after (3.7))."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3.1 and Appendix F",
+  "statement": "The paper states that (3.23)-(3.26), with D solving the Toda equation, give the most general solution, subject to the two assumptions listed under scope (trivial fibration of chi over S^2, and I_1 = 0), which it discusses but does not fully prove (it shows that switching on I_1 infinitesimally breaks supersymmetry)."
+ },
+ "special_cases": [
+  {
+   "name": "Maldacena-Nunez N=2",
+   "where": "(3.27)",
+   "conditions": [
+    {
+     "eq": "(3.27)",
+     "latex": "e^{D}=\\frac{1}{x_{2}^{2}}\\Big(\\frac{1}{4}-y^{2}\\Big)"
+    }
+   ],
+   "note": "H^2 base; quotient gives a Riemann surface of genus g > 1, with the flux of dV equal to 4 pi g (3.28)."
+  },
+  {
+   "name": "Boundary conditions (1/2-BPS sector, before continuation)",
+   "where": "(3.10)-(3.11)",
+   "note": "At y = 0: either d_y D = 0 with D finite (S^2 shrinks) or D ~ log y (S^5 shrinks). In the AdS5 case, sec. 3.1 gives d_y D = 0 at y = 0 and D ~ log(y_c - y) where the chi circle shrinks, smooth for chi ~ chi + 2 pi."
+  },
+  {
+   "name": "Hyper-Kahler limit",
+   "where": "(3.29)-(3.33)",
+   "note": "Near large negative y_0 the AdS5 x S^2 becomes flat and the 4d part a hyper-Kahler space with a rotational Killing vector."
+  }
+ ],
+ "source": {
+  "sections": [
+   "3",
+   "3.1",
+   "F.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

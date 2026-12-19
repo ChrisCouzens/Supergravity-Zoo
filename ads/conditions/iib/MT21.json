@@ -1,0 +1,209 @@
+{
+ "schema": 1,
+ "id": "iib/MT21",
+ "reference": "MT21",
+ "arxiv": "2110.01627",
+ "title": "N=(1,1) supersymmetric AdS3 in 10 dimensions",
+ "theory": "iib",
+ "ads": 3,
+ "also": [
+  {
+   "theory": "iia",
+   "ads": 3,
+   "note": "Same paper; see the other theory file."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "2d N=(1,1)",
+  "algebra": null,
+  "note": "One N=(1,0) and one N=(0,1) sub-sector; c = 0 assumed after sec. 2 (equal norm internal spinors)."
+ },
+ "scope": "Type II AdS3 x M7 with N=(1,1); general conditions (2.12) in sec. 2, then classification of the SU(3)-structure case: IIA classes I-II (sec. 4), IIB classes III-IV (sec. 5).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "string frame, democratic RR",
+  "notes": "Upper signs IIA, lower IIB. AdS3 of inverse radius m. (X,Y)_7 = X ^ lambda(Y)|_7 (Mukai pairing).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{7}),\\quad H=e^{3A}h_{0}\\text{vol}(\\text{AdS}_{3})+H_{3},\\quad F_{10}=f_{\\pm}+e^{3A}\\text{vol}(\\text{AdS}_{3})\\wedge\\star_{7}\\lambda(f_{\\pm})"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "\\epsilon_{1}=\\zeta_{+}\\otimes\\theta_{+}\\otimes\\chi^{1}_{+}+\\zeta_{-}\\otimes\\theta_{+}\\otimes\\chi^{1}_{-},\\quad\\epsilon_{2}=\\zeta_{+}\\otimes\\theta_{\\mp}\\otimes\\chi^{2}_{+}+\\zeta_{-}\\otimes\\theta_{\\mp}\\otimes\\chi^{2}_{-}"
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "\\nabla_{\\mu}\\zeta_{\\pm}=\\pm\\frac{m}{2}\\gamma^{(3)}_{\\mu}\\zeta_{\\pm}"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(2.5)",
+   "latex": "\\Psi^{st}_{+}+i\\Psi^{st}_{-}=\\chi^{1}_{s}\\otimes\\chi^{2\\dagger}_{t}"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "g=\\chi^{1\\dagger}_{-}\\chi^{1}_{+}-\\chi^{2\\dagger}_{-}\\chi^{2}_{+},\\qquad\\tilde{\\xi}=-i(\\chi^{1\\dagger}_{+}\\gamma_{a}\\chi^{1}_{-}\\pm\\chi^{2\\dagger}_{+}\\gamma_{a}\\chi^{2}_{-})e^{a}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.12a)",
+   "latex": "e^{3A}h_{0}=-mc"
+  },
+  {
+   "eq": "(2.12b)",
+   "latex": "d(e^{A}g)+m\\tilde{\\xi}=0"
+  },
+  {
+   "eq": "(2.12c)",
+   "latex": "d_{H_{3}}(e^{A-\\Phi}(\\Psi^{++}_{\\mp}+\\Psi^{--}_{\\mp}))=0"
+  },
+  {
+   "eq": "(2.12d)",
+   "latex": "d_{H_{3}}(e^{2A-\\Phi}(\\Psi^{++}_{\\pm}-\\Psi^{--}_{\\pm}))\\mp 2me^{A-\\Phi}(\\Psi^{++}_{\\mp}-\\Psi^{--}_{\\mp})=0"
+  },
+  {
+   "eq": "(2.12e)",
+   "latex": "d_{H_{3}}(e^{A-\\Phi}(\\Psi^{++}_{\\mp}-\\Psi^{--}_{\\mp}))\\pm\\frac{c}{8}f_{\\pm}=0"
+  },
+  {
+   "eq": "(2.12f)",
+   "latex": "d_{H_{3}}(e^{2A-\\Phi}(\\Psi^{++}_{\\pm}+\\Psi^{--}_{\\pm}))\\mp 2me^{A-\\Phi}(\\Psi^{++}_{\\mp}+\\Psi^{--}_{\\mp})=\\frac{1}{4}e^{3A}\\star_{7}\\lambda(f_{\\pm})"
+  },
+  {
+   "eq": "(2.12g)",
+   "latex": "d_{H_{3}}(e^{A-\\Phi}(\\Psi^{+-}_{\\mp}+\\Psi^{-+}_{\\mp}))\\pm me^{-\\Phi}(\\Psi^{+-}_{\\pm}-\\Psi^{-+}_{\\pm})=\\mp\\frac{1}{8}e^{A}gf_{\\pm}"
+  },
+  {
+   "eq": "(2.12h)",
+   "latex": "(\\Psi^{++}_{\\mp}-\\Psi^{--}_{\\mp},f_{\\pm})_{7}=\\pm\\big(m+\\frac{1}{4}e^{-A}ch_{0}\\big)e^{-\\Phi}\\text{vol}(\\text{M}_{7})"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "\\chi^{1\\dagger}_{-}\\chi^{1}_{+}+\\chi^{2\\dagger}_{-}\\chi^{2}_{+}=0,\\qquad\\chi^{1\\dagger}_{+}\\gamma_{a}\\chi^{1}_{-}\\mp\\chi^{2\\dagger}_{+}\\gamma_{a}\\chi^{2}_{-}=0",
+   "note": "Otherwise enhanced to AdS4 at regular points."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 3 (c = 0, SU(3)-structure limit)",
+  "metric": "ds^{2}(\\text{M}_{7})=\\frac{(h^{\\prime})^{2}}{m^{2}e^{2A}(1-e^{-4A}h^{2})}dy^{2}+ds^{2}(\\text{M}_{6})",
+  "definitions": [
+   {
+    "eq": "(3.4)",
+    "latex": "e^{2A}\\cos\\alpha=h,\\qquad V=-\\frac{h^{\\prime}}{me^{A}\\sqrt{1-e^{-4A}h^{2}}}dy"
+   },
+   {
+    "eq": "(3.13)",
+    "latex": "\\Psi^{(6)}_{+}=\\frac{e^{i\\beta}}{8}e^{-iJ_{2}},\\qquad\\Psi^{(6)}_{-}=\\frac{1}{8}\\Omega_{3}"
+   },
+   {
+    "eq": "(3.15)",
+    "latex": "dJ_{2}=\\frac{3}{2}\\text{Im}(\\overline{W}_{1}\\Omega_{3})+W_{3}+W_{4}\\wedge J_{2}+V\\wedge\\bigg(\\frac{2}{3}\\text{Re}EJ_{2}+T_{2}+\\text{Re}(\\iota_{\\overline{V}_{2}}\\Omega_{3})\\bigg),\\quad d\\Omega_{3}=W_{1}J_{2}\\wedge J_{2}+W_{2}\\wedge J_{2}+\\overline{W}_{5}\\wedge\\Omega_{3}+V\\wedge\\bigg(E\\Omega_{3}-2V_{2}\\wedge J+S\\bigg)",
+    "note": "Torsion classes; R = V_1 = T_1 = 0 always (3.17)."
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "Class III: restricted almost Kahler foliation (IIB, beta = pi/2)",
+   "where": "sec. 5.1",
+   "conditions": [
+    {
+     "eq": "(5.3)",
+     "latex": "A=A(y),\\qquad\\Phi=\\Phi(y)"
+    },
+    {
+     "eq": "(5.4)",
+     "latex": "V_{2}=\\text{Im}E=T_{1}=T_{2}=W_{1}=\\text{Re}W_{2}=W_{3}=W_{4}=W_{5}=0"
+    },
+    {
+     "eq": "(5.5)",
+     "latex": "\\text{Re}E=\\frac{3m}{2}\\frac{e^{A-\\Phi}\\sqrt{1-e^{-4A}h^{2}}\\partial_{y}(e^{\\Phi}h^{2})}{h^{\\prime}(e^{4A}-2h^{2})}"
+    },
+    {
+     "eq": "(5.7)",
+     "latex": "\\partial_{y}\\log\\left(\\frac{e^{2A-\\Phi}}{\\sqrt{1-e^{-4A}h^{2}}}\\right)=3\\frac{e^{-4A}hh^{\\prime}}{1-e^{-4A}h^{2}}"
+    }
+   ],
+   "fluxes": [
+    {
+     "eq": "(5.6)",
+     "latex": "H_{3}=e^{-2A}h\\text{Re}S+\\frac{hh^{\\prime}}{me^{3A}\\sqrt{1-e^{-4A}h^{2}}}dy\\wedge\\text{Im}W_{2}+\\frac{me^{3A-\\Phi}\\sqrt{1-e^{-4A}h^{2}}}{2hh^{\\prime}(e^{4A}-2h^{2})}\\partial_{y}(h^{2}e^{\\Phi})\\text{Re}\\Omega_{3}"
+    },
+    {
+     "eq": "(5.8)",
+     "latex": "f_{1}=-2\\frac{e^{-2A-\\Phi}h}{\\sqrt{1-e^{-4A}h^{2}}}d\\log(e^{2A}h),\\ f_{3}=\\frac{e^{2A-\\Phi}\\sqrt{1-e^{-4A}h^{2}}}{h}H_{3}+\\frac{me^{A-\\Phi}}{h}\\text{Re}\\Omega_{3},\\ f_{5}=\\frac{e^{-2A-\\Phi}h^{\\prime}}{\\sqrt{1-e^{-4A}h^{2}}}dy\\wedge J_{2}\\wedge J_{2},\\ f_{7}=0"
+    }
+   ],
+   "note": "dH3 = 0 must be imposed in addition."
+  },
+  {
+   "name": "Class IV: broad class (IIB, cos beta != 0)",
+   "where": "sec. 5.2",
+   "conditions": [
+    {
+     "eq": "(5.10)",
+     "latex": "e^{2A-\\Phi}\\cos\\beta=c_{1},\\qquad d\\left(\\tan\\beta(1-e^{-4A}h^{2})\\right)+\\frac{3}{2}h^{2}\\tan\\beta d(e^{-4A})=0"
+    },
+    {
+     "eq": "(5.12)",
+     "latex": "\\text{Im}E=\\text{Re}W_{1}=\\text{Re}W_{2}=0"
+    },
+    {
+     "eq": "(5.13)",
+     "latex": "\\text{Re}E=-\\frac{mh^{2}(2-\\cos(2\\beta))\\partial_{y}\\log(e^{A}h)}{e^{3A}h^{\\prime}\\sqrt{1-e^{-4A}h^{2}}},\\ \\text{Re}V_{2}=-\\frac{\\cos\\beta}{(1-e^{-4A}h^{2})}d_{6}(e^{-2A}h),\\ \\text{Im}W_{1}=-\\frac{2m}{3}\\frac{\\cos\\beta h}{e^{A}h^{\\prime}\\sqrt{1-e^{-4A}h^{2}}}\\partial_{y}\\log(e^{A}h),\\ \\text{Im}W_{2}=-\\frac{e^{2A}}{h\\cos\\beta}T_{2},\\ W_{3}=e^{-2A}h\\cos\\beta\\text{Re}S",
+     "note": "plus W4, Re W5 as printed"
+    }
+   ],
+   "fluxes": [
+    {
+     "eq": "(5.11)",
+     "latex": "H_{3}=d(\\tan\\beta J_{2})"
+    },
+    {
+     "eq": "(5.14)",
+     "latex": "f_{1}=-\\frac{2c_{1}}{3h\\tan\\beta}d(\\sqrt{1-e^{-4A}h^{2}}\\tan^{2}\\beta),\\ f_{5}=-\\frac{c_{1}\\tan\\beta h^{\\prime}}{e^{4A}\\sqrt{1-e^{-4A}h^{2}}}dy\\wedge J_{2}^{2},\\ f_{7}=\\frac{c_{1}}{3e^{4A}\\sqrt{1-e^{-4A}h^{2}}}dy\\wedge J_{2}^{3}",
+     "note": "f3 as printed"
+    }
+   ],
+   "note": "No further conditions; includes the D1-D5 near horizon (beta = 0)."
+  }
+ ],
+ "equations_of_motion": [
+  {
+   "eq": "(2.13)",
+   "latex": "dH_{3}=0",
+   "note": "The only additional condition needed for N=(1,1)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2",
+  "statement": "(2.12a)-(2.12h) (with (2.4), (2.9)) are sufficient for N=(1,1); with dH3 = 0 all equations of motion follow."
+ },
+ "special_cases": [
+  {
+   "name": "D1-D5 near horizon",
+   "where": "sec. 6.1"
+  },
+  {
+   "name": "Conformally CY3 / nearly Kahler / twistor / S3 over Sigma3",
+   "where": "secs. 6.2-6.5"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

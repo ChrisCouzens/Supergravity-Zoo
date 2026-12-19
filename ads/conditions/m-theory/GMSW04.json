@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "id": "m-theory/GMSW04",
+ "reference": "GMSW04",
+ "arxiv": "hep-th/0402153",
+ "title": "Supersymmetric AdS5 solutions of M-theory",
+ "theory": "11d",
+ "ads": 5,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "4d N=1 SCFTs",
+  "algebra": "\\mathfrak{su}(2,2|1)",
+  "note": "At least one Killing spinor of the form psi (x) e^{lambda/2} xi with psi an AdS5 Killing spinor (2.7)."
+ },
+ "scope": "Most general warped product AdS5 x M6 with G a four-form on M6 admitting at least one supersymmetry (sec. 2). If the internal spinor xi is chiral there are no AdS5 solutions (only R^{1,4} x CY3), so xi has indefinite chirality.",
+ "conventions": {
+  "where": "Appendix A",
+  "signature": "(-,+,...,+)",
+  "notes": "Gamma_{012...10} = epsilon_{012...10} = 1; Majorana representation, C = Gamma_0. Hodge star contracts the LAST indices of epsilon: *w_{mu1..mu(11-p)} = sqrt(-g)/p! eps_{mu1..mu(11-p)}^{nu1..nup} w_{nu1..nup} (A.5) (the zoo checkers contract the first indices).",
+  "equations": [
+   {
+    "eq": "(A.2)",
+    "latex": "S=\\frac{1}{2\\kappa^{2}}\\int\\mathrm{d}^{11}x\\sqrt{-g}\\,R-\\frac{1}{2}G\\wedge*G-\\frac{1}{6}C\\wedge G\\wedge G"
+   },
+   {
+    "eq": "(A.3)",
+    "latex": "\\nabla_{\\mu}\\epsilon+\\frac{1}{288}\\big[\\Gamma_{\\mu}{}^{\\nu_{1}\\nu_{2}\\nu_{3}\\nu_{4}}-8\\delta_{\\mu}^{\\nu_{1}}\\Gamma^{\\nu_{2}\\nu_{3}\\nu_{4}}\\big]G_{\\nu_{1}\\nu_{2}\\nu_{3}\\nu_{4}}\\epsilon=0"
+   },
+   {
+    "eq": "(A.4)",
+    "latex": "R_{\\mu\\nu}-\\frac{1}{12}\\Big(G_{\\mu\\sigma_{1}\\sigma_{2}\\sigma_{3}}G_{\\nu}{}^{\\sigma_{1}\\sigma_{2}\\sigma_{3}}-\\frac{1}{12}g_{\\mu\\nu}G^{2}\\Big)=0,\\qquad\\mathrm{d}*G+\\frac{1}{2}G\\wedge G=0"
+   },
+   {
+    "eq": "(A.5)",
+    "latex": "*\\omega_{\\mu_{1}\\dots\\mu_{11-p}}=\\frac{\\sqrt{-g}}{p!}\\epsilon_{\\mu_{1}\\dots\\mu_{11-p}}{}^{\\nu_{1}\\dots\\nu_{p}}\\omega_{\\nu_{1}\\dots\\nu_{p}}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "\\mathrm{d}s^{2}=\\mathrm{e}^{2\\lambda(v)}\\big[\\mathrm{d}s^{2}(AdS_{5})+\\mathrm{d}s^{2}(M_{6})\\big],\\qquad G=\\frac{1}{4!}G_{\\mu_{1}\\mu_{2}\\mu_{3}\\mu_{4}}\\mathrm{d}v^{\\mu_{1}}\\wedge\\mathrm{d}v^{\\mu_{2}}\\wedge\\mathrm{d}v^{\\mu_{3}}\\wedge\\mathrm{d}v^{\\mu_{4}}",
+   "note": "G is a four-form on M6."
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "R_{\\alpha\\beta}=-4m^{2}g_{\\alpha\\beta}",
+   "note": "AdS5 of radius 1/m."
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.7)",
+   "latex": "D_{a}\\psi\\equiv\\Big(\\partial_{a}-\\frac{1}{4}\\omega_{abc}\\rho^{bc}\\Big)\\psi=\\frac{1}{2}im\\rho_{a}\\psi"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "\\Big[\\nabla_{m}+\\frac{1}{2}im\\gamma_{m}\\gamma_{7}-\\frac{1}{24}\\mathrm{e}^{-3\\lambda}\\gamma^{n_{1}n_{2}n_{3}}G_{mn_{1}n_{2}n_{3}}\\Big]\\xi=0,\\qquad\\Big[\\gamma^{m}\\nabla_{m}\\lambda+\\frac{1}{144}\\mathrm{e}^{-3\\lambda}\\gamma^{m_{1}m_{2}m_{3}m_{4}}G_{m_{1}m_{2}m_{3}m_{4}}-im\\gamma_{7}\\Big]\\xi=0",
+   "note": "Internal Killing spinor equations on M6."
+  }
+ ],
+ "structure": "Local SU(2)-structure on M6 (not global in general), specified by J, Omega, K^1, K^2 (eq. 2.12); xi = sqrt(2)(cos(alpha) eta_1 + sin(alpha) eta_2^*) (2.11), zeta = pi/2 - 2 alpha. cos(zeta) K^2 is dual to a Killing vector (the U(1)_R), with L_K lambda = L_K G = 0 (2.27), (2.30).",
+ "conditions": [
+  {
+   "eq": "(2.13)",
+   "latex": "\\mathrm{e}^{-3\\lambda}\\mathrm{d}(\\mathrm{e}^{3\\lambda}\\sin\\zeta)=2mK^{1}\\cos\\zeta"
+  },
+  {
+   "eq": "(2.14)",
+   "latex": "\\mathrm{e}^{-6\\lambda}\\mathrm{d}(\\mathrm{e}^{6\\lambda}\\Omega\\cos\\zeta)=3m\\,\\Omega\\wedge(-K^{1}\\sin\\zeta+iK^{2})"
+  },
+  {
+   "eq": "(2.15)",
+   "latex": "\\mathrm{e}^{-6\\lambda}\\mathrm{d}(\\mathrm{e}^{6\\lambda}K^{2}\\cos\\zeta)=\\mathrm{e}^{-3\\lambda}*G+4m(J-K^{1}\\wedge K^{2}\\sin\\zeta)"
+  },
+  {
+   "eq": "(2.16)",
+   "latex": "\\mathrm{e}^{-6\\lambda}\\mathrm{d}(\\mathrm{e}^{6\\lambda}J\\wedge K^{2}\\cos\\zeta)=\\mathrm{e}^{-3\\lambda}G\\sin\\zeta+m(J\\wedge J-2J\\wedge K^{1}\\wedge K^{2}\\sin\\zeta)",
+   "note": "With *J = J ^ K^1 ^ K^2. Equations (2.13)-(2.16) are the necessary and sufficient differential conditions (sec. 2.2)."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 2.3, summary (2.51)-(2.59)",
+  "metric": [
+   {
+    "eq": "(2.51)",
+    "latex": "\\mathrm{d}s^{2}=\\mathrm{e}^{-6\\lambda}\\big(\\hat{g}_{ij}\\mathrm{d}x^{i}\\mathrm{d}x^{j}+\\sec^{2}\\zeta\\,\\mathrm{d}y^{2}\\big)+\\frac{1}{9m^{2}}\\cos^{2}\\zeta(\\mathrm{d}\\psi+\\rho)^{2}",
+    "note": "Metric on M6; hat g, lambda, zeta and rho = rho_i dx^i are functions of x^i and y."
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(2.52)",
+    "latex": "\\text{(a) } \\partial/\\partial\\psi \\text{ is a Killing vector}"
+   },
+   {
+    "eq": "(2.53)",
+    "latex": "\\text{(b) } \\hat{g} \\text{ is a family of K\\\"ahler metrics on } M_{4} \\text{ parameterized by } y"
+   },
+   {
+    "eq": "(2.54)",
+    "latex": "\\text{(c) the corresponding complex structure } \\hat{J}_{i}{}^{j} \\text{ is independent of } y \\text{ and } \\psi"
+   },
+   {
+    "eq": "(2.55)",
+    "latex": "2my=\\mathrm{e}^{3\\lambda}\\sin\\zeta"
+   },
+   {
+    "eq": "(2.56)",
+    "latex": "\\rho=\\hat{P}+\\hat{J}\\cdot\\mathrm{d}_{4}\\log\\cos\\zeta,\\qquad\\hat{P}=\\frac{1}{2}\\hat{J}\\cdot\\mathrm{d}\\log\\sqrt{\\hat{g}},\\qquad\\hat{\\Re}=\\mathrm{d}\\hat{P}"
+   },
+   {
+    "eq": "(2.57)",
+    "latex": "\\partial_{y}\\hat{J}=-\\frac{2}{3}y\\,\\mathrm{d}_{4}\\rho"
+   },
+   {
+    "eq": "(2.58)",
+    "latex": "\\partial_{y}\\log\\sqrt{\\hat{g}}=-3y^{-1}\\tan^{2}\\zeta-2\\partial_{y}\\log\\cos\\zeta"
+   },
+   {
+    "eq": "(2.59)",
+    "latex": "(\\mathrm{d}_{4}\\rho)^{+}=3m^{2}\\mathrm{e}^{-6\\lambda}\\sec^{2}\\zeta\\big(1+6y\\partial_{y}\\lambda\\big)\\hat{J}",
+    "note": "Equivalent form of (2.58), using (2.57)."
+   }
+  ],
+  "also": [
+   {
+    "eq": "(2.35)",
+    "latex": "\\mathrm{d}_{4}\\hat{J}=0"
+   },
+   {
+    "eq": "(2.37)",
+    "latex": "\\partial_{\\psi}\\hat{J}=0"
+   },
+   {
+    "eq": "(2.38)",
+    "latex": "\\mathrm{d}_{4}\\hat{\\Omega}=(\\mathrm{i}\\rho-\\mathrm{d}_{4}\\log\\cos\\zeta)\\wedge\\hat{\\Omega}"
+   },
+   {
+    "eq": "(2.39)",
+    "latex": "\\partial_{y}\\hat{\\Omega}=\\big(-\\tfrac{3}{2}y^{-1}\\tan^{2}\\zeta-\\partial_{y}\\log\\cos\\zeta\\big)\\hat{\\Omega}"
+   },
+   {
+    "eq": "(2.40)",
+    "latex": "\\partial_{\\psi}\\hat{\\Omega}=\\mathrm{i}\\hat{\\Omega}"
+   },
+   {
+    "eq": "(2.47)",
+    "latex": "\\mathrm{e}^{3\\lambda}\\cos^{3}\\zeta\\,\\partial_{y}\\rho=-6m\\hat{J}\\cdot\\mathrm{d}_{4}\\zeta",
+    "note": "Compatibility of (2.46) with (2.44)."
+   }
+  ]
+ },
+ "fluxes": [
+  {
+   "eq": "(2.50)",
+   "latex": "G=-(\\partial_{y}\\mathrm{e}^{-6\\lambda})\\widehat{\\mathrm{vol}}_{4}-\\mathrm{e}^{-9\\lambda}\\sec\\zeta(\\hat{*}_{4}\\mathrm{d}_{4}\\mathrm{e}^{6\\lambda})\\wedge K^{1}-\\frac{1}{3m}\\cos^{3}\\zeta(\\hat{*}_{4}\\partial_{y}\\rho)\\wedge K^{2}+\\mathrm{e}^{3\\lambda}\\Big[\\frac{1}{3m}\\cos^{2}\\zeta\\,\\hat{*}_{4}\\mathrm{d}_{4}\\rho-4m\\mathrm{e}^{-6\\lambda}\\hat{J}\\Big]\\wedge K^{1}\\wedge K^{2}",
+   "note": "With K^1 = e^{-3 lambda} sec(zeta) dy (2.25) and K^2 = (1/3m) cos(zeta)(dpsi + rho) (2.28)."
+  }
+ ],
+ "sufficiency": {
+  "where": "end of sec. 2.2 and sec. 2.3",
+  "statement": "Conditions (2.13)-(2.16) are equivalent to the d=7 conditions (2.19), which are necessary and sufficient for a Killing spinor; for m != 0 they also imply the G equation of motion and the Bianchi identity (2.9), and hence (by integrability) all the equations of motion. In local form, (2.52)-(2.58) are necessary and sufficient for supersymmetry and the equations of motion, with G given by (2.50)."
+ },
+ "special_cases": [
+  {
+   "name": "Complex M6",
+   "where": "sec. 3",
+   "note": "When M6 is complex the conditions reduce to a single non-linear ODE; regular compact solutions are S^2 bundles over KE4 or products of Riemann surfaces (secs. 3-5)."
+  },
+  {
+   "name": "Minkowski5 (m = 0)",
+   "where": "Appendix D",
+   "note": "Treated separately; the extra Bianchi conditions must be imposed."
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "2.1",
+   "2.2",
+   "2.3",
+   "A"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

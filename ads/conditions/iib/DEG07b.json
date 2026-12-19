@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "id": "iib/DEG07b",
+ "reference": "DEG07b",
+ "arxiv": "0705.1004",
+ "title": "Gravity duals of half-BPS Wilson loops",
+ "theory": "iib",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "half-BPS Wilson loops in N=4 SYM",
+  "algebra": "OSp(4^{*}|4)",
+  "note": "SO(2,1) x SO(3) x SO(5) bosonic symmetry; 16 supersymmetries."
+ },
+ "scope": "Complete local solution of IIB with AdS2 x S2 x S4 warped over a Riemann surface Sigma with 16 supersymmetries (3.1)-(3.7).",
+ "conventions": {
+  "where": "sec. 3",
+  "signature": "mostly plus",
+  "notes": "SU(1,1) formalism; every solution is an SU(1,1) transform of one with zero axion (sec. 5.3).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(3.1)",
+   "latex": "ds^{2}=f_{1}^{2}ds^{2}_{AdS_{2}}+f_{2}^{2}ds^{2}_{S^{2}}+f_{4}^{2}ds^{2}_{S^{4}}+ds^{2}_{\\Sigma}"
+  },
+  {
+   "eq": "(3.5)",
+   "latex": "F_{(5)}=\\bigg(-e^{0123}\\wedge{\\cal F}+e^{4567}\\wedge*_{2}{\\cal F}\\bigg)"
+  },
+  {
+   "eq": "(3.6)",
+   "latex": "G=e^{01}\\wedge{\\cal G}+ie^{23}\\wedge{\\cal H}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(7.13)",
+   "latex": "h_{1}\\equiv{\\cal A}+\\bar{\\cal A},\\qquad h_{2}\\equiv{\\cal B}+\\bar{\\cal B}",
+   "note": "real harmonic functions on Sigma"
+  },
+  {
+   "eq": "(7.17)",
+   "latex": "V=\\partial_{u}h_{1}\\partial_{\\bar{u}}h_{2}-\\partial_{\\bar{u}}h_{1}\\partial_{u}h_{2},\\ W=\\partial_{u}h_{1}\\partial_{\\bar{u}}h_{2}+\\partial_{\\bar{u}}h_{1}\\partial_{u}h_{2},\\ N_{1}=2h_{1}h_{2}|\\partial_{u}h_{1}|^{2}-h_{1}^{2}W,\\ N_{2}=2h_{1}h_{2}|\\partial_{u}h_{2}|^{2}-h_{2}^{2}W"
+  },
+  {
+   "eq": "(7.16)",
+   "latex": "e^{4\\phi}=-\\,{2h_{1}h_{2}|\\partial_{w}h_{2}|^{2}-h_{2}^{2}(\\partial_{w}h_{1}\\partial_{\\bar{w}}h_{2}+\\partial_{w}h_{2}\\partial_{\\bar{w}}h_{1})\\over 2h_{1}h_{2}|\\partial_{w}h_{1}|^{2}-h_{1}^{2}(\\partial_{w}h_{1}\\partial_{\\bar{w}}h_{2}+\\partial_{w}h_{2}\\partial_{\\bar{w}}h_{1})}",
+   "note": "Opposite overall sign to DEG07a."
+  },
+  {
+   "eq": "(7.18)",
+   "latex": "\\rho^{8}=-{W^{2}N_{1}N_{2}\\over h_{1}^{4}h_{2}^{4}}",
+   "note": "Positivity requires N_1 N_2 < 0."
+  },
+  {
+   "eq": "(7.21)",
+   "latex": "\\rho^{2}f_{1}f_{2}=-2\\nu W"
+  },
+  {
+   "eq": "(7.26)",
+   "latex": "N_{1}W<0:\\quad f_{1}^{4}=-4e^{+2\\phi}h_{1}^{4}\\,{W\\over N_{1}},\\quad f_{2}^{4}=+4e^{-2\\phi}h_{2}^{4}\\,{W\\over N_{2}},\\quad f_{4}^{4}=+4e^{-2\\phi}\\,{N_{2}\\over W}"
+  },
+  {
+   "eq": "(7.27)",
+   "latex": "N_{1}W>0:\\quad f_{1}^{4}=-4e^{-2\\phi}h_{2}^{4}\\,{W\\over N_{2}},\\quad f_{2}^{4}=+4e^{+2\\phi}h_{1}^{4}\\,{W\\over N_{1}},\\quad f_{4}^{4}=+4e^{+2\\phi}h_{1}^{4}h_{2}^{4}\\,{V^{4}\\over N_{1}N_{2}^{2}W}"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 7",
+  "also": "Sigma metric ds^2_Sigma = 4 rho^2 |dw|^2 (conformal coordinates as in DEG07a); three-form fluxes in sec. 7.6."
+ },
+ "sufficiency": {
+  "where": "sec. 7.6, App. C",
+  "statement": "Bianchi identities checked in sec. 7.6; reduced field equations in App. C."
+ },
+ "special_cases": [
+  {
+   "name": "AdS5 x S5",
+   "where": "sec. 8.1"
+  },
+  {
+   "name": "Regularity and hyperelliptic solutions",
+   "where": "secs. 9-10"
+  }
+ ],
+ "source": {
+  "sections": [
+   "3.1",
+   "7.3",
+   "7.4",
+   "7.5"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

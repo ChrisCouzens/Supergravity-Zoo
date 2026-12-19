@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "id": "iia/LMNR19",
+ "reference": "LMNR19",
+ "arxiv": "1908.09851",
+ "title": "AdS3 solutions in massive IIA with small N=(4,0) supersymmetry",
+ "theory": "iia",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "2d small N=(4,0) SCFTs",
+  "algebra": "\\mathfrak{su}(1,1|2)",
+  "note": "SU(2)_R on a round S2; N=1 sub-sector suffices (sec. 2.1)."
+ },
+ "scope": "Massive IIA AdS3 x S2 x M5 with small N=(4,0) and an SU(2) structure on M5 (equal internal spinor norms, no electric H). Two classes: I (conformal CY2) and II (Kahler four-manifold).",
+ "conventions": {
+  "where": "sec. 2.2",
+  "signature": "string frame, democratic RR",
+  "notes": "Unit-radius AdS3; lambda(X_n) = (-1)^{n(n-1)/2} X_n; (X,Y) = (lambda(X) ^ Y)_7.",
+  "equations": [
+   {
+    "eq": "(2.24)",
+    "latex": "F=f+e^{2A}\\text{vol}(\\text{AdS}_{3})\\wedge\\star_{7}\\lambda(f)",
+    "note": "as printed"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.21)",
+   "latex": "\\chi_{1}=\\frac{e^{\\frac{A}{2}}}{\\sqrt{2}}(\\sigma_{2}\\sigma_{1})_{\\alpha\\beta}\\bigg(\\sin\\left(\\frac{\\alpha_{1}+\\alpha_{2}}{2}\\right)\\xi^{\\alpha}+\\cos\\left(\\frac{\\alpha_{1}+\\alpha_{2}}{2}\\right)\\hat{\\xi}^{\\alpha}\\bigg)\\otimes\\eta^{\\beta}_{1},\\quad \\chi_{2}=(\\alpha_{1}+\\alpha_{2}\\to\\alpha_{1}-\\alpha_{2},\\ \\eta_{1}\\to\\eta_{2})"
+  },
+  {
+   "eq": "(2.22)",
+   "latex": "\\eta_{1}=\\eta,\\quad\\eta_{2}=e^{i\\beta}\\eta,\\quad|\\eta|^{2}=1"
+  },
+  {
+   "eq": "(2.28)",
+   "latex": "\\cos\\alpha_{1}=0,\\qquad\\alpha_{2}=\\alpha"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(2.23)",
+   "latex": "\\Psi_{+}+i\\Psi_{-}=\\chi^{1}\\otimes\\chi^{2\\dagger}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.25a)",
+   "latex": "d_{H}(e^{A-\\Phi}\\Psi_{-})=0"
+  },
+  {
+   "eq": "(2.25b)",
+   "latex": "d_{H}(e^{2A-\\Phi}\\Psi_{+})-2e^{A-\\Phi}\\Psi_{-}=\\frac{e^{3A}}{8}\\star_{7}\\lambda(f)"
+  },
+  {
+   "eq": "(2.25c)",
+   "latex": "e^{A-\\Phi}(f,\\Psi_{-})-\\frac{1}{2}\\text{vol}(\\text{M}_{7})=0"
+  }
+ ],
+ "cases": [
+  {
+   "name": "Class I: conformal CY2",
+   "where": "sec. 3.1",
+   "metric": {
+    "eq": "(3.1)",
+    "latex": "ds^{2}=\\frac{u}{\\sqrt{h_{4}h_{8}}}\\bigg(ds^{2}(\\text{AdS}_{3})+\\frac{h_{8}h_{4}}{4h_{8}h_{4}+(u^{\\prime})^{2}}ds^{2}(\\text{S}^{2})\\bigg)+\\sqrt{\\frac{h_{4}}{h_{8}}}ds^{2}(\\text{CY}_{2})+\\frac{\\sqrt{h_{4}h_{8}}}{u}d\\rho^{2}"
+   },
+   "definitions": [
+    {
+     "eq": "(3.1)",
+     "latex": "e^{-\\Phi}=\\frac{h_{8}^{\\frac{3}{4}}}{2h_{4}^{\\frac{1}{4}}\\sqrt{u}}\\sqrt{4h_{8}h_{4}+(u^{\\prime})^{2}},\\quad H=\\frac{1}{2}d\\Bigl(-\\rho+\\frac{uu^{\\prime}}{4h_{4}h_{8}+(u^{\\prime})^{2}}\\Bigr)\\wedge\\text{vol}(\\text{S}^{2})+\\frac{1}{h_{8}^{2}}d\\rho\\wedge H_{2}"
+    },
+    {
+     "eq": "(3.2a)",
+     "latex": "F_{0}=h_{8}^{\\prime}"
+    },
+    {
+     "eq": "(3.2b)",
+     "latex": "F_{2}=-\\frac{1}{h_{8}}H_{2}-\\frac{1}{2}\\bigg(h_{8}-\\frac{h^{\\prime}_{8}u^{\\prime}u}{4h_{8}h_{4}+(u^{\\prime})^{2}}\\bigg)\\text{vol}(\\text{S}^{2})",
+     "note": "F4 (3.2c) as printed"
+    },
+    {
+     "eq": "(3.5)",
+     "latex": "H_{2}=g_{1}(\\hat{e}^{1}\\wedge\\hat{e}^{2}-\\hat{e}^{3}\\wedge\\hat{e}^{4})+g_{2}(\\hat{e}^{1}\\wedge\\hat{e}^{3}+\\hat{e}^{2}\\wedge\\hat{e}^{4})+g_{3}(\\hat{e}^{1}\\wedge\\hat{e}^{4}-\\hat{e}^{2}\\wedge\\hat{e}^{3})"
+    }
+   ],
+   "conditions": [
+    {
+     "eq": "(3.3)",
+     "latex": "u^{\\prime\\prime}=0,\\qquad H_{2}+\\hat{\\star}_{4}H_{2}=0",
+     "note": "supersymmetry"
+    },
+    {
+     "eq": "(3.6)",
+     "latex": "h^{\\prime\\prime}_{8}=0,\\quad dH_{2}=0,\\quad\\frac{h_{8}}{u}\\nabla^{2}_{\\text{CY}_{2}}h_{4}+\\partial_{\\rho}^{2}h_{4}+\\frac{2}{h_{8}^{3}}(g_{1}^{2}+g_{2}^{2}+g_{3}^{2})=0",
+     "note": "Bianchi identities away from sources"
+    }
+   ],
+   "note": "u = 1, H2 = 0: D4-D8 on AdS3 x S2 x CY2."
+  },
+  {
+   "name": "Class II: Kahler four-manifold",
+   "where": "sec. 4.1",
+   "metric": {
+    "eq": "(4.1)",
+    "latex": "ds^{2}=\\frac{u}{\\sqrt{hw^{2}-v^{2}}}\\bigg[ds^{2}(\\text{AdS}_{3})+\\frac{hw^{2}-v^{2}}{4(hw^{2}-v^{2})+(u^{\\prime})^{2}}ds^{2}(\\text{S}^{2})\\bigg]+\\frac{\\sqrt{hw^{2}-v^{2}}}{u}\\bigg[\\frac{u}{hw}ds^{2}(\\hat{\\text{M}}_{4})+d\\rho^{2}\\bigg]"
+   },
+   "definitions": [
+    {
+     "eq": "(4.1)",
+     "latex": "H=\\frac{1}{2}d\\left(-\\rho+\\frac{uu^{\\prime}}{4(hw^{2}-v^{2})+(u^{\\prime})^{2}}\\right)\\wedge\\text{vol}(\\text{S}^{2})+d\\left(\\frac{v}{wh}\\hat{J}\\right),\\quad e^{-\\Phi}=\\frac{wh^{\\frac{1}{2}}\\sqrt{4(hw^{2}-v^{2})+(u^{\\prime})^{2}}}{2\\sqrt{u}(hw^{2}-v^{2})^{\\frac{1}{4}}}"
+    },
+    {
+     "eq": "(4.3)",
+     "latex": "F_{0}=v^{\\prime}",
+     "note": "F2, F4 as printed in (4.3)"
+    }
+   ],
+   "conditions": [
+    {
+     "eq": "(4.2)",
+     "latex": "u^{\\prime\\prime}=0,\\qquad\\partial_{\\rho}\\left(\\frac{\\hat{g}^{\\frac{1}{2}}}{h}\\right)=0,\\qquad i\\partial\\overline{\\partial}\\log h=\\hat{\\mathfrak{R}}",
+     "note": "supersymmetry"
+    },
+    {
+     "eq": "(4.4)",
+     "latex": "v^{\\prime\\prime}=0,\\qquad2i\\partial\\overline{\\partial}h=\\partial_{\\rho}^{2}(w\\hat{J})",
+     "note": "Bianchi identities away from sources"
+    }
+   ],
+   "note": "(4.2) and (4.4) are necessary and sufficient without sources."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.2, 3.1, 4.1",
+  "statement": "(2.25) imply N=1 (hence small N=(4,0)); in each class the stated supersymmetry PDEs plus Bianchi identities are necessary and sufficient away from sources."
+ },
+ "special_cases": [
+  {
+   "name": "T-dual of D5 on AdS3 x S3 x CY2",
+   "where": "sec. 3.3"
+  },
+  {
+   "name": "Generalised F-theory solutions with 3-form flux",
+   "where": "sec. 4.3"
+  }
+ ],
+ "source": {
+  "sections": [
+   "2.2",
+   "3.1",
+   "4.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

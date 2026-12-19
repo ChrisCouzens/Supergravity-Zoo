@@ -1,0 +1,128 @@
+{
+ "schema": 1,
+ "id": "m-theory/GK07",
+ "reference": "GK07",
+ "arxiv": "0710.2590",
+ "title": "Geometries with Killing spinors and supersymmetric AdS solutions",
+ "theory": "11d",
+ "ads": 2,
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 3,
+   "note": "n = 3: AdS3 x Y7 with five-form flux only (3.8), N=(0,2)."
+  }
+ ],
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "superconformal quantum mechanics with two supercharges (n=4); 2d N=(0,2) for n=3",
+  "algebra": null,
+  "note": "Killing spinor with isotropy SU(n+1) on the cone (sec. 2.1)."
+ },
+ "scope": "\"GK geometry\": AdS2 x Y9 in D=11 (n = 4) with electric four-form flux (3.9), and AdS3 x Y7 in IIB (n = 3) with five-form flux (3.8). Y_{2n+1} is the link of a cone with the SU(n+1)-structure (1.3)/(2.11), and the Killing spinor is SU(n+1)-invariant.",
+ "conventions": {
+  "where": "sec. 2, 3",
+  "signature": "Riemannian on Y",
+  "notes": "Compared to refs. [1,2,3] (KP06 and Kim-Kim-Kim): B = 2(n-1)A/(2-n), and for IIB F^here = -4 F^there.",
+  "equations": [
+   {
+    "eq": "(2.2)",
+    "latex": "\\left[\\gamma^{\\alpha}\\nabla_{\\alpha}\\phi+\\frac{i}{12}e^{-2\\phi}f_{\\sigma_{1}\\sigma_{2}\\sigma_{3}}\\gamma^{\\sigma_{1}\\sigma_{2}\\sigma_{3}}\\right]\\epsilon=0,\\qquad \\left[\\nabla_{\\alpha}-\\frac{i}{24}e^{-2\\phi}f_{\\sigma_{1}\\sigma_{2}\\sigma_{3}}\\gamma_{\\alpha}{}^{\\sigma_{1}\\sigma_{2}\\sigma_{3}}\\right]\\epsilon=0",
+    "note": "On the 2n+2-dimensional cone."
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(3.9)",
+   "latex": "ds^{2}=e^{-2B/3}[ds^{2}(AdS_{2})+ds^{2}_{9}],\\qquad G_{4}=Vol(AdS_{2})\\wedge F",
+   "note": "n = 4, D=11."
+  },
+  {
+   "eq": "(3.8)",
+   "latex": "ds^{2}=e^{-B/2}[ds^{2}(AdS_{3})+ds^{2}_{7}],\\qquad F_{5}=-\\frac{1}{4}[Vol(AdS_{3})\\wedge F-*_{7}F]",
+   "note": "n = 3, IIB."
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(3.6)",
+   "latex": "\\left[\\Gamma^{a}\\nabla_{a}B+i\\frac{2(n-1)}{n-2}+\\frac{1}{2}e^{B}F_{ab}\\Gamma^{ab}\\right]\\eta=0,\\qquad \\left[\\nabla_{c}+\\frac{i}{2}\\Gamma_{c}+\\frac{1}{8}\\ e^{B}F_{ab}\\Gamma_{c}{}^{ab}\\right]\\eta=0"
+  }
+ ],
+ "structure": "SU(n+1) structure (J, Omega) on the cone; U(n) (metric contact) structure on Y_{2n+1} with a constant-norm Killing Reeb vector xi.",
+ "conditions": [
+  {
+   "eq": "(1.3)",
+   "latex": "d[e^{n\\phi}\\Omega]=0,\\qquad d[e^{2(n-1)\\phi}J^{n}]=0,\\qquad d[e^{2\\phi}J]=f",
+   "note": "On the cone; equivalent to the Killing spinor equations (2.2) with SU(n+1)-invariant spinor."
+  },
+  {
+   "eq": "(1.4)",
+   "latex": "d\\left[e^{2(n-3)\\phi}*_{2n+2}f\\right]=0",
+   "note": "Flux equation of motion; imposed in addition."
+  },
+  {
+   "eq": "(1.5)",
+   "latex": "ds^{2}_{2n+2}=dr^{2}+r^{2}ds^{2}_{2n+1},\\quad e^{-2\\phi}=r^{\\frac{2(n-1)}{n-2}}e^{B},\\quad f=r^{\\frac{n}{2-n}}dr\\wedge F",
+   "note": "Cone condition giving the AdS solutions."
+  },
+  {
+   "eq": "(3.13)",
+   "latex": "dJ_{T}=0,\\quad (J_{T})^{n}\\wedge de^{B}=0,\\quad -\\frac{1}{c}e^{B}(J_{T})^{n}+n(J_{T})^{n-1}d\\eta=0,\\quad d\\bar{\\Omega}_{T}=\\frac{i}{c}\\eta\\wedge\\bar{\\Omega}_{T}",
+   "note": "c = (n-2)/2; with J = r eta ^ dr + r^2 e^B J_T, Omega = r^n e^{nB/2}(dr - i r eta) ^ Omega_T (3.12)."
+  },
+  {
+   "eq": "(3.14)",
+   "latex": "F=-\\frac{1}{c}J_{T}+d(e^{-B}\\eta)"
+  },
+  {
+   "eq": "(3.7)",
+   "latex": "d\\left[e^{(3-n)B}*_{2n+1}F\\right]=0"
+  }
+ ],
+ "local_form": {
+  "where": "(3.17)-(3.19)",
+  "metric": "ds^{2}_{2n+1}=c^{2}(dz+P)^{2}+e^{B}ds^{2}_{2n}",
+  "definitions": [
+   {
+    "eq": "(3.18)",
+    "latex": "e^{B}=c^{2}\\left(\\frac{R}{2}\\right),\\qquad F=-\\frac{1}{c}J_{T}+cd[e^{-B}(dz+P)]",
+    "note": "ds^2_{2n} Kahler with Kahler form J_T, dP = Ricci form rho."
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(3.19)",
+    "latex": "\\Box R+R_{ij}R^{ij}-\\frac{1}{2}R^{2}=0",
+    "note": "Master equation; R > 0 required (sec. 1)."
+   }
+  ],
+  "also": "Any local Kahler metric in 2n dimensions solving (3.19) gives, via (3.17)-(3.18), a solution of the Killing spinor equations (3.6) and the equations of motion (3.3). Regular, quasi-regular and irregular cases as for Sasakian geometry."
+ },
+ "equations_of_motion": [
+  {
+   "eq": "(3.3)",
+   "latex": "R_{ab}+(n-1)\\nabla_{ab}B+\\frac{(n-2)}{2}\\nabla_{a}B\\nabla_{b}B+g_{ab}\\frac{2}{n-2}+\\frac{1}{2}e^{2B}F_{ac}F_{b}{}^{c}-\\frac{1}{4}g_{ab}F^{2}=0"
+  },
+  {
+   "eq": "(3.3)",
+   "latex": "\\nabla^{2}B-(n-1)(\\nabla B)^{2}-\\frac{4(n-1)}{(n-2)^{2}}+\\frac{e^{2B}}{2}F^{2}=0"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3",
+  "statement": "Killing spinor equations (3.6) plus dF = 0 and (3.7) imply all equations of motion (3.3). The Bianchi identity is automatic from (3.14), so only (3.7), i.e. the master equation (3.19), must be imposed."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "1",
+   "2",
+   "3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

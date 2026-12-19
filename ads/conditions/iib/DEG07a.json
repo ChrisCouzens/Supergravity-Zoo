@@ -1,0 +1,116 @@
+{
+ "schema": 1,
+ "id": "iib/DEG07a",
+ "reference": "DEG07a",
+ "arxiv": "0705.0022",
+ "title": "Exact half-BPS type IIB interface solutions. I. Local solution and supersymmetric Janus",
+ "theory": "iib",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "4d N=4 SYM with a half-BPS interface (3d N=4 defect)",
+  "algebra": "OSp(4|4,\\mathbb{R})",
+  "note": "Half-BPS; SO(2,3) x SO(3) x SO(3) bosonic symmetry."
+ },
+ "scope": "Complete local solution of IIB with AdS4 x S2 x S2 warped over a Riemann surface Sigma with 16 supersymmetries (4.3)-(4.10).",
+ "conventions": {
+  "where": "sec. 3",
+  "signature": "mostly plus",
+  "notes": "SU(1,1) formalism; P, Q from the axion-dilaton B (3.1); every half-BPS solution is an SU(1,1) transform of one with zero axion (sec. 6.4).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(4.3)",
+   "latex": "ds^{2}=f_{4}^{2}ds^{2}_{AdS_{4}}+f_{1}^{2}ds^{2}_{S_{1}^{2}}+f_{2}^{2}ds^{2}_{S^{2}_{2}}+ds^{2}_{\\Sigma}"
+  },
+  {
+   "eq": "(4.10)",
+   "latex": "F_{(5)}=-e^{0123}\\wedge{\\cal F}+e^{4567}\\wedge*_{2}{\\cal F},\\qquad G=e^{45}\\wedge{\\cal G}+ie^{67}\\wedge{\\cal H}"
+  },
+  {
+   "eq": "(6.27)",
+   "latex": "ds^{2}_{\\Sigma}=4\\rho^{2}d\\bar{w}\\,dw",
+   "note": "conformal coordinates, in text"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(5.9)",
+   "latex": "0=p_{a}\\sigma^{a}\\sigma^{2}\\zeta^{*}+{1\\over 4}\\left(g_{a}\\tau^{(322)}-ih_{a}\\tau^{(333)}\\right)\\sigma^{a}\\zeta",
+   "note": "dilatino"
+  },
+  {
+   "eq": "(5.10)",
+   "latex": "0=D_{a}\\zeta+{i\\over 2}\\hat{\\omega}_{a}\\sigma^{3}\\zeta-{i\\over 2}q_{a}\\zeta+{1\\over 2}f_{b}\\tau^{(100)}\\sigma^{b}\\sigma_{a}\\zeta+{1\\over 16}\\left(-3g_{a}\\tau^{(322)}+g_{b}\\tau^{(322)}\\sigma^{ab}\\right)\\sigma^{2}\\zeta^{*}+{1\\over 16}\\left(3ih_{a}\\tau^{(333)}-ih_{b}\\tau^{(333)}\\sigma^{ab}\\right)\\sigma^{2}\\zeta^{*}",
+   "note": "plus algebraic (m), (i1), (i2) of (5.10)"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(9.24)",
+   "latex": "{\\cal A}-\\bar{\\cal A}=ih_{1},\\qquad{\\cal B}+\\bar{\\cal B}=h_{2}",
+   "note": "h1, h2 arbitrary real harmonic functions on Sigma"
+  },
+  {
+   "eq": "(9.29)",
+   "latex": "W\\equiv\\partial_{w}h_{1}\\partial_{\\bar{w}}h_{2}+\\partial_{w}h_{2}\\partial_{\\bar{w}}h_{1}"
+  },
+  {
+   "eq": "(9.28)",
+   "latex": "e^{4\\phi}={2h_{1}h_{2}|\\partial_{w}h_{2}|^{2}-h_{2}^{2}W\\over 2h_{1}h_{2}|\\partial_{w}h_{1}|^{2}-h_{1}^{2}W}",
+   "note": "Must be positive: a restriction on h1, h2."
+  },
+  {
+   "eq": "(9.30)",
+   "latex": "\\rho^{8}={W^{2}\\over h_{1}^{3}h_{2}^{3}}\\bigg(2h_{1}|\\partial_{w}h_{2}|^{2}-h_{2}W\\bigg)\\bigg(2h_{2}|\\partial_{w}h_{1}|^{2}-h_{1}W\\bigg)"
+  },
+  {
+   "eq": "(9.32)",
+   "latex": "\\rho\\,f_{1}=-2\\nu\\,{\\rm Re}\\left(e^{-2\\phi}|\\partial_{w}h_{2}|^{2}-e^{2\\phi}|\\partial_{w}h_{1}|^{2}-iW\\right)^{{1\\over 2}},\\quad \\rho\\,f_{2}=-2\\,{\\rm Im}\\left(e^{-2\\phi}|\\partial_{w}h_{2}|^{2}-e^{2\\phi}|\\partial_{w}h_{1}|^{2}-iW\\right)^{{1\\over 2}}"
+  },
+  {
+   "eq": "(9.32)",
+   "latex": "\\rho\\,f_{4}=\\left|e^{-\\phi}\\partial_{w}h_{2}-i\\,e^{\\phi}\\partial_{w}h_{1}\\right|+\\left|e^{-\\phi}\\partial_{w}h_{2}+i\\,e^{\\phi}\\partial_{w}h_{1}\\right|"
+  },
+  {
+   "eq": "(9.33)",
+   "latex": "\\rho^{2}f_{1}f_{2}=-2\\nu W,\\qquad\\rho^{2}(f_{1}^{2}-f_{2}^{2})=4e^{-2\\phi}|\\partial_{w}h_{2}|^{2}-4e^{2\\phi}|\\partial_{w}h_{1}|^{2}"
+  }
+ ],
+ "local_form": {
+  "where": "sec. 9",
+  "also": "Three-form potentials b_{1,2} (sec. 9.8) and five-form (sec. 9.9) also expressed via h1, h2; App. E gives f_i directly in h1, h2."
+ },
+ "sufficiency": {
+  "where": "sec. 8.3",
+  "statement": "Bianchi identities and field equations are derived from the BPS equations (sec. 8.3)."
+ },
+ "special_cases": [
+  {
+   "name": "AdS5 x S5",
+   "where": "sec. 10.1"
+  },
+  {
+   "name": "Half-BPS Janus",
+   "where": "sec. 10.3"
+  },
+  {
+   "name": "Constant dilaton implies AdS5 x S5",
+   "where": "sec. 6.9"
+  }
+ ],
+ "source": {
+  "sections": [
+   "4.1",
+   "5.2",
+   "6.8",
+   "9.5",
+   "9.6",
+   "9.7"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

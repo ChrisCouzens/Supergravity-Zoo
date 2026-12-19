@@ -1,0 +1,147 @@
+{
+ "schema": 1,
+ "id": "m-theory/KP06",
+ "reference": "KP06",
+ "arxiv": "hep-th/0607093",
+ "title": "Comments on AdS(2) solutions of D=11 supergravity",
+ "theory": "11d",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "superconformal quantum mechanics",
+  "algebra": null,
+  "note": "One AdS2 Killing spinor (2.8) times a 9d Dirac spinor eta."
+ },
+ "scope": "AdS2 x M9 in D=11 with purely electric flux G = Vol(AdS2) ^ F (pure M2-brane configurations). Chirality of eta on M8 (hence e^phi = e^A) is proved assuming M9 compact and A non-singular (sec. 3).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Lagrangian (2.1); gravitino variation (2.2) with +1/288. AdS2 of unit radius.",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "{\\cal L}=R\\,*1-\\frac{1}{2}G\\wedge*G-\\frac{1}{6}C\\wedge G\\wedge G"
+   },
+   {
+    "eq": "(2.2)",
+    "latex": "\\delta\\psi_{M}=\\nabla_{M}\\epsilon+\\frac{1}{288}\\left(\\Gamma_{M}^{~M_{1}\\cdots M_{4}}-8\\delta_{M}^{~M_{1}}\\Gamma^{M_{2}M_{3}M_{4}}\\right)G_{M_{1}\\cdots M_{4}}\\epsilon=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.3)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(AdS_{2})+g_{ab}dx^{a}dx^{b}"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "G={\\rm Vol}_{AdS_{2}}\\wedge F"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "\\bar{\\nabla}_{\\mu}\\varepsilon=\\frac{a}{2}\\gamma_{\\mu}\\varepsilon,\\qquad a=\\pm 1"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.9)",
+   "latex": "aie^{-A}\\eta+\\partial\\!\\!\\!/ A\\eta-\\frac{1}{6}e^{-2A}F\\!\\!\\!/\\eta=0"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "\\nabla_{a}\\eta+\\frac{1}{24}e^{-2A}\\left(\\gamma_{a}^{~bc}F_{bc}-4F_{ab}\\gamma^{b}\\right)\\eta=0"
+  }
+ ],
+ "definitions": [
+  {
+   "eq": "(3.1)-(3.3)",
+   "latex": "f=\\eta^{\\dagger}\\eta,\\quad K=\\eta^{\\dagger}\\gamma_{a}\\eta\\,dx^{a},\\quad Y=\\frac{ai}{2}\\eta^{\\dagger}\\gamma_{ab}\\eta\\,dx^{a}\\wedge dx^{b}"
+  },
+  {
+   "eq": "(3.13)",
+   "latex": "\\Omega_{abcd}=\\eta^{T}\\gamma_{abcd}\\eta"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "-",
+   "latex": "\\eta^{\\dagger}\\eta=e^{A}",
+   "note": "from (3.4)-(3.5)"
+  },
+  {
+   "eq": "-",
+   "latex": "\\nabla_{a}K_{b}+\\nabla_{b}K_{a}=0",
+   "note": "K is Killing"
+  },
+  {
+   "eq": "(3.6)",
+   "latex": "d(e^{A}K)=F+Y"
+  },
+  {
+   "eq": "(3.7)",
+   "latex": "dY=0"
+  },
+  {
+   "eq": "(3.15)",
+   "latex": "d(e^{A}\\Omega)=-aie^{-A}K\\wedge\\Omega"
+  },
+  {
+   "eq": "(3.16)",
+   "latex": "d\\omega=-aiB\\wedge\\omega,\\qquad \\omega\\equiv e^{A}e^{-ia\\psi}\\Omega"
+  }
+ ],
+ "fluxes": [
+  {
+   "eq": "(3.17)",
+   "latex": "F=\\bar{F}+3e^{A}dA\\wedge K"
+  },
+  {
+   "eq": "(3.18)",
+   "latex": "e^{3A}{\\cal R}=\\bar{F}+Y"
+  }
+ ],
+ "local_form": {
+  "where": "(3.8), (3.19)-(3.21)",
+  "metric": "ds^{2}=e^{2A}ds^{2}_{AdS_{2}}+e^{2A}(d\\psi+B)^{2}+e^{-A}\\bar{g}_{ij}dy^{i}dy^{j}",
+  "definitions": [
+   {
+    "eq": "(3.19)",
+    "latex": "R=2e^{-3A}",
+    "note": "R the scalar curvature of the Kahler metric g-bar; dB = Ricci form."
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(3.20)",
+    "latex": "\\Box R-\\frac{1}{2}R^{2}+R_{ij}R^{ij}=0"
+   }
+  ],
+  "also": "Equation number (3.21) for the metric."
+ },
+ "equations_of_motion": [
+  {
+   "eq": "(2.5)",
+   "latex": "d(e^{-2A}*F)=0,\\qquad dF=0"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3",
+  "statement": "dF = 0 follows from (3.6)-(3.7); imposing the flux equation of motion gives (3.20), and with it all equations of motion hold (citing [10])."
+ },
+ "special_cases": [
+  {
+   "name": "AdS4 x SE7 and LLM-type bubbling geometries",
+   "where": "sec. 4",
+   "note": "Shown to fit (3.21) although non-compact."
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "id": "m-theory/MS03",
+ "reference": "MS03",
+ "arxiv": "hep-th/0306225",
+ "title": "G-structures, fluxes and calibrations in M-theory",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "2d N=(1,0)",
+  "algebra": null,
+  "note": "One 3d Majorana Killing spinor psi (2 real components) times a non-chiral internal spinor (2.21); the Minkowski3 case is m = 0."
+ },
+ "scope": "Warped M3 x M8 with M3 = Mink3 or AdS3, maximally symmetric flux, internal spinor of indefinite chirality xi_+ + xi_- defining a G2-structure on M8 (sec. 2 Generalisation, sec. 3). The chiral case (sec. 2) admits only Mink3 (Spin(7)/SU(4) M2-brane type solutions).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "(-,+,...,+)",
+  "notes": "Gravitino variation (2.1) and EOM (2.2)-(2.3); * is the Hodge dual on the internal eight-manifold.",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "\\delta\\psi_{M}=\\hat{\\nabla}_{M}\\eta-\\frac{1}{288}\\left(G_{NPQR}\\hat{\\Gamma}^{NPQR}{}_{M}-8G_{MNPQ}\\hat{\\Gamma}^{NPQ}\\right)\\eta=0"
+   },
+   {
+    "eq": "(2.2)",
+    "latex": "\\hat{R}_{MN}-\\frac{1}{12}(G_{MPQR}\\hat{G}_{N}{}^{PQR}-\\frac{1}{12}\\hat{g}_{MN}G_{PQRS}\\hat{G}^{PQRS})=0"
+   },
+   {
+    "eq": "(2.3)",
+    "latex": "{\\mathrm{d}}\\,\\hat{*}\\,G+\\frac{1}{2}G\\wedge G=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.5)",
+   "latex": "d\\hat{s}^{2}_{11}={\\mathrm{e}}^{2\\Delta}(ds^{2}_{3}+g_{mn}dx^{m}dx^{n})"
+  },
+  {
+   "eq": "(2.21)",
+   "latex": "\\eta={\\mathrm{e}}^{-\\frac{\\Delta}{2}}\\psi\\otimes(\\xi_{+}\\oplus\\xi_{-})"
+  },
+  {
+   "eq": "(2.22)",
+   "latex": "\\epsilon^{+}=\\frac{1}{\\sqrt{2}}(\\xi_{+}+\\xi_{-}),\\qquad \\epsilon^{-}\\equiv\\gamma_{9}\\epsilon^{+}"
+  },
+  {
+   "eq": "(2.23)",
+   "latex": "\\nabla_{\\mu}\\psi+m\\gamma_{\\mu}\\psi=0",
+   "note": "AdS3 Killing spinor; m = 0 is Mink3."
+  },
+  {
+   "eq": "(2.24)",
+   "latex": "G={\\mathrm{e}}^{3\\Delta}(F+\\mathrm{vol}_{3}\\wedge f)"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.25)",
+   "latex": "\\nabla_{m}\\epsilon^{\\pm}\\pm\\frac{1}{24}F_{mpqr}\\gamma^{pqr}\\epsilon^{\\pm}-\\frac{1}{4}f_{n}\\gamma^{n}{}_{m}\\epsilon^{\\mp}\\pm m\\,\\gamma_{m}\\epsilon^{\\mp}=0"
+  },
+  {
+   "eq": "(2.26)",
+   "latex": "\\frac{1}{2}\\partial_{m}\\Delta\\gamma^{m}\\epsilon^{\\pm}\\mp\\frac{1}{288}F_{mpqr}\\gamma^{mpqr}\\epsilon^{\\pm}-\\frac{1}{6}f_{m}\\gamma^{m}\\epsilon^{\\mp}\\mp m\\,\\epsilon^{\\mp}=0"
+  }
+ ],
+ "structure": "G2-structure in eight dimensions: one-form K and three-form phi with i_K phi = 0 (sec. 3).",
+ "definitions": [
+  {
+   "eq": "(3.1)",
+   "latex": "\\bar{K}_{m}=\\xi_{+}^{\\mathrm{T}}\\gamma_{m}\\xi_{-},\\quad \\bar{\\phi}_{mnp}=\\xi_{+}^{\\mathrm{T}}\\gamma_{mnp}\\xi_{-},\\quad \\bar{\\Psi}^{\\pm}_{mnpr}=\\xi_{\\pm}^{\\mathrm{T}}\\gamma_{mnpr}\\xi_{\\pm}"
+  },
+  {
+   "eq": "(3.3)",
+   "latex": "||\\epsilon^{+}||^{2}=||\\epsilon^{-}||^{2}=1"
+  },
+  {
+   "eq": "(3.4)",
+   "latex": "\\epsilon^{+{\\mathrm{T}}}\\epsilon^{-}=\\frac{1}{2}\\left(||\\xi_{+}||^{2}-||\\xi_{-}||^{2}\\right)\\equiv\\sin\\zeta"
+  },
+  {
+   "eq": "-",
+   "latex": "\\phi=(\\cos\\zeta)^{-1}\\bar{\\phi},\\qquad K=(\\cos\\zeta)^{-1}\\bar{K},\\qquad \\mathrm{vol}_{7}=\\frac{1}{7}\\phi\\wedge i_{K}*\\phi",
+   "note": "In text, sec. 3."
+  },
+  {
+   "eq": "(3.6)",
+   "latex": "i_{K}\\phi=0"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.11)",
+   "latex": "{\\mathrm{d}}({\\mathrm{e}}^{3\\Delta}K\\cos\\zeta)=0"
+  },
+  {
+   "eq": "(3.12)",
+   "latex": "K\\wedge{\\mathrm{d}}({\\mathrm{e}}^{6\\Delta}i_{K}*\\phi)=0"
+  },
+  {
+   "eq": "(3.13)",
+   "latex": "{\\mathrm{e}}^{-12\\Delta}{\\mathrm{d}}({\\mathrm{e}}^{12\\Delta}\\mathrm{vol}_{7}\\cos\\zeta)=-8m\\,\\mathrm{vol}_{7}\\wedge K\\sin\\zeta"
+  },
+  {
+   "eq": "(3.14)",
+   "latex": "{\\mathrm{d}}\\phi\\wedge\\phi\\,\\cos\\zeta=24m\\,\\mathrm{vol}_{7}-4*{\\mathrm{d}}\\zeta+2\\cos\\zeta~*f"
+  }
+ ],
+ "fluxes": [
+  {
+   "eq": "(3.15)",
+   "latex": "{\\mathrm{e}}^{-3\\Delta}{\\mathrm{d}}({\\mathrm{e}}^{3\\Delta}\\sin\\zeta)=f-4mK\\cos\\zeta"
+  },
+  {
+   "eq": "(3.16)",
+   "latex": "{\\mathrm{e}}^{-6\\Delta}{\\mathrm{d}}({\\mathrm{e}}^{6\\Delta}\\phi\\cos\\zeta)=-~*F+F\\sin\\zeta+4m(i_{K}*\\phi-\\phi\\wedge K\\sin\\zeta)"
+  },
+  {
+   "eq": "(3.20)",
+   "latex": "\\pi_{1}(F_{3})=\\frac{2}{7}(\\partial_{K}\\zeta-2m)\\,\\phi,\\qquad \\pi_{7}(F_{3})=-\\frac{1}{2}{\\mathrm{e}}^{-3\\Delta}{\\mathrm{d}}_{7}({\\mathrm{e}}^{3\\Delta}\\cos\\zeta)\\lrcorner\\,i_{K}*\\phi",
+   "note": "F = F_4 + F_3 ^ K (3.18)."
+  },
+  {
+   "eq": "(3.21)",
+   "latex": "\\pi_{1}(F_{4})=\\frac{2}{7}\\left(4m\\sin\\zeta-{\\mathrm{e}}^{-3\\Delta}\\partial_{K}({\\mathrm{e}}^{3\\Delta}\\cos\\zeta)\\right)\\,i_{K}*\\phi,\\qquad \\pi_{7}(F_{4})=\\frac{1}{2}\\phi\\wedge{\\mathrm{d}}_{7}\\zeta"
+  }
+ ],
+ "local_form": {
+  "where": "(3.17)",
+  "metric": "d\\hat{s}^{2}_{11}={\\mathrm{e}}^{2\\Delta(x,y)}(ds^{2}_{3}+g^{7}_{ij}(x,y)dx^{i}dx^{j})+\\frac{1}{\\cos^{2}\\zeta(x,y)}{\\mathrm{e}}^{-4\\Delta(x,y)}dy^{2}",
+  "also": "K is hypersurface orthogonal by (3.11); the 14 torsion class vanishes and the Lee form is W_4 = 18 d_7 Delta (from (3.12))."
+ },
+ "equations_of_motion": [
+  {
+   "eq": "(3.22)",
+   "latex": "{\\mathrm{d}}({\\mathrm{e}}^{3\\Delta}F)=0"
+  },
+  {
+   "eq": "(3.23)",
+   "latex": "{\\mathrm{e}}^{-6\\Delta}{\\mathrm{d}}({\\mathrm{e}}^{6\\Delta}*f)+\\frac{1}{2}F\\wedge F=0"
+  },
+  {
+   "eq": "(3.24)",
+   "latex": "{\\mathrm{e}}^{-9\\Delta}\\Box_{8}{\\mathrm{e}}^{9\\Delta}-\\frac{3}{2}||F||^{2}-3||f||^{2}+72m^{2}=0",
+   "note": "External Einstein equation (implied)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3",
+  "statement": "The conditions (3.11)-(3.16) are stated to be sufficient for the Killing spinor equations. With them, the Bianchi identity and flux EOM reduce to (3.22)-(3.23), and the Einstein equation follows as an integrability condition."
+ },
+ "special_cases": [
+  {
+   "name": "Chiral internal spinor",
+   "where": "sec. 2, (2.13)-(2.19)",
+   "note": "Only Mink3: warped Spin(7) (or SU(4)) holonomy with G_27 (or primitive (2,2)) flux."
+  },
+  {
+   "name": "Purely magnetic",
+   "where": "sec. 5",
+   "note": "Associative (N=1) and SLAG (N=2) wrapped M5-branes."
+  }
+ ],
+ "source": {
+  "sections": [
+   "2",
+   "3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

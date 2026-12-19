@@ -1,0 +1,347 @@
+{
+ "schema": 1,
+ "id": "m-theory/FMO07",
+ "reference": "FMO07",
+ "arxiv": "hep-th/0703275",
+ "title": "Global geometry of the supersymmetric AdS(3)/CFT(2) correspondence in M-theory",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": "set by the Killing spinor projections of each case",
+  "dual": "2d SCFTs",
+  "algebra": null,
+  "note": "Spinors are fixed by projections (2.6), (2.15), (2.28), (2.41), (2.50)-(2.51) relative to a global R^{1,1} frame."
+ },
+ "scope": "Eleven-dimensional backgrounds with a global warped R^{1,1} frame (1.1) and a globally defined Spin(7), SU(4) or Sp(2) structure on M8, flux respecting the Minkowski isometries (1.2); the AdS3 conditions describe any local AdS3 region of such a truncation, for five calibration types: Cayley, Kahler-4, SLAG, quaternionic Kahler, complex Lagrangian.",
+ "conventions": {
+  "where": "sec. 1, 2",
+  "signature": "mostly plus, light-cone e^{+-}",
+  "notes": "Positive orientation Vol_11 = e^- ^ e^+ ^ phi^phi/14 ^ e^9 (2.1). Warp factor, frame and flux are independent of AdS coordinates. Electric flux for AdS geometries is (2.5) in every case.",
+  "equations": [
+   {
+    "eq": "(1.1)",
+    "latex": "\\mathrm{d}s^{2}=2e^{+}\\otimes e^{-}+\\mathrm{d}s^{2}(\\mathcal{M}_{8})+e^{9}\\otimes e^{9}"
+   },
+   {
+    "eq": "(1.2)",
+    "latex": "F=e^{+-}\\wedge H+G"
+   },
+   {
+    "eq": "(2.1)",
+    "latex": "\\mbox{Vol}_{11}=e^{-}\\wedge e^{+}\\wedge\\frac{1}{14}\\phi\\wedge\\phi\\wedge e^{9}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.3)",
+   "latex": "\\hat{\\rho}=\\frac{\\lambda}{2m\\sin\\theta}\\mathrm{d}\\rho"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "F_{\\mbox{elec}}=\\frac{1}{m^{2}}\\mbox{Vol}_{AdS_{3}}\\wedge\\mathrm{d}[\\rho-\\lambda^{-3/2}\\cos\\theta]"
+  }
+ ],
+ "conditions": [
+  {
+   "case": "Cayley (Spin(7))",
+   "where": "sec. 2.1",
+   "equations": [
+    {
+     "eq": "(2.11)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}(\\lambda^{-1}\\Upsilon)=0"
+    },
+    {
+     "eq": "(2.12)",
+     "latex": "\\lambda^{5/2}\\mathrm{d}\\left(\\lambda^{-5/2}\\sin\\theta\\mbox{Vol}_{7}\\right)=-4m\\lambda^{1/2}\\cos\\theta\\hat{\\rho}\\wedge\\mbox{Vol}_{7}"
+    },
+    {
+     "eq": "(2.13)",
+     "latex": "\\mathrm{d}\\Phi\\wedge\\Phi=\\frac{4m\\lambda^{1/2}}{\\sin\\theta}(4-\\sin^{2}\\theta)\\mbox{Vol}_{7}-2\\cos\\theta\\star_{8}\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    }
+   ]
+  },
+  {
+   "case": "Kahler-4 (SU(4))",
+   "where": "sec. 2.2",
+   "equations": [
+    {
+     "eq": "(2.19)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}(\\lambda^{-1}J\\wedge J)=0"
+    },
+    {
+     "eq": "(2.20)",
+     "latex": "\\mathrm{d}(\\lambda^{-3/2}\\sin\\theta\\mbox{Im}\\Omega)=2m\\lambda^{-1}(e^{7}\\wedge\\mbox{Re}\\Omega-\\cos\\theta\\hat{\\rho}\\wedge\\mbox{Im}\\Omega)"
+    },
+    {
+     "eq": "(2.21)",
+     "latex": "J\\lrcorner\\;\\mathrm{d}e^{7}=\\frac{2m\\lambda^{1/2}}{\\sin\\theta}(2-\\sin^{2}\\theta)-\\cos\\theta\\hat{\\rho}\\lrcorner\\;\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    }
+   ]
+  },
+  {
+   "case": "Special Lagrangian (SU(4))",
+   "where": "sec. 2.3",
+   "equations": [
+    {
+     "eq": "(2.31)",
+     "latex": "e^{7}\\wedge\\hat{\\rho}\\wedge\\mathrm{d}\\left(\\frac{\\mbox{Re}\\Omega}{\\sin\\theta}\\right)=0"
+    },
+    {
+     "eq": "(2.32)",
+     "latex": "\\mathrm{d}(\\lambda^{-1}\\sin\\theta e^{7})=m\\lambda^{-1/2}(J+\\cos\\theta e^{7}\\wedge\\hat{\\rho})"
+    },
+    {
+     "eq": "(2.33)",
+     "latex": "\\mbox{Im}\\Omega\\wedge\\mathrm{d}\\mbox{Im}\\Omega=\\frac{m\\lambda^{1/2}}{\\sin\\theta}(6+4\\cos^{2}\\theta)\\mbox{Vol}_{6}\\wedge e^{7}-2\\cos\\theta\\star_{8}\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    }
+   ]
+  },
+  {
+   "case": "Quaternionic Kahler (Sp(2))",
+   "where": "sec. 2.4",
+   "equations": [
+    {
+     "eq": "(2.45)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}\\left[\\lambda^{-1}\\left(\\mbox{Vol}_{4}+\\frac{1}{6}\\epsilon^{ABC}K^{A}\\wedge e^{BC}\\right)\\right]=0"
+    },
+    {
+     "eq": "(2.46)",
+     "latex": "\\frac{1}{3}\\left(K^{A}+\\frac{1}{2}\\epsilon^{ABC}e^{BC}\\right)\\lrcorner\\;\\mathrm{d}e^{A}=\\frac{2m\\lambda^{1/2}}{\\sin\\theta}(2-\\sin^{2}\\theta)-\\cos\\theta\\hat{\\rho}\\lrcorner\\;\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    },
+    {
+     "eq": "(2.47)",
+     "latex": "\\mathrm{d}[\\lambda^{-3/2}\\sin\\theta(K^{2}\\wedge e^{2}-K^{1}\\wedge e^{1})]=2m\\lambda^{-1}[K^{2}\\wedge e^{31}-K^{1}\\wedge e^{23}]+2m\\lambda^{-1}\\cos\\theta[K^{2}\\wedge e^{2}-K^{1}\\wedge e^{1}]\\wedge\\hat{\\rho}",
+     "note": "together with permutations"
+    }
+   ]
+  },
+  {
+   "case": "Complex Lagrangian (Sp(2))",
+   "where": "sec. 2.5",
+   "equations": [
+    {
+     "eq": "(2.54)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}[\\lambda^{-1}(\\mbox{Vol}_{4}+K^{3}\\wedge e^{12})]=0"
+    },
+    {
+     "eq": "(2.55)",
+     "latex": "(K^{3}+e^{12})\\lrcorner\\;\\mathrm{d}e^{3}=\\frac{2m\\lambda^{1/2}}{\\sin\\theta}(2-\\sin^{2}\\theta)-\\cos\\theta\\hat{\\rho}\\lrcorner\\;\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    },
+    {
+     "eq": "(2.56)",
+     "latex": "\\mathrm{d}(\\lambda^{-1}\\sin\\theta e^{1})=m\\lambda^{-1/2}(K^{1}+e^{23}+\\cos\\theta e^{1}\\wedge\\hat{\\rho})"
+    },
+    {
+     "eq": "(2.57)",
+     "latex": "\\mathrm{d}(\\lambda^{-1}\\sin\\theta e^{2})=m\\lambda^{-1/2}(K^{2}+e^{31}+\\cos\\theta e^{2}\\wedge\\hat{\\rho})"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "Cayley (Spin(7))",
+   "where": "sec. 2.1",
+   "killing_spinor_projection": [
+    {
+     "eq": "(2.6)",
+     "latex": "\\Gamma^{+-}\\frac{1}{14}\\phi\\cdot\\eta=-\\eta"
+    }
+   ],
+   "metric": {
+    "eq": "(2.10)",
+    "latex": "\\mathrm{d}s^{2}=\\frac{1}{\\lambda m^{2}}\\left[\\mathrm{d}s^{2}(AdS_{3})+\\frac{\\lambda^{3}}{4\\sin^{2}\\theta}\\mathrm{d}\\rho\\otimes\\mathrm{d}\\rho\\right]+\\mathrm{d}s^{2}(\\mathcal{N}_{7})",
+    "note": "N7 has a G2 structure (Phi, Upsilon)."
+   },
+   "conditions": [
+    {
+     "eq": "(2.11)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}(\\lambda^{-1}\\Upsilon)=0"
+    },
+    {
+     "eq": "(2.12)",
+     "latex": "\\lambda^{5/2}\\mathrm{d}\\left(\\lambda^{-5/2}\\sin\\theta\\mbox{Vol}_{7}\\right)=-4m\\lambda^{1/2}\\cos\\theta\\hat{\\rho}\\wedge\\mbox{Vol}_{7}"
+    },
+    {
+     "eq": "(2.13)",
+     "latex": "\\mathrm{d}\\Phi\\wedge\\Phi=\\frac{4m\\lambda^{1/2}}{\\sin\\theta}(4-\\sin^{2}\\theta)\\mbox{Vol}_{7}-2\\cos\\theta\\star_{8}\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    }
+   ],
+   "magnetic_flux": {
+    "eq": "(2.14)",
+    "latex": "F_{\\mbox{mag}}=\\frac{\\lambda^{3/2}}{\\sin^{2}\\theta}\\Big(\\cos\\theta+\\star_{8}\\Big)\\Big(\\mathrm{d}[\\lambda^{-3/2}\\sin\\theta\\Phi]-4m\\lambda^{-1}\\Upsilon\\Big)+2m\\lambda^{1/2}\\Phi\\wedge\\hat{\\rho}"
+   },
+   "orientation": "\\frac{1}{7}\\Phi\\wedge\\Upsilon\\wedge\\hat{\\rho}",
+   "note": null
+  },
+  {
+   "name": "Kahler-4 (SU(4))",
+   "where": "sec. 2.2",
+   "killing_spinor_projection": [
+    {
+     "eq": "(2.15)",
+     "latex": "\\frac{1}{12}\\Gamma^{+-}(J\\wedge J)\\cdot\\eta=-\\eta"
+    }
+   ],
+   "metric": {
+    "eq": "(2.18)",
+    "latex": "\\mathrm{d}s^{2}=\\frac{1}{\\lambda m^{2}}\\left[\\mathrm{d}s^{2}(AdS_{3})+\\frac{\\lambda^{3}}{4\\sin^{2}\\theta}\\mathrm{d}\\rho\\otimes\\mathrm{d}\\rho\\right]+e^{7}\\otimes e^{7}+\\mathrm{d}s^{2}(\\mathcal{N}_{6})",
+    "note": "N6 has a local SU(3) structure (J, Omega)."
+   },
+   "conditions": [
+    {
+     "eq": "(2.19)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}(\\lambda^{-1}J\\wedge J)=0"
+    },
+    {
+     "eq": "(2.20)",
+     "latex": "\\mathrm{d}(\\lambda^{-3/2}\\sin\\theta\\mbox{Im}\\Omega)=2m\\lambda^{-1}(e^{7}\\wedge\\mbox{Re}\\Omega-\\cos\\theta\\hat{\\rho}\\wedge\\mbox{Im}\\Omega)"
+    },
+    {
+     "eq": "(2.21)",
+     "latex": "J\\lrcorner\\;\\mathrm{d}e^{7}=\\frac{2m\\lambda^{1/2}}{\\sin\\theta}(2-\\sin^{2}\\theta)-\\cos\\theta\\hat{\\rho}\\lrcorner\\;\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    }
+   ],
+   "magnetic_flux": {
+    "eq": "(2.22)",
+    "latex": "F_{\\mbox{mag}}=\\frac{\\lambda^{3/2}}{\\sin^{2}\\theta}(\\cos\\theta+\\star_{8})(\\mathrm{d}[\\lambda^{-3/2}\\sin\\theta J\\wedge e^{7}]-2m\\lambda^{-1}J\\wedge J)+2m\\lambda^{1/2}J\\wedge e^{7}\\wedge\\hat{\\rho}"
+   },
+   "orientation": "\\frac{1}{6}J\\wedge J\\wedge J\\wedge e^{7}\\wedge\\hat{\\rho}",
+   "note": "Exact example (2.23)-(2.27): M5 on a Kahler 4-cycle in CY4, S^4 bundle over negatively curved KE4."
+  },
+  {
+   "name": "Special Lagrangian (SU(4))",
+   "where": "sec. 2.3",
+   "killing_spinor_projection": [
+    {
+     "eq": "(2.28)",
+     "latex": "\\Gamma^{+-}\\eta=\\pm\\eta,\\qquad \\frac{1}{8}\\Gamma^{+-}\\mbox{Re}\\Omega\\cdot\\eta=-\\eta"
+    }
+   ],
+   "metric": {
+    "eq": "(2.18)",
+    "latex": "\\text{as for Kahler-4}",
+    "note": "Local AdS3 frame and orientation as for Kahler-4."
+   },
+   "conditions": [
+    {
+     "eq": "(2.31)",
+     "latex": "e^{7}\\wedge\\hat{\\rho}\\wedge\\mathrm{d}\\left(\\frac{\\mbox{Re}\\Omega}{\\sin\\theta}\\right)=0"
+    },
+    {
+     "eq": "(2.32)",
+     "latex": "\\mathrm{d}(\\lambda^{-1}\\sin\\theta e^{7})=m\\lambda^{-1/2}(J+\\cos\\theta e^{7}\\wedge\\hat{\\rho})"
+    },
+    {
+     "eq": "(2.33)",
+     "latex": "\\mbox{Im}\\Omega\\wedge\\mathrm{d}\\mbox{Im}\\Omega=\\frac{m\\lambda^{1/2}}{\\sin\\theta}(6+4\\cos^{2}\\theta)\\mbox{Vol}_{6}\\wedge e^{7}-2\\cos\\theta\\star_{8}\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    }
+   ],
+   "magnetic_flux": {
+    "eq": "(2.34)",
+    "latex": "F_{\\mbox{mag}}=-\\;\\frac{\\lambda^{3/2}}{\\sin^{2}\\theta}(\\cos\\theta+\\star_{8})(\\mathrm{d}[\\lambda^{-3/2}\\sin\\theta\\mbox{Im}\\Omega]+4m\\lambda^{-1}\\mbox{Re}\\Omega\\wedge e^{7})-2m\\lambda^{1/2}\\mbox{Im}\\Omega\\wedge\\hat{\\rho}"
+   },
+   "orientation": null,
+   "note": "Exact example (2.35)-(2.39): M5 on a SLAG 4-cycle in CY4, S^4 bundle over H^4."
+  },
+  {
+   "name": "Quaternionic Kahler (Sp(2))",
+   "where": "sec. 2.4",
+   "killing_spinor_projection": [
+    {
+     "eq": "(2.41)",
+     "latex": "\\frac{1}{10}\\Gamma^{+-}\\Xi_{1}\\cdot\\eta=-\\eta,\\qquad \\Xi_{1}=\\frac{1}{2}J^{A}\\wedge J^{A}\\ (2.40)"
+    }
+   ],
+   "metric": {
+    "eq": "(2.44)",
+    "latex": "\\mathrm{d}s^{2}=\\frac{1}{\\lambda m^{2}}\\mathrm{d}s^{2}(AdS_{3})+e^{A}\\otimes e^{A}+\\hat{\\rho}\\otimes\\hat{\\rho}+\\mathrm{d}s^{2}(\\mathcal{N}_{4})",
+    "note": "N4 has a local SU(2) structure K^A."
+   },
+   "conditions": [
+    {
+     "eq": "(2.45)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}\\left[\\lambda^{-1}\\left(\\mbox{Vol}_{4}+\\frac{1}{6}\\epsilon^{ABC}K^{A}\\wedge e^{BC}\\right)\\right]=0"
+    },
+    {
+     "eq": "(2.46)",
+     "latex": "\\frac{1}{3}\\left(K^{A}+\\frac{1}{2}\\epsilon^{ABC}e^{BC}\\right)\\lrcorner\\;\\mathrm{d}e^{A}=\\frac{2m\\lambda^{1/2}}{\\sin\\theta}(2-\\sin^{2}\\theta)-\\cos\\theta\\hat{\\rho}\\lrcorner\\;\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    },
+    {
+     "eq": "(2.47)",
+     "latex": "\\mathrm{d}[\\lambda^{-3/2}\\sin\\theta(K^{2}\\wedge e^{2}-K^{1}\\wedge e^{1})]=2m\\lambda^{-1}[K^{2}\\wedge e^{31}-K^{1}\\wedge e^{23}]+2m\\lambda^{-1}\\cos\\theta[K^{2}\\wedge e^{2}-K^{1}\\wedge e^{1}]\\wedge\\hat{\\rho}",
+     "note": "together with permutations"
+    }
+   ],
+   "magnetic_flux": {
+    "eq": "(2.48)",
+    "latex": "F_{\\mbox{mag}}=-\\;\\frac{\\lambda^{3/2}}{\\sin^{2}\\theta}(\\cos\\theta+\\star_{8})\\Big[\\mathrm{d}\\Big(\\lambda^{-3/2}\\sin\\theta\\Big[\\frac{1}{3}K^{A}\\wedge e^{A}+e^{123}\\Big]\\Big)-4m\\lambda^{-1}\\Big(\\mbox{Vol}_{4}+\\frac{1}{6}e^{ABC}K^{A}\\wedge e^{BC}\\Big)\\Big]-2m\\lambda^{1/2}\\Big[\\frac{1}{3}K^{A}\\wedge e^{A}+e^{123}\\Big]\\wedge\\hat{\\rho}"
+   },
+   "orientation": "\\frac{1}{6}K^{A}\\wedge K^{A}\\wedge e^{123}\\wedge\\hat{\\rho}",
+   "note": null
+  },
+  {
+   "name": "Complex Lagrangian (Sp(2))",
+   "where": "sec. 2.5",
+   "killing_spinor_projection": [
+    {
+     "eq": "(2.50)-(2.51)",
+     "latex": "\\Gamma^{+-}\\eta=\\pm\\eta,\\qquad \\frac{1}{10}\\Gamma^{+-}\\Xi_{2}\\cdot\\eta=-\\eta,\\qquad \\Xi_{2}=\\frac{1}{2}(J^{1}\\wedge J^{1}-\\mbox{Re}\\Omega^{2}+\\mbox{Re}\\Omega^{3})\\ (2.49)"
+    }
+   ],
+   "metric": {
+    "eq": "(2.44)",
+    "latex": "\\text{as for quaternionic Kahler}"
+   },
+   "conditions": [
+    {
+     "eq": "(2.54)",
+     "latex": "\\hat{\\rho}\\wedge\\mathrm{d}[\\lambda^{-1}(\\mbox{Vol}_{4}+K^{3}\\wedge e^{12})]=0"
+    },
+    {
+     "eq": "(2.55)",
+     "latex": "(K^{3}+e^{12})\\lrcorner\\;\\mathrm{d}e^{3}=\\frac{2m\\lambda^{1/2}}{\\sin\\theta}(2-\\sin^{2}\\theta)-\\cos\\theta\\hat{\\rho}\\lrcorner\\;\\mathrm{d}\\log\\left(\\frac{\\lambda^{3/2}\\cos\\theta}{\\sin^{2}\\theta}\\right)"
+    },
+    {
+     "eq": "(2.56)",
+     "latex": "\\mathrm{d}(\\lambda^{-1}\\sin\\theta e^{1})=m\\lambda^{-1/2}(K^{1}+e^{23}+\\cos\\theta e^{1}\\wedge\\hat{\\rho})"
+    },
+    {
+     "eq": "(2.57)",
+     "latex": "\\mathrm{d}(\\lambda^{-1}\\sin\\theta e^{2})=m\\lambda^{-1/2}(K^{2}+e^{31}+\\cos\\theta e^{2}\\wedge\\hat{\\rho})"
+    }
+   ],
+   "magnetic_flux": {
+    "eq": "(2.58)",
+    "latex": "F_{\\mbox{mag}}=\\frac{\\lambda^{3/2}}{\\sin^{2}\\theta}(\\cos\\theta+\\star_{8})[\\mathrm{d}(\\lambda^{-3/2}\\sin\\theta[K^{3}\\wedge e^{3}+e^{123}])-4m\\lambda^{-1}(\\mbox{Vol}_{4}+K^{3}\\wedge e^{12})]+2m\\lambda^{1/2}[K^{3}\\wedge e^{3}+e^{123}]\\wedge\\hat{\\rho}"
+   },
+   "orientation": null,
+   "note": "AdS conditions derived by decomposing the SLAG and Kahler-4 ones, so independent of the e^9 ^ de^9 = 0 assumption of the global truncation."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2 (opening)",
+  "statement": "The AdS3 geometries automatically solve the four-form field equation; imposing the Bianchi identity in addition to the torsion conditions is in every case sufficient for a solution of eleven-dimensional supergravity."
+ },
+ "special_cases": [
+  {
+   "name": "Kahler-4 exact solution",
+   "where": "(2.23)-(2.27)",
+   "note": "Checked by the authors against the AdS conditions; families of [5],[6] (GK-type) also satisfy them."
+  },
+  {
+   "name": "SLAG exact solution",
+   "where": "(2.35)-(2.39)"
+  }
+ ],
+ "source": {
+  "sections": [
+   "1",
+   "2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}
