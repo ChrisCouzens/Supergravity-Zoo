@@ -134,12 +134,12 @@ dimensions:
           - 'ds^2_{11}=\kappa^{2/3}e^{2\tilde\lambda}\Big[4\,ds^2(\mathrm{AdS}_5)+y^2e^{-6\tilde\lambda}d\Omega_2^2+ds^2_4\Big]'
           - 'ds^2_4=\frac{4}{1-y\partial_yD}(d\chi+v)^2-\frac{\partial_yD}{y}\big(dy^2+e^D(dx_1^2+dx_2^2)\big)'
           - 'e^{-6\tilde\lambda}=-\frac{\partial_yD}{y(1-y\partial_yD)},\qquad v=\tfrac12\big(\partial_{x_2}D\,dx_1-\partial_{x_1}D\,dx_2\big)'
-          - 'G=\kappa\,F_2\wedge d\Omega_2'
+          - 'G=2\kappa\Big[d\big(y^3e^{-6\tilde\lambda}(d\chi+v)\big)-y\,dv+\tfrac12\partial_ye^D\,dx_1\wedge dx_2\Big]\wedge\mathrm{vol}(S^2)'
         conditions:
           - '\big(\partial_{x_1}^2+\partial_{x_2}^2\big)D+\partial_y^2e^D=0'
           - 'e^D\ \text{finite and}\ \partial_yD=0\ \text{at}\ y=0\ \text{(away from punctures)}'
-        notes: 'Here $v_i=\tfrac12\epsilon_{ij}\partial_jD$ and the two-form $F_2$ is given in eq. (3.3c) of [GM09]. With an extra U(1) (the axially symmetric case), $r^2e^D=\rho^2$, $y=\rho\partial_\rho V$, $\log r=\partial_\eta V$ turn the Toda equation into the axisymmetric Laplace equation $\rho^{-1}\partial_\rho(\rho\partial_\rho V)+\partial_\eta^2V=0$, an electrostatics problem with line charges along $\rho=0$ [GM09].'
-        status: 'Transcribed from [GM09] eqs. (3.1), (3.3), (3.4), (3.15), (3.16), which restate [LLM04]. Not yet checked.'
+        notes: 'Here $v_i=\tfrac12\epsilon_{ij}\partial_jD$. The flux is written in the 11d conventions of theories.yaml and was verified by scripts/check_m11.py; it corresponds to $G=\kappa F_2\wedge d\Omega_2$ of [LLM04, GM09]. The last two terms form a closed two-form by the Toda equation and vanish when $D$ separates in $y$ (as for Maldacena–Núñez), so only a non-separable solution fixes their coefficient. With an extra U(1) (the axially symmetric case), $r^2e^D=\rho^2$, $y=\rho\partial_\rho V$, $\log r=\partial_\eta V$ turn the Toda equation into the axisymmetric Laplace equation $\rho^{-1}\partial_\rho(\rho\partial_\rho V)+\partial_\eta^2V=0$, an electrostatics problem with line charges along $\rho=0$ [GM09].'
+        status: 'Metric and Toda equation transcribed from [GM09] eqs. (3.1), (3.3), (3.4), (3.15), (3.16), restating [LLM04]. Metric and flux verified against the 11d field equations on Maldacena–Núñez and on a non-separable axisymmetric Toda solution (below); the flux coefficients were fixed by those checks. Supersymmetry not yet machine-checked.'
         solutions:
           - id: maldacena-nunez-n2
             name: 'Maldacena–Núñez $\mathcal N=2$'
@@ -149,9 +149,19 @@ dimensions:
               - 'ds^2=\kappa^{2/3}e^{2\tilde\lambda}\Big[4ds^2(\mathrm{AdS}_5)+y^2e^{-6\tilde\lambda}d\Omega_2^2+\frac{4\,(d\chi+v)^2}{1-y\partial_yD}-\frac{\partial_yD}{y}\big(dy^2+e^D(du_1^2+du_2^2)\big)\Big]'
               - 'G=2\kappa\,d\big[y^3e^{-6\tilde\lambda}(d\chi+v)\big]\wedge\mathrm{vol}(S^2)'
             check: m11/ads/maldacena-nunez-n2.json
-            checked: 'field equations pass for both orientations. The metric is the LLM form above; the flux normalisation (the factor 2) was fixed by the checker, since no transcription of the general LLM flux has been checked yet.'
+            checked: 'field equations pass for both orientations, with the general flux above (whose $-y\,dv+\tfrac12\partial_ye^D\,dx_1\wedge dx_2$ part vanishes here)'
             notes: 'M5-branes wrapped on a Riemann surface $H^2/\Gamma$ of genus $g>1$ (here the Poincaré disc, curvature $-1$), with the $\mathcal N=2$ twist. The LLM solution with $D$ separable in $y$; $\partial_\chi$ is the U(1)$_r$ and the $S^2$ the SU(2)$_R$.'
             references: [MN00, LLM04, GM09]
+          - id: llm-axisymmetric-example
+            name: 'Axisymmetric LLM solution from $V=\eta\log\rho+\epsilon(\rho^2-2\eta^2)$'
+            supercharges: 16
+            fields:
+              - 'V=\eta\log\rho+\epsilon(\rho^2-2\eta^2),\qquad y=\rho\partial_\rho V,\qquad \log r=\partial_\eta V,\qquad e^D=\rho^2/r^2'
+              - '\text{metric and flux: the general form above, with }x_1+ix_2=re^{i\beta}'
+            check: m11/ads/llm-axisymmetric-example.json
+            checked: 'field equations pass for both orientations; the Toda equation holds identically (checked symbolically). This is the solution that fixes the general flux'
+            notes: 'A local solution built by the Gaiotto–Maldacena electrostatic map [GM09], chosen because $D$ does not separate in $y$. No regularity or flux quantisation is imposed: it is a test of the general form, not a physical Gaiotto–Maldacena background (those need line charges along $\rho=0$).'
+            references: [GM09, LLM04]
         references: [LLM04, GM09, GMMW06]
       - susy: 8
         name: '4d $\mathcal N=1$: Gauntlett–Martelli–Sparks–Waldram'
