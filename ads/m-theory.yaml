@@ -18,7 +18,7 @@ theory_section:
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).'
 name: Supersymmetric AdS solutions of M-theory
 summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
-status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ the $\mathcal N=2$ Maldacena–Núñez solution; in AdS$_4$ AdS$_4\times S^7$, ABJM and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$ and the squashed $S^7$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
+status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$ and the squashed $S^7$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
 ansatz:
   - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
   - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
@@ -165,8 +165,79 @@ dimensions:
           - 'd_4\hat\Omega=\big(i\rho-d_4\log\cos\zeta\big)\wedge\hat\Omega,\qquad \partial_\psi\hat\Omega=i\hat\Omega'
           - '\partial_y\hat\Omega=\big(-\tfrac32y^{-1}\tan^2\zeta-\partial_y\log\cos\zeta\big)\hat\Omega'
         notes: '$\hat J$ and $\hat\Omega$ are the SU(2)-structure forms on the four-dimensional metric $\hat g$, with $\rho=\rho_i(x,y)dx^i$. The flux $G$ is fixed by eqs. (2.15)–(2.16) of [GMSW04] once these hold. Special cases solved there: a Kähler–Einstein four-dimensional base (regular compact solutions are $S^2$ bundles over $S^2\times S^2$, $\mathbb{CP}^2$ and $\mathbb{CP}^2\#_n\overline{\mathbb{CP}^2}$, $n=3,\dots,8$, explicit for the first two), a product of Riemann surfaces ($S^2\times S^2$, $S^2\times T^2$, and the Maldacena–Núñez $\mathcal N=1$ solution on $S^2\times H^2$), and complex $M_6$, which reduces to one non-linear ODE. The same conditions follow from exceptional generalised geometry, where the solutions are "exceptional Sasaki–Einstein" backgrounds [APW16].'
-        status: 'Transcribed from [GMSW04] eqs. (2.1), (2.2), (2.24), (2.33), (2.35)–(2.40). Not yet checked.'
+        status: 'Transcribed from [GMSW04] eqs. (2.1), (2.2), (2.24), (2.33), (2.35)–(2.40). The general conditions are not yet checked on random data, but all the explicit solutions below (KE, product and flat bases, and Maldacena–Núñez $\mathcal N=1$) satisfy the field equations as published.'
         references: [GMSW04, APW16, GMSW05]
+        solutions:
+          - id: maldacena-nunez-n1
+            name: 'Maldacena–Núñez $\mathcal N=1$'
+            supercharges: 8
+            fields:
+              - 'ds^2=e^{2\lambda}\Big[ds^2(\mathrm{AdS}_5)+e^{-6\lambda}\big(F_1d\tilde s^2(C_1)+F_2d\tilde s^2(C_2)+\sec^2\!\zeta\,dy^2\big)+\tfrac{1}{9m^2}\cos^2\!\zeta\,(d\psi+\tilde P)^2\Big],\quad F_i=\tfrac13(a_i-k_iy^2)'
+              - 'k_1=-k_2=1,\ m=1,\ a_2=3a_1=a,\ c=0:\qquad e^{6\lambda}=y^2+a,\qquad \cos^2\!\zeta=\frac{a-3y^2}{a+y^2}'
+              - '\tilde P=-\cos\theta\,d\nu-\frac{dX}{Y},\qquad G\ \text{from the product-base flux of [GMSW04] §5.3}'
+            check: m11/ads/maldacena-nunez-n1.json
+            checked: 'field equations pass for both orientations, with the formulas exactly as published'
+            notes: 'M5-branes on a holomorphic curve $H^2/\Gamma$ in a Calabi–Yau threefold. The degenerate limit of the $S^2\times H^2$ product solution [GMSW04, §5.4]; smooth with $\psi\sim\psi+4\pi$, as a squashed $S^4$ fibred over $H^2$.'
+            references: [MN00, GMSW04]
+          - id: gmsw-ke-s2xs2
+            name: 'GMSW: $S^2$ bundle over KE$_4=S^2\times S^2$'
+            supercharges: 8
+            fields:
+              - 'ds^2=e^{2\lambda}\Big[ds^2(\mathrm{AdS}_5)+\tfrac13e^{-6\lambda}(1-y^2)d\tilde s^2(\mathrm{KE}_4)+e^{-6\lambda}\sec^2\!\zeta\,dy^2+\tfrac1{9m^2}\cos^2\!\zeta\,(d\psi+\tilde P)^2\Big]'
+              - 'e^{6\lambda}=\frac{2m^2(1-y^2)^2}{cy+2+2y^2},\qquad\cos^2\!\zeta=\frac{1-6y^2-2cy^3-3y^4}{(1-y^2)^2},\qquad d\tilde P=\tilde J'
+              - 'G=\frac{4y^3+3cy^2+12y+c}{18m^2(y^2-1)}\widetilde{\mathrm{vol}}_4+\frac{y^4-6y^2-2cy-3}{9m^2(y^2-1)^2}\tilde J\wedge dy\wedge(d\psi+\tilde P)'
+            check: m11/ads/gmsw-ke-s2xs2.json
+            checked: 'field equations pass for both orientations, with the formulas exactly as published'
+            notes: 'Kähler–Einstein base with $k=1$, $b=1$ [GMSW04, §4.1]; regular for $0\le c<4$ between the two real roots of $3y^4+2cy^3+6y^2-1$, with $\psi\sim\psi+2\pi$. Checked with $0\le c<1$.'
+            references: [GMSW04]
+          - id: gmsw-ke-cp2
+            name: 'GMSW: $S^2$ bundle over KE$_4=\mathbb{CP}^2$'
+            supercharges: 8
+            fields:
+              - '\text{as above, with }d\tilde s^2(\mathbb{CP}^2)=6\Big[d\mu^2+\tfrac14\sin^2\!\mu\big(\sigma_1^2+\sigma_2^2+\cos^2\!\mu\,\sigma_3^2\big)\Big],\quad\tilde P=\tfrac32\sin^2\!\mu\,\sigma_3'
+            check: m11/ads/gmsw-ke-cp2.json
+            checked: 'field equations pass for both orientations'
+            notes: 'The same family on $\mathbb{CP}^2$ [GMSW04, §4.1]. The connection coefficient $\tfrac32$ was fixed by the check.'
+            references: [GMSW04]
+          - id: gmsw-s2xt2
+            name: 'GMSW: $S^2$ bundle over $S^2\times T^2$'
+            supercharges: 8
+            fields:
+              - 'e^{6\lambda}=\frac{2m^2(a-y^2)}{1-cy},\qquad\cos^2\!\zeta=\frac{a-3y^2+2cy^3}{a-y^2},\qquad F_1=\tfrac{1-cy}{6m^2}e^{6\lambda},\ F_2=1'
+              - 'G=\frac{ca-2y+cy^2}{6m^2(a-y^2)}\mathrm{vol}(S^2)\wedge\mathrm{vol}(T^2)-\frac{2(1-cy)}{9m^2}dy\wedge(d\psi+\tilde P)\wedge\mathrm{vol}(S^2)-\frac{a+y^2-2acy}{3m^2(a-y^2)^2}dy\wedge(d\psi+\tilde P)\wedge\mathrm{vol}(T^2)'
+            check: m11/ads/gmsw-s2xt2.json
+            checked: 'field equations pass for both orientations, with the formulas exactly as published'
+            notes: '[GMSW04, §5.1], $k=1$. Regular and compact for $0<a<1$, $c=1$, with $y$ between the two smallest roots of $a-3y^2+2y^3$. Checked with $c=1$, $0.4<a<0.6$.'
+            references: [GMSW04]
+          - id: gmsw-s2xs2-product
+            name: 'GMSW: product base $S^2\times S^2$'
+            supercharges: 8
+            fields:
+              - 'ds^2=e^{2\lambda}\Big[ds^2(\mathrm{AdS}_5)+e^{-6\lambda}\big(F_1d\tilde s^2(C_1)+F_2d\tilde s^2(C_2)+\sec^2\!\zeta\,dy^2\big)+\tfrac{1}{9m^2}\cos^2\!\zeta\,(d\psi+\tilde P)^2\Big],\quad F_i=\tfrac13(a_i-k_iy^2)'
+              - 'e^{6\lambda}=\frac{2m^2(y^2-k_1a_1)(y^2-k_2a_2)}{2y^2+cy+k_1a_1+k_2a_2},\qquad\cos^2\!\zeta=\frac{k_1k_2a_1a_2-3(k_1a_1+k_2a_2)y^2-2cy^3-3y^4}{(y^2-k_1a_1)(y^2-k_2a_2)}'
+            check: m11/ads/gmsw-s2xs2-product.json
+            checked: 'field equations pass for both orientations, with the formulas exactly as published'
+            notes: 'General product solution [GMSW04, §5.3], a three-parameter family $(a_1,a_2,c)$; $a_1=a_2$ gives the KE case. Flux in [GMSW04] §5.3 (in m11/ads). Checked with $k_1=k_2=1$, $a_1=1$, $1.5<a_2<2$, $0\le c<0.3$.'
+            references: [GMSW04]
+          - id: gmsw-s2xh2-product
+            name: 'GMSW: product base $S^2\times H^2$'
+            supercharges: 8
+            fields:
+              - '\text{as above with }k_1=1,\ k_2=-1'
+            check: m11/ads/gmsw-s2xh2-product.json
+            checked: 'field equations pass for both orientations, with the formulas exactly as published'
+            notes: '[GMSW04, §5.3]. Regular but non-compact; its degenerate limit is Maldacena–Núñez $\mathcal N=1$. Checked with $a_1=1$, $3<a_2<4$.'
+            references: [GMSW04]
+          - id: gmsw-flat-base
+            name: 'GMSW: flat (hyper-Kähler) base'
+            supercharges: 8
+            fields:
+              - 'ds^2=y^{-1/3}\Big[ds^2(\mathrm{AdS}_5)+y\,d\tilde s^2(\mathbb R^4)+\frac{y\,dy^2}{1-4m^2y^3}+\tfrac{1-4m^2y^3}{9m^2}d\psi^2\Big]'
+              - 'G=-\widetilde{\mathrm{vol}}_4-\tfrac43\,y\,dy\wedge d\psi\wedge\tilde J'
+            check: m11/ads/gmsw-flat-base.json
+            checked: 'field equations pass for both orientations, with the formulas exactly as published'
+            notes: 'The $k=0$ case of [GMSW04] with $c=1$; locally $T^4$ or K3 base. Not regular and compact.'
+            references: [GMSW04]
     examples:
       - {name: 'Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ (M5-branes on $H^2$)', references: [MN00]}
       - {name: 'GMSW $S^2$ bundles over Kähler–Einstein and product bases', references: [GMSW04]}
