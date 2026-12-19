@@ -1,0 +1,91 @@
+{
+ "name": "AdS7 x S4/Z_k (Hopf chart)",
+ "notes": "S4: da^2 + sin^2 a dOmega_3, with dOmega_3 = (1/4)[(dpsi + cos(b) dphi)^2 + db^2 + sin^2 b dphi^2]. Z_k: psi ~ psi + 4 pi/k. Global AdS7 of radius 2L.",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "rho",
+   "range": [
+    0.2,
+    2
+   ]
+  },
+  {
+   "name": "w1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "w2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "w3",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "w4",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "w5",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "a",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "phi",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "psi",
+   "range": [
+    0,
+    12
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ]
+ },
+ "metric": "4*L**2*(-cosh(rho)**2*dt**2 + drho**2 + sinh(rho)**2*(dw1**2+sin(w1)**2*(dw2**2+sin(w2)**2*(dw3**2+sin(w3)**2*(dw4**2+sin(w4)**2*dw5**2))))) + L**2*(da**2 + sin(a)**2/4*((dpsi+cos(b)*dphi)**2 + db**2 + sin(b)**2*dphi**2))",
+ "G": "3*L**3*sin(a)**3*sin(b)/8*da*db*dphi*dpsi"
+}

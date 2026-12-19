@@ -102,6 +102,7 @@ ol.refs li{margin-bottom:6px}
 .note{border-left:4px solid var(--red);background:var(--wash);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;max-width:85ch}
 @media(max-width:520px){dl.kv{grid-template-columns:minmax(0,1fr)}dl.kv dt{margin-top:6px}.ov th:nth-child(4),.ov td:nth-child(4){display:none}}
 
+.sol{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.sol .hd{display:flex;justify-content:space-between;align-items:center}
 .gaps{border-left:4px solid var(--red);background:var(--bg);padding:10px 16px;border-radius:0 8px 8px 0;margin:14px 0 4px;max-width:95ch}
 .gaps h4{margin:0 0 6px;font-size:16px}
 .gaps ul{margin:0;padding-left:1.2em;font-size:15px}
@@ -212,7 +213,7 @@ const take = ks => (ks || []).forEach(k => { if (!used.includes(k) && REFS[k]) u
 const scan = s => { for (const m of String(s ?? '').matchAll(/\[([A-Za-z0-9]+(?:, ?[A-Za-z0-9]+)*)\]/g)) take(m[1].split(/, ?/)); };
 scan(A.counting.text); take(A.counting.references);
 for (const g of A.general) { scan(g.text); take(g.references); }
-for (const d of A.dimensions) { for (const g of d.gaps || []) scan(g.text); scan(d.summary); for (const c of d.cases) { scan(c.summary); scan(c.notes); scan(c.status); take(c.references); } for (const e of d.examples || []) take(e.references); take(d.references); }
+for (const d of A.dimensions) { for (const g of d.gaps || []) scan(g.text); scan(d.summary); for (const c of d.cases) { scan(c.summary); scan(c.notes); scan(c.status); take(c.references); for (const x of c.solutions || []) { scan(x.notes); scan(x.checked); take(x.references); } } for (const e of d.examples || []) take(e.references); take(d.references); }
 scan((A.theory_section || {}).lead); scan((A.theory_section || {}).fields);
 
 
@@ -250,7 +251,7 @@ document.getElementById('conds').addEventListener('toggle', e => {
 }, true);
 
 const DIMS = A.dimensions, byId = Object.fromEntries(DIMS.map(d => [d.id, d]));
-const solCount = id => (DATA.solutions || []).filter(s => s.dimension === id).length;
+const solCount = id => (byId[id] ? byId[id].cases.reduce((n, c) => n + (c.solutions || []).length, 0) : 0) + (DATA.solutions || []).filter(s => s.dimension === id).length;
 document.getElementById('heroText').innerHTML = cite(A.summary);
 document.getElementById('nDim').textContent = DIMS.length;
 document.getElementById('nDone').textContent = DIMS.filter(d => d.status !== 'partial').length;
@@ -281,12 +282,13 @@ function drawDim() {
       ${c.form ? '<h4>General form</h4>' + eqs(c.form) : ''}${c.conditions ? '<h4>Conditions</h4>' + eqs(c.conditions) : ''}
       ${c.notes ? `<p class="small">${cite(c.notes)}</p>` : ''}
       <div class="stat"><b>Status.</b> ${cite(c.status || '')}</div>
+      ${(c.solutions || []).length ? `<h4>Known solutions</h4>${c.solutions.map(x => `<div class="sol" id="sol-${esc(x.id)}"><div class="hd"><b>${inl(x.name)}</b><span class="ntag">N = ${esc(x.supercharges)}</span></div>${eqs(x.fields)}${x.notes ? `<p class="small">${cite(x.notes)}</p>` : ''}<p class="small"><b>Checked:</b> ${cite(x.checked || 'not yet')}${x.check ? ` (<code>${esc(x.check)}</code>)` : ''}. ${(x.references || []).map(k => `<a href="#ref-${k}">[${k}]</a>`).join(' ')}</p></div>`).join('')}` : ''}
       ${(c.references || []).length ? `<div class="cref">References: ${c.references.map(k => `<a href="#ref-${k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">[${k}]</a>`).join(' ')}</div>` : ''}</article>`;
   }).join('');
   drawConds(d);
   const n = solCount(d.id);
   document.getElementById('after').innerHTML = `<div><h4>Examples named in the classification papers</h4>${(d.examples || []).length ? `<div class="ex">${d.examples.map(e => `<span>${inl(e.name)} <small>${e.references.map(k => '[' + k + ']').join(' ')}</small></span>`).join('')}</div>` : '<p class="small" style="margin:0">None.</p>'}
-    <p class="small" style="margin:10px 0 0">${n ? n + ' catalogued.' : 'Not yet catalogued: collating the known solutions in each dimension, with fields and machine checks, is the next step.'}</p></div>
+    <p class="small" style="margin:10px 0 0">${n ? n + ' catalogued, listed under their cases above.' : 'Not yet catalogued: collating the known solutions in each dimension, with fields and machine checks, is the next step.'}</p></div>
     <div><h4>References for ${inl(d.label)}</h4>${refList(d.references || [])}</div>`;
 }
 document.getElementById('dimTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.id; history.replaceState(null, '', '#' + cur); drawDim(); } });

@@ -74,6 +74,13 @@ def main():
                 prose.append(g.get('text'))
             for c in d.get('cases', []):
                 listed += c.get('references', []); prose += [c.get('summary'), c.get('notes'), c.get('status')]
+                for x in c.get('solutions', []):
+                    listed += x.get('references', []); prose += [x.get('notes'), x.get('checked')]
+                    for k in ('id', 'name', 'supercharges', 'fields'):
+                        if k not in x:
+                            errors.append(f'{where}: {d["id"]}: solution missing {k}')
+                    if x.get('check') and not (ROOT / x['check']).exists():
+                        errors.append(f'{where}: {d["id"]}: {x.get("id")}: check file {x["check"]} not found')
             for e in d.get('examples', []):
                 listed += e.get('references', [])
         for k in sorted(set(listed) | {k for t in prose for k in cited(t)}):

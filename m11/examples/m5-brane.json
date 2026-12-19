@@ -1,0 +1,94 @@
+{
+ "name": "M5-brane",
+ "notes": "H = 1 + q/r^3 harmonic on R^5 (polar coordinates); G = 3q vol(S4).",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x3",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x4",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x5",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "a1",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a2",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a3",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a4",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "q": [
+   0.5,
+   2
+  ]
+ },
+ "definitions": {
+  "H": "1+q/r**3"
+ },
+ "metric": "H**(-1/3)*(-dt**2+dx1**2+dx2**2+dx3**2+dx4**2+dx5**2) + H**(2/3)*(dr**2 + r**2*(1*da1**2 + 1*sin(a1)**2*da2**2 + 1*sin(a1)**2*sin(a2)**2*da3**2 + 1*sin(a1)**2*sin(a2)**2*sin(a3)**2*da4**2))",
+ "G": "3*q*sin(a1)**3*sin(a2)**2*sin(a3)**1*da1*da2*da3*da4"
+}

@@ -1,0 +1,92 @@
+{
+ "name": "AdS4 x S7 with S7 radius L",
+ "notes": "Poincare AdS4 of radius L, round S7 of radius 2L, G = 3L^3 vol(AdS4).",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "a1",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a2",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a3",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a4",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a5",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a6",
+   "range": [
+    0.2,
+    2.9
+   ]
+  },
+  {
+   "name": "a7",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ]
+ },
+ "metric": "L**2/z**2*(-dt**2+dx1**2+dx2**2+dz**2) + L**2*(1*da1**2 + 1*sin(a1)**2*da2**2 + 1*sin(a1)**2*sin(a2)**2*da3**2 + 1*sin(a1)**2*sin(a2)**2*sin(a3)**2*da4**2 + 1*sin(a1)**2*sin(a2)**2*sin(a3)**2*sin(a4)**2*da5**2 + 1*sin(a1)**2*sin(a2)**2*sin(a3)**2*sin(a4)**2*sin(a5)**2*da6**2 + 1*sin(a1)**2*sin(a2)**2*sin(a3)**2*sin(a4)**2*sin(a5)**2*sin(a6)**2*da7**2)",
+ "G": "3*L**3/z**4*dt*dx1*dx2*dz",
+ "expect": "fail"
+}

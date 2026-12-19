@@ -36,6 +36,8 @@ jobs:
         run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --out results/iib-verification.json
       - name: Check them again with the curvature by finite differences (cross-check of the two methods)
         run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --derivatives numeric
+      - name: Check the 11d solutions (calibration examples, controls, AdS catalogue)
+        run: python scripts/check_m11.py m11/examples/*.json m11/controls/*.json m11/ads/*.json --out results/m11-verification.json
       - name: Build site
         run: python scripts/build.py --repo "${{ github.server_url }}/${{ github.repository }}"
       - uses: actions/upload-artifact@v4
@@ -44,6 +46,7 @@ jobs:
           path: |
             results/verification.json
             results/iib-verification.json
+            results/m11-verification.json
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:

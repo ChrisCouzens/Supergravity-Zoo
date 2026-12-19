@@ -1,0 +1,96 @@
+{
+ "name": "M2-brane, wrong warp power",
+ "notes": "H = 1 + q/r^6 harmonic on R^8; G = dt^dx1^dx2^d(1/H).",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "y1",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  {
+   "name": "y2",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  {
+   "name": "y3",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  {
+   "name": "y4",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  {
+   "name": "y5",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  {
+   "name": "y6",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  {
+   "name": "y7",
+   "range": [
+    0.3,
+    1
+   ]
+  },
+  {
+   "name": "y8",
+   "range": [
+    0.3,
+    1
+   ]
+  }
+ ],
+ "parameters": {
+  "q": [
+   0.5,
+   2
+  ]
+ },
+ "definitions": {
+  "r2": "y1**2+y2**2+y3**2+y4**2+y5**2+y6**2+y7**2+y8**2",
+  "H": "1+q/r2**3"
+ },
+ "metric": "H**(-2/3)*(-dt**2+dx1**2+dx2**2) + H**(1/2)*(dy1**2+dy2**2+dy3**2+dy4**2+dy5**2+dy6**2+dy7**2+dy8**2)",
+ "G": "dt*dx1*dx2*d(1/H)",
+ "expect": "fail"
+}
