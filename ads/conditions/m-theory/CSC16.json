@@ -1,0 +1,96 @@
+{
+ "schema": 1,
+ "id": "m-theory/CSC16",
+ "reference": "CSC16",
+ "arxiv": "1504.02465",
+ "title": "Generalised structures for N=1 AdS backgrounds",
+ "theory": "11d",
+ "ads": [
+  4,
+  5,
+  7
+ ],
+ "supersymmetry": {
+  "supercharges": "minimal",
+  "dual": null,
+  "algebra": null,
+  "note": "Minimal supersymmetry; AdS_D backgrounds equivalent to generalised G-structures with constant singlet intrinsic torsion (weak generalised holonomy). No minimal AdS6 exists."
+ },
+ "scope": "Warped AdS_D x M in M-theory (results stated to extend to type II), E_d(d) x R+ generalised geometry.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "D the generalised connection compatible with the G-structure; Lambda the cosmological-constant parameter; conventions of refs. [17, 21] of the paper.",
+  "equations": []
+ },
+ "ansatz": [],
+ "cases": [
+  "AdS4 (G = SU(7))",
+  "AdS5 (G = USp(6))",
+  "AdS7 (G = USp(2))"
+ ],
+ "conditions": [
+  {
+   "case": "AdS4 (G = SU(7))",
+   "where": "sec. 2.2",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": "D^{[\\alpha\\beta}\\hat{\\epsilon}^{\\gamma]}=0,\\qquad-{D}_{\\alpha\\beta}\\hat{\\epsilon}^{\\beta}=-\\Lambda\\bar{\\hat{\\epsilon}}_{\\alpha}",
+     "note": "Unnumbered; equivalently singlet torsion in the 36-bar."
+    }
+   ]
+  },
+  {
+   "case": "AdS5 (G = USp(6))",
+   "where": "sec. 2.2",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": "{D}^{[\\alpha\\beta}\\hat{\\epsilon}^{\\gamma]}+\\tfrac{1}{3}C^{[\\alpha\\beta}{D}^{\\gamma]}{}_{\\delta}\\hat{\\epsilon}^{\\delta}=0,\\qquad{D}_{\\alpha\\beta}\\hat{\\epsilon}{}^{\\beta}=\\tfrac{3}{2}\\Lambda\\hat{\\epsilon}_{\\alpha}",
+     "note": "Labelled (2.13) in context."
+    },
+    {
+     "eq": "(2.14)",
+     "latex": "{D}_{\\alpha\\beta}(\\hat{\\epsilon}^{A}){}^{\\beta}=\\tfrac{3}{2}\\Lambda M^{A}{}_{B}(\\hat{\\epsilon}^{B}){}_{\\alpha}"
+    }
+   ]
+  },
+  {
+   "case": "AdS7 (G = USp(2))",
+   "where": "sec. 2.2",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": "2(\\gamma^{j}{D}_{ij}\\hat{\\epsilon}-\\tfrac{1}{5}\\gamma_{i}\\gamma^{jj^{\\prime}}{D}_{jj^{\\prime}}\\hat{\\epsilon})=0,\\qquad-\\gamma^{ij}{D}_{ij}\\hat{\\epsilon}=-\\tfrac{5}{2}\\Lambda\\hat{\\epsilon}"
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.2, 3, Table 2",
+  "statement": "The Killing spinor equations are precisely equivalent to the generalised structure having only the listed singlet torsion, proportional to Lambda; this also implies R^0 = 0 for the generalised Ricci tensor (3.2)."
+ },
+ "also": [
+  {
+   "theory": "iia",
+   "ads": null,
+   "note": "Stated to extend to type II."
+  },
+  {
+   "theory": "iib",
+   "ads": null,
+   "note": "Stated to extend to type II."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.2",
+   "3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

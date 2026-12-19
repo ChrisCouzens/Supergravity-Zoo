@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "id": "m-theory/CSC17",
+ "reference": "CSC17",
+ "arxiv": "1710.04156",
+ "title": "Supersymmetric AdS backgrounds and weak generalised holonomy",
+ "theory": "11d",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": "4N",
+  "dual": "3d N-extended SCFTs",
+  "algebra": "osp(N|4) (sec. 4)",
+  "note": "Extends CSC16 to N supersymmetries: SU(8-N) generalised structure with constant singlet torsion; assumes S_ij = 0. Other dimensions summarised in Table 3."
+ },
+ "scope": "Warped AdS4 x M7 in M-theory with generic fluxes and N Killing spinors (other dimensions by analogy, Table 3).",
+ "conventions": {
+  "where": "sec. 2-3",
+  "signature": "mostly plus",
+  "notes": "SU(8) indices; D compatible generalised connection; Lambda the cosmological-constant parameter; S_ij defined in (2.17).",
+  "equations": []
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "eq": "(3.2a)",
+   "latex": "({D}\\times_{J^{-}}\\hat{\\epsilon}_{i}^{-}){}^{[\\alpha\\beta\\gamma]}={D}^{[\\alpha\\beta}\\hat{\\epsilon}_{i}^{\\gamma]}=0"
+  },
+  {
+   "eq": "(3.2b)",
+   "latex": "({D}\\times_{{S}^{+}}\\hat{\\epsilon}_{i}^{-}){}_{\\alpha}=-{D}_{\\alpha\\beta}\\hat{\\epsilon}_{i}^{\\beta}=-\\Lambda(\\bar{\\hat{\\epsilon}}_{i})_{\\alpha}"
+  },
+  {
+   "eq": "(3.5)",
+   "latex": "D^{[\\alpha\\beta}V_{ij}^{\\gamma\\delta]}=0,\\qquad\\bar{D}_{\\alpha\\beta}V_{ij}^{\\alpha\\beta}=-2\\mathrm{i}\\Lambda S_{ij}",
+   "note": "S_ij = 0 assumed: V_ij generalised Killing vectors."
+  },
+  {
+   "eq": "(3.9)",
+   "latex": "W_{\\text{int}}\\simeq\\mathcal{N}\\times(S\\oplus J)\\oplus\\tbinom{\\mathcal{N}}{3}\\times V\\oplus\\text{c.c.}",
+   "note": "All intrinsic torsion vanishes except the singlet fixed to Lambda: weak generalised special holonomy."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3.2",
+  "statement": "Equivalence between spaces with constant singlet SU(8-N) intrinsic torsion and AdS4 flux backgrounds with N supersymmetries (given S_ij = 0)."
+ },
+ "also": [
+  {
+   "theory": "iia",
+   "ads": null,
+   "note": "Analogous statements for type II via E_d(d) generalised geometry."
+  },
+  {
+   "theory": "iib",
+   "ads": null,
+   "note": "Analogous statements for type II."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "3.1",
+   "3.2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

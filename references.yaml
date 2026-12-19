@@ -1049,3 +1049,87 @@ LMP24:
   year: 2024
   page: "056"
   arxiv: "2309.01714"
+CDU18:
+  authors: [D. Corbino, E. D'Hoker, C.F. Uhlemann]
+  title: "AdS2 x S6 versus AdS6 x S2 in Type IIB supergravity"
+  journal: JHEP
+  volume: "03"
+  year: 2018
+  page: "120"
+  arxiv: "1712.04463"
+LNR21:
+  authors: [Y. Lozano, C. Nunez, A. Ramirez]
+  title: "AdS2 x S2 x CY2 solutions in Type IIB with 8 supersymmetries"
+  journal: JHEP
+  volume: "04"
+  year: 2021
+  page: "110"
+  arxiv: "2101.04682"
+Cor21:
+  authors: [D. Corbino]
+  title: "Warped AdS2 and SU(1,1|4) symmetry in Type IIB"
+  journal: JHEP
+  volume: "03"
+  year: 2021
+  page: "060"
+  arxiv: "2004.12613"
+OWY10:
+  authors: [E. O Colgain, J.-B. Wu, H. Yavartanoo]
+  title: "Supersymmetric AdS3 x S2 M-theory geometries with fluxes"
+  journal: JHEP
+  volume: "08"
+  year: 2010
+  page: "114"
+  arxiv: "1005.4527"
+Mac19:
+  authors: [N.T. Macpherson]
+  title: "Type II solutions on AdS3 x S3 x S3 with large superconformal symmetry"
+  journal: JHEP
+  volume: "05"
+  year: 2019
+  page: "089"
+  arxiv: "1812.10172"
+DGK08:
+  authors: [A. Donos, J.P. Gauntlett, N. Kim]
+  title: "AdS solutions through transgression"
+  journal: JHEP
+  volume: "09"
+  year: 2008
+  page: "021"
+  arxiv: "0807.4375"
+LT09:
+  authors: [D. Lust, D. Tsimpis]
+  title: "Classes of AdS4 type IIA/IIB compactifications with SU(3) x SU(3) structure"
+  journal: JHEP
+  volume: "04"
+  year: 2009
+  page: "111"
+  arxiv: "0901.4474"
+Bah13:
+  authors: [I. Bah]
+  title: "Quarter-BPS AdS5 solutions in M-theory with a T2 bundle over a Riemann surface"
+  journal: JHEP
+  volume: "08"
+  year: 2013
+  page: "137"
+  arxiv: "1304.4954"
+CSC16:
+  authors: [A. Coimbra, C. Strickland-Constable]
+  title: "Generalised structures for N=1 AdS backgrounds"
+  journal: JHEP
+  volume: "11"
+  year: 2016
+  page: "092"
+  arxiv: "1504.02465"
+CSC17:
+  authors: [A. Coimbra, C. Strickland-Constable]
+  title: "Supersymmetric AdS backgrounds and weak generalised holonomy"
+  arxiv: "1710.04156"
+CLM25:
+  authors: [A. Conti, Y. Lozano, N.T. Macpherson]
+  title: "N=6 supersymmetric AdS2 x CP3 x Sigma2"
+  journal: JHEP
+  volume: "07"
+  year: 2025
+  page: "039"
+  arxiv: "2503.23585"

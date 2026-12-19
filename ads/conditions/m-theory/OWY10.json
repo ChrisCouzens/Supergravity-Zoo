@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "id": "m-theory/OWY10",
+ "reference": "OWY10",
+ "arxiv": "1005.4527",
+ "title": "Supersymmetric AdS3 x S2 M-theory geometries with fluxes",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "2d N=(4,0) SCFTs (expected)",
+  "algebra": null,
+  "note": "Initiates the classification of AdS3 x S2 with SU(2) R-symmetry on a round S2; specialised to constant-norm spinors and then to SU(2)-structure on M6."
+ },
+ "scope": "AdS3 x S2 x M6 in 11d with general electric and magnetic four-form flux.",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "m inverse AdS3 radius; tau_0 = i sigma_3; bilinears and torsion classes defined in sec. 3 and appendix A.",
+  "equations": [
+   {
+    "eq": "(2.5)",
+    "latex": "\\nabla_{M}\\eta+\\frac{1}{288}\\left[\\Gamma_{M}^{~NPQR}-8\\delta_{M}^{~N}\\Gamma^{PQR}\\right]F_{NPQR}\\eta=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.2)",
+   "latex": "ds^{2}=e^{2\\lambda}\\left[\\frac{1}{m^{2}}ds_{AdS_{3}}^{2}+ds^{2}_{8}\\right]"
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "{F}={\\mathcal{I}}+m^{-3}\\operatorname{vol}(AdS_{3})\\wedge{\\mathcal{A}}"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.6)",
+   "latex": "\\left[\\gamma^{m}\\partial_{m}\\lambda+\\frac{e^{-3\\lambda}}{144}\\gamma^{n_{1}n_{2}n_{3}n_{4}}{\\mathcal{I}}_{n_{1}n_{2}n_{3}n_{4}}+m\\gamma_{9}-\\frac{1}{3}\\gamma_{9}\\gamma^{m}e^{-3\\lambda}{\\mathcal{A}}_{m}\\right]\\xi=0"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "\\left[\\nabla_{m}-\\frac{e^{-3\\lambda}}{24}\\gamma^{n_{1}n_{2}n_{3}}{\\mathcal{I}}_{mn_{1}n_{2}n_{3}}-\\frac{m}{2}\\gamma_{m}\\gamma_{9}-\\frac{1}{4}\\gamma_{9}\\gamma_{m}^{~n}e^{-3\\lambda}{\\mathcal{A}}_{n}\\right]\\xi=0"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(A.*)",
+   "latex": null,
+   "note": "General torsion conditions for the bilinears on M6; in appendix A, not transcribed."
+  },
+  {
+   "eq": "(3.17)",
+   "latex": "\\tilde{Z}=W_{1}=\\tilde{X}^{\\prime}=\\Re(Y)=dX=0,\\ ie^{-A}W_{2}=-2mZ,\\ e^{-A}\\tilde{X}=-2m\\Im(\\tilde{Y}),\\ 2mX+e^{-A}\\Im(Y)=\\frac{e^{3\\lambda}}{2}\\Im(L^{3})\\lrcorner*_{6}{\\cal G}+\\frac{e^{-3\\lambda}}{2}\\mathcal{A}\\lrcorner K^{1},\\ \\tilde{X}=0\\ \\mbox{or}\\ \\mathcal{G}=0,\\ X^{\\prime}=\\tilde{K}^{1}=0",
+   "note": "Summary of scalar constraints (last line a simplifying choice: constant-norm spinors)."
+  },
+  {
+   "eq": "sec. 5",
+   "latex": null,
+   "note": "With SU(2)-structure on M6, supersymmetry forces G = 0; the torsion conditions are integrated to recover known solutions."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3, 6",
+  "statement": "Necessary conditions from the torsion and algebraic KSE constraints; a partial classification, as the authors note."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "3.3",
+   "6"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked. Bilinear definitions are needed to read (3.17)."
+}

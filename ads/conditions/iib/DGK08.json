@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "id": "iib/DGK08",
+ "reference": "DGK08",
+ "arxiv": "0807.4375",
+ "title": "AdS solutions through transgression",
+ "theory": "iib",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "2d N=(0,2) SCFTs",
+  "algebra": null,
+  "note": "Generalises Kim05 (IIB, adds 3-form flux G) and GK07 (11d AdS2, adds magnetic F4); derivation in appendix A."
+ },
+ "scope": "IIB AdS3 x Y7 with F5 and complex 3-form on Y7, constant axio-dilaton",
+ "conventions": {
+  "where": "sec. 1, appendix A",
+  "signature": "mostly plus",
+  "notes": "R the Ricci scalar of the Kahler base; transgression terms in the Bianchi/EOM (1.2)-(1.3).",
+  "equations": []
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}\\left[ds^{2}\\left(AdS_{3}\\right)+ds^{2}(Y_{7})\\right],\\quad F_{5}=\\left(1+\\ast_{10}\\right)\\text{Vol}({AdS_{3}})\\wedge F_{2}"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "ds^{2}(Y_{7})=\\frac{1}{4}\\left(dz+P\\right)^{2}+e^{-4A}ds^{2}_{6}",
+   "note": "ds^2_6 Kahler, dP its Ricci form, d_z Killing."
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "e^{-4A}=\\frac{1}{8}R"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "F_{2}={2}J-\\frac{1}{2}d\\left[e^{4A}\\left(dz+P\\right)\\right]"
+  },
+  {
+   "eq": "-",
+   "latex": "dG=0,\\quad G\\in\\Omega^{(1,2)}_{0},\\quad*_{6}G=iG",
+   "note": "G closed, primitive (1,2) on the Kahler base (stated in text)."
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\Box R-\\frac{1}{2}R^{2}+{R}^{ij}{R}_{ij}+\\frac{2}{3}G^{ijk}G_{ijk}^{\\ast}=0"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2, appendix A",
+  "statement": "Supersymmetric solutions to the equations of motion are locally exactly of this form, with the transgression-corrected Bianchi/EOM giving the master PDE."
+ },
+ "also": [
+  {
+   "theory": "11d",
+   "ads": 2,
+   "note": "Companion class in the same paper; related by reduction and T-duality when the Kahler base has a T2 factor (2.11)-(2.12)."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

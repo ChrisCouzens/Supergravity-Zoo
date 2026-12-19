@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "id": "iib/CLM25",
+ "reference": "CLM25",
+ "arxiv": "2503.23585",
+ "title": "N=6 supersymmetric AdS2 x CP3 x Sigma2",
+ "theory": "iib",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 12,
+  "dual": "1d N=6 superconformal QM",
+  "algebra": "OSp(6|2)",
+  "note": "General class of N=6 AdS2 solutions on round CP3 foliated over a Riemann surface; built from the type II AdS2 N=1 conditions of LMP24 (eq. (2.5) of the paper)."
+ },
+ "scope": "IIB AdS2 x CP3 x Sigma2 with SO(6) acting on CP3.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "m inverse AdS2 radius; J2 the SO(6)-invariant Kahler form on CP3; Page fluxes F-hat = e^{-B} ^ F.",
+  "equations": []
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "eq": "(2.29a)",
+   "latex": "e^{C}=-\\frac{4e^{A}}{\\sin\\alpha\\sin\\beta},\\quad me^{2C}\\tilde{H}=4d(e^{A+C}\\cos\\alpha\\sin\\beta)+8e^{A}\\sin\\beta U"
+  },
+  {
+   "eq": "(2.29b)",
+   "latex": "d(e^{A}\\sin\\beta U)=0,\\quad d(e^{A}\\sin\\beta V)=0"
+  },
+  {
+   "eq": "(2.29c)",
+   "latex": "d(e^{A+3C-\\Phi})+4e^{A+2C-\\Phi}(\\cos\\alpha U-\\sin\\alpha\\cos\\beta V)=0"
+  },
+  {
+   "eq": "(2.33)",
+   "latex": "\\cos\\beta=-\\frac{\\partial_{x_{1}}h}{2h(\\partial_{x_{1}}^{2}+\\partial_{x_{2}}^{2})h-\\partial_{x_{2}}h^{2}}",
+   "note": "As printed."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 3, (3.1)-(3.8)",
+  "metric": "\\frac{ds^{2}}{L^{2}}=\\sqrt{\\Delta_{1}}\\bigg[\\frac{h}{\\Delta_{2}}ds^{2}(\\text{AdS}_{2})+\\frac{1}{m^{2}}\\bigg(\\frac{8}{\\square h}ds^{2}(\\mathbb{CP}^{3})+\\frac{1}{h}(dx_{i})^{2}\\bigg)\\bigg],\\quad e^{-\\Phi}=\\frac{m^{3}c\\sqrt{h\\Delta_{2}}(\\square h)^{\\frac{3}{2}}}{16\\sqrt{2}L^{4}\\Delta_{1}}",
+  "definitions": [
+   {
+    "eq": "(3.1)",
+    "latex": "\\frac{B}{L^{2}}=\\left(\\frac{h\\partial_{1}h}{\\Delta_{2}}+x_{1}\\right)\\text{vol}(\\text{AdS}_{2})+\\frac{8}{m^{2}}\\left(\\frac{\\partial_{2}h}{\\square h}-(x_{2}-l)\\right)J_{2}"
+   },
+   {
+    "eq": "(3.3)",
+    "latex": "\\Delta_{1}=2h\\square h-(\\partial_{2}h)^{2},\\quad\\Delta_{2}=2h\\square h-(\\partial_{1}h)^{2}-(\\partial_{2}h)^{2}"
+   },
+   {
+    "eq": "(3.6)",
+    "latex": null,
+    "note": "Magnetic Page fluxes f1..f7; as printed, not transcribed."
+   }
+  ],
+  "conditions": [
+   {
+    "eq": "(3.8)",
+    "latex": "\\square^{2}h=0",
+    "note": "Bianchi identities away from sources (from (3.7)); h biharmonic on Sigma2."
+   }
+  ],
+  "also": "Specialisations to AdS2 x CP3 x S1 x I and x I x I in sec. 3.2-3.3; a no-go for compact Sigma2 in appendix B."
+ },
+ "sufficiency": {
+  "where": "sec. 2.3, 3",
+  "statement": "Solving (2.5) of the paper (necessary and sufficient for N=1) for the N=6 bilinears gives this class; the Bianchi identities reduce to (3.8)."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.3",
+   "3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

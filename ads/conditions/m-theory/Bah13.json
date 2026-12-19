@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "id": "m-theory/Bah13",
+ "reference": "Bah13",
+ "arxiv": "1304.4954",
+ "title": "Quarter-BPS AdS5 solutions in M-theory with a T2 bundle over a Riemann surface",
+ "theory": "11d",
+ "ads": 5,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "4d N=1 SCFTs",
+  "algebra": null,
+  "note": "Restriction of the GMSW04 system to an extra U(1) on the Kahler base: all solutions with a T2 bundle over a Riemann surface."
+ },
+ "scope": "AdS5 x M6 in 11d (GMSW04 class) whose internal space contains two circles fibred over a Riemann surface.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "Builds on GMSW04 (2.1)-(2.9), reviewed in sec. 2.1; L = 1.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "L^{-4/3}ds^{2}_{11}=H^{-1/3}\\left[ds^{2}_{AdS_{5}}+\\frac{1}{9}\\cos^{2}(\\zeta)\\left(d\\psi+\\rho\\right)^{2}+Hds^{2}(M_{4})+\\frac{Hdy^{2}}{\\cos^{2}(\\zeta)}\\right]"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.56)",
+   "latex": "ds^{2}_{11}=H^{-1/3}\\left[ds^{2}_{AdS_{5}}+\\frac{1}{3}\\frac{s^{3}(1-q\\partial_{q}\\Gamma)}{\\Sigma G}\\left(d\\psi+\\rho\\right)^{2}+\\frac{1}{3}Hds^{2}_{5}\\right],\\ ds^{2}_{5}=\\Sigma e^{\\Lambda}\\left(dx_{1}^{2}+dx_{2}^{2}\\right)+\\frac{G}{1-q\\partial_{q}\\Gamma}\\left[\\frac{\\Sigma}{s}\\frac{ds^{2}}{s^{2}}+\\eta_{\\tau}^{2}+\\left(d\\phi+V^{I}\\right)^{2}\\right]"
+  },
+  {
+   "eq": "(2.57)",
+   "latex": "V^{I}=V_{0}-*d_{2}\\Gamma"
+  },
+  {
+   "eq": "(2.58)",
+   "latex": "\\eta_{\\tau}=(1-q\\partial_{q}\\Gamma)\\frac{dq}{q}-s\\partial_{s}\\Gamma\\frac{ds}{s}"
+  },
+  {
+   "eq": "(2.59)",
+   "latex": "\\rho=\\alpha d\\phi+\\frac{1}{2}d_{2}\\Lambda-\\frac{1}{2}\\frac{q\\partial_{q}\\Lambda}{1-q\\partial_{q}\\Gamma}\\left(d\\phi+V^{I}\\right)"
+  },
+  {
+   "eq": "(2.60)",
+   "latex": "H=\\frac{1}{4s^{2}}\\left[1-\\frac{3s^{3}\\left(1-q\\partial_{q}\\Gamma\\right)}{G\\Sigma}\\right]"
+  },
+  {
+   "eq": "(2.61)",
+   "latex": "\\Sigma=-\\frac{s^{3}}{G}\\left[(1-q\\partial_{q}\\Gamma)s\\partial_{s}\\Lambda+s\\partial_{s}\\Gamma q\\partial_{q}\\Lambda\\right]"
+  },
+  {
+   "eq": "(2.62)",
+   "latex": "d_{2}G_{2}=d_{2}G=0,\\qquad s\\partial_{s}G=q\\partial_{q}G_{2}"
+  },
+  {
+   "eq": "(2.63)",
+   "latex": "s^{2}q\\partial_{q}\\Lambda=(1-q\\partial_{q}\\Gamma)G_{2}+s\\partial_{s}\\Gamma G"
+  },
+  {
+   "eq": "(2.64)",
+   "latex": "s\\partial_{s}\\left(\\Sigma e^{\\Lambda}\\right)dR_{2}=G_{2}d_{2}V^{I}-s^{2}d_{2}*d_{2}\\Lambda"
+  },
+  {
+   "eq": "(2.65)",
+   "latex": "q\\partial_{q}\\left(\\Sigma e^{\\Lambda}\\right)dR_{2}=Gd_{2}V^{I}"
+  },
+  {
+   "eq": "(2.66)",
+   "latex": "G=q\\partial_{q}X,\\qquad G_{2}=s\\partial_{s}X"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.1, 2.4",
+  "statement": "Reduction of the GMSW04 necessary and sufficient system; flux (2.9) then fixed and Bianchi/EOM (2.10) implied."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.2",
+   "2.4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

@@ -1,0 +1,60 @@
+{
+ "schema": 1,
+ "id": "iib/Cor21",
+ "reference": "Cor21",
+ "arxiv": "2004.12613",
+ "title": "Warped AdS2 and SU(1,1|4) symmetry in Type IIB",
+ "theory": "iib",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": null,
+  "algebra": "SU(1,1|4)",
+  "note": "No-go/rigidity result."
+ },
+ "scope": "IIB AdS2 x S5 x S1 warped over a Riemann surface Sigma with SO(2,1)+SO(6)+SO(2) symmetry and the most general invariant fields.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "SU(1,1) formulation; Hermitian forms H_pm^{(alpha beta)} of the reduced spinors (4.9).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.10)",
+   "latex": "ds^{2}=f_{2}^{2}\\,d\\hat{s}_{AdS_{2}}^{2}+f_{5}^{2}\\,d\\hat{s}_{S^{5}}^{2}+f_{1}^{2}\\,d\\hat{s}_{S^{1}}^{2}+ds_{\\Sigma}^{2}"
+  },
+  {
+   "eq": "(2.14)",
+   "latex": "G=ig_{\\bar{a}}e^{01\\bar{a}}+he^{789},\\qquad F_{(5)}=f\\left(e^{01789}+e^{23456}\\right)"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(5.5)-(5.8)",
+   "latex": null,
+   "note": "Full set of Hermitian relations from the reduced BPS equations; as printed, not transcribed."
+  },
+  {
+   "eq": "-",
+   "latex": null,
+   "note": "Result (sec. 6.3, 7): the relations force G = 0 and f constant, and f f_5^5 constant from the F5 Bianchi identity; the only solution with at least 16 supersymmetries is AdS5 x S5."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 7",
+  "statement": "Uniqueness: every half-BPS solution in this ansatz is AdS5 x S5."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.2",
+   "4.4",
+   "5.4",
+   "7"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser"
+ },
+ "status": "Statement of results from the main text."
+}

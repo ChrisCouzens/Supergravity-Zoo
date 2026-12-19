@@ -1,0 +1,154 @@
+{
+ "schema": 1,
+ "id": "iia/Mac19",
+ "reference": "Mac19",
+ "arxiv": "1812.10172",
+ "title": "Type II solutions on AdS3 x S3 x S3 with large superconformal symmetry",
+ "theory": "iia",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "2d large N=(4,0) (and (4,4)) SCFTs",
+  "algebra": "d(2,1;alpha)",
+  "note": "All local N=(4,0) solutions with SO(4)xSO(4) isometry on S3 x S3 foliated over an interval, in IIA and IIB; equal-norm spinors (h0 = 0)."
+ },
+ "scope": "AdS3 x S3 x S3 x interval in type II, fluxes built from dr and the two sphere volume forms.",
+ "conventions": {
+  "where": "sec. 2-3, appendix A",
+  "signature": "mostly plus",
+  "notes": "lambda(X_n) = (-)^{n(n-1)/2} X_n; (X,Y) = (lambda(X) ^ Y)_7; upper/lower signs IIA/IIB.",
+  "equations": [
+   {
+    "eq": "(2.5)",
+    "latex": "\\nabla^{\\text{AdS}_{3}}_{a}\\zeta^{I}=\\frac{\\mu}{2}\\gamma^{\\text{AdS}_{3}}_{a}\\zeta^{I}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{7}),\\quad F=f+e^{3A}\\text{Vol}(\\text{AdS}_{3})\\wedge\\star_{7}\\lambda(f),\\quad H=h_{0}\\text{Vol}(\\text{AdS}_{3})+H_{3}"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "ds^{2}(\\text{M}_{7})=e^{2k}dr^{2}+e^{2C_{1}}ds^{2}(S^{3}_{1})+e^{2C_{2}}ds^{2}(S^{3}_{2})"
+  },
+  {
+   "eq": "(3.6)",
+   "latex": "\\Psi_{+}=\\frac{e^{A}}{8}\\text{Re}\\bigg[e^{i\\beta_{2}}e^{-iJ}-e^{k}dr\\wedge\\Omega\\bigg],\\quad\\Psi_{-}=\\frac{e^{A}}{8}\\text{Im}\\bigg[-e^{i\\beta_{2}}e^{k}dr\\wedge e^{-iJ}+\\Omega\\bigg]",
+   "note": "J, Omega in (3.7)."
+  },
+  {
+   "eq": "(3.9)",
+   "latex": "H=c_{1}\\text{Vol}(S^{3}_{1})+c_{2}\\text{Vol}(S^{3}_{2})"
+  }
+ ],
+ "cases": [
+  "N=1 system",
+  "IIA",
+  "IIB"
+ ],
+ "conditions": [
+  {
+   "case": "N=1 system",
+   "where": "sec. 3",
+   "equations": [
+    {
+     "eq": "(3.3)",
+     "latex": "(d-H\\wedge)(e^{A-\\Phi}\\Psi_{\\mp})=0,\\quad(d-H\\wedge)(e^{2A-\\Phi}\\Psi_{\\pm})-2\\mu e^{A-\\Phi}\\Psi_{\\mp}=\\pm\\frac{e^{3A}}{8}\\star_{7}\\lambda(f),\\quad e^{-\\Phi}(f,\\Psi_{\\pm})-\\frac{\\mu}{2}\\text{Vol}_{7}=0"
+    }
+   ]
+  },
+  {
+   "case": "IIA",
+   "where": "sec. 4",
+   "equations": [
+    {
+     "eq": "(4.1)",
+     "latex": "(\\cos\\beta_{1}e^{C_{1}}-\\sin\\beta_{1}e^{C_{2}})=(\\mu\\cos\\beta_{1}e^{C_{1}}-\\nu e^{A}\\sin\\beta_{2})=0"
+    },
+    {
+     "eq": "(4.2)",
+     "latex": "\\beta_{1}^{\\prime}=F_{2}=F_{0}\\cos\\beta_{2}=0"
+    },
+    {
+     "eq": "(4.3)",
+     "latex": "c_{1}\\cos^{4}\\beta_{1}+c_{2}\\sin^{4}\\beta_{1}=\\mu^{2}c_{2}\\sin^{3}\\beta_{1}+\\nu^{3}\\cos\\beta_{1}e^{2A}\\sin(2\\beta_{2})=0"
+    },
+    {
+     "eq": "(4.4)",
+     "latex": "(e^{5A-\\Phi}\\sin^{3}\\beta_{2})^{\\prime}-2\\mu e^{4A+k-\\Phi}\\cos\\beta_{2}\\sin^{2}\\beta_{2}=0"
+    },
+    {
+     "eq": "(4.5)",
+     "latex": "(e^{3A}\\sin^{3}\\beta_{2})^{\\prime}-\\frac{3\\mu}{2}e^{2A+k}\\cos\\beta_{2}+\\frac{3}{4}e^{3A+k-\\Phi}\\sin^{2}\\beta_{2}F_{0}=0",
+     "note": "Two cases: cos beta_2 = 0 (D8/O8 class (4.12)) or F_0 = 0 (N=(4,4) class, sec. 4.2)."
+    },
+    {
+     "eq": "(4.12)",
+     "latex": "ds^{2}=\\frac{1}{\\sqrt{H_{8}}}\\bigg(L^{2}ds^{2}(\\text{AdS}_{3})+\\frac{L^{2}}{\\cos^{2}\\beta_{1}}ds^{2}(S^{3}_{1})+\\frac{L^{2}}{\\sin^{2}\\beta_{1}}ds^{2}(S^{3}_{2})\\bigg)+\\sqrt{H_{8}}q^{2}dr^{2},\\quad e^{-\\Phi}=qH^{\\frac{5}{4}}_{8},\\quad H_{8}=F_{0}\\nu r+c",
+     "note": "F_4 also in (4.12)."
+    }
+   ]
+  },
+  {
+   "case": "IIB",
+   "where": "sec. 5",
+   "equations": [
+    {
+     "eq": "(5.2)",
+     "latex": "c_{1}=c_{2}=\\sin\\beta_{2}=0",
+     "note": "Only f_3, f_7 survive."
+    },
+    {
+     "eq": "(5.3)",
+     "latex": "f_{3}=c_{3}\\text{Vol}(S^{3}_{1})+c_{4}\\text{Vol}(S^{3}_{2})"
+    },
+    {
+     "eq": "(5.5)",
+     "latex": "\\nu e^{A}(\\cos\\beta_{1}e^{C_{1}}-\\sin\\beta_{1}e^{C_{2}})-s\\mu e^{C_{1}+C_{2}}=0"
+    },
+    {
+     "eq": "(5.6)",
+     "latex": "e^{A}(c_{3}\\sin\\beta_{1}e^{3C_{2}}-c_{4}\\cos\\beta_{1}e^{3C_{1}})+2\\mu e^{3C_{1}+3C_{2}-\\Phi}=0"
+    },
+    {
+     "eq": "(5.7)",
+     "latex": "(\\beta_{1})^{\\prime}=\\cos\\beta_{1}\\sin\\beta_{1}(e^{C_{1}-C_{2}})^{\\prime}=0"
+    },
+    {
+     "eq": "(5.8)",
+     "latex": "(e^{2A+2C_{1}+2C_{2}-\\Phi})^{\\prime}=2s\\nu e^{2A+C_{1}+C_{2}+k-\\Phi}(\\cos\\beta_{1}e^{C_{2}}+\\sin\\beta_{1}e^{C_{1}})"
+    },
+    {
+     "eq": "(5.9)-(5.12)",
+     "latex": null,
+     "note": "Remaining ODEs; as printed, not transcribed. Cases cos beta_1 = +-1 (D5/O5, sec. 5.1) and (e^{C1-C2})' = 0 (sec. 5.2)."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3-5",
+  "statement": "(3.3) are sufficient for N=1, enhanced to (4,0) by SO(4) R-symmetry; the classes found are all local solutions with this isometry; Bianchi identities then follow."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 3,
+   "note": "IIB local solutions in sec. 5."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

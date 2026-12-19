@@ -1,0 +1,134 @@
+{
+ "schema": 1,
+ "id": "iia/LT09",
+ "reference": "LT09",
+ "arxiv": "0901.4474",
+ "title": "Classes of AdS4 type IIA/IIB compactifications with SU(3) x SU(3) structure",
+ "theory": "iia",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "3d N=1 SCFTs",
+  "algebra": null,
+  "note": "Most general N=1 spinor ansatz (dynamic SU(3)xSU(3)); full solution under a \"scalar ansatz\" for the fluxes, plus necessary conditions valid for every supersymmetric AdS4 vacuum."
+ },
+ "scope": "AdS4 x_w M6 in IIA and IIB with general fluxes; explicit solution of the supersymmetry equations under the scalar ansatz (2.16)-(2.18).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Conventions of ref. [21] of the paper; democratic RR with F-tilde = star_6 sigma(F); |W| inverse AdS4 radius.",
+  "equations": [
+   {
+    "eq": "(2.3)",
+    "latex": "\\nabla_{\\mu}\\zeta=\\frac{1}{2}W^{*}\\gamma_{\\mu}\\zeta^{*}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A(x)}ds^{2}_{4}+g_{mn}dx^{m}dx^{n}"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "\\epsilon_{i}=\\zeta\\otimes\\theta_{i}+\\mathrm{c.c.}"
+  },
+  {
+   "eq": "(2.11)",
+   "latex": "\\theta_{1}=a~\\eta_{1};\\quad\\theta_{2}=b~\\eta^{*}_{2}+c^{*}\\eta^{*}_{1}\\ (\\mathrm{IIA}),\\quad\\theta_{2}=b~\\eta_{2}+c~\\eta_{1}\\ (\\mathrm{IIB})"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(2.5)",
+   "latex": "0=\\not{\\partial}A\\theta_{1}-\\frac{1}{4}e^{\\phi}\\not{F}\\theta_{2}+e^{-A}W\\theta_{1}^{*}"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "0=\\not{\\partial}A\\theta_{2}-\\frac{1}{4}e^{\\phi}\\gamma_{7}\\not{F}^{\\dagger}\\theta_{1}+e^{-A}W\\theta_{2}^{*}"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "0=(\\not{\\partial}\\phi-2\\not{\\partial}A+\\frac{1}{2}\\not{H})\\theta_{1}+\\frac{1}{8}e^{\\phi}\\gamma^{m}\\not{F}\\gamma_{m}\\gamma_{7}\\theta_{2}-2e^{-A}W\\theta_{1}^{*}"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "0=(\\not{\\partial}\\phi-2\\not{\\partial}A-\\frac{1}{2}\\not{H})\\theta_{2}-\\frac{1}{8}e^{\\phi}\\gamma^{m}\\not{F}^{\\dagger}\\gamma_{m}\\theta_{1}-2e^{-A}W\\theta_{2}^{*}"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "0=(\\nabla_{m}+\\frac{1}{4}\\not{H}_{m})\\theta_{1}+\\frac{1}{8}e^{\\phi}\\not{F}\\gamma_{m}\\gamma_{7}\\theta_{2}"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "0=(\\nabla_{m}-\\frac{1}{4}\\not{H}_{m})\\theta_{2}-\\frac{1}{8}e^{\\phi}\\not{F}^{\\dagger}\\gamma_{m}\\theta_{1}"
+  }
+ ],
+ "cases": [
+  "IIA",
+  "IIB"
+ ],
+ "conditions": [
+  {
+   "case": "IIA",
+   "where": "sec. 2.1",
+   "equations": [
+    {
+     "eq": "(2.19)",
+     "latex": null,
+     "note": "Fluxes solved in terms of (f_0, f_3, g_3), a, b, c, W and K.dA; as printed, not transcribed. Holds for every supersymmetric IIA AdS4 vacuum."
+    },
+    {
+     "eq": "(2.20)",
+     "latex": "b~We^{-A}=\\frac{c^{*}}{2}~\\mathrm{Re}K\\cdot\\partial\\left(\\log\\frac{c^{*}}{a}+3A-\\phi\\right),\\quad0=\\mathrm{Im}K\\cdot\\partial\\left(\\log\\frac{c^{*}}{a}+3A-\\phi\\right),\\quad a=\\mathrm{constant}\\times e^{\\frac{1}{2}A}"
+    },
+    {
+     "eq": "(2.21)",
+     "latex": "dS=\\frac{1}{2}K^{*}\\left(K\\cdot\\partial S\\right)+\\frac{1}{2}K\\left(K^{*}\\cdot\\partial S\\right)",
+     "note": "S any of A, phi, a, b, c; under the scalar ansatz."
+    },
+    {
+     "eq": "(2.22)",
+     "latex": "\\mathrm{Re}K~W=\\frac{a}{2b}e^{-2A+\\phi}d\\left(e^{2A-\\phi}\\theta_{1}\\cdot\\theta_{2}\\right)",
+     "note": "Implies the static SU(2) no-go."
+    }
+   ]
+  },
+  {
+   "case": "IIB",
+   "where": "sec. 2.2",
+   "equations": [
+    {
+     "eq": "(2.28)",
+     "latex": "f_{1}=12i\\left\\{\\frac{c}{b}(g_{1}+ig_{2})+\\frac{c}{a}W^{*}e^{-A}+(\\frac{2a}{b}-\\frac{b}{a})K^{*}\\cdot\\partial A\\right\\},\\ f_{2}=12i\\left\\{-\\frac{c}{a}W^{*}e^{-A}+\\frac{b}{a}K^{*}\\cdot\\partial A\\right\\},\\ f_{3}=12i\\left\\{\\frac{1}{2}(g_{1}+ig_{2})+\\frac{b}{a}W^{*}e^{-A}-\\frac{c}{a}K^{*}\\cdot\\partial A\\right\\},\\ h_{1}=12i\\left\\{(\\frac{a}{b}-\\frac{b}{2a})(g_{1}-ig_{2})-W^{*}e^{-A}+\\frac{c}{b}K^{*}\\cdot\\partial\\left(2A-\\phi\\right)\\right\\},\\ h_{2}=12i\\left\\{\\frac{b}{2a}(g_{1}-ig_{2})-W^{*}e^{-A}\\right\\},\\ h_{3}=6i\\left\\{-\\frac{c}{a}(g_{1}-ig_{2})+K^{*}\\cdot\\partial\\left(2A-\\phi\\right)\\right\\},\\ \\mathrm{Re}~c=0"
+    },
+    {
+     "eq": "(2.29)",
+     "latex": "b~We^{-A}=\\frac{c}{3}K\\cdot\\partial\\left(\\phi-4A-\\log\\frac{|c|}{a}\\right)+\\frac{2ia}{3}g_{2}^{*},\\quad a=\\mathrm{constant}\\times e^{\\frac{1}{2}A}"
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2",
+  "statement": "(2.19)-(2.20) (IIA) and (2.28)-(2.29) (IIB) are necessary for any supersymmetric AdS4 vacuum; with the scalar ansatz and the torsion conditions (2.30) they solve the supersymmetry equations. Bianchi identities imposed separately."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 4,
+   "note": "IIB conditions (2.28)-(2.29)."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "2.1",
+   "2.2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed (frameboxes removed)"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

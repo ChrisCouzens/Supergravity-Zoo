@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "id": "iib/LNR21",
+ "reference": "LNR21",
+ "arxiv": "2101.04682",
+ "title": "AdS2 x S2 x CY2 solutions in Type IIB with 8 supersymmetries",
+ "theory": "iib",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "1d N=4 superconformal QM",
+  "algebra": null,
+  "note": "A local class, obtained by Hopf-fibre T-duality of AdS2 x S3 solutions (ref. [39] of the paper); not an exhaustive classification."
+ },
+ "scope": "IIB AdS2 x S2 x CY2 x S1(psi) foliated over an interval rho (equivalently over an annulus).",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "String frame; prime = d/d rho; H2 a two-form on CY2; hat-star_4 the CY2 Hodge star.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "\\text{d}s_{st}^{2}=\\frac{u\\sqrt{\\widehat{h}_{4}h_{8}}}{4\\widehat{h}_{4}h_{8}-(u^{\\prime})^{2}}\\text{d}s^{2}_{\\text{AdS}_{2}}+\\frac{u}{4\\sqrt{\\widehat{h}_{4}h_{8}}}\\text{d}s^{2}_{\\text{S}^{2}}+\\sqrt{\\frac{\\widehat{h}_{4}}{h_{8}}}\\text{d}s^{2}_{\\text{CY}_{2}}+\\frac{\\sqrt{\\widehat{h}_{4}h_{8}}}{u}(\\text{d}\\psi^{2}+\\text{d}\\rho^{2}),\\quad e^{-2\\phi}=\\frac{h_{8}}{4\\widehat{h}_{4}}\\big(4\\widehat{h}_{4}h_{8}-(u^{\\prime})^{2}\\big)",
+   "note": "H3 also in (2.1); RR fluxes F1..F9 in (2.2), not transcribed."
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.3)",
+   "latex": "u^{\\prime\\prime}=0,\\qquad H_{2}+\\widehat{\\star}_{4}H_{2}=0",
+   "note": "Supersymmetry."
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "h_{8}^{\\prime\\prime}=0,\\qquad\\mathrm{d}H_{2}=0,\\qquad\\frac{h_{8}}{u}\\nabla_{\\text{CY}_{2}}^{2}\\widehat{h}_{4}+\\partial_{\\rho}^{2}\\widehat{h}_{4}-\\frac{1}{h_{8}^{3}}H_{2}\\wedge H_{2}=0",
+   "note": "Bianchi identities away from sources."
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\widehat{h}_{4}^{\\prime\\prime}=0,\\qquad h_{8}^{\\prime\\prime}=0,\\qquad u^{\\prime\\prime}=0",
+   "note": "Case H2 = 0, h4 = h4(rho)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2",
+  "statement": "(2.3) gives supersymmetry; with the Bianchi identities (2.4) the IIB equations of motion hold away from sources."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

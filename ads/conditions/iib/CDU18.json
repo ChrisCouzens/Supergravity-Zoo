@@ -1,0 +1,112 @@
+{
+ "schema": 1,
+ "id": "iib/CDU18",
+ "reference": "CDU18",
+ "arxiv": "1712.04463",
+ "title": "AdS2 x S6 versus AdS6 x S2 in Type IIB supergravity",
+ "theory": "iib",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "1d superconformal QM (e.g. webs of (p,q) strings, speculative)",
+  "algebra": "F(4) real form with SO(2,1)+SO(7) bosonic part",
+  "note": "General local SO(2,1)+SO(7) invariant solutions with 16 supersymmetries; parallel to DGKU16 for AdS6 x S2 (K = i versus K = 1)."
+ },
+ "scope": "AdS2 x S6 warped over a Riemann surface Sigma in IIB; F5 = 0, axion-dilaton and complex 3-form along AdS2.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "SU(1,1) formulation (P, Q, G); complex frame on Sigma with ds^2 = 4 rho^2 |dw|^2.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.7)",
+   "latex": "ds^{2}=f^{2}_{2}\\,d\\hat{s}^{2}_{AdS_{2}}+f^{2}_{6}\\,d\\hat{s}^{2}_{S^{6}}+ds^{2}_{\\Sigma}"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "P=p_{a}e^{a},\\quad Q=q_{a}e^{a},\\quad G=g_{a}e^{a}\\wedge e^{0}\\wedge e^{1}",
+   "note": "F_5 = 0."
+  },
+  {
+   "eq": "(2.12)",
+   "latex": "ds^{2}_{\\Sigma}=4\\rho^{2}|dw|^{2}"
+  }
+ ],
+ "killing_spinor": [
+  {
+   "eq": "(3.27)",
+   "latex": "K=i,\\ c=\\nu c_{6}\\ (AdS_{2}\\times S^{6});\\qquad K=1,\\ c=c_{6}\\ (AdS_{6}\\times S^{2})"
+  },
+  {
+   "eq": "(3.28)",
+   "latex": "-4iKp_{z}\\alpha+g_{z}\\beta=0,\\qquad4p_{\\bar{z}}\\bar{\\beta}-iKg_{\\bar{z}}\\bar{\\alpha}=0"
+  },
+  {
+   "eq": "(3.29)",
+   "latex": "f_{2}=-\\frac{\\nu}{3}c_{6}(\\alpha\\bar{\\alpha}-K^{2}\\beta\\bar{\\beta}),\\qquad f_{6}=c_{6}(\\alpha\\bar{\\alpha}+K^{2}\\beta\\bar{\\beta})"
+  },
+  {
+   "eq": "(3.30)",
+   "latex": "\\frac{K}{2c}-\\frac{i}{16}g_{z}\\alpha^{2}+\\frac{i}{16}(g_{\\bar{z}})^{*}\\beta^{2}=0"
+  },
+  {
+   "eq": "(3.31)",
+   "latex": "\\left(D_{z}-\\frac{i}{2}\\hat{\\omega}_{z}+\\frac{i}{2}q_{z}\\right)\\alpha+\\frac{i}{8K}(g_{\\bar{z}})^{*}\\beta=0,\\ \\left(D_{z}-\\frac{i}{2}\\hat{\\omega}_{z}-\\frac{i}{2}q_{z}\\right)\\beta+\\frac{i}{8K}g_{z}\\alpha=0,\\ \\left(D_{z}+\\frac{i}{2}\\hat{\\omega}_{z}-\\frac{i}{2}q_{z}\\right)\\bar{\\alpha}-\\frac{iK}{4}g_{z}\\bar{\\beta}=0,\\ \\left(D_{z}+\\frac{i}{2}\\hat{\\omega}_{z}+\\frac{i}{2}q_{z}\\right)\\bar{\\beta}-\\frac{iK}{4}(g_{\\bar{z}})^{*}\\bar{\\alpha}=0",
+   "note": "Plus complex conjugates."
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(4.30)",
+   "latex": "\\kappa_{\\pm}=K\\partial_{w}\\mathcal{A}_{\\pm},\\qquad\\lambda=\\frac{\\partial_{w}\\mathcal{A}_{+}}{\\partial_{w}\\mathcal{A}_{-}}",
+   "note": "A_pm locally holomorphic: the solution is fixed by two holomorphic functions."
+  },
+  {
+   "eq": "(4.36)",
+   "latex": "\\kappa^{2}=-|\\partial_{w}{\\cal A}_{+}|^{2}+|{\\cal A}_{-}|^{2},\\quad{\\cal G}=|\\mathcal{A}_{+}|^{2}-|\\mathcal{A}_{-}|^{2}+\\mathcal{B}+\\bar{\\mathcal{B}},\\quad\\partial_{w}\\mathcal{B}=\\mathcal{A}_{+}\\partial_{w}\\mathcal{A}_{-}-\\mathcal{A}_{-}\\partial_{w}\\mathcal{A}_{+}",
+   "note": "As printed; the second term of kappa^2 presumably |d_w A_-|^2 (cf. (7.8))."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 5",
+  "metric": "f_{2}^{2}=\\frac{c}{9}\\sqrt{6\\Lambda{\\cal G}}\\left(\\frac{1-\\Lambda R}{1+\\Lambda R}\\right)^{\\tfrac{3}{2}},\\quad f_{6}^{2}=c\\sqrt{6\\Lambda{\\cal G}}\\left(\\frac{1+\\Lambda R}{1-\\Lambda R}\\right)^{\\tfrac{1}{2}},\\quad\\rho^{2}=\\frac{c\\kappa^{2}}{\\sqrt{6\\Lambda{\\cal G}}}\\left(\\frac{1+\\Lambda R}{1-\\Lambda R}\\right)^{\\tfrac{1}{2}}",
+  "definitions": [
+   {
+    "eq": "(5.2)",
+    "latex": "\\Lambda R+\\frac{1}{\\Lambda R}=2+6\\frac{\\kappa^{2}\\mathcal{G}}{|\\partial_{w}\\mathcal{G}|^{2}}"
+   },
+   {
+    "eq": "(5.9)",
+    "latex": "B=\\frac{\\partial_{w}{\\cal A}_{+}\\partial_{\\bar{w}}\\mathcal{G}-\\Lambda R\\,\\partial_{\\bar{w}}\\bar{{\\cal A}}_{-}\\partial_{w}\\mathcal{G}}{\\Lambda R\\,\\partial_{\\bar{w}}\\bar{{\\cal A}}_{+}\\partial_{w}\\mathcal{G}-\\partial_{w}{\\cal A}_{-}\\partial_{\\bar{w}}\\mathcal{G}}",
+    "note": "Axion-dilaton; flux potentials in sec. 5.3."
+   },
+   {
+    "eq": "(7.8)",
+    "latex": "\\partial_{w}\\partial_{\\bar{w}}\\mathcal{G}=-\\kappa^{2}"
+   }
+  ],
+  "conditions": [],
+  "also": "No smooth solutions for compact Sigma with or without boundary when G is smooth (sec. 7.3)."
+ },
+ "sufficiency": {
+  "where": "sec. 6, 9",
+  "statement": "The local solutions of the BPS equations are verified to satisfy all IIB field equations (sec. 6)."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.2",
+   "3.7",
+   "4.5",
+   "5.1",
+   "5.2",
+   "7.3",
+   "9"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}
