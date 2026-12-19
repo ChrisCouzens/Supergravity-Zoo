@@ -1,0 +1,210 @@
+{
+ "schema": 1,
+ "id": "m-theory/CM25",
+ "reference": "CM25",
+ "arxiv": "2408.17303",
+ "title": "N=(4,4) supersymmetric AdS3 solutions in d=11",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "2d small and large N=(4,4) SCFTs",
+  "algebra": "su(1,1|2)+su(1,1|2), d(2,1;alpha)+d(2,1;alpha)",
+  "note": "General N=(1,1) conditions (sec. 2), then N=(4,4) with an S3 realising the R-symmetry; two branches without/with a second S3 (sec. 3.3)."
+ },
+ "scope": "AdS3 x M8 in 11d with electric and magnetic flux; for (4,4), M8 contains an S3 foliated over M5 with bilinear ansatz (3.15).",
+ "conventions": {
+  "where": "sec. 2, appendix A",
+  "signature": "mostly plus",
+  "notes": "R(AdS3) = -2 m^2 g; Killing spinor equation (A.5); Z = U + iV (2.11); G-structure (alpha, U, V, J, Omega) from (2.8)-(2.9).",
+  "equations": [
+   {
+    "eq": "(2.4)",
+    "latex": "\\nabla_{\\mu}\\zeta^{\\pm}=\\pm\\frac{m}{2}\\gamma_{\\mu}\\zeta^{\\pm}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{8}),\\qquad G=e^{3A}\\text{vol}(\\text{AdS}_{3})\\wedge G_{1}+G_{4}"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\epsilon=\\zeta^{+}\\otimes\\chi^{+}+\\zeta^{-}\\otimes\\chi^{-}"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\xi=0,\\qquad(\\chi^{-\\dagger}\\chi^{+}+\\chi^{+\\dagger}\\chi^{-})=0,\\qquad||\\chi^{\\pm}||^{2}=e^{A}c",
+   "note": "Required to avoid enhancement to AdS4."
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "ds^{2}(\\text{M}_{8})=ds^{2}(\\text{M}_{7})+V^{2}"
+  },
+  {
+   "eq": "(2.9a)",
+   "latex": "\\Phi_{3}=J\\wedge U-\\text{Im}\\Omega"
+  }
+ ],
+ "cases": [
+  "N=(1,1)",
+  "N=(4,4), no extra S3",
+  "N=(4,4), extra S3"
+ ],
+ "conditions": [
+  {
+   "case": "N=(1,1)",
+   "where": "sec. 2",
+   "equations": [
+    {
+     "eq": "(2.12a)",
+     "latex": "d\\left(e^{2A}\\sin\\alpha Z\\right)-me^{A}\\left(J+\\cos\\alpha U\\wedge V\\right)=0"
+    },
+    {
+     "eq": "(2.12b)",
+     "latex": "e^{3A}G_{1}+2e^{2A}m\\sin\\alpha V-d\\left(e^{3A}\\cos\\alpha\\right)=0"
+    },
+    {
+     "eq": "(2.12c)",
+     "latex": "d(e^{A}\\sin\\alpha\\text{Im}\\Omega\\wedge U\\wedge V)+e^{A}(J+\\cos\\alpha U\\wedge V)\\wedge G_{4}=0"
+    },
+    {
+     "eq": "(2.12d)",
+     "latex": "d\\left(e^{2A}(\\cos\\alpha\\text{Im}\\Omega-i\\text{Re}\\Omega)\\wedge Z\\right)-e^{2A}\\sin\\alpha Z\\wedge G_{4}-e^{A}m\\sin\\alpha\\text{Im}\\Omega\\wedge U\\wedge V=0"
+    },
+    {
+     "eq": "(2.12e)",
+     "latex": "d\\left(e^{3A}\\sin\\alpha\\text{Im}\\Omega\\right)-e^{3A}(\\star_{8}G_{4}-\\cos\\alpha G_{4})-2e^{2A}m(\\cos\\alpha\\text{Im}\\Omega\\wedge V-\\text{Re}\\Omega\\wedge U)=0"
+    },
+    {
+     "eq": "(2.12f)",
+     "latex": "6\\star_{8}dA+\\sin\\alpha\\text{Im}\\Omega\\wedge G_{4}-2\\cos\\alpha\\star_{8}G_{1}=0"
+    },
+    {
+     "eq": "(2.12g)",
+     "latex": "e^{A}Z\\wedge(2\\star_{8}G_{1}\\sin\\alpha+(\\text{Im}\\Omega\\cos\\alpha-i\\text{Re}\\Omega)\\wedge G_{4})-6mi\\text{vol}(\\text{M}_{8})=0"
+    },
+    {
+     "eq": "(2.2)",
+     "latex": "dG_{4}=0,\\qquad d\\star_{8}G_{1}+\\frac{1}{2}G_{4}\\wedge G_{4}=0",
+     "note": "Must be imposed in addition; then (2.3) and all field equations follow."
+    }
+   ]
+  },
+  {
+   "case": "N=(4,4), no extra S3",
+   "where": "sec. 3.3.1",
+   "equations": [
+    {
+     "eq": "(3.27a)",
+     "latex": "me^{C}-e^{A}\\cos\\beta\\sin\\alpha=0"
+    },
+    {
+     "eq": "(3.27b)",
+     "latex": "d(e^{2A+C}\\sin\\alpha\\sin\\beta)+e^{2A}\\sin\\alpha\\sin\\beta(\\cos\\alpha\\cos\\beta V-\\sin\\beta W)=0",
+     "note": "\"=0\" missing in print."
+    },
+    {
+     "eq": "(3.27c)",
+     "latex": "d(e^{2A}\\sin\\alpha\\sin\\beta(\\cos\\alpha\\cos\\beta W+\\sin\\beta V))=0"
+    },
+    {
+     "eq": "(3.27d)",
+     "latex": "d(e^{2A}\\sin\\alpha V)=0"
+    },
+    {
+     "eq": "(3.27e)",
+     "latex": "d(e^{2A}\\sin\\alpha W)-me^{A}\\cos\\alpha W\\wedge V=0"
+    },
+    {
+     "eq": "(3.27f)",
+     "latex": "d(e^{A+C}\\mu^{i})+e^{-C}(\\cos\\alpha\\cos\\beta V-\\sin\\beta W)\\wedge(e^{A+C}\\mu^{i})=0",
+     "note": "\"=0\" missing in print."
+    },
+    {
+     "eq": "(3.27g)",
+     "latex": "d(\\cos\\beta)\\wedge W\\wedge V=0"
+    },
+    {
+     "eq": "(3.27h)",
+     "latex": "d(e^{-C}(\\cos\\alpha\\cos\\beta W+\\sin\\beta V))+e^{-2C}(\\cos\\alpha\\cos\\beta W+\\sin\\beta V)\\wedge(\\cos\\alpha\\cos\\beta V-\\sin\\beta W)=0"
+    },
+    {
+     "eq": "(3.27i)",
+     "latex": "e^{3A}G_{1}+2e^{2A}m\\sin\\alpha V-d\\left(e^{3A}\\cos\\alpha\\right)=0"
+    },
+    {
+     "eq": "(3.27j)",
+     "latex": "d(e^{A+2C}\\cos\\alpha)-\\frac{2}{m}e^{2A}\\sin\\alpha\\sin\\beta(\\cos\\alpha\\cos\\beta W+\\sin\\beta V)+\\frac{2}{m}e^{2A}\\sin\\alpha V=me^{3C}g_{1}"
+    },
+    {
+     "eq": "(3.27k)",
+     "latex": "d(e^{3(A+C)}\\sin\\alpha\\cos\\beta)+2me^{2A+3C}(\\cos\\alpha\\cos\\beta V-\\sin\\beta W)=e^{3(A+C)}(\\star_{5}g_{4}-\\cos\\alpha g_{1})",
+     "note": "Missing bracket in print restored."
+    }
+   ]
+  },
+  {
+   "case": "N=(4,4), extra S3",
+   "where": "sec. 3.3.2",
+   "equations": [
+    {
+     "eq": "(3.30)",
+     "latex": "ds^{2}(\\text{M}_{5})=\\frac{e^{2(A+C)}\\sin^{2}\\alpha\\sin^{2}\\beta}{(e^{C}m-e^{A}\\cos\\beta\\sin\\alpha)^{2}}ds^{2}(\\tilde{\\text{S}}^{3})+U^{2}+V^{2}"
+    },
+    {
+     "eq": "(3.31a)",
+     "latex": "d(e^{A-C}\\sin\\alpha\\cos\\beta)=0"
+    },
+    {
+     "eq": "(3.31b)",
+     "latex": "d(e^{2A+C}\\sin\\alpha\\sin\\beta)+e^{A}(me^{C}\\cos\\beta-e^{A}\\sin\\alpha)W+me^{A+C}\\sin\\beta\\cos\\alpha V=0"
+    },
+    {
+     "eq": "(3.31c)",
+     "latex": "d(e^{2A}\\sin\\alpha V)=0"
+    },
+    {
+     "eq": "(3.31d)",
+     "latex": "d\\left(\\frac{1}{e^{C}\\sin\\beta}W\\right)=0"
+    },
+    {
+     "eq": "(3.31e)",
+     "latex": "d\\left(\\frac{e^{A+2C}}{me^{C}-e^{A}\\sin\\alpha\\cos\\beta}(\\cos\\beta V-\\cos\\alpha\\sin\\beta W)\\right)=0"
+    },
+    {
+     "eq": "(3.31f)",
+     "latex": "e^{3A}G_{1}+2e^{2A}m\\sin\\alpha V-d\\left(e^{3A}\\cos\\alpha\\right)=0"
+    },
+    {
+     "eq": "(3.31g)",
+     "latex": "d(e^{2A+3C}(\\cos\\alpha\\cos\\beta V-\\sin\\beta W))=e^{2A+3C}\\sin\\alpha g_{1}\\wedge V"
+    },
+    {
+     "eq": "(3.31h)",
+     "latex": "d(e^{2A+3C}(\\cos\\alpha\\cos\\beta W+\\sin\\beta V))+e^{A+2C}(me^{C}\\sin\\alpha\\cos\\beta-3e^{A})W\\wedge V=e^{2A+3C}\\sin\\alpha g_{1}\\wedge W"
+    },
+    {
+     "eq": "(3.31i)",
+     "latex": "d(e^{3(A+C)}\\sin\\alpha\\cos\\beta)+2me^{2A+3C}(\\cos\\alpha\\cos\\beta W-\\sin\\beta V)=e^{3(A+C)}(\\star_{5}g_{4}-\\cos\\alpha g_{1})",
+     "note": "cos(beta) = 0 gives small (4,4) (sec. 4.3); cos(beta) != 0 large (4,4) (sec. 5)."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2, 3.3",
+  "statement": "(2.12) are necessary and sufficient for N=(1,1); with (2.2) a solution. (3.27) and (3.31) are sufficient for N=(4,4) on the ansatz (3.15); flux decomposition (g1, g4) and S3 data per sec. 3.1."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "3.3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked. Ansatz (3.15) cited but not transcribed."
+}

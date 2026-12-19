@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "id": "m-theory/Ash23",
+ "reference": "Ash23",
+ "arxiv": "2209.10680",
+ "title": "N=(2,0) AdS3 solutions of M-theory",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "2d N=(2,0) SCFTs",
+  "algebra": null,
+  "note": "Two internal Majorana spinors with m_1 = m_2 = m (chiral); U(1) R-symmetry Killing vector (sec. 2.7)."
+ },
+ "scope": "Most general warped AdS3 x X8 in 11d with electric and magnetic flux preserving N=(2,0); local G-structures SU(4), SU(3), SU(2) etc. (sec. 3).",
+ "conventions": {
+  "where": "sec. 2.1, appendix A",
+  "signature": "mostly plus",
+  "notes": "Conventions of ref. [44] of the paper; AdS3 Ricci scalar R = -24 m^2; bilinears (zeta, S, K, P, L, J, omega, varphi, phi, Omega, Phi, Gamma) defined in Table 1 (sec. 2.4); star the unwarped 8d Hodge star.",
+  "equations": [
+   {
+    "eq": "(2.1)",
+    "latex": "\\delta\\Psi_{M}\\equiv\\hat{\\nabla}_{M}\\eta-\\tfrac{1}{288}\\left(\\hat{\\Gamma}^{NPQR}{}_{M}G_{NPQR}-8G_{MNPQ}\\hat{\\Gamma}^{NPQ}\\right)\\eta=0"
+   },
+   {
+    "eq": "(2.10)",
+    "latex": "\\nabla_{\\mu}\\psi_{i}+m_{i}\\gamma_{\\mu}\\psi_{i}=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.2)",
+   "latex": "\\text{d}s_{11}^{2}=\\text{e}^{2\\Delta}\\left(\\text{d}s^{2}(\\text{AdS}_{3})+\\text{d}s^{2}(X)\\right)"
+  },
+  {
+   "eq": "(2.3)",
+   "latex": "G=\\text{e}^{3\\Delta}(F+\\operatorname{vol}_{3}\\wedge f)"
+  },
+  {
+   "eq": "(2.12)",
+   "latex": "\\text{e}^{-\\Delta/2}\\eta=\\psi_{-}\\otimes\\chi+\\psi_{+}\\otimes\\chi^{\\text{c}}"
+  },
+  {
+   "eq": "(2.14)",
+   "latex": "0=\\nabla_{m}\\chi+\\tfrac{1}{24}F_{mpqr}\\gamma^{pqr}\\chi-\\tfrac{1}{4}f_{n}\\gamma^{n}{}_{m}\\gamma_{9}\\chi+m\\gamma_{m}\\gamma_{9}\\chi"
+  },
+  {
+   "eq": "(2.15)",
+   "latex": "0=\\tfrac{1}{2}\\partial_{m}\\Delta\\gamma^{m}\\chi-\\tfrac{1}{288}F_{mnpq}\\gamma^{mnpq}\\chi-\\tfrac{1}{6}f_{m}\\gamma^{m}\\gamma_{9}\\chi-m\\gamma_{9}\\chi"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.26)",
+   "latex": "\\text{e}^{-3\\Delta}\\text{d}(\\text{e}^{3\\Delta}\\zeta)=f-4mK"
+  },
+  {
+   "eq": "(2.27)",
+   "latex": "\\text{e}^{-3\\Delta}\\text{d}(\\text{e}^{3\\Delta}S)=-4mP"
+  },
+  {
+   "eq": "(2.28)",
+   "latex": "\\text{d}(\\text{e}^{3\\Delta}K)=0"
+  },
+  {
+   "eq": "(2.29)",
+   "latex": "\\text{d}(\\text{e}^{3\\Delta}P)=0"
+  },
+  {
+   "eq": "(2.30)",
+   "latex": "\\text{e}^{-3\\Delta}\\text{d}(\\text{e}^{3\\Delta}L)=-2mJ-\\tfrac{1}{2}\\omega\\lrcorner F+\\tfrac{1}{2}J\\lrcorner\\star F"
+  },
+  {
+   "eq": "(2.31)",
+   "latex": "\\text{e}^{-6\\Delta}\\text{d}(\\text{e}^{6\\Delta}J)=f\\wedge\\omega-L\\lrcorner\\star F"
+  },
+  {
+   "eq": "(2.32)",
+   "latex": "\\text{e}^{-3\\Delta}\\text{d}(\\text{e}^{3\\Delta}\\omega)=-L\\lrcorner F"
+  },
+  {
+   "eq": "(2.33)",
+   "latex": "\\text{e}^{-3\\Delta}\\text{d}(\\text{e}^{3\\Delta}\\varphi)=f\\lrcorner\\star\\varphi+J\\cdot F"
+  },
+  {
+   "eq": "(2.34)",
+   "latex": "\\text{e}^{-6\\Delta}\\text{d}(\\text{e}^{6\\Delta}\\phi)=-4m\\Phi+\\zeta\\,F-\\star F"
+  },
+  {
+   "eq": "(2.35)",
+   "latex": "\\text{e}^{-6\\Delta}\\text{d}(\\text{e}^{6\\Delta}\\Omega)=-4m\\Gamma+S\\,F"
+  },
+  {
+   "eq": "(2.36)",
+   "latex": "\\text{e}^{-6\\Delta}\\text{d}(\\text{e}^{6\\Delta}\\Phi)=-K\\wedge F"
+  },
+  {
+   "eq": "(2.37)",
+   "latex": "\\text{e}^{-6\\Delta}\\text{d}(\\text{e}^{6\\Delta}\\Gamma)=-P\\wedge F"
+  },
+  {
+   "eq": "(2.38)",
+   "latex": "\\text{e}^{-9\\Delta}\\text{d}(\\text{e}^{9\\Delta}\\star\\Phi)=8m\\star\\phi+\\Phi\\wedge f-K\\wedge\\star F"
+  },
+  {
+   "eq": "(2.39)",
+   "latex": "\\text{e}^{-9\\Delta}\\text{d}(\\text{e}^{9\\Delta}\\star\\Gamma)=8m\\star\\Omega+\\Gamma\\wedge f-P\\wedge\\star F"
+  },
+  {
+   "eq": "(2.40)",
+   "latex": "\\text{e}^{-9\\Delta}\\text{d}(\\text{e}^{9\\Delta}\\star\\phi)=0"
+  },
+  {
+   "eq": "(2.41)",
+   "latex": "\\text{e}^{-9\\Delta}\\text{d}(\\text{e}^{9\\Delta}\\star\\Omega)=0"
+  },
+  {
+   "eq": "(2.42)",
+   "latex": "\\text{e}^{-6\\Delta}\\text{d}(\\text{e}^{6\\Delta}\\star\\varphi)=-L\\lrcorner\\star f-F\\wedge\\omega"
+  },
+  {
+   "eq": "(2.43)",
+   "latex": "\\text{e}^{-12\\Delta}\\text{d}(\\text{e}^{12\\Delta}\\star\\omega)=f\\wedge\\star J"
+  },
+  {
+   "eq": "(2.44)",
+   "latex": "\\text{e}^{-9\\Delta}\\text{d}(\\text{e}^{9\\Delta}\\star J)=4m\\star L"
+  },
+  {
+   "eq": "(2.45)",
+   "latex": "\\text{d}\\star L=0"
+  },
+  {
+   "eq": "(2.46)",
+   "latex": "\\text{e}^{-12\\Delta}\\text{d}(\\text{e}^{12\\Delta}\\star K)=-8m\\star\\zeta"
+  },
+  {
+   "eq": "(2.47)",
+   "latex": "\\text{e}^{-12\\Delta}\\text{d}(\\text{e}^{12\\Delta}\\star P)=-8m\\star S"
+  },
+  {
+   "eq": "(2.48)",
+   "latex": "0=-2m\\zeta+K\\lrcorner\\text{d}\\Delta-\\tfrac{1}{6}\\Phi\\lrcorner F,\\quad0=\\text{d}\\Delta-\\tfrac{1}{3}\\zeta f+\\tfrac{1}{6}F\\lrcorner(\\star\\phi)"
+  },
+  {
+   "eq": "(2.49)",
+   "latex": "0=L\\lrcorner f,\\quad0=2mL-\\text{d}\\Delta\\lrcorner J+\\tfrac{1}{3}f\\lrcorner\\omega+\\tfrac{1}{6}\\varphi\\lrcorner F"
+  },
+  {
+   "eq": "(2.50)",
+   "latex": "0=-2mS+P\\lrcorner\\text{d}\\Delta-\\tfrac{1}{6}\\Gamma\\lrcorner F,\\quad0=-\\tfrac{1}{3}Sf+\\tfrac{1}{6}F\\lrcorner(\\star\\Omega)"
+  },
+  {
+   "eq": "(2.51)",
+   "latex": "0=-2m+\\tfrac{1}{3}K\\lrcorner f-\\tfrac{1}{6}(\\star\\Phi)\\lrcorner F,\\quad0=-\\text{d}\\Delta\\lrcorner\\omega+\\tfrac{1}{3}f\\lrcorner J+\\tfrac{1}{6}F\\lrcorner(\\star\\varphi)"
+  },
+  {
+   "eq": "(2.52)",
+   "latex": "0=L\\lrcorner\\text{d}\\Delta,\\quad0=2mK+\\zeta\\,\\text{d}\\Delta-\\tfrac{1}{3}f+\\tfrac{1}{6}\\phi\\lrcorner F"
+  },
+  {
+   "eq": "(2.53)",
+   "latex": "0=\\tfrac{1}{3}P\\lrcorner f-\\tfrac{1}{6}(\\star\\Gamma)\\lrcorner F,\\quad0=2mP+S\\,\\text{d}\\Delta+\\tfrac{1}{6}\\Omega\\lrcorner F"
+  },
+  {
+   "eq": "(B.*)",
+   "latex": null,
+   "note": "Further algebraic conditions up to four-forms in appendix B; not transcribed."
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "\\text{d}(\\text{e}^{3\\Delta}F)=0,\\quad\\text{e}^{-6\\Delta}\\text{d}(\\text{e}^{6\\Delta}\\star f)+\\tfrac{1}{2}F\\wedge F=0",
+   "note": "Needed in addition for N=(1,0); shown implied by N=(2,0) for sufficiently generic backgrounds (sec. 2.6)."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.5, 2.6",
+  "statement": "The bilinear conditions follow from the KSEs (2.14)-(2.15); with (2.4) they give a solution, and for generic (2,0) backgrounds (2.4) is itself implied."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.5",
+   "2.6"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

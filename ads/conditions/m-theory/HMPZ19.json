@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "id": "m-theory/HMPZ19",
+ "reference": "HMPZ19",
+ "arxiv": "1908.08518",
+ "title": "Aspects of AdS2 classification in M-theory: solutions with mesonic and baryonic charges",
+ "theory": "11d",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": null,
+  "dual": "1d superconformal QM",
+  "algebra": null,
+  "note": "N=(1,0) with SU(4)-structure (sec. 2.3) and its enhancement to N=(2,0) (sec. 2.4). Spin(7)-structure excluded (appendix A)."
+ },
+ "scope": "AdS2 x M9 in 11d with both electric (G2) and magnetic (G4) flux; Killing spinor of SU(4)-structure type.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "F acts by the Clifford map; zeta_pm unit-AdS2 Killing spinors.",
+  "equations": [
+   {
+    "eq": "(2.4)",
+    "latex": "\\nabla_{N}\\epsilon+\\frac{1}{4!}\\bigg(3F\\Gamma_{N}-\\Gamma_{N}F\\bigg)\\epsilon=0"
+   },
+   {
+    "eq": "(2.6)",
+    "latex": "\\nabla_{a}\\zeta_{\\pm}=\\frac{1}{2}\\gamma_{a}\\zeta_{\\mp}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{2})+ds^{2}(\\text{M}_{9}),\\quad F=e^{2A}\\text{vol}(\\text{AdS}_{2})\\wedge G_{2}+G_{4}"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\epsilon=\\zeta_{+}\\otimes\\chi_{1}+\\zeta_{-}\\otimes\\chi_{2}"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "|\\chi|^{2}=e^{A},\\quad\\chi=\\frac{1}{\\sqrt{2}}(\\chi_{1}+i\\chi_{2})"
+  }
+ ],
+ "cases": [
+  "N=(1,0), symplectic SU(4)-structure",
+  "N=(2,0), Kahler structure"
+ ],
+ "conditions": [
+  {
+   "case": "N=(1,0), symplectic SU(4)-structure",
+   "where": "sec. 2.3.2",
+   "equations": [
+    {
+     "eq": "(2.29a)",
+     "latex": "d(e^{A}J)=0"
+    },
+    {
+     "eq": "(2.29b)",
+     "latex": "d(e^{2A}V)+e^{A}J+e^{2A}G_{2}=0"
+    },
+    {
+     "eq": "(2.29c)",
+     "latex": "d(e^{A}V\\wedge\\text{Im}\\Omega)-e^{A}J\\wedge G_{4}=0"
+    },
+    {
+     "eq": "(2.29d)",
+     "latex": "\\star_{9}\\big(2V\\wedge\\star_{9}G_{2}+\\text{Re}\\Omega\\wedge G_{4}\\big)+6dA=0"
+    },
+    {
+     "eq": "(2.29e)",
+     "latex": "d(e^{2A}\\text{Re}\\Omega)-e^{A}V\\wedge\\text{Im}\\Omega+e^{2A}(\\star_{9}G_{4}-V\\wedge G_{4})=0"
+    },
+    {
+     "eq": "(2.30a)",
+     "latex": "J\\wedge J\\wedge G_{4}=0"
+    },
+    {
+     "eq": "(2.30b)",
+     "latex": "V\\wedge(\\text{Im}\\Omega\\wedge G_{2}+J\\wedge G_{4})=0"
+    },
+    {
+     "eq": "(2.30c)",
+     "latex": "e^{A}\\big(2J\\wedge\\star_{9}G_{2}-V\\wedge\\text{Im}\\Omega\\wedge G_{4}\\big)=6\\text{Vol}_{9}"
+    },
+    {
+     "eq": "(2.31a)",
+     "latex": "0=dG_{4}",
+     "note": "Plus (2.31b) below: needed in addition for a solution."
+    },
+    {
+     "eq": "(2.31b)",
+     "latex": "0=d(e^{2A}\\star_{9}G_{4})+e^{2A}G_{2}\\wedge G_{4}"
+    }
+   ]
+  },
+  {
+   "case": "N=(2,0), Kahler structure",
+   "where": "sec. 2.4",
+   "equations": [
+    {
+     "eq": "(2.41)",
+     "latex": "\\Omega=e^{in\\psi}\\Omega_{0},\\quad\\tilde{V}=V=e^{C}(d\\psi+\\rho)"
+    },
+    {
+     "eq": "(2.42)",
+     "latex": "\\mathcal{L}_{V}A=0,\\quad\\mathcal{L}_{V}G_{4}=0"
+    },
+    {
+     "eq": "(2.44a)",
+     "latex": "d_{8}(e^{A}J)=0"
+    },
+    {
+     "eq": "(2.44b)",
+     "latex": "e^{C}+ne^{A}=0"
+    },
+    {
+     "eq": "(2.44c)",
+     "latex": "d_{8}(e^{2A}\\Omega)-ine^{2A}\\rho\\wedge\\Omega=0"
+    },
+    {
+     "eq": "(2.44d)",
+     "latex": "e^{A+C}J\\wedge\\star_{8}d_{8}\\rho+\\text{Vol}_{8}=0"
+    },
+    {
+     "eq": "(2.44e)",
+     "latex": "\\iota_{V}G_{4}=G_{4}\\wedge J=G_{4}\\wedge\\Omega=G_{4}-\\star_{8}G_{4}=0"
+    },
+    {
+     "eq": "(2.44f)",
+     "latex": "e^{2A}G_{2}+e^{2A+C}d_{8}\\rho+e^{A}J-e^{-C}V\\wedge d_{8}(e^{2A+C})=0",
+     "note": "Still impose (2.31a)-(2.31b). e^{-A} ds^2(M8) is Kahler."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.3.2",
+  "statement": "(2.29)-(2.30) are sufficient for supersymmetry (possibly with redundancy); with (2.31a)-(2.31b) all equations of motion hold by the integrability argument of ref. [23] of the paper."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.3.2",
+   "2.4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

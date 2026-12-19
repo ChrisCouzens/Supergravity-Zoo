@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "id": "m-theory/Con26",
+ "reference": "Con26",
+ "arxiv": "2610.00468",
+ "title": "N=3 supersymmetric AdS4 solutions in d=11 supergravity",
+ "theory": "11d",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": "4, 8 or 12",
+  "dual": "3d N=1,2,3 SCFTs",
+  "algebra": null,
+  "note": "General N=1 conditions (2.6); N<=3 conditions (3.8)-(3.9); N=3 shown to force the Tri-Sasaki class (sec. 5.2)."
+ },
+ "scope": "Most general AdS4 x M7 in 11d with Freund-Rubin constant c and internal flux G4.",
+ "conventions": {
+  "where": "sec. 2, appendix A",
+  "signature": "mostly plus",
+  "notes": "m inverse AdS4 radius; bilinears X_n, Y_n (2.5), X^{IJ}_n, Y^{IJ}_n (3.3). Unpublished preprint.",
+  "equations": [
+   {
+    "eq": "(2.3)",
+    "latex": "\\nabla_{\\mu}^{(4)}\\zeta_{\\pm}=\\frac{m}{2}\\gamma_{\\mu}^{(4)}\\zeta_{\\mp}"
+   },
+   {
+    "eq": "(2.5)",
+    "latex": "\\chi^{\\dagger}\\chi=e^{A},\\quad X_{n}=\\frac{1}{n!}\\chi^{\\dagger}\\gamma_{a_{1}...a_{n}}\\chi e^{a_{1}...a_{n}},\\quad Y_{n}=\\frac{1}{n!}\\chi^{c\\dagger}\\gamma_{a_{1}...a_{n}}\\chi e^{a_{1}...a_{n}}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{4})+ds^{2}(\\text{M}_{7}),\\qquad G=c\\,\\text{vol}(\\text{AdS}_{4})+G_{4}"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "\\epsilon=\\zeta_{+}\\otimes\\chi+\\zeta_{-}\\otimes\\chi^{c}"
+  }
+ ],
+ "cases": [
+  "N=1",
+  "N=3 (Tri-Sasaki)"
+ ],
+ "conditions": [
+  {
+   "case": "N=1",
+   "where": "sec. 2",
+   "equations": [
+    {
+     "eq": "(2.6a)",
+     "latex": "3e^{2A}m\\text{Im}Y_{0}-c=0"
+    },
+    {
+     "eq": "(2.6b)",
+     "latex": "d\\left(e^{2A}\\text{Re}Y_{0}\\right)-2me^{A}\\text{Re}X_{1}=0"
+    },
+    {
+     "eq": "(2.6c)",
+     "latex": "6e^{A}\\star_{7}dA-\\text{Im}X_{2}\\wedge G_{4}=0"
+    },
+    {
+     "eq": "(2.6d)",
+     "latex": "(6me^{4A}-2c\\text{Im}Y_{0})\\text{vol}_{7}-e^{4A}\\text{Im}Y_{3}\\wedge G_{4}=0"
+    },
+    {
+     "eq": "(2.6e)",
+     "latex": "2\\text{Re}Y_{0}c\\text{vol}_{7}+e^{4A}\\text{Re}Y_{3}\\wedge G_{4}=0"
+    },
+    {
+     "eq": "(2.6f)",
+     "latex": "d\\left(e^{3A}\\text{Im}X_{2}\\right)+3me^{2A}\\text{Im}Y_{3}-e^{4A}\\star_{7}G_{4}=0"
+    },
+    {
+     "eq": "(2.6g)",
+     "latex": "d\\left(e^{2A}\\text{Im}Y_{3}\\right)+e^{2A}\\text{Im}Y_{0}G_{4}=0"
+    },
+    {
+     "eq": "(2.6h)",
+     "latex": "d\\left(e^{2A}\\text{Re}Y_{3}\\right)-2me^{A}\\text{Re}X_{4}+e^{2A}\\text{Re}Y_{0}G_{4}=0"
+    },
+    {
+     "eq": "(2.6i)",
+     "latex": "d\\left(e^{A}\\text{Re}X_{4}\\right)-e^{A}\\text{Re}X_{1}\\wedge G_{4}=0",
+     "note": "m != 0 assumed; (2.6) imply (2.2a) and, except at sources, (2.2b), hence all field equations (sec. 2.2)."
+    },
+    {
+     "eq": "(2.9)",
+     "latex": "Y_{0}=(a_{1}^{2}-a_{2}^{2}-a_{3}^{2})e^{A}+2ia_{1}a_{2}e^{A},\\ X_{1}=2e^{A}a_{1}a_{3}V,\\ X_{2}=2ia_{1}a_{3}e^{A}J",
+     "note": "SU(3)-structure parametrisation; Y_3, X_4 also in (2.9)."
+    }
+   ]
+  },
+  {
+   "case": "N=3 (Tri-Sasaki)",
+   "where": "sec. 3, 5",
+   "equations": [
+    {
+     "eq": "(3.4a)",
+     "latex": "\\text{Re}X_{0}^{IJ}=e^{A}\\delta^{IJ}"
+    },
+    {
+     "eq": "(3.4b)",
+     "latex": "\\text{Im}Y^{IJ}_{1}=\\text{Im}X_{0}^{IJ}=0",
+     "note": "Otherwise enhancement to AdS5."
+    },
+    {
+     "eq": "(3.8a)",
+     "latex": "d(e^{2A}\\text{Re}Y_{0}^{IJ})-2me^{A}\\text{Re}X_{1}^{IJ}=0"
+    },
+    {
+     "eq": "(3.8b)",
+     "latex": "3me^{2A}\\text{Im}Y_{0}^{IJ}-c\\delta^{IJ}=0"
+    },
+    {
+     "eq": "(3.8c)",
+     "latex": "6e^{A}\\delta^{IJ}\\star_{7}dA-\\text{Im}X_{2}^{IJ}\\wedge G_{4}=0"
+    },
+    {
+     "eq": "(3.8d)-(3.9)",
+     "latex": null,
+     "note": "Remaining symmetric and antisymmetric N=3 conditions; not transcribed."
+    },
+    {
+     "eq": "(5.16)",
+     "latex": "ds^{2}=L^{2}\\left(m^{2}ds^{2}(\\text{AdS}_{4})+4(ds^{2}(\\text{M}_{QK})+\\hat{E}_{i}^{2})\\right),\\qquad G=c\\,\\text{vol}(\\text{AdS}_{4})"
+    },
+    {
+     "eq": "(5.17)",
+     "latex": "d\\hat{E}_{i}=2\\hat{j}_{i}+\\frac{1}{2}\\epsilon_{ijk}\\hat{E}_{j}\\wedge\\hat{E}_{k},\\qquad d\\hat{j}_{i}=-2\\epsilon_{ijk}\\hat{j}_{j}\\wedge\\hat{E}_{k}",
+     "note": "c = 3 m e^{3A}; sec. 5.2 proves this is the only N=3 class."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2, 2.2, 5",
+  "statement": "(2.6) necessary and sufficient for N=1 and imply the flux equations away from sources; every N=3 solution is Tri-Sasaki (5.16)-(5.17)."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "2.1",
+   "2.2",
+   "3",
+   "5.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "arXiv HTML (arxiv.org/html, v1) of the source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text of an unpublished preprint; not machine-checked."
+}

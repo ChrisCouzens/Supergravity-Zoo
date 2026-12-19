@@ -1,0 +1,112 @@
+{
+ "schema": 1,
+ "id": "iia/LMP24",
+ "reference": "LMP24",
+ "arxiv": "2309.01714",
+ "title": "G-structures for black hole near-horizon geometries",
+ "theory": "iia",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "1d superconformal QM / near-horizon geometries",
+  "algebra": null,
+  "note": "Minimal N=1 AdS2; upper/lower signs IIA/IIB. Generic AdS2 enhances to AdS3 unless (2.7) holds."
+ },
+ "scope": "General AdS2 x M8 in type IIA and IIB; SU(3)-structure torsion analysis in sec. 4; new classes in sec. 5.",
+ "conventions": {
+  "where": "sec. 2, appendix A",
+  "signature": "mostly plus",
+  "notes": "m inverse AdS2 radius; (X,Y)_k the Chevalley-Mukai pairing; lambda(C_k) = (-1)^{floor(k/2)} C_k.",
+  "equations": [
+   {
+    "eq": "(2.4)",
+    "latex": "\\nabla_{\\mu}^{\\text{AdS}_{2}}\\zeta_{+}=\\frac{m}{2}\\gamma^{(2)}_{\\mu}\\zeta_{-},\\quad\\nabla_{\\mu}^{\\text{AdS}_{2}}\\zeta_{-}=\\frac{m}{2}\\gamma^{(2)}_{\\mu}\\zeta_{+}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{2})+ds^{2}(\\text{M}_{8}),\\quad F=f_{\\pm}+e^{2A}\\text{vol}(\\text{AdS}_{2})\\wedge\\star_{8}\\lambda(f_{\\pm}),\\quad H=e^{2A}\\text{vol}(\\text{AdS}_{2})\\wedge H_{1}+H_{3}"
+  },
+  {
+   "eq": "(2.5)",
+   "latex": "\\epsilon_{1}=\\zeta_{+}\\otimes\\chi_{1+}+\\zeta_{-}\\otimes\\chi_{1-},\\quad\\epsilon_{2}=\\zeta_{+}\\otimes\\chi_{2\\mp}+\\zeta_{-}\\otimes\\chi_{2\\pm}"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "\\chi^{\\dagger}_{1}\\gamma_{a}\\chi_{1}=\\pm\\chi^{\\dagger}_{2}\\gamma_{a}\\chi_{2},\\quad\\chi_{1}^{\\dagger}\\hat{\\gamma}\\chi_{1}=\\pm\\chi_{2}^{\\dagger}\\hat{\\gamma}\\chi_{2},\\quad|\\chi_{1}|^{2}=|\\chi_{2}|^{2}=ce^{A}"
+  },
+  {
+   "eq": "(2.8)",
+   "latex": "ce^{A}\\cos\\beta:=\\chi_{1}^{\\dagger}\\hat{\\gamma}\\chi_{1},\\quad ce^{A}\\sin\\beta V:=\\chi^{\\dagger}_{1}\\gamma_{a}\\chi_{1}\\text{e}^{a},\\quad V\\cdot V=1"
+  },
+  {
+   "eq": "(2.9)",
+   "latex": "\\psi:=\\chi_{1}\\otimes\\chi_{2}^{\\dagger},\\quad\\hat{\\psi}:=\\hat{\\gamma}\\chi_{1}\\otimes\\chi_{2}^{\\dagger}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.10a)",
+   "latex": "e^{2A}H_{1}=me^{A}\\sin\\beta V-d(e^{2A}\\cos\\beta),\\quad d(e^{A}\\sin\\beta V)=0"
+  },
+  {
+   "eq": "(2.10b)",
+   "latex": "d_{H_{3}}(e^{-\\Phi}\\psi_{\\pm})=\\pm\\frac{c}{16}e^{A}\\sin\\beta V\\wedge f_{\\pm}"
+  },
+  {
+   "eq": "(2.10c)",
+   "latex": "d_{H_{3}}(e^{A-\\Phi}\\hat{\\psi}_{\\mp})-me^{-\\Phi}\\psi_{\\pm}=\\mp\\frac{c}{16}e^{2A}(\\star_{8}\\lambda f_{\\pm}+\\cos\\beta f_{\\pm})"
+  },
+  {
+   "eq": "(2.10d)",
+   "latex": "(\\psi_{\\pm},f_{\\pm})_{8}=\\pm\\frac{c}{4}e^{-\\Phi}\\left(m-\\frac{1}{2}e^{A}\\sin\\beta\\iota_{V}H_{1}\\right)\\text{vol}(\\text{M}_{8})"
+  },
+  {
+   "eq": "(2.13)",
+   "latex": "dH_{3}=0,\\quad\\iota_{V}(d_{H_{3}}f_{\\pm})=0,\\quad\\cos\\beta\\bigg[d(e^{-2\\Phi}\\star_{8}H_{1})+\\frac{1}{2}(f_{\\pm},f_{\\pm})_{8}\\bigg]=0",
+   "note": "With (2.10), all equations of motion follow."
+  },
+  {
+   "eq": "(2.20a)",
+   "latex": "\\psi_{\\pm}=\\frac{e^{A}c}{16}\\text{Re}\\bigg[\\psi^{(7)}_{\\pm}+\\cos\\beta\\psi^{(7)}_{\\mp}\\wedge V\\bigg],\\quad\\psi_{\\mp}=\\frac{e^{A}c}{16}\\sin\\beta V\\wedge\\text{Re}\\bigg[\\psi^{(7)}_{\\mp}\\bigg]",
+   "note": "SU(3)/G2 x G2 parametrisation with (2.19)."
+  },
+  {
+   "eq": "(2.20b)",
+   "latex": "\\hat{\\psi}_{\\pm}=\\frac{e^{A}c}{16}\\text{Re}\\bigg[\\psi^{(7)}_{\\pm}\\wedge V+\\cos\\beta\\psi^{(7)}_{\\pm}\\bigg],\\quad\\hat{\\psi}_{\\mp}=\\pm\\frac{e^{A}c}{16}\\sin\\beta\\text{Re}\\bigg[\\psi^{(7)}_{\\mp}\\bigg]"
+  },
+  {
+   "eq": "(4.*)",
+   "latex": null,
+   "note": "Torsion-class solution of (2.10) for IIA (sec. 4.1) and IIB (sec. 4.2); not transcribed."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2",
+  "statement": "(2.10) necessary and sufficient for N=1 AdS2 when m != 0; with (2.13) all field equations hold away from sources."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 2,
+   "note": "Same conditions, other sign."
+  },
+  {
+   "theory": "iia",
+   "ads": 2,
+   "note": "Summarised in MP25."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "2.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

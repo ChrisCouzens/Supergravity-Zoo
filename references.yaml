@@ -949,3 +949,103 @@ CMP22:
   year: 2022
   page: "095"
   arxiv: "2203.09532"
+HMPZ19:
+  authors: [J. Hong, N.T. Macpherson, L.A. Pando Zayas]
+  title: "Aspects of AdS2 classification in M-theory: solutions with mesonic and baryonic charges"
+  journal: JHEP
+  volume: "11"
+  year: 2019
+  page: "127"
+  arxiv: "1908.08518"
+MP25:
+  authors: [N.T. Macpherson, A. Passias]
+  title: G-structures for AdS2 solutions
+  journal: PoS
+  volume: CORFU2024
+  year: 2025
+  page: "185"
+  arxiv: "2504.19346"
+PP20:
+  authors: [A. Passias, D. Prins]
+  title: On AdS3 solutions of Type IIB
+  journal: JHEP
+  volume: "05"
+  year: 2020
+  page: "048"
+  arxiv: "1910.06326"
+PP21:
+  authors: [A. Passias, D. Prins]
+  title: On supersymmetric AdS3 solutions of Type II
+  journal: JHEP
+  volume: "08"
+  year: 2021
+  page: "168"
+  arxiv: "2011.00008"
+MR23:
+  authors: [N.T. Macpherson, A. Ramirez]
+  title: AdS3 vacua realising osp(n|2) superconformal symmetry
+  journal: JHEP
+  volume: "08"
+  year: 2023
+  page: "024"
+  arxiv: "2304.12207"
+Ash23:
+  authors: [A. Ashmore]
+  title: N=(2,0) AdS3 solutions of M-theory
+  journal: JHEP
+  volume: "05"
+  year: 2023
+  page: "101"
+  arxiv: "2209.10680"
+CM25:
+  authors: [A. Conti, N.T. Macpherson]
+  title: N=(4,4) supersymmetric AdS3 solutions in d=11
+  journal: JHEP
+  volume: "05"
+  year: 2025
+  page: "163"
+  arxiv: "2408.17303"
+Gri18:
+  authors: [S. Grigorian]
+  title: G2-structures for N=1 supersymmetric AdS4 solutions of M-theory
+  journal: Class. Quant. Grav.
+  volume: "35"
+  year: 2018
+  page: "085012"
+  arxiv: "1711.10619"
+Con26:
+  authors: [A. Conti]
+  title: N=3 supersymmetric AdS4 solutions in d=11 supergravity
+  arxiv: "2610.00468"
+Ebe18:
+  authors: [L. Eberhardt]
+  title: Supersymmetric AdS3 supergravity backgrounds and holography
+  journal: JHEP
+  volume: "02"
+  year: 2018
+  page: "087"
+  arxiv: "1710.09826"
+BGGP18:
+  authors: [S. Beck, U. Gran, J. Gutowski, G. Papadopoulos]
+  title: All Killing superalgebras for warped AdS backgrounds
+  journal: JHEP
+  volume: "12"
+  year: 2018
+  page: "047"
+  arxiv: "1710.03713"
+LMPR22:
+  authors: [Y. Lozano, N.T. Macpherson, N. Petri, C. Risco]
+  title: New AdS3/CFT2 pairs in massive IIA with (0,4) and (4,4) supersymmetries
+  journal: JHEP
+  volume: "09"
+  year: 2022
+  page: "130"
+  arxiv: "2206.13541"
+LMP24:
+  authors: [A. Legramandi, N.T. Macpherson, A. Passias]
+  title: G-structures for black hole near-horizon geometries
+  journal: JHEP
+  volume: "06"
+  year: 2024
+  page: "056"
+  arxiv: "2309.01714"

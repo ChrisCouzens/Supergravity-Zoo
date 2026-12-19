@@ -1,0 +1,67 @@
+{
+ "schema": 1,
+ "id": "m-theory/BGGP18",
+ "reference": "BGGP18",
+ "arxiv": "1710.03713",
+ "title": "All Killing superalgebras for warped AdS backgrounds",
+ "theory": "11d",
+ "ads": [
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "supersymmetry": {
+  "supercharges": null,
+  "dual": null,
+  "algebra": "Tables 2-5 of the paper",
+  "note": "Killing superalgebras for every N, assuming g0 = so(k-1,2) + t0."
+ },
+ "scope": "All warped AdS_k x_w M^{d-k}, k >= 3, in 11d and (massive) IIA/IIB with the most general fluxes; heterotic in sec. 4.",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Builds on the KSE solutions of GuP14, BGP14, BGP15.",
+  "equations": []
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "case": "all",
+   "where": "sec. 9, Tables 2-5",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": null,
+     "note": "For k > 3 the Killing superalgebra is classical and fixed by (k, N), matching the expected superconformal algebra. For AdS3 there are several possible algebras for given N, possibly with central generators, tied to groups acting transitively on spheres (sec. 3). No differential conditions: this is a classification of symmetry algebras, not of local geometries."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 9",
+  "statement": "Necessary algebraic constraints only; holds when the even subalgebra splits as so(k-1,2) + t0 (automatic for compact M with smooth fields, sec. 2.4)."
+ },
+ "also": [
+  {
+   "theory": "iia",
+   "ads": null,
+   "note": "Same tables."
+  },
+  {
+   "theory": "iib",
+   "ads": null,
+   "note": "Same tables."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "9"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser"
+ },
+ "status": "Statement of results from the main text; no equations."
+}

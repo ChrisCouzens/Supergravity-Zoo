@@ -1,0 +1,139 @@
+{
+ "schema": 1,
+ "id": "iib/PP20",
+ "reference": "PP20",
+ "arxiv": "1910.06326",
+ "title": "On AdS3 solutions of Type IIB",
+ "theory": "iib",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "2d N=(1,0) SCFTs",
+  "algebra": null,
+  "note": "N=1 AdS3 (one Majorana Spin(1,2) Killing spinor); classification carried out for strict SU(3)-structure (theta = 0)."
+ },
+ "scope": "General AdS3 x M7 in IIB; system (2.7) general, then H electric part set to zero by SL(2,R) and the strict SU(3)-structure case solved.",
+ "conventions": {
+  "where": "sec. 2, appendix A",
+  "signature": "mostly plus",
+  "notes": "Democratic RR, lambda(F_p) = (-1)^{floor(p/2)} F_p; L_AdS3 = 1/m; (X,Y)_7 the 7-form part of X ^ lambda(Y).",
+  "equations": [
+   {
+    "eq": "(2.5)",
+    "latex": "\\nabla_{\\mu}\\zeta=\\frac{1}{2}m\\gamma_{\\mu}\\zeta"
+   },
+   {
+    "eq": "(2.6)",
+    "latex": "\\chi_{1}\\otimes\\chi_{2}^{t}\\equiv\\psi_{+}+i\\psi_{-}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "g_{10}=e^{2A}g_{{\\rm AdS}_{3}}+g_{M_{7}}"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "H_{10d}=\\varkappa e^{3A}\\mathrm{vol}_{{\\rm AdS}_{3}}+H,\\qquad F_{10d}=e^{3A}\\mathrm{vol}_{{\\rm AdS}_{3}}\\wedge\\star_{7}\\lambda(F)+F"
+  },
+  {
+   "eq": "(2.4)",
+   "latex": "\\epsilon_{1}=\\zeta\\otimes\\chi_{1}\\otimes(1,-i)^{T},\\qquad\\epsilon_{2}=\\zeta\\otimes\\chi_{2}\\otimes(1,-i)^{T}"
+  }
+ ],
+ "cases": [
+  "general N=1",
+  "strict SU(3)-structure, varkappa=0"
+ ],
+ "conditions": [
+  {
+   "case": "general N=1",
+   "where": "sec. 2",
+   "equations": [
+    {
+     "eq": "(2.7a)",
+     "latex": "2mc_{-}=-c_{+}\\varkappa"
+    },
+    {
+     "eq": "(2.7b)",
+     "latex": "d_{H}(e^{A-\\phi}\\psi_{+})=\\frac{1}{16}c_{-}F"
+    },
+    {
+     "eq": "(2.7c)",
+     "latex": "d_{H}(e^{2A-\\phi}\\psi_{-})+2me^{A-\\phi}\\psi_{+}=\\frac{1}{16}c_{+}e^{3A}\\star_{7}\\lambda(F)"
+    },
+    {
+     "eq": "(2.7d)",
+     "latex": "(\\psi_{+},F)_{7}=\\frac{m}{2}e^{-\\phi}\\mathrm{vol}_{7}"
+    },
+    {
+     "eq": "(2.8)",
+     "latex": "c_{\\pm}\\equiv e^{\\mp A}(||\\chi_{1}||^{2}\\pm||\\chi_{2}||^{2})"
+    }
+   ]
+  },
+  {
+   "case": "strict SU(3)-structure, varkappa=0",
+   "where": "sec. 3, 4.1",
+   "equations": [
+    {
+     "eq": "(3.7)",
+     "latex": "\\psi_{+}=\\frac{1}{8}e^{A}\\left[\\text{Im}(e^{iJ})+v\\wedge\\text{Re}(\\Omega)\\right],\\quad\\psi_{-}=\\frac{1}{8}e^{A}\\left[v\\wedge\\text{Re}(e^{iJ})+\\text{Im}(\\Omega)\\right]"
+    },
+    {
+     "eq": "(4.12a)",
+     "latex": "dv=RJ+\\text{Re}(\\overline{V_{1}}\\lrcorner\\Omega)+T_{1}+v\\wedge W_{0}"
+    },
+    {
+     "eq": "(4.12b)",
+     "latex": "dJ=-d(2A-\\phi)\\wedge J"
+    },
+    {
+     "eq": "(4.12c)",
+     "latex": "d\\Omega=W_{2}\\wedge J+(\\overline{W_{5}}+E\\,v)\\wedge\\Omega+v\\wedge S"
+    },
+    {
+     "eq": "(4.13)",
+     "latex": "H=-\\frac{1}{4}\\left(3R+6me^{-A}+2\\text{Im}E\\right)\\text{Re}\\Omega-\\frac{1}{3}\\text{Re}E~\\text{Im}\\Omega+2\\text{Re}V_{1}\\wedge J+2\\text{Re}(H^{(2,1)})+v\\wedge\\left(-\\text{Re}W_{2}+\\text{Im}\\left((W_{4}^{(1,0)}+W_{0}^{(1,0)}-W_{5})\\lrcorner\\overline{\\Omega}\\right)\\right)"
+    },
+    {
+     "eq": "(4.14a)",
+     "latex": "e^{\\phi}F_{1}=\\left(2\\text{Im}E+4me^{-A}\\right)v+2\\text{Im}(X_{1}^{(1,0)})"
+    },
+    {
+     "eq": "(4.14b)",
+     "latex": "e^{\\phi}F_{3}=\\frac{1}{4}\\left(-2me^{-A}+3R-2\\text{Im}E\\right)\\text{Im}\\Omega-2\\text{Im}V_{1}\\wedge J+v\\wedge\\text{Im}W_{2}+2\\text{Im}(H^{(2,1)})-\\text{Re}S+X_{3}\\lrcorner(v\\wedge\\text{Re}\\Omega)"
+    },
+    {
+     "eq": "(4.14c)",
+     "latex": "e^{\\phi}F_{5}=\\frac{1}{2}\\left(R+2me^{-A}\\right)v\\wedge J\\wedge J-\\text{Im}(X_{5}^{(1,0)})\\wedge J\\wedge J-v\\wedge J\\wedge T_{1}+2v\\wedge\\text{Re}V_{1}\\wedge\\text{Im}\\Omega"
+    },
+    {
+     "eq": "(4.14d)",
+     "latex": "e^{\\phi}F_{7}=0"
+    },
+    {
+     "eq": "(4.15)",
+     "latex": "X_{1}\\equiv dA+W_{0}+3W_{4}-2(W_{5}+\\overline{W_{5}}),\\quad X_{3}\\equiv dA-W_{4}+W_{5}+\\overline{W_{5}},\\quad X_{5}\\equiv dA-W_{0}-W_{4}",
+     "note": "Torsion classes as defined in (3.5)."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2, 4.1",
+  "statement": "(2.7) are necessary and sufficient for N=1; the solution (4.12)-(4.15) solves the equations of motion iff the NSNS and RR Bianchi identities are imposed in addition."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "4.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

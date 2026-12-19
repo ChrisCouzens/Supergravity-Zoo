@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "id": "iia/MP25",
+ "reference": "MP25",
+ "arxiv": "2504.19346",
+ "title": "G-structures for AdS2 solutions",
+ "theory": "iia",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "1d superconformal QM",
+  "algebra": null,
+  "note": "Minimal N=1 (two real supercharges); conditions summarised from ref. [2] of the paper. Upper/lower signs: IIA/IIB."
+ },
+ "scope": "Generic AdS2 x M8 in type IIA and IIB; SU(3)-structure on M8, enhanced to G2 when e^{i alpha}=1.",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Democratic RR polyform, star_10 lambda(F) = F; AdS2 inverse radius m; (X,Y)_8 the 8-form part of X ^ lambda(Y).",
+  "equations": [
+   {
+    "eq": "(3)",
+    "latex": "\\star_{10}\\lambda(F_{\\pm})=F_{\\pm}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{2})+ds^{2}(\\text{M}_{8}),\\quad F_{\\pm}=f_{\\pm}+e^{2A}\\text{vol}(\\text{AdS}_{2})\\wedge\\star_{8}\\lambda(f_{\\pm}),\\quad H=e^{2A}\\text{vol}(\\text{AdS}_{2})\\wedge H_{1}+H_{3}"
+  },
+  {
+   "eq": "(4)",
+   "latex": "ds^{2}(\\text{M}_{8})=ds^{2}(\\text{M}_{\\text{SU}(3)})+V^{2}+U^{2}"
+  },
+  {
+   "eq": "(5)",
+   "latex": "\\psi_{\\pm}=\\frac{1}{16}\\text{Re}\\bigg[\\psi^{(7)}_{\\pm}+\\cos\\beta\\psi^{(7)}_{\\mp}\\wedge V\\bigg],\\quad\\psi_{\\mp}=\\pm\\frac{1}{16}\\sin\\beta\\text{Re}\\bigg[\\text{Re}\\psi^{(7)}_{\\mp}\\bigg]",
+   "note": "As printed."
+  },
+  {
+   "eq": "(6)",
+   "latex": "\\psi^{(7)}_{\\pm}=\\psi^{\\text{SU(3)}}_{\\pm}+i\\psi^{\\text{SU(3)}}_{\\mp}\\wedge U,\\quad\\psi^{\\text{SU(3)}}_{+}=e^{i\\alpha}e^{-iJ},\\quad\\psi^{\\text{SU(3)}}_{-}=\\Omega"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(8a)",
+   "latex": "e^{2A}H_{1}=me^{A}\\sin\\beta V-d(e^{2A}\\cos\\beta),\\quad d(e^{A}\\sin\\beta V)=0"
+  },
+  {
+   "eq": "(8b)",
+   "latex": "d_{H_{3}}(e^{A-\\Phi}\\psi_{\\pm})=\\pm\\frac{1}{16}e^{A}\\sin\\beta V\\wedge f_{\\pm}"
+  },
+  {
+   "eq": "(8c)",
+   "latex": "d_{H_{3}}(e^{2A-\\Phi}\\psi_{\\mp})-me^{A-\\Phi}\\psi_{\\pm}=\\mp\\frac{1}{16}e^{2A}(\\star_{8}\\lambda f_{\\pm}+\\cos\\beta f_{\\pm})"
+  },
+  {
+   "eq": "(8d)",
+   "latex": "(\\psi_{\\pm},f_{\\pm})_{8}=\\pm\\frac{1}{4}e^{-\\Phi}\\left(me^{-A}-\\frac{1}{2}\\sin\\beta\\iota_{V}H_{1}\\right)\\text{vol}(\\text{M}_{8})"
+  },
+  {
+   "eq": "(9)",
+   "latex": "dH_{3}=0,\\quad\\iota_{V}(d_{H_{3}}f_{\\pm})=0,\\quad\\cos\\beta\\bigg[d(e^{-2\\Phi}\\star_{8}H_{1})+\\frac{1}{2}(f_{\\pm},f_{\\pm})_{8}\\bigg]=0",
+   "note": "With (8), implies all type II field equations away from sources."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2",
+  "statement": "(8) are necessary and sufficient for supersymmetry; (8) plus (9) imply all field equations."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 2,
+   "note": "Same conditions with the lower signs."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

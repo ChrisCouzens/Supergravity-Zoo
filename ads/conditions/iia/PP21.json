@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "id": "iia/PP21",
+ "reference": "PP21",
+ "arxiv": "2011.00008",
+ "title": "On supersymmetric AdS3 solutions of Type II",
+ "theory": "iia",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 2,
+  "dual": "2d N=(1,0) SCFTs",
+  "algebra": null,
+  "note": "Minimal N=1; dynamic SU(3)-structure on M7 interpolating (angle theta) between strict SU(3) (theta=0) and G2 (theta=pi/2)."
+ },
+ "scope": "AdS3 x_w M7 in type IIA and IIB with non-constant dilaton, generic RR flux and magnetic NSNS flux (varkappa = 0).",
+ "conventions": {
+  "where": "sec. 2, 3",
+  "signature": "mostly plus",
+  "notes": "Democratic RR; L_AdS3 = 1/m; torsion classes of the SU(3)-structure as in sec. 3 (cf. PP20 (3.5)); f-dot = v contracted with df.",
+  "equations": [
+   {
+    "eq": "(2.6)",
+    "latex": "\\nabla_{\\mu}\\zeta=\\frac{1}{2}m\\gamma_{\\mu}\\zeta"
+   },
+   {
+    "eq": "(2.8)",
+    "latex": "\\chi_{1}\\otimes\\chi_{2}^{t}\\equiv\\psi_{+}+i\\psi_{-}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}_{10}=e^{2A}ds^{2}({\\rm AdS}_{3})+ds^{2}(M_{7})"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "H_{10d}=\\varkappa\\mathrm{vol}({\\rm AdS}_{3})+H,\\qquad F_{10d}=e^{3A}\\mathrm{vol}({\\rm AdS}_{3})\\wedge\\star_{7}\\lambda(F)+F"
+  }
+ ],
+ "cases": [
+  "general",
+  "IIA"
+ ],
+ "conditions": [
+  {
+   "case": "general",
+   "where": "sec. 2",
+   "equations": [
+    {
+     "eq": "(2.9)",
+     "latex": "2mc_{-}=-c_{+}\\varkappa"
+    },
+    {
+     "eq": "(2.12a)",
+     "latex": "d_{H}(e^{A-\\phi}\\psi_{\\mp})=0",
+     "note": "Upper sign IIA, lower IIB; varkappa = 0 and ||chi_1||^2 = ||chi_2||^2 = e^A."
+    },
+    {
+     "eq": "(2.12b)",
+     "latex": "d_{H}(e^{2A-\\phi}\\psi_{\\pm})\\mp 2me^{A-\\phi}\\psi_{\\mp}=\\frac{1}{8}e^{3A}\\star_{7}\\lambda(F)"
+    },
+    {
+     "eq": "(2.12c)",
+     "latex": "(\\psi_{\\mp},F)_{7}=\\mp\\frac{m}{2}e^{-\\phi}\\mathrm{vol}_{7}"
+    },
+    {
+     "eq": "(2.13)",
+     "latex": "\\chi_{2}=\\sin\\theta\\chi_{1}-i\\cos\\theta v_{m}\\gamma^{m}\\chi_{1}"
+    }
+   ]
+  },
+  {
+   "case": "IIA",
+   "where": "sec. 4",
+   "equations": [
+    {
+     "eq": "(4.1a)",
+     "latex": "d\\left(e^{2A-\\phi}\\cos\\theta v\\right)=0"
+    },
+    {
+     "eq": "(4.1b)",
+     "latex": "d\\left(e^{2A-\\phi}\\left(-\\sin\\theta v\\wedge J+\\text{Im}\\Omega\\right)\\right)-e^{2A-\\phi}\\cos\\theta H\\wedge v=0"
+    },
+    {
+     "eq": "(4.1c)",
+     "latex": "d\\left(e^{2A-\\phi}\\cos\\theta v\\wedge J^{2}\\right)+2e^{2A-\\phi}H\\wedge\\left(-\\sin\\theta v\\wedge J+\\text{Im}\\Omega\\right)=0"
+    },
+    {
+     "eq": "(4.2a)",
+     "latex": "e^{3A}\\star_{7}F_{6}=-d\\left(e^{3A-\\phi}\\sin\\theta\\right)+2me^{2A-\\phi}\\cos\\theta v"
+    },
+    {
+     "eq": "(4.2b)",
+     "latex": "e^{3A}\\star_{7}F_{4}=d\\left(e^{3A-\\phi}\\cos\\theta J\\right)-e^{3A-\\phi}\\sin\\theta H-2me^{2A-\\phi}\\text{Im}\\Omega+2me^{2A-\\phi}\\sin\\theta v\\wedge J"
+    },
+    {
+     "eq": "(4.2c)",
+     "latex": "e^{3A}\\star_{7}F_{2}=-d\\left(e^{3A-\\phi}\\left(v\\wedge\\text{Re}\\Omega-\\sin\\theta\\tfrac{1}{2}J^{2}\\right)\\right)+e^{3A-\\phi}\\cos\\theta H\\wedge J-me^{2A-\\phi}\\cos\\theta v\\wedge J^{2}"
+    },
+    {
+     "eq": "(4.2d)",
+     "latex": "e^{3A}\\star_{7}F_{0}=-d\\left(e^{3A-\\phi}\\cos\\theta\\tfrac{1}{3!}J^{3}\\right)-e^{3A-\\phi}H\\wedge\\left(v\\wedge\\text{Re}\\Omega-\\sin\\theta\\tfrac{1}{2}J^{2}\\right)-me^{2A-\\phi}\\sin\\theta v\\wedge\\tfrac{1}{3}J^{3}"
+    },
+    {
+     "eq": "(4.3a)",
+     "latex": "0=R=V_{1}=T_{1}=\\text{Im}W_{1}=\\text{Im}W_{2}=\\text{Im}E"
+    },
+    {
+     "eq": "(4.3b)",
+     "latex": "0=d_{6}(2A-\\phi)^{(1,0)}+W_{5}"
+    },
+    {
+     "eq": "(4.3c)",
+     "latex": "0=\\cos\\theta d_{6}(2A-\\phi)-\\sin\\theta d_{6}\\theta-\\cos\\theta W_{0}"
+    },
+    {
+     "eq": "(4.5a)",
+     "latex": "2\\cos\\theta\\text{Re}(H^{(2,1)})=-\\text{Im}S-\\sin\\theta W_{3}"
+    },
+    {
+     "eq": "(4.5b)",
+     "latex": "2\\cos\\theta\\text{Re}(H^{(1,0)})=\\sin\\theta\\left[-W_{4}+W_{0}-d_{6}(2A-\\phi)\\right]+2\\text{Im}V_{2}-\\cos\\theta d_{6}\\theta"
+    },
+    {
+     "eq": "(4.5c)",
+     "latex": "\\cos\\theta H^{I}=-\\text{Re}E-2\\dot{A}+\\dot{\\phi}-\\frac{3}{2}\\sin\\theta\\text{Re}W_{1}"
+    },
+    {
+     "eq": "(4.5d)",
+     "latex": "H^{R}=0"
+    },
+    {
+     "eq": "(4.5e)",
+     "latex": "2\\sin\\theta\\text{Re}(H^{(1,0)})+4\\text{Im}(H_{v}^{(1,0)})=\\cos\\theta W_{4}"
+    },
+    {
+     "eq": "(4.6a)-(4.6d)",
+     "latex": null,
+     "note": "RR fluxes in torsion-class form, with (4.7a)-(4.7d); as printed, not transcribed (equivalent to (4.2))."
+    },
+    {
+     "eq": "(4.8)",
+     "latex": "3H_{v}^{0}-6me^{-A}+2\\dot{\\theta}+6\\cos\\theta\\text{Re}W_{1}-4\\sin\\theta H^{I}=0",
+     "note": "(4.3), (4.5), (4.6), (4.8) are necessary and sufficient."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 4, 5",
+  "statement": "The listed conditions are necessary and sufficient for N=1 supersymmetry; adding the Bianchi identities gives all equations of motion."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 3,
+   "note": "Same paper; see the other theory file."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "4",
+   "5",
+   "5.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked. Some flux expressions cited by number only."
+}

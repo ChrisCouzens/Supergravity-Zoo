@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "id": "iia/LMPR22",
+ "reference": "LMPR22",
+ "arxiv": "2206.13541",
+ "title": "New AdS3/CFT2 pairs in massive IIA with (0,4) and (4,4) supersymmetries",
+ "theory": "iia",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "2d small N=(0,4) SCFTs (surface defects in 6d (1,0))",
+  "algebra": "small N=4",
+  "note": "A new local class (not an exhaustive classification); (4,4) enhancement discussed after (2.15)."
+ },
+ "scope": "Massive IIA AdS3 x S3 x R3 foliated over rho, from D8-D6-NS5 sources (sec. 2.1); further (4,4) class AdS3 x S3 x T3 in sec. 4 not transcribed.",
+ "conventions": {
+  "where": "sec. 2.1.1",
+  "signature": "mostly plus",
+  "notes": "N=(0,1) bispinor conditions in the conventions of ref. [47] of the paper, with magnetic NS flux.",
+  "equations": [
+   {
+    "eq": "(2.9)",
+    "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{7}),\\quad F=f_{+}+e^{3A}\\text{vol}(\\text{AdS}_{3})\\wedge\\star_{7}\\lambda f"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.4)",
+   "latex": "ds^{2}=\\frac{q}{\\sqrt{h}}\\bigg[ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{S}^{3})\\bigg]+g\\bigg[\\frac{1}{\\sqrt{h}}d\\rho^{2}+\\sqrt{h}\\bigg(dz_{1}^{2}+dz_{2}^{2}+dz_{3}^{2}\\bigg)\\bigg],\\quad e^{-\\Phi}=\\frac{h^{\\frac{3}{4}}}{\\sqrt{g}}"
+  },
+  {
+   "eq": "(2.5a)",
+   "latex": "F_{0}=\\frac{\\partial_{\\rho}h}{g},\\quad F_{4}=2\\,q\\bigg(\\text{vol}(\\text{AdS}_{3})+\\text{vol}(\\text{S}^{3})\\bigg)\\wedge d\\rho"
+  },
+  {
+   "eq": "(2.5b)",
+   "latex": "F_{2}=-(\\partial_{z_{1}}hdz_{2}\\wedge dz_{3}+\\partial_{z_{2}}hdz_{3}\\wedge dz_{1}+\\partial_{z_{3}}hdz_{1}\\wedge dz_{2})"
+  },
+  {
+   "eq": "(2.5c)",
+   "latex": "H_{3}=\\partial_{\\rho}(hg)dz_{1}\\wedge dz_{2}\\wedge dz_{3}-(\\partial_{z_{1}}gdz_{2}\\wedge dz_{3}+\\partial_{z_{2}}gdz_{3}\\wedge dz_{1}+\\partial_{z_{3}}gdz_{1}\\wedge dz_{2})\\wedge d\\rho"
+  }
+ ],
+ "cases": [
+  "N=(0,1) bispinor system",
+  "small N=(0,4) class"
+ ],
+ "conditions": [
+  {
+   "case": "N=(0,1) bispinor system",
+   "where": "sec. 2.1.1",
+   "equations": [
+    {
+     "eq": "(2.10)",
+     "latex": "d_{H_{3}}(e^{A-\\Phi}\\Psi_{-})=0,\\quad d_{H_{3}}(e^{2A-\\Phi}\\Psi_{+})-2e^{A-\\Phi}\\Psi_{-}=\\frac{1}{8}e^{3A}\\star_{7}\\lambda(f_{+}),\\quad(\\Psi_{-}\\wedge\\lambda f_{+})\\big\\lvert_{7}=-\\frac{1}{2}e^{-\\Phi}\\text{vol}(\\text{M}_{7})"
+    },
+    {
+     "eq": "(2.11)",
+     "latex": "\\Psi_{+}=-\\text{Im}\\left(e^{-iJ}\\right)+V\\wedge\\text{Re}\\Omega,\\quad\\Psi_{-}=-\\text{Im}\\Omega-V\\wedge\\text{Re}\\left(e^{-iJ}\\right)"
+    },
+    {
+     "eq": "(2.14)",
+     "latex": "E_{a}=-\\sqrt{g}h^{\\frac{1}{4}}dx_{a}+i\\frac{1}{2\\mu h^{\\frac{1}{4}}}L_{a},\\quad V=\\frac{\\sqrt{g}}{h^{\\frac{1}{4}}}d\\rho",
+     "note": "Solves (2.10); SO(3)_R rotations of L_a give 4 SU(3)-structures, hence (0,4)."
+    }
+   ]
+  },
+  {
+   "case": "small N=(0,4) class",
+   "where": "sec. 2.1",
+   "equations": [
+    {
+     "eq": "(2.6)",
+     "latex": "(\\partial_{z_{1}}^{2}+\\partial_{z_{2}}^{2}+\\partial_{z_{3}}^{2})g+\\partial_{\\rho}^{2}(gh)=0,\\quad(\\partial_{z_{1}}^{2}+\\partial_{z_{2}}^{2}+\\partial_{z_{3}}^{2})h+F_{0}\\partial_{\\rho}(gh)=0",
+     "note": "F_0 constant; Bianchi identities away from sources."
+    },
+    {
+     "eq": "(2.7)",
+     "latex": "g=\\frac{\\partial_{\\rho}h}{F_{0}}",
+     "note": "F_0 != 0."
+    },
+    {
+     "eq": "(2.8)",
+     "latex": "(\\partial_{z_{1}}^{2}+\\partial_{z_{2}}^{2}+\\partial_{z_{3}}^{2})h+\\frac{1}{2}\\partial_{\\rho}^{2}(h^{2})=0"
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.1",
+  "statement": "Any solution of (2.6) (or (2.8)) gives a massive IIA solution with small N=(0,4), provided localised sources are calibrated."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "2.1",
+   "2.1.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

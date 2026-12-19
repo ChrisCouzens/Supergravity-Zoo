@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "id": "m-theory/Gri18",
+ "reference": "Gri18",
+ "arxiv": "1711.10619",
+ "title": "G2-structures for N=1 supersymmetric AdS4 solutions of M-theory",
+ "theory": "11d",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 4,
+  "dual": "3d N=1 SCFTs",
+  "algebra": null,
+  "note": "N=1 with one complex internal spinor theta; reformulated with octonion bundles as a complexified G2-structure (or two real G2-structures)."
+ },
+ "scope": "Warped AdS4 x M7 in 11d with general internal flux G and Freund-Rubin parameter mu.",
+ "conventions": {
+  "where": "sec. 2",
+  "signature": "mostly plus",
+  "notes": "Works with the warped internal metric g = e^{2 Delta} g-tilde (2.5); lambda complex constant (gravitino mass), Ric_4 = -12|lambda|^2 eta; quantities W, w, Q_i, varphi_X defined in sec. 3-4.",
+  "equations": [
+   {
+    "eq": "(2.3)",
+    "latex": "\\delta\\check{\\Psi}_{A}=\\left\\{\\check{\\nabla}_{A}^{S}+\\frac{1}{144}\\check{G}_{BCDE}\\left(\\check{\\gamma}^{BCDE}{}_{A}-8\\check{\\gamma}^{CDE}\\hat{g}_{\\ A}^{B}\\right)\\right\\}\\check{\\varepsilon}"
+   },
+   {
+    "eq": "(2.17)",
+    "latex": "\\tilde{\\nabla}^{\\mathcal{S}}\\varepsilon=\\tilde{\\gamma}\\lambda^{\\ast}\\varepsilon^{\\ast}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.5)",
+   "latex": "\\check{g}=\\left(e^{2\\Delta}\\eta\\right)\\oplus g"
+  },
+  {
+   "eq": "(2.6)",
+   "latex": "\\hat{G}=3\\mu\\mathop{\\rm vol}_{4}+G",
+   "note": "mu constant, dG = 0."
+  },
+  {
+   "eq": "(2.16)",
+   "latex": "\\check{\\varepsilon}=\\varepsilon\\otimes\\theta+\\varepsilon^{\\ast}\\otimes\\theta^{\\ast}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(2.18a)",
+   "latex": "0=\\lambda e^{-\\Delta}\\theta^{\\ast}+\\left[\\left(\\mu e^{-4\\Delta}i+\\frac{1}{2}\\left(\\partial_{c}\\Delta\\right)\\gamma^{c}\\right)+\\frac{1}{144}G_{bcde}\\gamma^{bcde}\\right]\\theta"
+  },
+  {
+   "eq": "(2.18b)",
+   "latex": "\\nabla_{a}^{\\mathcal{S}}\\theta=\\left[\\frac{i}{2}\\mu e^{-4\\Delta}\\gamma_{a}-\\frac{1}{144}\\left(G_{bcde}\\gamma^{bcde}{}_{a}-8G_{abcd}\\gamma^{bcd}\\right)\\right]\\theta"
+  },
+  {
+   "eq": "(2.7)",
+   "latex": "d\\left(e^{4\\Delta}\\ast G\\right)=-6\\mu G",
+   "note": "Flux equation; with dG = 0 and the KSE, Einstein follows (ref. [53] of the paper)."
+  },
+  {
+   "eq": "(5.12)",
+   "latex": "T^{\\left(X\\right)}=-\\frac{1}{4}\\left(w_{0}Q_{0}-2w_{0}\\lambda_{1}e^{-\\Delta}+2\\lambda_{2}e^{-\\Delta}\\right)\\delta+\\frac{1}{4}\\left(\\partial\\Delta+Q_{0}w-2\\lambda_{1}e^{-\\Delta}w\\right)\\lrcorner\\varphi_{X}-wQ_{1}-w_{0}Q_{2}+\\left(Q_{2}\\times w\\right)^{t}",
+   "note": "Full torsion of the G2-structure varphi_X in octonion notation."
+  },
+  {
+   "eq": "(5.14a)",
+   "latex": "\\tau_{1}^{\\left(X\\right)}=-\\frac{1}{14}\\left(1+\\left|W\\right|^{2}\\right)e^{-\\Delta}\\left(5\\lambda_{2}-\\frac{5\\left|W\\right|^{2}+2}{\\left|W\\right|^{2}+1}\\mu e^{-3\\Delta}\\right)"
+  },
+  {
+   "eq": "(5.14b)",
+   "latex": "\\tau_{7}^{\\left(X\\right)}=\\frac{1}{8}\\left(\\left|W\\right|^{2}+3\\right)d\\Delta-\\frac{1}{2}\\lambda_{1}e^{-\\Delta}w"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2, 4, 5",
+  "statement": "(2.18) are the N=1 KSEs; sec. 4-5 rewrite them equivalently as torsion conditions on the G2-structure. Bianchi dG = 0 and (2.7) are imposed in addition. Integrability conditions in sec. 6."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "5.1",
+   "7"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked. The octonion definitions (sec. 3-4) are needed to read (5.12)-(5.14)."
+}

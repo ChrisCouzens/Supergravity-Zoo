@@ -1,0 +1,102 @@
+{
+ "schema": 1,
+ "id": "iib/Ebe18",
+ "reference": "Ebe18",
+ "arxiv": "1710.09826",
+ "title": "Supersymmetric AdS3 supergravity backgrounds and holography",
+ "theory": "iib",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": null,
+  "dual": "2d N=(2,2) (and (4,4)) SCFTs",
+  "algebra": null,
+  "note": "Geometry of one Killing spinor reviewed from ref. [19] of the paper (heterotic analysis); the Kahler case is classified completely."
+ },
+ "scope": "AdS3 x M7 (compact, unwarped) in the NS-NS sector of IIB only: metric and H, constant dilaton, no RR fields.",
+ "conventions": {
+  "where": "sec. 2.1, appendix A",
+  "signature": "mostly plus",
+  "notes": "String frame; ell the AdS3 radius; bilinears C, K, J, Z, Phi, Omega (2.6)-(2.11) with C = 1, Phi = 0.",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "\\mathrm{AdS}_{3}\\times\\mathcal{M}_{7}"
+  }
+ ],
+ "cases": [
+  "one Killing spinor",
+  "Kahler case"
+ ],
+ "conditions": [
+  {
+   "case": "one Killing spinor",
+   "where": "sec. 2",
+   "equations": [
+    {
+     "eq": "(2.4)",
+     "latex": "\\left(H_{abc}\\gamma^{abc}+\\frac{12\\mathrm{i}}{\\ell}\\right)\\eta=0"
+    },
+    {
+     "eq": "(2.5)",
+     "latex": "\\nabla_{a}\\eta_{\\pm}=\\mp\\frac{1}{8}H_{abc}\\gamma^{bc}\\eta_{\\pm}"
+    },
+    {
+     "eq": "(2.12)",
+     "latex": "\\mathrm{d}J=\\iota_{K}\\star H",
+     "note": "K is Killing; M7 is a U(1) fibration over M6, B = K - d psi, omega = e^{2i psi/ell} Omega."
+    },
+    {
+     "eq": "(2.13)",
+     "latex": "\\mathrm{d}\\omega=2\\mathrm{i}\\,\\ell^{-1}B\\wedge\\omega"
+    },
+    {
+     "eq": "(2.14)",
+     "latex": "\\mathrm{d}(J\\wedge J)=0",
+     "note": "M7 locally a circle fibration over a conformally balanced KT manifold."
+    }
+   ]
+  },
+  {
+   "case": "Kahler case",
+   "where": "sec. 3.1-3.2",
+   "equations": [
+    {
+     "eq": "(3.3)",
+     "latex": "H=K\\wedge\\rho",
+     "note": "rho the Ricci form of the Kahler M6."
+    },
+    {
+     "eq": "(3.4)",
+     "latex": "\\rho\\wedge\\rho=0"
+    },
+    {
+     "eq": "(3.5)",
+     "latex": "H^{2}=\\rho^{2}=4\\ell^{-2}"
+    },
+    {
+     "eq": "(3.7)",
+     "latex": "\\mathcal{M}_{6}\\cong(\\mathrm{S}^{2}\\times\\mathrm{CY}_{2})/\\mathrm{G}",
+     "note": "Hence M7 a free quotient of S3 x T4 or S3 x K3; N=(2,2) quotients: Enriques and hyperelliptic surfaces (sec. 3.4)."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.1, 3.1-3.2",
+  "statement": "Einstein equation on M7 follows from one Killing spinor; dH = 0 imposed separately as (3.4); S3 x CY2 (and admissible quotients) solve all equations."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "3.1",
+   "3.2",
+   "3.4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked. Einstein equation (2.3) garbled in the HTML, not transcribed."
+}

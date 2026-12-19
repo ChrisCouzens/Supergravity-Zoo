@@ -1,0 +1,114 @@
+{
+ "schema": 1,
+ "id": "iia/MR23",
+ "reference": "MR23",
+ "arxiv": "2304.12207",
+ "title": "AdS3 vacua realising osp(n|2) superconformal symmetry",
+ "theory": "iia",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": "10 or 12",
+  "dual": "2d N=(5,0) and (6,0) SCFTs",
+  "algebra": "osp(5|2), osp(6|2)",
+  "note": "osp(7|2) ruled out (appendix C); none in IIB (4.9)."
+ },
+ "scope": "AdS3 x squashed CP3 foliated over an interval, with SO(2,2) x SO(5) invariant fields (sec. 2).",
+ "conventions": {
+  "where": "sec. 2, 3",
+  "signature": "mostly plus",
+  "notes": "N=(1,0) conditions follow ref. [31] of the paper; m = 1 (3.5); Psi_pm from (3.4).",
+  "equations": [
+   {
+    "eq": "(3.1)",
+    "latex": "|\\hat{\\chi}_{1}|^{2}+|\\hat{\\chi}_{2}|^{2}=2e^{A},\\quad|\\hat{\\chi}_{1}|^{2}-|\\hat{\\chi}_{2}|^{2}=ce^{-A}"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=e^{2A}ds^{2}(\\text{AdS}_{3})+ds^{2}(\\text{M}_{7}),\\quad H=e^{3A}h_{0}\\text{vol}(\\text{AdS}_{3})+H_{3},\\quad F=f_{\\pm}+e^{3A}\\text{vol}(\\text{AdS}_{3})\\star_{7}\\lambda(f_{\\pm})"
+  },
+  {
+   "eq": "(2.2)",
+   "latex": "ds^{2}(\\text{M}_{7})=e^{2k}dr^{2}+\\frac{1}{4}\\bigg[e^{2C}\\left(d\\alpha^{2}+\\frac{1}{4}\\sin^{2}\\alpha(L_{i})^{2}\\right)+e^{2D}(Dy_{i})^{2}\\bigg]"
+  }
+ ],
+ "cases": [
+  "general N=(1,0)",
+  "N=(5,0)/(6,0) local solution (IIA)"
+ ],
+ "conditions": [
+  {
+   "case": "general N=(1,0)",
+   "where": "sec. 3",
+   "equations": [
+    {
+     "eq": "(3.3a)",
+     "latex": "e^{3A}h_{0}=2me^{2A}\\sin\\theta,\\quad d(e^{2A}\\sin\\theta)=0"
+    },
+    {
+     "eq": "(3.3b)",
+     "latex": "d_{H_{3}}(e^{2A-\\Phi}\\cos\\theta\\Psi_{\\mp})=\\pm\\frac{1}{8}e^{2A}\\sin\\theta f_{\\pm}"
+    },
+    {
+     "eq": "(3.3c)",
+     "latex": "d_{H_{3}}(e^{3A-\\Phi}\\cos\\theta\\Psi_{\\pm})\\mp 2me^{2A-\\Phi}\\cos\\theta\\Psi_{\\mp}=\\frac{e^{3A}}{8}\\star_{7}\\lambda(f_{\\pm})"
+    },
+    {
+     "eq": "(3.3d)",
+     "latex": "e^{A}(\\Psi_{\\mp},~f_{\\pm})_{7}=\\mp\\frac{m}{2}e^{-\\Phi}\\cos\\theta\\text{vol}(\\text{M}_{7})",
+     "note": "For osp(n|2) it suffices to solve these for one (1,0) sub-sector with so(n)-singlet bosonic fields."
+    }
+   ]
+  },
+  {
+   "case": "N=(5,0)/(6,0) local solution (IIA)",
+   "where": "sec. 4, (4.22)-(4.25)",
+   "equations": [
+    {
+     "eq": "(4.22)",
+     "latex": "\\frac{ds^{2}}{2\\pi}=\\frac{|hu|}{\\sqrt{\\Delta_{1}}}ds^{2}(\\text{AdS}_{3})+\\frac{\\sqrt{\\Delta_{1}}}{4|u|}\\bigg[\\frac{2}{|h^{\\prime\\prime}|}\\bigg(ds^{2}(\\text{S}^{4})+\\frac{1}{\\Delta_{2}}(Dy_{i})^{2}\\bigg)+\\frac{1}{|h|}dr^{2}\\bigg],\\ e^{-\\Phi}=\\frac{\\sqrt{|u|}|h^{\\prime\\prime}|^{\\frac{3}{2}}\\sqrt{\\Delta_{2}}}{2\\sqrt{\\pi}\\Delta_{1}^{\\frac{1}{4}}},\\ \\Delta_{1}=2hh^{\\prime\\prime}u^{2}-(uh^{\\prime}-hu^{\\prime})^{2},\\ \\Delta_{2}=1+\\frac{2h^{\\prime}u^{\\prime}}{uh^{\\prime\\prime}}",
+     "note": "B_2 also given in (4.22)."
+    },
+    {
+     "eq": "(4.23)",
+     "latex": "F_{0}=-\\frac{1}{2\\pi}h^{\\prime\\prime\\prime},\\quad F_{2}=B_{2}F_{0}+2(h^{\\prime\\prime}-(r-k)h^{\\prime\\prime\\prime})J_{2}",
+     "note": "F_4 also in (4.23)."
+    },
+    {
+     "eq": "(4.24)",
+     "latex": "u^{\\prime\\prime}=0",
+     "note": "Supersymmetry; u constant gives (6,0) on round CP3, u = r gives (5,0)."
+    },
+    {
+     "eq": "(4.25)",
+     "latex": "h^{\\prime\\prime\\prime\\prime}=0",
+     "note": "Bianchi identities away from sources."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3, 4",
+  "statement": "(3.3) are necessary and sufficient for N=(1,0); the class (4.22)-(4.25) solves supersymmetry and Bianchi identities, hence all field equations."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 3,
+   "note": "No N=(5,0) or (6,0) on squashed CP3 in IIB (4.9)."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2",
+   "3",
+   "4"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}
