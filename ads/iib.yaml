@@ -112,6 +112,9 @@ dimensions:
       - {name: 'Lunin–Maldacena $\beta$-deformation', references: [LM05]}
       - {name: 'D3-branes in F-theory', references: [AFM98]}
     references: [FOP02, BGP16, GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05, AFM98, AFHS98, APW16, BGGP18, BGP14, CSC16]
+    gaps:
+      - kind: unchecked
+        text: "For 4d $\\mathcal N=2$ (16 supercharges) this page relies on [AFM98]; whether a general classification exists has not been checked."
   - id: ads4
     n: 4
     label: 'AdS$_4$'
@@ -146,6 +149,11 @@ dimensions:
       - {name: 'Duals of 3d $\mathcal N=4$ SCFTs labelled by partitions', references: [ABEG11]}
       - {name: 'S-folds', references: [IST16, AT18]}
     references: [HLP17, DEG07a, ABEG11, AT18, IST16, PST17, Tom11, BGGP18, BGP14, CSC16, CSC17, LT09]
+    gaps:
+      - kind: open
+        text: "For 3d $\\mathcal N=1$ (4 supercharges) only necessary conditions are known [LT09]; the general case is open."
+      - kind: open
+        text: "For 3d $\\mathcal N=3$ (12 supercharges) no classification has been found."
   - id: ads3
     n: 3
     label: 'AdS$_3$'
@@ -190,6 +198,9 @@ dimensions:
       - {name: 'Interface solutions asymptotic to AdS$_3\times S^3\times M_4$', references: [CGK09]}
       - {name: 'GK geometries $Y_7$ (D3-branes on curves)', references: [GK07, CGMS18]}
     references: [HLP18, LLMac21, dBPS99, CGK09, MR22, CMP21, Kim05, GK07, CGMS18, Cou19, MT21, BGGP18, BGP14, CMP22, DGK08, Ebe18, MR23, Mac19, PP20, PP21]
+    gaps:
+      - kind: open
+        text: "Classified only for particular superconformal algebras; the general $(0,1)$ and $(1,1)$ conditions [PP20, PP21, MT21] are not solved in general."
   - id: ads2
     n: 2
     label: 'AdS$_2$'
@@ -215,3 +226,8 @@ dimensions:
       - {name: 'Wilson-loop bubbling solutions', references: [DEG07b]}
       - {name: 'AdS$_2$ duals of $\mathcal N=4$ superconformal quantum mechanics', references: [LNRS20b]}
     references: [DEG07b, LNRS20b, GGP13, BGP14, CDU18, CGK09, CLM25, Cor21, LMP24, LNR21, MP25]
+    gaps:
+      - kind: open
+        text: "Half-BPS (16 supercharges): the $OSp(4^*|4)$ case is solved [DEG07b] and $SU(1,1|4)$ is rigid [Cor21], but $SU(1,1|4)\\oplus SU(1,1)$ is left open [Cor21] and $OSp(8|2)$ has not been done [CDU18]."
+      - kind: open
+        text: "Below 16 supercharges there are only the minimal conditions [LMP24, MP25] and particular classes [LNR21, CLM25]."

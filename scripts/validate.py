@@ -68,6 +68,10 @@ def main():
             if d.get('status') not in ('none', 'classified', 'partial'):
                 errors.append(f'{where}: {d["id"]}: status must be none, classified or partial')
             listed += d.get('references', []); prose.append(d.get('summary'))
+            for g in d.get('gaps', []):
+                if g.get('kind') not in ('open', 'unchecked'):
+                    errors.append(f'{where}: {d["id"]}: gap kind must be open or unchecked')
+                prose.append(g.get('text'))
             for c in d.get('cases', []):
                 listed += c.get('references', []); prose += [c.get('summary'), c.get('notes'), c.get('status')]
             for e in d.get('examples', []):

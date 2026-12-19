@@ -107,6 +107,9 @@ dimensions:
     examples:
       - {name: 'Compactifications of the AdS$_7$ solutions on Riemann surfaces', references: [AFPRT15, AFPT15]}
     references: [AFPT15, AFPRT15, BGP16, GMSW04, LLM04, BGGP18, BGP15, CSC16]
+    gaps:
+      - kind: unchecked
+        text: "With Romans mass, 4d $\\mathcal N=2$ (16 supercharges) is not classified on this page; the cases listed are inherited from eleven dimensions and so massless."
   - id: ads4
     n: 4
     label: 'AdS$_4$'
@@ -138,6 +141,13 @@ dimensions:
       - {name: 'Romans-mass deformations of ABJM', references: [GT09]}
       - {name: 'Nearly Kähler and coset compactifications', references: [BC04, KLT08]}
     references: [HLP17, ABJM08, PPT18, GT09, LT04, BC04, KLT08, Tom11, AFPRT15, BGGP18, BGP15, CSC16, CSC17, LT09]
+    gaps:
+      - kind: open
+        text: "For 3d $\\mathcal N=1$ the general case beyond SU(3) structure has only necessary conditions [LT09]."
+      - kind: open
+        text: "For 3d $\\mathcal N=3$ in massive IIA one solution is known but there is no classification."
+      - kind: unchecked
+        text: "With 16 supercharges (3d $\\mathcal N=4$) there is no case on this page yet; not checked."
   - id: ads3
     n: 3
     label: 'AdS$_3$'
@@ -174,6 +184,9 @@ dimensions:
       - {name: 'Massive IIA $(0,4)$ quiver duals', references: [LMNR19b]}
       - {name: 'Massive GK geometries', references: [CMP22]}
     references: [HLP18, LLMac21, DLPPT18, LM19, LMNR19, LMNR19b, MR22, MT21, CMP22, BGGP18, BGP15, LMPR22, MR23, Mac19, PP21]
+    gaps:
+      - kind: open
+        text: "Classified only for particular superconformal algebras; the general $(0,1)$ conditions [MT21, PP21] are not solved in general."
   - id: ads2
     n: 2
     label: 'AdS$_2$'
@@ -193,3 +206,6 @@ dimensions:
     examples:
       - {name: 'Reductions of the M-string solutions', references: [LNRS20]}
     references: [LNRS20, GGKP14, GGKP14b, BGP15, LMP24, MP25]
+    gaps:
+      - kind: open
+        text: "Only the minimal conditions are known [LMP24, MP25]; nothing is classified with more supersymmetry."

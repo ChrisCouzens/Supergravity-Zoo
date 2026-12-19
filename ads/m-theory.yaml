@@ -139,6 +139,9 @@ dimensions:
       - {name: 'Gaiotto–Maldacena (M5-branes on punctured Riemann surfaces)', references: [GM09]}
       - {name: 'BBBW (M5-branes on curves, $\mathcal N=1$)', references: [BBBW12]}
     references: [LLM04, GM09, GMMW06, GMSW04, APW16, MN00, BBBW12, BGP16, FOP02, BGGP18, Bah13, CSC16, GuP14]
+    gaps:
+      - kind: open
+        text: "The classifications [GMSW04, LLM04] are local; whether a local solution extends to a regular compact one is worked out only for particular families."
   - id: ads4
     n: 4
     label: 'AdS$_4$'
@@ -187,6 +190,11 @@ dimensions:
       - {name: 'Corrado–Pilch–Warner and cubic deformations', references: [GMPS12]}
       - {name: 'M5-branes on supersymmetric three-cycles', references: [GKW00, GMMW06]}
     references: [HLP17, AFHS98, DNP86, GMPS12, LS04, APW16, GKW00, GMMW06, ABJM08, BGGP18, CSC16, CSC17, Con26, Gri18, GuP14]
+    gaps:
+      - kind: open
+        text: "With 4 supercharges (3d $\\mathcal N=1$) the conditions are known in several forms [LS04, Gri18, Con26], but there is no general solution of them."
+      - kind: unchecked
+        text: "With 16 supercharges (3d $\\mathcal N=4$) there is no case on this page yet; whether a full classification exists has not been checked."
   - id: ads3
     n: 3
     label: 'AdS$_3$'
@@ -227,6 +235,9 @@ dimensions:
       - {name: 'M-string solutions AdS$_3\times S^3/\mathbb Z_k\times CY_2$', references: [LNRS20]}
       - {name: 'M5-branes on calibrated four-cycles', references: [GMMW06]}
     references: [HLP18, LLMac21, DEGK08, BDEK13, LNRS20, MS03, FMO07, GMMW06, Ash23, BGGP18, CM25, GuP14, OWY10]
+    gaps:
+      - kind: open
+        text: "Only some superconformal algebras are classified. For $(0,1)$ and $(0,2)$ the conditions are known [MS03, GMMW06, Ash23] but not solved in general."
   - id: ads2
     n: 2
     label: 'AdS$_2$'
@@ -259,3 +270,6 @@ dimensions:
       - {name: 'GK geometries $Y_9$ (M2-branes on Riemann surfaces in Calabi–Yau four-folds)', references: [GKW06, GMS19]}
       - {name: 'Near-horizon limits of supersymmetric AdS$_4$ black holes', references: [CGMS18]}
     references: [KP06, GKW06, GK07, CGMS18, GMS19, MO06, GuP11, GuP13, GGP18, DGK08, GuP14, HMPZ19]
+    gaps:
+      - kind: open
+        text: "Beyond the minimal conditions [HMPZ19] and the electric (GK) class and its magnetic extension [CGMS18, DGK08], nothing is classified for more supersymmetry."
