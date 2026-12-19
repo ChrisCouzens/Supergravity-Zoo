@@ -1,0 +1,223 @@
+{
+ "schema": 1,
+ "id": "iib/BGP14",
+ "reference": "BGP14",
+ "arxiv": "1410.3431",
+ "title": "Supersymmetry of AdS and flat IIB backgrounds",
+ "theory": "iib",
+ "ads": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "supersymmetry": {
+  "supercharges": null,
+  "dual": null,
+  "algebra": null,
+  "note": "General; Table 1: n=2,3: N=2k, k<14; n=4: 4k, k<7; n=5: 8k, k<=4; n=6: 16; n>=7: none."
+ },
+ "scope": "All warped AdS_n x_w M^{10-n} backgrounds of IIB, written as near-horizon geometries; KSEs integrated along AdS.",
+ "conventions": {
+  "where": "sec. 2.3, appendix A",
+  "signature": "mostly plus (light-cone frame)",
+  "notes": "SU(1,1)/U(1) formulation; Q is the U(1) connection, C* charge conjugation.",
+  "equations": [
+   {
+    "eq": "(2.23)",
+    "latex": "\\bigg(\\nabla_{M}-{i\\over 2}Q_{M}+{i\\over 48}\\not{F}_{M}\\bigg)\\epsilon-{1\\over 96}\\bigg(\\Gamma\\not{G}_{M}-9\\not{G}_{M}\\bigg)C*\\epsilon=0"
+   },
+   {
+    "eq": "(2.24)",
+    "latex": "\\not{P}C*\\epsilon+{1\\over 24}\\not{G}\\epsilon=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=2{\\bf{e}}^{+}{\\bf{e}}^{-}+ds^{2}({\\cal S}),\\ F=r{\\bf{e}}^{+}\\wedge X+{\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge Y+\\star_{8}Y,\\ G=r{\\bf{e}}^{+}\\wedge L+{\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge\\Phi+H,\\ P=\\xi"
+  },
+  {
+   "eq": "(2.27)",
+   "latex": "\\nabla_{i}^{(\\pm)}\\eta_{\\pm}=0,\\qquad{\\cal A}^{(\\pm)}\\eta_{\\pm}=0"
+  },
+  {
+   "eq": "(2.28)",
+   "latex": "\\nabla^{(\\pm)}_{i}\\equiv{\\tilde{\\nabla}}_{i}+\\bigg(-{i\\over 2}\\Lambda_{i}\\mp{1\\over 4}h_{i}\\mp{i\\over 4}\\not{Y}_{i}\\pm{i\\over 12}\\Gamma\\not{Y}_{i}\\bigg)+\\bigg(\\pm{1\\over 16}\\Gamma\\not{\\Phi}_{i}\\mp{3\\over 16}\\Phi_{i}-{1\\over 96}\\Gamma\\not{H}_{i}+{3\\over 32}\\not{H}_{i}\\bigg)C*"
+  },
+  {
+   "eq": "(2.29)",
+   "latex": "{\\cal A}^{(\\pm)}\\equiv\\bigg(\\mp{1\\over 4}\\not{\\Phi}+{1\\over 24}\\not{H}\\bigg)+\\not{\\xi}C*"
+  }
+ ],
+ "cases": [
+  "AdS2",
+  "AdS3",
+  "AdS4",
+  "AdS5",
+  "AdS6",
+  "AdS_n, n>=7"
+ ],
+ "conditions": [
+  {
+   "case": "AdS2",
+   "where": "sec. 2.1.1, 3.2",
+   "equations": [
+    {
+     "eq": "(2.5)",
+     "latex": "ds^{2}=2du(dr+rh-{1\\over 2}r^{2}\\Delta du)+ds^{2}(M^{9}),\\ F={\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge Y+\\star_{8}Y,\\ G={\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge\\Phi+H,\\ P=\\xi",
+     "note": "M^9 as printed; the transverse space is M^8."
+    },
+    {
+     "eq": "(2.6)",
+     "latex": "h=-2A^{-1}dA=\\Delta^{-1}d\\Delta,\\quad X=L=0"
+    },
+    {
+     "eq": "(2.27)",
+     "latex": null,
+     "note": "Independent KSEs are (2.27)-(2.29) restricted to M^8 (sec. 3.2, as printed, not re-transcribed)."
+    }
+   ]
+  },
+  {
+   "case": "AdS3",
+   "where": "sec. 2.1.2, 5.3",
+   "equations": [
+    {
+     "eq": "(2.7)",
+     "latex": "ds^{2}=2du(dr+rh)+A^{2}dz^{2}+ds^{2}(M^{7}),\\ F=A{\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge dz\\wedge Y-\\star_{7}Y,\\ G=A{\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge dz\\wedge\\Phi+H,\\ P=\\xi"
+    },
+    {
+     "eq": "(5.11)",
+     "latex": "\\nabla_{i}^{(\\pm)}\\sigma_{\\pm}=0,\\ \\nabla_{i}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal B}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal C}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(5.12)",
+     "latex": "{\\cal A}^{(\\pm)}=\\mp{1\\over 4}\\Phi\\Gamma_{z}+{1\\over 24}\\not{H}+\\not{\\xi}C*,\\quad{\\cal B}^{(\\pm)}=\\Xi_{\\pm},\\quad{\\cal C}^{(\\pm)}=\\Xi_{\\pm}\\pm{1\\over\\ell}"
+    },
+    {
+     "eq": "(5.6)",
+     "latex": "\\Xi_{\\pm}=\\mp{1\\over 2\\ell}-{1\\over 2}\\Gamma_{z}\\not{\\partial}A\\pm{i\\over 4}A\\not{Y}+\\left({1\\over 96}A\\Gamma_{z}\\not{H}\\pm{3\\over 16}A\\Phi\\right)C*"
+    },
+    {
+     "eq": "(5.13)",
+     "latex": "\\Psi^{(\\pm)}_{i}=\\pm\\frac{1}{2}\\partial_{i}\\log A-\\frac{i}{2}Q_{i}\\pm\\frac{i}{4}\\left(\\not{\\Gamma Y}\\right)_{i}\\Gamma_{z}\\mp\\frac{i}{2}\\not{Y}_{i}\\Gamma^{z}+\\left(-\\frac{1}{96}\\left(\\not{\\Gamma H}\\right)_{i}+\\frac{3}{32}\\not{H}_{i}\\mp\\frac{1}{16}\\Phi\\Gamma_{zi}\\right)C*"
+    },
+    {
+     "eq": "(5.16)",
+     "latex": "N=2\\big(\\mathrm{dim}\\,\\mathrm{Ker}(\\nabla^{(-)},{\\cal A}^{(-)},{\\cal B}^{(-)})+\\mathrm{dim}\\,\\mathrm{Ker}(\\nabla^{(-)},{\\cal A}^{(-)},{\\cal C}^{(-)})\\big)"
+    }
+   ]
+  },
+  {
+   "case": "AdS4",
+   "where": "sec. 2.1.3, 7.2",
+   "equations": [
+    {
+     "eq": "(2.9)",
+     "latex": "ds^{2}=2du(dr+rh)+A^{2}(dz^{2}+e^{2z/\\ell}dx^{2})+ds^{2}(M^{7}),\\ F=A^{2}e^{z/\\ell}\\,{\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge dz\\wedge dx\\wedge Y+\\star_{6}Y,\\ G=H,\\ P=\\xi",
+     "note": "M^7 as printed; the transverse space is M^6."
+    },
+    {
+     "eq": "(7.11)",
+     "latex": "\\nabla_{i}^{(\\pm)}\\sigma_{\\pm}=0,\\ \\nabla_{i}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal B}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal C}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(7.8)",
+     "latex": "\\Xi_{\\pm}=\\mp{1\\over 2\\ell}-{1\\over 2}\\Gamma_{z}\\not{\\partial}A\\pm{i\\over 2}A\\Gamma_{x}\\not{Y}+{1\\over 96}A\\Gamma_{z}\\not{H}C*,\\quad{\\cal A}^{(\\pm)}={1\\over 24}\\not{H}+\\not{\\xi}C*"
+    },
+    {
+     "eq": "(7.13)",
+     "latex": "\\Psi^{(\\pm)}_{i}=\\pm\\frac{1}{2}\\partial_{i}\\log A-\\frac{i}{2}Q_{i}\\mp\\frac{i}{2}\\left(\\not{\\Gamma Y}\\right)_{i}\\Gamma_{xz}\\pm\\frac{i}{2}Y_{i}\\Gamma_{xz}+\\left(-\\frac{1}{96}\\left(\\not{\\Gamma H}\\right)_{i}+\\frac{3}{32}\\not{H}_{i}\\right)C*"
+    },
+    {
+     "eq": "(7.17)",
+     "latex": "N=4\\,\\mathrm{dim}\\,\\mathrm{Ker}(\\nabla^{(\\pm)},{\\cal A}^{(\\pm)},{\\cal B}^{(\\pm)})"
+    }
+   ]
+  },
+  {
+   "case": "AdS5",
+   "where": "sec. 2.1.4, 9.2",
+   "equations": [
+    {
+     "eq": "(2.11)",
+     "latex": "ds^{2}=2du(dr+rh)+A^{2}(dz^{2}+e^{2z/\\ell}(dx^{2}+dy^{2}))+ds^{2}(M^{5}),\\ F=Y\\left[A^{3}e^{2z/\\ell}{\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge dz\\wedge dx\\wedge dy-\\operatorname{dvol}\\left(M^{5}\\right)\\right],\\ G=H,\\ P=\\xi",
+     "note": "Closing bracket of the metric added."
+    },
+    {
+     "eq": "(9.5)",
+     "latex": "\\nabla_{i}^{(\\pm)}\\sigma_{\\pm}=0,\\ \\nabla_{i}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal B}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal C}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(9.7)",
+     "latex": "\\Psi_{i}^{(\\pm)}=\\pm{1\\over 2}\\partial_{i}\\log A-{i\\over 2}Q_{i}\\pm{i\\over 2}\\Gamma_{i}Y\\Gamma_{xyz}+\\big(-{1\\over 96}(\\Gamma\\not{H})_{i}+{3\\over 32}\\not{H}_{i}\\big)C*,\\quad\\Xi_{\\pm}=\\mp{1\\over 2\\ell}-{1\\over 2}\\Gamma_{z}\\not{\\partial}A\\pm{i\\over 2}AY\\Gamma_{xy}+{1\\over 96}A\\Gamma_{z}\\not{H}C*"
+    },
+    {
+     "eq": "(9.11)",
+     "latex": "N=4\\,\\mathrm{dim}\\,\\mathrm{Ker}(\\nabla^{(\\pm)},{\\cal A}^{(\\pm)},{\\cal B}^{(\\pm)})=8k"
+    }
+   ]
+  },
+  {
+   "case": "AdS6",
+   "where": "sec. 2.1.5, 11.2",
+   "equations": [
+    {
+     "eq": "(2.13)",
+     "latex": "ds^{2}=2du(dr+rh)+A^{2}\\big(dz^{2}+e^{2z/\\ell}\\sum_{a=1}^{3}(dx^{a})^{2}\\big)+ds^{2}(M^{4}),\\ F=0,\\ G=H,\\ P=\\xi"
+    },
+    {
+     "eq": "(11.5)",
+     "latex": "\\nabla_{i}^{(\\pm)}\\sigma_{\\pm}=0,\\ \\nabla_{i}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal A}^{(\\pm)}\\tau_{\\pm}=0,\\ {\\cal B}^{(\\pm)}\\sigma_{\\pm}=0,\\ {\\cal C}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(11.7)",
+     "latex": "\\Psi_{i}^{(\\pm)}=\\pm{1\\over 2}\\partial_{i}\\log A-{i\\over 2}Q_{i}+\\big(-{1\\over 96}(\\Gamma\\not{H})_{i}+{3\\over 32}\\not{H}_{i}\\big)C*,\\quad\\Xi_{\\pm}=\\mp{1\\over 2\\ell}-{1\\over 2}\\Gamma_{z}\\partial_{i}A\\Gamma^{i}+{1\\over 96}A\\Gamma_{z}\\not{H}C*"
+    },
+    {
+     "eq": "(11.11)",
+     "latex": "N=16k",
+     "note": "Only N=16 occurs."
+    }
+   ]
+  },
+  {
+   "case": "AdS_n, n>=7",
+   "where": "sec. 13",
+   "equations": [
+    {
+     "eq": "(13.5)",
+     "latex": "\\left(\\frac{1}{4\\ell^{2}}+\\frac{1}{4}(dA)^{2}\\right)\\sigma_{+}=0",
+     "note": "After showing H = 0; no solution, so no supersymmetric AdS_n, n>=7."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.3 and per-case sections",
+  "statement": "The KSEs reduce to the listed parallel-transport and algebraic conditions on M^{10-n}; field equations and Bianchi identities are assumed."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.3",
+   "5.3",
+   "5.4",
+   "7.2",
+   "7.3",
+   "9.2",
+   "9.3",
+   "11.2",
+   "11.3",
+   "13"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

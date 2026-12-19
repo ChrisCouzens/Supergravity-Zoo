@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "id": "m-theory/HLP17",
+ "reference": "HLP17",
+ "arxiv": "1711.08280",
+ "title": "AdS4 backgrounds with N>16 supersymmetries in 10 and 11 dimensions",
+ "theory": "11d",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": "20, 24 or 28",
+  "dual": "3d SCFTs with N>4",
+  "algebra": null,
+  "note": "N = 4k from the general analysis; 32 classified elsewhere."
+ },
+ "scope": "Warped AdS4 x_w M^{D-4}, D = 10 (IIB, massive and standard IIA) and 11, with all AdS4-invariant fluxes, preserving N>16. Assumes either smooth compact M without boundary, or even Killing superalgebra so(3,2) + t0.",
+ "conventions": {
+  "where": "appendix A",
+  "signature": "mostly plus",
+  "notes": "KSEs as integrated in GuP14, BGP14, BGP15.",
+  "equations": []
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "case": "11d",
+   "where": "sec. 1, 4",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": null,
+     "note": "Every N>16 AdS4 solution is locally isometric to the maximally supersymmetric AdS4 x S7."
+    }
+   ]
+  },
+  {
+   "case": "IIA",
+   "where": "sec. 1, 3",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": null,
+     "note": "Massive IIA: none. Standard IIA: unique (up to scale) N=24 solution, locally AdS4 x CP3."
+    }
+   ]
+  },
+  {
+   "case": "IIB",
+   "where": "sec. 1, 2",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": null,
+     "note": "No N>16 AdS4 solutions."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 1",
+  "statement": "Non-existence/uniqueness result: the warp factor is shown constant and the internal space homogeneous (homogeneity theorem); the remaining cosets are excluded case by case."
+ },
+ "also": [
+  {
+   "theory": "iia",
+   "ads": 4,
+   "note": "Unique N=24 AdS4 x CP3 in standard IIA; none in massive IIA."
+  },
+  {
+   "theory": "iib",
+   "ads": 4,
+   "note": "No N>16 AdS4."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser"
+ },
+ "status": "Statement of results from the main text; no equations."
+}

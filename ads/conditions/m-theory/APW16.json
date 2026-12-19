@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "id": "m-theory/APW16",
+ "reference": "APW16",
+ "arxiv": "1602.02158",
+ "title": "The exceptional generalised geometry of supersymmetric AdS flux backgrounds",
+ "theory": "11d",
+ "ads": [
+  4,
+  5
+ ],
+ "supersymmetry": {
+  "supercharges": 8,
+  "dual": "4d N=1 (AdS5) and 3d N=2 (AdS4) SCFTs",
+  "algebra": null,
+  "note": "Eight supercharges; generic fluxes in M-theory and IIB."
+ },
+ "scope": "AdS_D x M with D = 4 or 5 in M-theory or type IIB, with generic fluxes, in E_{d(d)} exceptional generalised geometry.",
+ "conventions": {
+  "where": "sec. 2.1",
+  "signature": "mostly plus",
+  "notes": "HV structure {J_alpha, K} (hyper- and vector-multiplet structures); L_V the generalised Lie derivative; q (D=4) and c (D=5) the E7 quartic and E6 cubic invariants; K-hat defined via (2.6) for D=4.",
+  "equations": [
+   {
+    "eq": "(2.10)",
+    "latex": "\\mu_{\\alpha}(V)=-\\tfrac{1}{2}\\epsilon_{\\alpha\\beta\\gamma}\\int_{M}\\operatorname{tr}(J_{\\beta}L_{V}J_{\\gamma})"
+   },
+   {
+    "eq": "(2.11)",
+    "latex": "D=4:\\quad\\gamma(V)=2\\int_{M}q(K)^{-1/2}q(V,K,K,K)"
+   },
+   {
+    "eq": "(2.12)",
+    "latex": "D=5:\\quad\\gamma(V)=\\int_{M}c(V,K,K)"
+   }
+  ]
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "eq": "(2.13)",
+   "latex": "\\mu_{\\alpha}(V)=\\lambda_{\\alpha}\\gamma(V)\\qquad\\forall V\\in\\Gamma(E)"
+  },
+  {
+   "eq": "(2.14)",
+   "latex": "L_{K}K=0"
+  },
+  {
+   "eq": "(2.15)",
+   "latex": "L_{K}J_{\\alpha}=\\epsilon_{\\alpha\\beta\\gamma}\\lambda_{\\beta}J_{\\gamma},\\qquad L_{\\hat{K}}J_{\\alpha}=0",
+   "note": "Second condition only for D=4; |lambda| = 2m (D=4), 3m (D=5), m the inverse AdS radius."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 2.2",
+  "metric": null,
+  "definitions": [
+   {
+    "eq": "(2.16)",
+    "latex": "\\mu_{3}(V)=\\lambda_{3}\\gamma(V),\\qquad\\mu_{+}(V)=0",
+    "note": "After an R-symmetry rotation setting lambda_{1,2} = 0."
+   },
+   {
+    "eq": "(2.17)",
+    "latex": "D=4:\\quad L_{K}J_{+}=\\mathrm{i}\\lambda_{3}J_{+},\\qquad L_{\\hat{K}}J_{+}=0"
+   },
+   {
+    "eq": "(2.18)",
+    "latex": "D=5:\\quad L_{K}J_{+}=\\mathrm{i}\\lambda_{3}J_{+}"
+   },
+   {
+    "eq": "(2.19)",
+    "latex": "R_{MN}=\\frac{(D-1)(D-2)}{d_{E}}m^{2}G_{MN}",
+    "note": "Consequence: generalised Einstein."
+   },
+   {
+    "eq": "(2.27)",
+    "latex": "\\mathcal{L}_{\\xi}\\tilde{J}_{\\alpha}=\\epsilon_{\\alpha\\beta\\gamma}\\lambda_{\\beta}\\tilde{J}_{\\gamma},\\qquad\\mathcal{L}_{\\xi}\\tilde{K}=0",
+    "note": "Untwisted form; xi is the (necessarily non-vanishing) vector part of K, the generalised Reeb vector."
+   }
+  ],
+  "conditions": [],
+  "also": "Called an exceptional Sasaki-Einstein (ESE) structure. Explicit embeddings: IIB AdS5 (sec. 4.1-4.2), M-theory AdS5 (sec. 4.3), M-theory AdS4 (sec. 5)."
+ },
+ "sufficiency": {
+  "where": "sec. 2.2",
+  "statement": "An ESE structure (2.13)-(2.15) is the integrability condition for a supersymmetric AdS background with eight supercharges; the paper relies on refs [19,20,23] for the equivalence with the Killing spinor equations."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": 5,
+   "note": "Same ESE conditions hold in type IIB (sec. 4.1-4.2)."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.2"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

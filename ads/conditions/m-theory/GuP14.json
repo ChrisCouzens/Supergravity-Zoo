@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "id": "m-theory/GuP14",
+ "reference": "GuP14",
+ "arxiv": "1407.5652",
+ "title": "Supersymmetry of AdS and flat backgrounds in M-theory",
+ "theory": "11d",
+ "ads": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "supersymmetry": {
+  "supercharges": null,
+  "dual": null,
+  "algebra": null,
+  "note": "General, no restriction on the Killing spinor or fluxes. Counting: AdS2 even (compact M9, sec. 4); AdS3 even (5.24); AdS4 4k (7.17); AdS5 8k, AdS6 16k (sec. 9.3)."
+ },
+ "scope": "All warped AdS_n x_w M^{11-n} backgrounds of 11d supergravity, written as near-horizon geometries in Gaussian null coordinates; KSEs integrated along AdS.",
+ "conventions": {
+  "where": "sec. 2.3, appendix A",
+  "signature": "mostly plus (light-cone frame e^+, e^-)",
+  "notes": "Conventions of ref. [22] of the paper.",
+  "equations": [
+   {
+    "eq": "(2.21)",
+    "latex": "\\nabla_{M}\\epsilon+\\bigg(-{1\\over 288}\\not{\\Gamma\\mkern-4.0muF}_{M}+{1\\over 36}\\not{F}_{M}\\bigg)\\epsilon=0"
+   }
+  ]
+ },
+ "ansatz": [
+  {
+   "eq": "(2.1)",
+   "latex": "ds^{2}=2du(dr+rh-{1\\over 2}r^{2}\\Delta du)+ds^{2}({\\cal S}),\\qquad F={\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge Y+r{\\bf{e}}^{+}\\wedge d_{h}Y+X"
+  },
+  {
+   "eq": "(2.22)",
+   "latex": "\\epsilon=\\epsilon_{+}+\\epsilon_{-},\\quad\\Gamma_{\\pm}\\epsilon_{\\pm}=0"
+  },
+  {
+   "eq": "(2.26)",
+   "latex": "\\nabla_{i}^{(\\pm)}\\phi_{\\pm}\\equiv{\\tilde{\\nabla}}_{i}\\phi_{\\pm}+\\Psi^{(\\pm)}_{i}\\phi_{\\pm}=0"
+  },
+  {
+   "eq": "(2.27)",
+   "latex": "\\Psi^{(\\pm)}_{i}=\\mp{1\\over 4}h_{i}-{1\\over 288}\\not{\\Gamma\\mkern-4.0muX}_{i}+{1\\over 36}\\not{X}_{i}\\pm{1\\over 24}\\not{\\Gamma\\mkern-4.0muY}_{i}\\mp{1\\over 6}\\not{Y}_{i}"
+  }
+ ],
+ "cases": [
+  "AdS2",
+  "AdS3",
+  "AdS4",
+  "AdS_n, n>4"
+ ],
+ "conditions": [
+  {
+   "case": "AdS2",
+   "where": "sec. 2.1.1, 3.2",
+   "equations": [
+    {
+     "eq": "(2.4)",
+     "latex": "ds^{2}=2du(dr+rh-{1\\over 2}r^{2}\\Delta du)+ds^{2}(M^{9}),\\quad F={\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge Y+X"
+    },
+    {
+     "eq": "(2.5)",
+     "latex": "h=-2A^{-1}dA=\\Delta^{-1}d\\Delta,\\quad d_{h}Y=0"
+    },
+    {
+     "eq": "(3.9)",
+     "latex": "\\nabla_{i}^{(\\pm)}\\phi_{\\pm}\\equiv{\\tilde{\\nabla}}_{i}\\phi_{\\pm}+\\Psi^{(\\pm)}_{i}\\phi_{\\pm}=0"
+    },
+    {
+     "eq": "(3.10)",
+     "latex": "\\Psi^{(\\pm)}_{i}=\\pm{1\\over 4}\\partial_{i}\\log A^{2}-{1\\over 288}\\not{\\Gamma\\mkern-4.0muX}_{i}+{1\\over 36}\\not{X}_{i}\\pm{1\\over 24}\\not{\\Gamma\\mkern-4.0muY}_{i}\\mp{1\\over 6}\\not{Y}_{i}"
+    },
+    {
+     "eq": "(3.12)",
+     "latex": "\\Theta_{\\pm}=\\bigg(-{1\\over 4}\\not{\\partial}\\log A^{2}+{1\\over 288}\\not{X}\\pm{1\\over 12}\\not{Y}\\bigg)",
+     "note": "phi_+ = Gamma_+ Theta_- phi_- (3.11) is a solution if phi_- is."
+    }
+   ]
+  },
+  {
+   "case": "AdS3",
+   "where": "sec. 2.1.2, 5.2",
+   "equations": [
+    {
+     "eq": "(2.6)",
+     "latex": "ds^{2}=2du(dr+rh)+A^{2}dz^{2}+ds^{2}(M^{8}),\\quad F={\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge dz\\wedge Q+X"
+    },
+    {
+     "eq": "(5.11)",
+     "latex": "\\Xi^{(\\pm)}=-{1\\over 2}\\Gamma_{z}\\not{\\partial}A\\mp{1\\over 2\\ell}+{A\\over 288}\\Gamma_{z}\\not{X}\\pm{1\\over 6}\\not{Q}"
+    },
+    {
+     "eq": "(5.13)",
+     "latex": "D_{i}^{(\\pm)}=D_{i}\\pm{1\\over 2}A^{-1}D_{i}A-{1\\over 288}\\not{\\Gamma\\mkern-4.0muX}_{i}+{1\\over 36}\\not{X}_{i}\\mp{1\\over 12}A^{-1}\\Gamma_{z}\\not{\\Gamma\\mkern-4.0muQ}_{i}\\pm{1\\over 6}A^{-1}\\Gamma_{z}Q_{i}"
+    },
+    {
+     "eq": "(5.20)",
+     "latex": "D^{(\\pm)}_{i}\\sigma_{\\pm}=0,\\quad D^{(\\pm)}_{i}\\tau_{\\pm}=0,\\quad{\\cal{A}}^{(\\pm)}\\sigma_{\\pm}=0,\\quad{\\cal{B}}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(5.21)",
+     "latex": "{\\cal{A}}^{(\\pm)}=\\Xi^{(\\pm)},\\quad{\\cal{B}}^{(\\pm)}=\\Xi^{(\\pm)}\\pm{1\\over\\ell}"
+    },
+    {
+     "eq": "(5.24)",
+     "latex": "N=2\\big(\\mathrm{dim}\\,\\mathrm{Ker}(D^{(-)},{\\cal A}^{(-)})+\\mathrm{dim}\\,\\mathrm{Ker}(D^{(-)},{\\cal B}^{(-)})\\big)"
+    }
+   ]
+  },
+  {
+   "case": "AdS4",
+   "where": "sec. 2.1.3, 7.2",
+   "equations": [
+    {
+     "eq": "(2.8)",
+     "latex": "ds^{2}=2du(dr+rh)+A^{2}(dz^{2}+e^{2z/\\ell}dx^{2})+ds^{2}(M^{7}),\\quad F=e^{z/\\ell}\\,A^{2}S\\,{\\bf{e}}^{+}\\wedge{\\bf{e}}^{-}\\wedge dz\\wedge dx+X"
+    },
+    {
+     "eq": "(7.9)",
+     "latex": "\\Xi^{(\\pm)}=-{1\\over 2}\\Gamma_{z}\\not{\\partial}A\\mp{1\\over 2\\ell}+{1\\over 288}\\Gamma_{z}A\\not{X}\\pm{1\\over 6}AS\\Gamma_{x}"
+    },
+    {
+     "eq": "(7.11)",
+     "latex": "{D}_{i}^{(\\pm)}\\sigma_{\\pm}=0,\\quad{D}_{i}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(7.12)",
+     "latex": "{\\cal A}^{(\\pm)}\\sigma_{\\pm}=0,\\quad{\\cal B}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(7.13)",
+     "latex": "{D}_{i}^{(\\pm)}\\equiv D_{i}\\pm{1\\over 2}\\partial_{i}\\log A-{1\\over 288}\\not{\\Gamma\\mkern-4.0muX}_{i}+{1\\over 36}\\not{X}_{i}\\pm{1\\over 12}S\\Gamma_{izx},\\quad{\\cal A}^{(\\pm)}\\equiv\\Xi^{(\\pm)},\\quad{\\cal B}^{(\\pm)}\\equiv\\Xi^{(\\pm)}\\pm{1\\over\\ell}"
+    },
+    {
+     "eq": "(7.17)",
+     "latex": "N=4\\,\\mathrm{dim}\\,\\mathrm{Ker}(D^{(-)},{\\cal A}^{(-)})"
+    }
+   ]
+  },
+  {
+   "case": "AdS_n, n>4",
+   "where": "sec. 2.1.4, 9.2",
+   "equations": [
+    {
+     "eq": "(2.10)",
+     "latex": "ds^{2}=2du(dr+rh)+A^{2}(dz^{2}+e^{2z/\\ell}\\sum_{a=1}^{n-3}(dx^{a})^{2})+ds^{2}(M^{11-n}),\\quad F=X"
+    },
+    {
+     "eq": "(9.8)",
+     "latex": "\\Xi^{(\\pm)}=-{1\\over 2}\\Gamma_{z}\\not{\\partial}A\\mp{1\\over 2\\ell}+{1\\over 288}\\Gamma_{z}A\\not{X}"
+    },
+    {
+     "eq": "(9.10)",
+     "latex": "D^{(\\pm)}_{i}\\sigma_{\\pm}=0,\\quad D^{(\\pm)}_{i}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(9.11)",
+     "latex": "{\\cal A}^{(\\pm)}\\sigma_{\\pm}=0,\\quad{\\cal B}^{(\\pm)}\\tau_{\\pm}=0"
+    },
+    {
+     "eq": "(9.12)",
+     "latex": "D^{(\\pm)}_{i}=D_{i}\\pm{1\\over 2}\\partial_{i}\\log A-{1\\over 288}\\not{\\Gamma\\mkern-4.0muX}_{i}+{1\\over 36}\\not{X}_{i},\\quad{\\cal A}^{(\\pm)}=\\Xi^{(\\pm)},\\quad{\\cal B}^{(\\pm)}=\\Xi^{(\\pm)}\\pm{1\\over\\ell}"
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 2.3, 5.2, 7.2, 9.2",
+  "statement": "The KSEs are equivalent to the listed parallel-transport and algebraic equations on M^{11-n}, given the Bianchi identities and field equations, which are assumed throughout (not implied)."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.1",
+   "2.3",
+   "3.2",
+   "5.2",
+   "5.3",
+   "7.2",
+   "7.3",
+   "9.2",
+   "9.3"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

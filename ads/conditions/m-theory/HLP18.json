@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "id": "m-theory/HLP18",
+ "reference": "HLP18",
+ "arxiv": "1803.08428",
+ "title": "A non-existence theorem for N>16 supersymmetric AdS3 backgrounds",
+ "theory": "11d",
+ "ads": 3,
+ "supersymmetry": {
+  "supercharges": ">16 and <32",
+  "dual": null,
+  "algebra": null,
+  "note": null
+ },
+ "scope": "Warped AdS3 x_w M^{D-3} in 11d, (massive) IIA and IIB with the most general fluxes; smooth solutions with compact internal space without boundary (or even Killing superalgebra iso(AdS3) + t0).",
+ "conventions": {
+  "where": "appendix A",
+  "signature": "mostly plus",
+  "notes": "KSEs as integrated in GuP14, BGP14, BGP15.",
+  "equations": []
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "case": "all",
+   "where": "sec. 1",
+   "equations": [
+    {
+     "eq": "-",
+     "latex": null,
+     "note": "There are no AdS3 backgrounds with 16 < N < 32 in 11d, IIA, massive IIA or IIB. Proof: the warp factor is constant, M^{D-3} = G/H is homogeneous with invariant fields, and every candidate coset (sec. 3-5) fails."
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 1",
+  "statement": "Non-existence theorem; holds up to local isometry, and discrete quotients give nothing new."
+ },
+ "also": [
+  {
+   "theory": "iia",
+   "ads": 3,
+   "note": "Same theorem (sec. 4)."
+  },
+  {
+   "theory": "iib",
+   "ads": 3,
+   "note": "Same theorem (sec. 5)."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser"
+ },
+ "status": "Statement of results from the main text; no equations."
+}

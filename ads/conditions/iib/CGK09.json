@@ -1,0 +1,94 @@
+{
+ "schema": 1,
+ "id": "iib/CGK09",
+ "reference": "CGK09",
+ "arxiv": "0910.0466",
+ "title": "Half-BPS solutions locally asymptotic to AdS(3) x S**3 and interface conformal field theories",
+ "theory": "iib",
+ "ads": 2,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "1/2-BPS interfaces in the 2d (4,4) CFT of the D1-D5 system",
+  "algebra": null,
+  "note": "Half-BPS (16 supercharges) solutions with AdS2 x S2 x K3 (or T4) warped over Sigma; locally asymptotic to AdS3 x S3 x K3."
+ },
+ "scope": "IIB with metric (2.6), axion-dilaton, complex 3-form along AdS2 or S2, and F5 with four legs on K3; all fields independent of K3 coordinates.",
+ "conventions": {
+  "where": "sec. 2.1, appendix A",
+  "signature": "see appendix A of the paper",
+  "notes": "SU(1,1) formulation with P, Q, G, F5; self-duality (2.12).",
+  "equations": []
+ },
+ "ansatz": [
+  {
+   "eq": "(2.6)",
+   "latex": "ds^{2}=f_{1}^{2}ds^{2}_{AdS_{2}}+f^{2}_{2}ds^{2}_{S^{2}}+f^{2}_{3}ds^{2}_{K_{3}}+\\rho^{2}dzd\\bar{z}"
+  },
+  {
+   "eq": "(2.10)",
+   "latex": "G=g^{(1)}_{a}e^{a01}+g^{(2)}_{a}e^{a23}"
+  },
+  {
+   "eq": "(2.11)",
+   "latex": "F_{5}=h_{a}e^{a0123}+\\tilde{h}_{a}e^{a4567}"
+  },
+  {
+   "eq": "(2.12)",
+   "latex": "h_{a}=-\\epsilon_{a}^{\\;\\;b}\\tilde{h}_{b}"
+  }
+ ],
+ "conditions": [
+  {
+   "eq": "(3.40)",
+   "latex": null,
+   "note": "Five-form Bianchi identity, imposed after the BPS reduction of sec. 2.6/3.1-3.3; as printed, not transcribed."
+  },
+  {
+   "eq": "-",
+   "latex": "\\partial_{\\bar{w}}A=\\partial_{\\bar{w}}B=0,\\qquad \\partial_{w}\\partial_{\\bar{w}}\\hat{h}=\\partial_{w}\\partial_{\\bar{w}}H=0",
+   "note": "Summary statement of sec. 3.5: the local solution is fixed by two holomorphic functions A, B and two harmonic functions h-hat, H."
+  }
+ ],
+ "local_form": {
+  "where": "sec. 3.5, (3.44)-(3.58)",
+  "metric": "f_{3}^{4}=4{e^{2\\Phi}\\hat{h}\\over A+\\bar{A}},\\ \\rho^{4}=e^{2\\Phi}\\hat{h}{|\\partial_{w}H|^{4}\\over H^{2}}{A+\\bar{A}\\over|B|^{4}},\\ f^{2}_{1}={e^{-2\\Phi}\\over 2f_{3}^{2}}{|H|\\over\\hat{h}}\\Big((A+\\bar{A})\\hat{h}-(B-\\bar{B})^{2}\\Big),\\ f^{2}_{2}={e^{-2\\Phi}\\over 2f_{3}^{2}}{|H|\\over\\hat{h}}\\Big((A+\\bar{A})\\hat{h}-(B+\\bar{B})^{2}\\Big)",
+  "definitions": [
+   {
+    "eq": "(3.47)",
+    "latex": "\\chi={1\\over 2i}\\Big({B^{2}-\\bar{B}^{2}\\over\\hat{h}}-A+\\bar{A}\\Big)"
+   },
+   {
+    "eq": "(3.48)",
+    "latex": "e^{4\\Phi}={1\\over 4}\\Big(A+\\bar{A}-{(B+\\bar{B})^{2}\\over\\hat{h}}\\Big)\\Big(A+\\bar{A}-{(B-\\bar{B})^{2}\\over\\hat{h}}\\Big)"
+   },
+   {
+    "eq": "(3.55)",
+    "latex": "b^{(2)}=-i{H(B-\\bar{B})\\over(A+\\bar{A})\\hat{h}-(B-\\bar{B})^{2}}+\\tilde{h}_{1},\\qquad\\tilde{h}_{1}={1\\over 2i}\\int{\\partial_{w}H\\over B}+c.c."
+   },
+   {
+    "eq": "(3.56)",
+    "latex": "c^{(2)}=-{H(A\\bar{B}+\\bar{A}B)\\over(A+\\bar{A})\\hat{h}-(B-\\bar{B})^{2}}+h_{2},\\qquad h_{2}={1\\over 2}\\int{A\\over B}\\partial_{w}H+c.c."
+   },
+   {
+    "eq": "(3.58)",
+    "latex": "C_{K}=-{i\\over 2}{B^{2}-\\bar{B}^{2}\\over A+\\bar{A}}-{1\\over 2}\\tilde{h}"
+   }
+  ],
+  "conditions": [],
+  "also": "Regularity conditions on f1^2, f2^2, e^Phi in sec. 4.3. Same analysis holds with K3 replaced by T4 (sec. 2.7)."
+ },
+ "sufficiency": {
+  "where": "sec. 3.5, appendices E, F",
+  "statement": "For a solution of the BPS equations and the Bianchi identity (3.40) the remaining Bianchi identities and equations of motion hold automatically."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "2.2",
+   "3.5"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}

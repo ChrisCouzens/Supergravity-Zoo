@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "id": "iia/Tom11",
+ "reference": "Tom11",
+ "arxiv": "1109.2603",
+ "title": "Generalized structures of ten-dimensional supersymmetric solutions",
+ "theory": "iia",
+ "ads": 4,
+ "supersymmetry": {
+  "supercharges": 1,
+  "dual": null,
+  "algebra": null,
+  "note": "Not AdS-specific: necessary and sufficient conditions for one supercharge in any type II background (IIA and IIB). Listed for AdS4 in IIA, where it is cited; AdS solutions are a special case."
+ },
+ "scope": "General type II backgrounds in ten dimensions, democratic formulation; no product ansatz.",
+ "conventions": {
+  "where": "sec. 2, 3.1",
+  "signature": "mostly plus",
+  "notes": "Phi is the 10d bispinor epsilon_1 x epsilon_2-bar; K, K-tilde its vector and one-form; e_{+1}, e_{+2} auxiliary null vectors (sec. 2.4); d_H = d - H^; (,) the pairing (2.60). F = sum F_k with k = 0..10 (IIA), 1..9 (IIB).",
+  "equations": [
+   {
+    "eq": "(3.2)",
+    "latex": "F=*\\lambda(F)"
+   }
+  ]
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "eq": "(3.1a)",
+   "latex": "d_{H}(e^{-\\phi}\\Phi)=-(\\tilde{K}\\wedge+\\iota_{K})F"
+  },
+  {
+   "eq": "(3.1b)",
+   "latex": "L_{K}g=0,\\qquad d\\tilde{K}=\\iota_{K}H"
+  },
+  {
+   "eq": "(3.1c)",
+   "latex": "\\left(e_{+_{1}}\\cdot\\Phi\\cdot e_{+_{2}}\\,,\\,\\gamma^{MN}\\left[\\pm d_{H}(e^{-\\phi}\\Phi\\cdot e_{+_{2}})+\\frac{1}{2}e^{\\phi}d^{\\dagger}(e^{-2\\phi}e_{+_{2}})\\Phi-F\\right]\\right)=0"
+  },
+  {
+   "eq": "(3.1d)",
+   "latex": "\\left(e_{+_{1}}\\cdot\\Phi\\cdot e_{+_{2}}\\,,\\,\\left[d_{H}(e^{-\\phi}e_{+_{1}}\\cdot\\Phi)-\\frac{1}{2}e^{\\phi}d^{\\dagger}(e^{-2\\phi}e_{+_{1}})\\Phi-F\\right]\\gamma^{MN}\\right)=0"
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 3.1, appendix B",
+  "statement": "(3.1) is necessary and sufficient for supersymmetry; with the Bianchi identities dH = 0, d_H F = 0 (3.3) almost all metric and dilaton equations follow. (3.1a)-(3.1b) alone are necessary but not sufficient."
+ },
+ "also": [
+  {
+   "theory": "iib",
+   "ads": null,
+   "note": "Same system (3.1) holds in IIB."
+  }
+ ],
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "3.1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser; LaTeX and equation numbers as printed"
+ },
+ "status": "Transcribed from the main text; not machine-checked."
+}
