@@ -111,10 +111,10 @@ dimensions:
       - {name: 'Pilch–Warner', references: [PW00]}
       - {name: 'Lunin–Maldacena $\beta$-deformation', references: [LM05]}
       - {name: 'D3-branes in F-theory', references: [AFM98]}
-    references: [FOP02, BGP16, GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05, AFM98, AFHS98, APW16, BGGP18, BGP14, CSC16]
+    references: [FOP02, BGP16, GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05, AFM98, AFHS98, APW16, BGGP18, BGP14, CSC16, OS11]
     gaps:
-      - kind: unchecked
-        text: "For 4d $\\mathcal N=2$ (16 supercharges) this page relies on [AFM98]; whether a general classification exists has not been checked."
+      - kind: open
+        text: "For 4d $\\mathcal N=2$ (16 supercharges) there is no general classification. Solutions with the SU(2) R-symmetry realised geometrically on an $S^2$ and the U(1) by a Killing vector do not exist [OS11], so any IIB dual must realise the SU(2) differently (as in the orbifolds and orientifolds of [AFM98])."
   - id: ads4
     n: 4
     label: 'AdS$_4$'

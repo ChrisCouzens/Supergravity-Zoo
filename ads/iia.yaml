@@ -106,10 +106,10 @@ dimensions:
         references: [LLM04]
     examples:
       - {name: 'Compactifications of the AdS$_7$ solutions on Riemann surfaces', references: [AFPRT15, AFPT15]}
-    references: [AFPT15, AFPRT15, BGP16, GMSW04, LLM04, BGGP18, BGP15, CSC16]
+    references: [AFPT15, AFPRT15, BGP16, GMSW04, LLM04, BGGP18, BGP15, CSC16, ABB12]
     gaps:
-      - kind: unchecked
-        text: "With Romans mass, 4d $\\mathcal N=2$ (16 supercharges) is not classified on this page; the cases listed are inherited from eleven dimensions and so massless."
+      - kind: open
+        text: "Massless 4d $\\mathcal N=2$ solutions with a circle reduce from [LLM04], where the Toda equation becomes an axially symmetric Laplace equation [ABB12]. With Romans mass no 4d $\\mathcal N=2$ classification was found."
   - id: ads4
     n: 4
     label: 'AdS$_4$'
@@ -146,8 +146,8 @@ dimensions:
         text: "For 3d $\\mathcal N=1$ the general case beyond SU(3) structure has only necessary conditions [LT09]."
       - kind: open
         text: "For 3d $\\mathcal N=3$ in massive IIA one solution is known but there is no classification."
-      - kind: unchecked
-        text: "With 16 supercharges (3d $\\mathcal N=4$) there is no case on this page yet; not checked."
+      - kind: open
+        text: "With 16 supercharges (3d $\\mathcal N=4$) no classification was found in IIA, standard or massive."
   - id: ads3
     n: 3
     label: 'AdS$_3$'

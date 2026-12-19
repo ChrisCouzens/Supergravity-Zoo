@@ -1133,3 +1133,19 @@ CLM25:
   year: 2025
   page: "039"
   arxiv: "2503.23585"
+OS11:
+  authors: [E. O Colgain, B. Stefanski]
+  title: "A search for AdS5 x S2 IIB supergravity solutions dual to N=2 SCFTs"
+  journal: JHEP
+  volume: "10"
+  year: 2011
+  page: "061"
+  arxiv: "1107.5763"
+ABB12:
+  authors: [O. Aharony, L. Berdichevsky, M. Berkooz]
+  title: "4d N=2 superconformal linear quivers with type IIA duals"
+  journal: JHEP
+  volume: "08"
+  year: 2012
+  page: "131"
+  arxiv: "1206.5916"

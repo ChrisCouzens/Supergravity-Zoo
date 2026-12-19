@@ -193,8 +193,8 @@ dimensions:
     gaps:
       - kind: open
         text: "With 4 supercharges (3d $\\mathcal N=1$) the conditions are known in several forms [LS04, Gri18, Con26], but there is no general solution of them."
-      - kind: unchecked
-        text: "With 16 supercharges (3d $\\mathcal N=4$) there is no case on this page yet; whether a full classification exists has not been checked."
+      - kind: open
+        text: "With 16 supercharges (3d $\\mathcal N=4$, $OSp(4|4)$) no classification was found. The half-BPS M-theory classifications [DEGK08, BDEK13] have an AdS$_3$ factor; their solutions asymptotic to AdS$_4\\times S^7$ are interfaces, not AdS$_4$ solutions."
   - id: ads3
     n: 3
     label: 'AdS$_3$'

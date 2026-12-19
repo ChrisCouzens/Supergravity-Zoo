@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "id": "iib/OS11",
+ "reference": "OS11",
+ "arxiv": "1107.5763",
+ "title": "A search for AdS5 x S2 IIB supergravity solutions dual to N=2 SCFTs",
+ "theory": "iib",
+ "ads": 5,
+ "supersymmetry": {
+  "supercharges": 16,
+  "dual": "4d N=2 SCFTs",
+  "algebra": "su(2,2|2)",
+  "note": "No-go result."
+ },
+ "scope": "IIB AdS5 x S2 x M3 backgrounds with the SU(2) R-symmetry realised on the S2 and the U(1) R-symmetry by an additional Killing vector.",
+ "conventions": {
+  "where": "sec. 2, appendix A",
+  "signature": "mostly plus",
+  "notes": "Bispinor analysis of the IIB Killing spinor equations.",
+  "equations": []
+ },
+ "ansatz": [],
+ "conditions": [
+  {
+   "eq": "-",
+   "latex": null,
+   "note": "Result (abstract and main text): no such solutions exist, so IIB duals of 4d N=2 SCFTs, if any, must realise the SU(2) R-symmetry non-geometrically. Also: for N=1 and N=2 AdS5 in IIB the only candidate U(1) R-symmetry directions are those present for generic Killing spinors."
+  }
+ ],
+ "sufficiency": {
+  "where": "sec. 1",
+  "statement": "Non-existence result within the stated ansatz."
+ },
+ "special_cases": [],
+ "source": {
+  "sections": [
+   "abstract",
+   "1"
+  ],
+  "extracted": "2026-12-19",
+  "via": "ar5iv HTML of the arXiv source, read in the built-in browser"
+ },
+ "status": "Statement of results from the main text; no equations."
+}
