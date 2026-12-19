@@ -18,7 +18,7 @@ theory_section:
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).'
 name: Supersymmetric AdS solutions of M-theory
 summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
-status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete) and the $\mathcal N=2$ Maldacena–Núñez solution in AdS$_5$. The general forms are still as transcribed from the papers and not yet checked on random data.'
+status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ the $\mathcal N=2$ Maldacena–Núñez solution; in AdS$_4$ AdS$_4\times S^7$, ABJM and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$ and the squashed $S^7$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
 ansatz:
   - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
   - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
@@ -194,6 +194,27 @@ dimensions:
           - 'ds^2_{11}=L^2\,ds^2(\mathrm{AdS}_4)+4L^2\,ds^2(S^7),\qquad G=\pm3L^3\,\mathrm{vol}(\mathrm{AdS}_4)'
         notes: 'Unit-radius factors, conventions as for AdS$_7\times S^4$.'
         status: 'Classification from the abstract of [HLP17]; radii and flux derived here from the Einstein equation.'
+        solutions:
+          - id: ads4xs7
+            name: 'AdS$_4\times S^7$'
+            supercharges: 32
+            fields:
+              - 'ds^2=\frac{L^2}{z^2}\big(-dt^2+dx_1^2+dx_2^2+dz^2\big)+4L^2d\Omega_7^2'
+              - 'G=\frac{3L^3}{z^4}\,dt\wedge dx_1\wedge dx_2\wedge dz'
+            check: m11/ads/ads4xs7.json
+            checked: 'field equations pass for both orientations'
+            notes: 'Near-horizon limit of $N$ M2-branes.'
+            references: [FR80, FOP02]
+          - id: abjm
+            name: 'AdS$_4\times S^7/\mathbb Z_k$ (ABJM)'
+            supercharges: '24 ($k>2$); 32 ($k=1,2$)'
+            fields:
+              - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
+              - 'ds^2(S^7)=d\alpha^2+\cos^2\!\alpha\,d\Omega_3^2+\sin^2\!\alpha\,d\tilde\Omega_3^2,\qquad (\psi_1,\psi_2)\sim(\psi_1,\psi_2)+\tfrac{4\pi}k(1,1)'
+            check: m11/ads/abjm.json
+            checked: 'field equations pass for both orientations (local check; the quotient is global)'
+            notes: 'Each $S^3$ is written as a Hopf fibration with fibre angle $\psi_i$; the $\mathbb Z_k$ is the overall phase of $\mathbb C^4$. Dual to U$(N)_k\times$U$(N)_{-k}$ Chern–Simons-matter theory. Supercharge count from [ABJM08], not machine-checked.'
+            references: [ABJM08]
         references: [HLP17, FOP02, ABJM08]
       - susy: '4k'
         name: 'Freund–Rubin: AdS$_4\times Y_7$'
@@ -203,6 +224,37 @@ dimensions:
           - '\mathrm{Ric}(Y_7)=6\,g(Y_7)'
         notes: 'Reversing the orientation of $Y_7$ (skew-whiffing) breaks all supersymmetry unless $Y_7$ is the round $S^7$ [DNP86].'
         status: 'Structure from [AFHS98]; form derived here from the Einstein equation.'
+        solutions:
+          - id: q111
+            name: 'AdS$_4\times Q^{1,1,1}$'
+            supercharges: 8
+            fields:
+              - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
+              - 'ds^2(Y_7)=\tfrac1{16}\Big(d\psi+\sum_{i=1}^3\cos\theta_i\,d\phi_i\Big)^2+\tfrac18\sum_{i=1}^3\big(d\theta_i^2+\sin^2\!\theta_i\,d\phi_i^2\big)'
+            check: m11/ads/q111.json
+            checked: 'field equations pass for both orientations'
+            notes: 'Sasaki–Einstein; U(1) bundle over $S^2\times S^2\times S^2$. $\mathcal N=2$ (count from [DNP86], not machine-checked).'
+            references: [DNP86]
+          - id: m111
+            name: 'AdS$_4\times M^{1,1,1}$'
+            supercharges: 8
+            fields:
+              - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
+              - 'ds^2(Y_7)=\tfrac1{16}\big(d\psi+\tfrac32\sin^2\!\mu\,\sigma_3+\cos\theta\,d\phi\big)^2+\tfrac34\Big[d\mu^2+\tfrac14\sin^2\!\mu\big(\sigma_1^2+\sigma_2^2+\cos^2\!\mu\,\sigma_3^2\big)\Big]+\tfrac18\big(d\theta^2+\sin^2\!\theta\,d\phi^2\big)'
+            check: m11/ads/m111.json
+            checked: 'field equations pass for both orientations; the coefficient $\tfrac32$ of the $\mathbb{CP}^2$ connection was fixed by the check'
+            notes: 'Sasaki–Einstein; U(1) bundle over $\mathbb{CP}^2\times S^2$, with $\sigma_i$ left-invariant forms on SU(2). $\mathcal N=2$ (count from [DNP86], not machine-checked).'
+            references: [DNP86]
+          - id: squashed-s7
+            name: 'AdS$_4\times$ squashed $S^7$'
+            supercharges: '4 (left-squashed); 0 (right-squashed)'
+            fields:
+              - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
+              - 'ds^2(Y_7)=\tfrac95\Big[d\mu^2+\tfrac14\sin^2\!\mu\,\omega_i\omega_i+\tfrac{\lambda^2}4\big(\nu_i+\cos\mu\,\omega_i\big)^2\Big],\qquad\lambda^2=\tfrac15'
+            check: m11/ads/squashed-s7.json
+            checked: 'field equations pass for both orientations (they cannot tell the two squashings apart); the overall factor $\tfrac95$ was fixed by the check'
+            notes: '$S^3$ bundle over $S^4$ with $\omega_i=\sigma_i-\Sigma_i$, $\nu_i=\sigma_i+\Sigma_i$ from two sets of SU(2) left-invariant forms; $\lambda^2=1$ with factor 1 is the round $S^7$. Weak $G_2$ holonomy; one orientation preserves $\mathcal N=1$, the skew-whiffed one none [DNP86].'
+            references: [DNP86]
         references: [FR80, AFHS98, DNP86]
       - susy: 8
         name: '3d $\mathcal N=2$: Gabella–Martelli–Passias–Sparks'

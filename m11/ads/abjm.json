@@ -1,0 +1,91 @@
+{
+ "name": "AdS4 x S7/Z_k (ABJM)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "al",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "p1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ps1",
+   "range": [
+    0,
+    12
+   ]
+  },
+  {
+   "name": "b2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "p2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ps2",
+   "range": [
+    0,
+    12
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ]
+ },
+ "metric": "L**2/z**2*(-dt**2+dx1**2+dx2**2+dz**2) + 4*L**2*(dal**2 + cos(al)**2*((dps1+cos(b1)*dp1)**2 + db1**2 + sin(b1)**2*dp1**2)/4 + sin(al)**2*((dps2+cos(b2)*dp2)**2 + db2**2 + sin(b2)**2*dp2**2)/4)",
+ "G": "3*L**3/z**4*dt*dx1*dx2*dz",
+ "notes": "S7 of radius 2L in a chart adapted to C^2 x C^2: dal^2 + cos^2 al dOmega_3 + sin^2 al dOmega_3', each S3 with Hopf fibre psi_i. ABJM's Z_k shifts psi_1 and psi_2 together by 4pi/k (overall phase on C^4). Local check."
+}
