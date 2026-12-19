@@ -63,7 +63,7 @@ dimensions:
     examples:
       - {name: 'Reduction of AdS$_7\times S^4/\mathbb Z_k$', references: [AFRT13]}
       - {name: 'Massive solutions with D8-branes ("crescent roll" $S^3$)', references: [AFRT13, CT15]}
-    references: [AFRT13, AFPRT15, CT15, BGP15]
+    references: [AFRT13, AFPRT15, CT15, BGP15, BGGP18, CSC16]
   - id: ads6
     n: 6
     label: 'AdS$_6$'
@@ -82,7 +82,7 @@ dimensions:
         references: [BO99, Pas12, GuP17]
     examples:
       - {name: 'Brandhuber–Oz', references: [BO99]}
-    references: [BO99, Pas12, GuP17, LORS12, AFPRT14]
+    references: [BO99, Pas12, GuP17, LORS12, AFPRT14, BGGP18, BGP15]
   - id: ads5
     n: 5
     label: 'AdS$_5$'
@@ -106,7 +106,7 @@ dimensions:
         references: [LLM04]
     examples:
       - {name: 'Compactifications of the AdS$_7$ solutions on Riemann surfaces', references: [AFPRT15, AFPT15]}
-    references: [AFPT15, AFPRT15, BGP16, GMSW04, LLM04]
+    references: [AFPT15, AFPRT15, BGP16, GMSW04, LLM04, BGGP18, BGP15, CSC16]
   - id: ads4
     n: 4
     label: 'AdS$_4$'
@@ -137,7 +137,7 @@ dimensions:
       - {name: 'AdS$_4\times\mathbb{CP}^3$ (ABJM)', references: [ABJM08]}
       - {name: 'Romans-mass deformations of ABJM', references: [GT09]}
       - {name: 'Nearly Kähler and coset compactifications', references: [BC04, KLT08]}
-    references: [HLP17, ABJM08, PPT18, GT09, LT04, BC04, KLT08, Tom11, AFPRT15]
+    references: [HLP17, ABJM08, PPT18, GT09, LT04, BC04, KLT08, Tom11, AFPRT15, BGGP18, BGP15, CSC16, CSC17, LT09]
   - id: ads3
     n: 3
     label: 'AdS$_3$'
@@ -173,7 +173,7 @@ dimensions:
       - {name: '$F(4)$ and $G(3)$ solutions', references: [DLPPT18]}
       - {name: 'Massive IIA $(0,4)$ quiver duals', references: [LMNR19b]}
       - {name: 'Massive GK geometries', references: [CMP22]}
-    references: [HLP18, LLMac21, DLPPT18, LM19, LMNR19, LMNR19b, MR22, MT21, CMP22]
+    references: [HLP18, LLMac21, DLPPT18, LM19, LMNR19, LMNR19b, MR22, MT21, CMP22, BGGP18, BGP15, LMPR22, MR23, Mac19, PP21]
   - id: ads2
     n: 2
     label: 'AdS$_2$'
@@ -192,4 +192,4 @@ dimensions:
         references: [LNRS20, GGKP14, GGKP14b]
     examples:
       - {name: 'Reductions of the M-string solutions', references: [LNRS20]}
-    references: [LNRS20, GGKP14, GGKP14b]
+    references: [LNRS20, GGKP14, GGKP14b, BGP15, LMP24, MP25]
