@@ -18,7 +18,7 @@ theory_section:
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).'
 name: Supersymmetric AdS solutions of M-theory
 summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
-status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed), $V_{5,2}$ and the squashed $S^7$; in AdS$_3$ AdS$_3\times S^3\times S^3\times T^2$, AdS$_3\times S^2\times\mathrm{CY}_3$ and M5-branes on co-associative $H^4$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
+status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed), $V_{5,2}$ and the squashed $S^7$; in AdS$_3$ AdS$_3\times S^3\times S^3\times T^2$, AdS$_3\times S^2\times\mathrm{CY}_3$, the general large (4,4) solution, the M-string solutions and M5-branes on co-associative $H^4$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
 ansatz:
   - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
   - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
@@ -462,7 +462,7 @@ dimensions:
       - susy: 16
         name: '$(8,0)$: Legramandi–Lo Monaco–Macpherson'
         summary: 'All $\mathcal N=(8,0)$ AdS$_3$ solutions, found in local form [LLMac21]. In eleven dimensions: AdS$_3$ embedded in AdS$_4\times S^7$ and in AdS$_7/\mathbb Z_k\times S^4$, and new solutions on squashed seven-spheres realising $\mathfrak f(4)$, $\mathfrak{su}(1,1|4)$ and $\mathfrak{osp}(4^*|4)$, asymptotic to AdS$_4\times S^7$ (candidate duals of defects in Chern–Simons-matter theories).'
-        status: 'From the abstract of [LLMac21].'
+        status: 'From the abstract of [LLMac21]. Their explicit 11d solutions (eqs. 5.15, 5.30, 5.38) were tried against the field equations and do not pass as printed; for the U(4) case the electric flux as printed lacks the factor $e^{3A}$ of their own ansatz (its large-$r$ limit is then not AdS$_4\times S^7$), and restoring it is not enough. Not yet catalogued.'
         references: [LLMac21]
       - susy: 16
         name: 'Large $(4,4)$: $D(2,1;\gamma)\oplus D(2,1;\gamma)$'
@@ -483,6 +483,17 @@ dimensions:
             checked: 'field equations pass for both orientations; radii and flux derived here from the field equations'
             notes: 'Large $\mathcal N=(4,4)$ with $D(2,1;\gamma)^2$ symmetry, $\gamma=R_1^2/R_2^2$; the lift of the IIA solution AdS$_3\times S^3\times S^3\times S^1$ ($y_2$ the M-theory circle). The flat-$\Sigma$ member of the [DEGK08] class. Supercharge count from the literature.'
             references: [DEGK08, BDEK13]
+          - id: degk-example
+            name: 'AdS$_3\times S^3\times S^3\times\Sigma$: general local solution'
+            supercharges: 16
+            fields:
+              - 'ds^2=f_1^2ds^2(\mathrm{AdS}_3)+f_2^2d\Omega_3^2+f_3^2d\tilde\Omega_3^2+\rho^2|dw|^2,\qquad C=b_1\hat e^{012}+b_2\hat e^{345}+b_3\hat e^{678}'
+              - 'f_1^6=\frac{h^2W_+W_-}{c_1^6(|G|^2-1)^2},\ f_2^6=\frac{h^2(|G|^2-1)W_-}{c_2^3c_3^3W_+^2},\ f_3^6=\frac{h^2(|G|^2-1)W_+}{c_2^3c_3^3W_-^2},\ \rho^6=\frac{|\partial_wh|^6(|G|^2-1)W_+W_-}{c_2^3c_3^3h^4}'
+              - 'W_+=|G+i|^2+\gamma(|G|^2-1),\quad W_-=|G-i|^2+\gamma^{-1}(|G|^2-1),\qquad \partial_wG=\tfrac12(G+\bar G)\partial_w\ln h'
+            check: m11/ads/degk-example.json
+            checked: 'field equations pass (orientation $+1$) for $h=y$ on the upper half-plane and $\Phi=\tfrac12(y^2+pxy^2+qx)$, with $\gamma$, $p$, $q$ sampled, using the metric factors and potentials $b_i$ of [BDEK13] eqs. (2.11), (3.3)–(3.4) as published. One correction: $\Phi$ must be normalised by $\partial_w\Phi=\bar G\,\partial_wh$ (their eq. (3.2)); the coordinate form written just after it, $G=\tfrac12(\partial_y\Phi-i\partial_x\Phi)$, is off by a factor 2 and fails'
+            notes: 'The local form of all half-BPS solutions with $D(2,1;\gamma)\oplus D(2,1;\gamma)$ symmetry [DEGK08, BDEK13], specified by a harmonic $h$ and a complex $G$ on $\Sigma$. The example is local (no regularity imposed); regular global solutions glue AdS$_4\times S^7$ and AdS$_7\times S^4$ regions and M5-brane sources [BDEK13].'
+            references: [DEGK08, BDEK13]
       - susy: 8
         name: 'Small $(0,4)$'
         summary: 'AdS$_3\times S^3/\mathbb Z_k\times CY_2$ solutions dual to M-strings; the central charge grows linearly with the number of M-strings [LNRS20]. A family of constructions rather than a complete classification.'
@@ -498,6 +509,17 @@ dimensions:
             checked: 'field equations pass for both orientations, in the form of [GMMW06] eq. (CYsol) with $m=1/L$ (flat local patch of the Calabi–Yau)'
             notes: 'Near-horizon limit of M5-branes on a Kähler (ample) divisor of a Calabi–Yau threefold, the Maldacena–Strominger–Witten black string; dual to 2d $\mathcal N=(4,0)$ SCFTs (small $\mathcal N=4$, SU(2) from the $S^2$). Appears in [GMMW06] in both the Kähler four-cycle and co-associative classes.'
             references: [GMMW06]
+          - id: m-strings
+            name: 'M-strings: AdS$_3\times S^3/\mathbb Z_k\times\mathrm{CY}_2\times I$'
+            supercharges: 8
+            fields:
+              - 'ds^2=\Delta\Big(\frac{u}{\sqrt{\hat h_4h_8}}ds^2(\mathrm{AdS}_3)+\sqrt{\frac{\hat h_4}{h_8}}ds^2(\mathrm{CY}_2)+\frac{\sqrt{\hat h_4h_8}}u\,d\rho^2\Big)+\frac{h_8^2}{\Delta^2}ds^2(S^3/\mathbb Z_k),\quad \Delta=\frac{h_8^{1/2}(4\hat h_4h_8+u^{\prime2})^{1/3}}{2^{2/3}\hat h_4^{1/6}u^{1/3}}'
+              - 'G=-d\Big(\frac{uu^\prime}{2\hat h_4}+2\rho h_8\Big)\wedge\widehat{\mathrm{vol}}_{\mathrm{AdS}_3}+2h_8\,d\Big(-\rho+\frac{uu^\prime}{4\hat h_4h_8+u^{\prime2}}\Big)\wedge\widehat{\mathrm{vol}}_{S^3/\mathbb Z_k}-\partial_\rho\hat h_4\,\widehat{\mathrm{vol}}_{\mathrm{CY}_2}'
+              - 'u,\ \hat h_4\ \text{linear in }\rho,\qquad h_8=k'
+            check: m11/ads/m-strings.json
+            checked: 'field equations pass with the formulas exactly as published (orientation $+1$ in the file order; flat local patch of CY$_2$; $u$, $\hat h_4$ linear with sampled coefficients)'
+            notes: 'Lift of massless IIA AdS$_3\times S^2\times\mathrm{CY}_2$ solutions with D2-D4-D6-NS5 branes; the D6 charge becomes the $\mathbb Z_k$ of the $S^3$. Dual to (0,4) quivers of M-strings [LNRS20]. Piecewise-linear $\hat h_4$, $u$ glue such local pieces into global solutions.'
+            references: [LNRS20]
       - susy: '2, 4'
         name: '$(0,1)$ and $(0,2)$'
         summary: 'Necessary and sufficient conditions for AdS$_3\times_w M_8$ were given in terms of G-structures and intrinsic torsion [MS03]; truncating to frame bundles with $\mathrm{Spin}(7)$, $SU(4)$ or $Sp(2)$ structure gives the global geometry of the AdS$_3$ horizon and boundary [FMO07]. M5-branes on calibrated four-cycles give large classes of $(0,2)$ examples, with a G-structure characterisation in [GMMW06].'

@@ -1,0 +1,116 @@
+{
+ "name": "M-strings: AdS3 x S3/Z_k x CY2 x I (Lozano-Nunez-Ramirez-Speziali)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "zz",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "w1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w3",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w4",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "rho",
+   "range": [
+    0.5,
+    1.5
+   ]
+  },
+  {
+   "name": "th",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "zf",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "a": [
+   1,
+   2
+  ],
+  "b": [
+   0.5,
+   1
+  ],
+  "c": [
+   1,
+   2
+  ],
+  "e": [
+   0.5,
+   1
+  ],
+  "k": [
+   1,
+   3
+  ]
+ },
+ "definitions": {
+  "u": "a+b*rho",
+  "h4": "c+e*rho",
+  "h8": "k",
+  "up": "b",
+  "Dl": "h8**(1/2)*(4*h4*h8+up**2)**(1/3)/(2**(2/3)*h4**(1/6)*u**(1/3))",
+  "eta": "-cos(th)*dph"
+ },
+ "metric": "Dl*(u/sqrt(h4*h8)*(-dt**2+dx**2+dzz**2)/zz**2 + sqrt(h4/h8)*(dw1**2+dw2**2+dw3**2+dw4**2) + sqrt(h4*h8)/u*drho**2) + h8**2/Dl**2*((dzf/k+eta)**2 + dth**2+sin(th)**2*dph**2)/4",
+ "G": "-d(u*up/(2*h4) + 2*rho*h8)*dt*dx*dzz/zz**3 + 1*2*h8*d(-rho + u*up/(4*h4*h8+up**2))*sin(th)*dth*dph*dzf/(8*k) - 1*e*dw1*dw2*dw3*dw4",
+ "orientation": 1,
+ "notes": "2005.06561 eqs. (3.1)-(3.3) as published, with u = a + b rho, h4 = c + e rho, h8 = k (all linear, their eq. (2.3)-(2.4)); flat local patch of CY2. S3/Z_k = (1/4)[(dz/k + eta)^2 + dOmega_2], eta = -cos(th) dph (d eta = vol S2), vol(S3/Z_k) = (1/8k) sin th dth dph dz. Passes with sigma = +1 in this coordinate order."
+}
