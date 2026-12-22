@@ -1,0 +1,95 @@
+{
+ "name": "Corrado-Pilch-Warner N=2 SU(3)xU(1) fixed point (AdS4)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "a",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "b",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "c",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "p1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p3",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ph",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ]
+ },
+ "definitions": {
+  "Dl": "((3**(3/4)*sin(a)**2 + 3**(3/4)*cos(a)**2/3)*3/2)**(-2/3)"
+ },
+ "metric": "1/Dl*(exp(2*r/L)*(-dt**2+dx1**2+dx2**2)+dr**2) + 3**(3/2)*L**2*Dl**(1/2)*(3**(1/4)*(sin(a)**2*da**2+cos(a)**2*(db**2+cos(b)**2*dp1**2+sin(b)**2*(dc**2+cos(c)**2*dp2**2+sin(c)**2*dp3**2))) + 3**(1/4)/3*(cos(a)**2*da**2+sin(a)**2*dph**2) + (1/2)/(3**(3/4)*sin(a)**2 + 3**(3/4)*cos(a)**2/3)*(cos(a)**2*(cos(b)**2*dp1+sin(b)**2*cos(c)**2*dp2+sin(b)**2*sin(c)**2*dp3) - sin(a)**2*dph)**2)",
+ "G": "2*d(3**(3/4)/4*exp(3*r/L)*dt*dx1*dx2 + 3**(11/4)*L**3*((sin(b)*cos(a)**2*cos(p1 + p2 + p3 - ph)/6)*da*db*dc + (sin(b)*sin(c)*sin(p1 + p2 + p3 - ph)*cos(a)**2*cos(c)/6)*da*db*dp2 + (-sin(b)*sin(c)*sin(p1 + p2 + p3 - ph)*cos(a)**2*cos(c)/6)*da*db*dp3 + (-sin(b)**2*sin(p1 + p2 + p3 - ph)*cos(a)**2*cos(b)/6)*da*dc*dp1 + (sin(b)**2*sin(p1 + p2 + p3 - ph)*cos(a)**2*cos(b)*cos(c)**2/6)*da*dc*dp2 + (sin(b)**2*sin(c)**2*sin(p1 + p2 + p3 - ph)*cos(a)**2*cos(b)/6)*da*dc*dp3 + (-sin(b)**2*sin(c)*cos(a)**2*cos(b)*cos(c)*cos(p1 + p2 + p3 - ph)/6)*da*dp1*dp2 + (sin(b)**2*sin(c)*cos(a)**2*cos(b)*cos(c)*cos(p1 + p2 + p3 - ph)/6)*da*dp1*dp3 + (-sin(b)**2*sin(c)*cos(a)**2*cos(b)*cos(c)*cos(p1 + p2 + p3 - ph)/6)*da*dp2*dp3 + (-sin(a)*sin(b)*sin(p1 + p2 + p3 - ph)*cos(a)**3*cos(b)**2/(2*cos(2*a) - 4))*db*dc*dp1 + (-sin(a)*sin(b)**3*sin(p1 + p2 + p3 - ph)*cos(a)**3*cos(c)**2/(2*cos(2*a) - 4))*db*dc*dp2 + (-sin(a)*sin(b)**3*sin(c)**2*sin(p1 + p2 + p3 - ph)*cos(a)**3/(2*cos(2*a) - 4))*db*dc*dp3 + (-sin(a)*sin(b)*sin(p1 + p2 + p3 - ph)*cos(a)**3/(6*cos(2*a) - 12))*db*dc*dph + (-sin(a)*sin(b)*sin(c)*cos(a)**3*cos(b)**2*cos(c)*cos(p1 + p2 + p3 - ph)/(2*cos(2*a) - 4))*db*dp1*dp2 + (sin(a)*sin(b)*sin(c)*cos(a)**3*cos(b)**2*cos(c)*cos(p1 + p2 + p3 - ph)/(2*(cos(2*a) - 2)))*db*dp1*dp3 + (sin(a)*sin(b)**3*sin(c)*cos(a)**3*cos(c)*cos(p1 + p2 + p3 - ph)/(2*(cos(2*a) - 2)))*db*dp2*dp3 + (sin(a)*sin(b)*sin(c)*cos(a)**3*cos(c)*cos(p1 + p2 + p3 - ph)/(6*(cos(2*a) - 2)))*db*dp2*dph + (-sin(a)*sin(b)*sin(c)*cos(a)**3*cos(c)*cos(p1 + p2 + p3 - ph)/(6*cos(2*a) - 12))*db*dp3*dph + (-sin(a)*sin(b)**2*cos(a)**3*cos(b)*cos(c)**2*cos(p1 + p2 + p3 - ph)/(2*cos(2*a) - 4))*dc*dp1*dp2 + (-sin(a)*sin(b)**2*sin(c)**2*cos(a)**3*cos(b)*cos(p1 + p2 + p3 - ph)/(2*cos(2*a) - 4))*dc*dp1*dp3 + (-sin(a)*sin(b)**2*cos(a)**3*cos(b)*cos(p1 + p2 + p3 - ph)/(6*cos(2*a) - 12))*dc*dp1*dph + (sin(a)*sin(b)**2*cos(a)**3*cos(b)*cos(c)**2*cos(p1 + p2 + p3 - ph)/(6*(cos(2*a) - 2)))*dc*dp2*dph + (sin(a)*sin(b)**2*sin(c)**2*cos(a)**3*cos(b)*cos(p1 + p2 + p3 - ph)/(6*(cos(2*a) - 2)))*dc*dp3*dph + (sin(a)*sin(b)**2*sin(c)*sin(p1 + p2 + p3 - ph)*cos(a)**3*cos(b)*cos(c)/(2*(cos(2*a) - 2)))*dp1*dp2*dp3 + (sin(a)*sin(b)**2*sin(c)*sin(p1 + p2 + p3 - ph)*cos(a)**3*cos(b)*cos(c)/(6*(cos(2*a) - 2)))*dp1*dp2*dph + (-sin(a)*sin(b)**2*sin(c)*sin(p1 + p2 + p3 - ph)*cos(a)**3*cos(b)*cos(c)/(6*cos(2*a) - 12))*dp1*dp3*dph + (sin(a)*sin(b)**2*sin(c)*sin(p1 + p2 + p3 - ph)*cos(a)**3*cos(b)*cos(c)/(6*(cos(2*a) - 2)))*dp2*dp3*dph))",
+ "notes": "Klebanov-Pufu-Rocha 0904.1009 eqs. (4)-(14): S7 in C^3 x C, z = cos(a) u (u on S5: cos b e^{ip1}, sin b cos c e^{ip2}, sin b sin c e^{ip3}), w = sin(a) e^{i ph}; rho = 3^{1/8}, cosh^2 chi = 3/2, sinh^2 chi = 1/2. Their F (R ~ F^2/3, d*F = F^F) is G = 2F here; the antisymmetrisation z^[1 dz^2 dz^3] carries weight 1/3. Passes with sigma = -1 in this coordinate order.",
+ "orientation": -1
+}

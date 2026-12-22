@@ -18,7 +18,7 @@ theory_section:
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).'
 name: Supersymmetric AdS solutions of M-theory
 summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
-status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$ and the squashed $S^7$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
+status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed) and the squashed $S^7$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. Not yet catalogued in AdS$_4$: $V_{5,2}$ (no explicit Kähler–Einstein base metric used yet), M5-branes on SLag and associative three-cycles (fluxes not yet transcribed) and the $\mathcal N=1$ nearly-Kähler solutions. The general forms are still as transcribed from the papers and not yet checked on random data.'
 ansatz:
   - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
   - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
@@ -336,6 +336,26 @@ dimensions:
             checked: 'field equations pass for both orientations (they cannot tell the two squashings apart); the overall factor $\tfrac95$ was fixed by the check'
             notes: '$S^3$ bundle over $S^4$ with $\omega_i=\sigma_i-\Sigma_i$, $\nu_i=\sigma_i+\Sigma_i$ from two sets of SU(2) left-invariant forms; $\lambda^2=1$ with factor 1 is the round $S^7$. Weak $G_2$ holonomy; one orientation preserves $\mathcal N=1$, the skew-whiffed one none [DNP86].'
             references: [DNP86]
+          - id: n010
+            name: 'AdS$_4\times N^{0,1,0}$'
+            supercharges: 12
+            fields:
+              - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
+              - 'ds^2(Y_7)=\tfrac12\Big[ds^2(\mathbb{CP}^2)+\tfrac12\sum_i\big(\Sigma_i+A_i\big)^2\Big]'
+            check: m11/ads/n010.json
+            checked: 'field equations pass for both orientations; the fibre size $\tfrac12$ and the coupling to $A_i$ were fixed by the check (Einstein with $\mathrm{Ric}=3g$ before rescaling)'
+            notes: '3-Sasakian: an SO(3) bundle over $\mathbb{CP}^2$ (Fubini–Study, $\mathrm{Ric}=6g$ as written in m11/ads/n010.json), with $A_i$ the anti-self-dual part of the Levi-Civita connection and $\Sigma_i$ left-invariant forms on SO(3). 3d $\mathcal N=3$ (count from [DNP86], not machine-checked).'
+            references: [DNP86, AFHS98]
+          - id: n010-squashed
+            name: 'AdS$_4\times$ squashed $N^{0,1,0}$'
+            supercharges: '4 (one orientation)'
+            fields:
+              - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
+              - 'ds^2(Y_7)=\tfrac9{10}\Big[ds^2(\mathbb{CP}^2)+\tfrac1{10}\sum_i\big(\Sigma_i+A_i\big)^2\Big]'
+            check: m11/ads/n010-squashed.json
+            checked: 'field equations pass for both orientations; $\lambda^2=\tfrac1{10}$ found by the check (Einstein with $\mathrm{Ric}=\tfrac{27}5g$ before rescaling)'
+            notes: 'The second Einstein metric on the 3-Sasakian space, with the fibre squashed by $\tfrac15$ as for the squashed $S^7$; a proper weak-$G_2$ structure, so 3d $\mathcal N=1$ for one orientation. Count from the literature, not machine-checked.'
+            references: [DNP86, AFHS98]
         references: [FR80, AFHS98, DNP86]
       - susy: 8
         name: '3d $\mathcal N=2$: Gabella–Martelli–Passias–Sparks'
@@ -346,6 +366,18 @@ dimensions:
         notes: 'The conditions on the SU(2)-structure are in §2–3 of [GMPS12]. AdS$_4$ solutions from M5-branes wrapped on supersymmetric three-cycles are characterised in [GMMW06]; earlier examples are in [GKW00].'
         status: 'Ansatz transcribed from [GMPS12] eqs. (2.2)–(2.3); conditions not yet transcribed.'
         references: [GMPS12, GKW00, GMMW06]
+        solutions:
+          - id: cpw
+            name: 'Corrado–Pilch–Warner'
+            supercharges: 8
+            fields:
+              - 'ds^2=\Delta^{-1}\big[e^{2r/L}(-dt^2+dx_1^2+dx_2^2)+dr^2\big]+3^{3/2}L^2\Delta^{1/2}ds^2_7,\qquad \Delta=\big(\tfrac32\xi^2\big)^{-2/3}'
+              - 'ds^2_7=\rho^2|dz|^2+\rho^{-6}|dw|^2+\frac{\sinh^2\chi}{\xi^2}\big(\mathrm{Im}(\bar z\cdot dz)-\mathrm{Im}(\bar w\,dw)\big)^2,\quad \xi^2=\rho^{-2}|z|^2+\rho^6|w|^2,\quad \rho=3^{1/8},\ \sinh^2\chi=\tfrac12'
+              - 'G=2\,d\Big[\tfrac{3^{3/4}}4e^{3r/L}dt\wedge dx_1\wedge dx_2+3^{11/4}L^3\,\mathrm{Re}\,\frac{z^{[1}dz^2\wedge dz^{3]}\wedge d\bar w-\bar w\,dz^1\wedge dz^2\wedge dz^3}{2(|z|^2+3|w|^2)}\Big]'
+            check: m11/ads/cpw.json
+            checked: 'field equations pass with $\epsilon_{t x_1x_2r\cdots}=-1$ in the coordinate order of the file, as written by [KPR09] with their $F$ doubled ($G=2F$) to match the 11d conventions here, and the antisymmetrisation of weight $\tfrac13$'
+            notes: 'The IR fixed point of the mass deformation of ABJM [CPW02], with SU(3)$\times$U(1) symmetry. $(z^1,z^2,z^3,w)\in\mathbb C^4$ with $|z|^2+|w|^2=1$ is the $S^7$. Topologically $S^7$ but stretched, warped and with internal flux. The GMPS form [GMPS12, §4.2] (with $\mathbb{CP}^2$ base) was tried first and did not pass as read; the embedding form here is from [KPR09].'
+            references: [CPW02, KPR09, GMPS12]
       - susy: 4
         name: '3d $\mathcal N=1$'
         summary: 'For a non-chiral internal spinor the structure on $Y_7$ is $SU(3)$; a non-zero cosmological constant needs the norms of the two internal spinors to differ. Explicit solutions are warped products of AdS$_4$, a circle and a nearly Kähler six-manifold [LS04]. Exceptional generalised geometry gives a uniform description of the $\mathcal N=1$ and $\mathcal N=2$ conditions [APW16]. AdS$_4$ from M5-branes on associative three-cycles also belongs here [GMMW06].'

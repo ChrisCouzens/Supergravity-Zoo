@@ -1149,3 +1149,19 @@ ABB12:
   year: 2012
   page: "131"
   arxiv: "1206.5916"
+CPW02:
+  authors: [R. Corrado, K. Pilch, N.P. Warner]
+  title: An N=2 supersymmetric membrane flow
+  journal: Nucl. Phys. B
+  volume: "629"
+  year: 2002
+  page: "74"
+  arxiv: hep-th/0107220
+KPR09:
+  authors: [I.R. Klebanov, S.S. Pufu, F.D. Rocha]
+  title: The squashed, stretched, and warped gets perturbed
+  journal: JHEP
+  volume: "06"
+  year: 2009
+  page: "019"
+  arxiv: "0904.1009"
