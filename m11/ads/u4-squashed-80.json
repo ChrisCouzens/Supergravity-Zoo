@@ -1,0 +1,100 @@
+{
+ "name": "(8,0) su(1,1|4): AdS3 with U(4)-squashed S7 (Legramandi-Lo Monaco-Macpherson, corrected)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "name": "al",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "th1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ps1",
+   "range": [
+    0,
+    12
+   ]
+  },
+  {
+   "name": "th2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ps2",
+   "range": [
+    0,
+    12
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   1.5
+  ],
+  "m": [
+   0.5,
+   1.5
+  ]
+ },
+ "definitions": {
+  "V0": "(cos(al)**2*cos(th1)/2)*dph1 + (cos(al)**2/2)*dps1 + (sin(al)**2*cos(th2)/2)*dph2 + (sin(al)**2/2)*dps2",
+  "J0": "(-sin(2*al - th1)/8 - sin(2*al + th1)/8)*dal*dph1 + (-sin(2*al)/4)*dal*dps1 + (-sin(th1/2)*cos(al)**2*cos(th1/2)/2)*dth1*dph1 + (sin(2*al - th2)/8 + sin(2*al + th2)/8)*dal*dph2 + (sin(2*al)/4)*dal*dps2 + (-sin(al)**2*sin(th2/2)*cos(th2/2)/2)*dth2*dph2"
+ },
+ "metric": "L**2*(cosh(2*m*r)**2*(1/m)**2*(-dt**2+dx**2+dz**2)/z**2 + dr**2 + ((((dal*sin(al)*sin(th1/2)*sin(ph1/2 - ps1/2) - dph1*sin(th1/2)*cos(al)*cos(ph1/2 - ps1/2)/2 + dps1*sin(th1/2)*cos(al)*cos(ph1/2 - ps1/2)/2 - dth1*sin(ph1/2 - ps1/2)*cos(al)*cos(th1/2)/2)**2 + (-dal*sin(al)*sin(th1/2)*cos(ph1/2 - ps1/2) - dph1*sin(th1/2)*sin(ph1/2 - ps1/2)*cos(al)/2 + dps1*sin(th1/2)*sin(ph1/2 - ps1/2)*cos(al)/2 + dth1*cos(al)*cos(th1/2)*cos(ph1/2 - ps1/2)/2)**2 + (-dal*sin(al)*sin(ph1/2 + ps1/2)*cos(th1/2) + dph1*cos(al)*cos(th1/2)*cos(ph1/2 + ps1/2)/2 + dps1*cos(al)*cos(th1/2)*cos(ph1/2 + ps1/2)/2 - dth1*sin(th1/2)*sin(ph1/2 + ps1/2)*cos(al)/2)**2 + (-dal*sin(al)*cos(th1/2)*cos(ph1/2 + ps1/2) - dph1*sin(ph1/2 + ps1/2)*cos(al)*cos(th1/2)/2 - dps1*sin(ph1/2 + ps1/2)*cos(al)*cos(th1/2)/2 - dth1*sin(th1/2)*cos(al)*cos(ph1/2 + ps1/2)/2)**2 + (-dal*sin(th2/2)*sin(ph2/2 - ps2/2)*cos(al) - dph2*sin(al)*sin(th2/2)*cos(ph2/2 - ps2/2)/2 + dps2*sin(al)*sin(th2/2)*cos(ph2/2 - ps2/2)/2 - dth2*sin(al)*sin(ph2/2 - ps2/2)*cos(th2/2)/2)**2 + (dal*sin(th2/2)*cos(al)*cos(ph2/2 - ps2/2) - dph2*sin(al)*sin(th2/2)*sin(ph2/2 - ps2/2)/2 + dps2*sin(al)*sin(th2/2)*sin(ph2/2 - ps2/2)/2 + dth2*sin(al)*cos(th2/2)*cos(ph2/2 - ps2/2)/2)**2 + (dal*sin(ph2/2 + ps2/2)*cos(al)*cos(th2/2) + dph2*sin(al)*cos(th2/2)*cos(ph2/2 + ps2/2)/2 + dps2*sin(al)*cos(th2/2)*cos(ph2/2 + ps2/2)/2 - dth2*sin(al)*sin(th2/2)*sin(ph2/2 + ps2/2)/2)**2 + (dal*cos(al)*cos(th2/2)*cos(ph2/2 + ps2/2) - dph2*sin(al)*sin(ph2/2 + ps2/2)*cos(th2/2)/2 - dps2*sin(al)*sin(ph2/2 + ps2/2)*cos(th2/2)/2 - dth2*sin(al)*sin(th2/2)*cos(ph2/2 + ps2/2)/2)**2) - (dph1*cos(al)**2*cos(th1)/2 + dph2*sin(al)**2*cos(th2)/2 + dps1*cos(al)**2/2 + dps2*sin(al)**2/2)**2) + tanh(2*m*r)**2*(dph1*cos(al)**2*cos(th1)/2 + dph2*sin(al)**2*cos(th2)/2 + dps1*cos(al)**2/2 + dps2*sin(al)**2/2)**2)/m**2)",
+ "G": "6*m*L**3*cosh(2*m*r)**3*tanh(2*m*r)/m**3*dt*dx*dz/z**3*dr + 1*(-2*L**3/(m**3*cosh(2*m*r))*J0*J0 + 2*L**3*sinh(2*m*r)/(m**2*cosh(2*m*r)**2)*dr*V0*J0)",
+ "orientation": 1,
+ "notes": "2012.10507 eq. (5.15) metric as printed, ds^2 = L^2[cosh^2(2mr) ds^2(AdS3) + dr^2 + (1/m^2)(ds^2(CP3) + tanh^2(2mr) V0^2)], with AdS3 of radius 1/m; S7 in C^4 via their embedding (5.2), V0 = Im(Zbar dZ), J0 = (i/2) dZbar^dZ, ds^2(CP3) = |dZ|^2 - V0^2. The flux as printed fails; corrected here: G = 6m e^{3A} tanh(2mr) vol(AdS3)^dr - (2L^3/m^3) sech(2mr) J0^J0 + (2L^3/m^2) sinh(2mr)/cosh^2(2mr) dr^V0^J0, with e^{A} = L cosh(2mr). Differences from print: the factor e^{3A} on the electric term (required by their ansatz G = e^{3A} vol^F1), L^3 instead of L^2 in the magnetic terms, and the sign of the dr^V0^J0 term (fixed by dG = 0). Found by fitting the general U(4)-invariant closed flux to the Einstein equation pointwise, then checked in full."
+}

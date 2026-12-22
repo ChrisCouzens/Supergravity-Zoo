@@ -462,7 +462,28 @@ dimensions:
       - susy: 16
         name: '$(8,0)$: Legramandi–Lo Monaco–Macpherson'
         summary: 'All $\mathcal N=(8,0)$ AdS$_3$ solutions, found in local form [LLMac21]. In eleven dimensions: AdS$_3$ embedded in AdS$_4\times S^7$ and in AdS$_7/\mathbb Z_k\times S^4$, and new solutions on squashed seven-spheres realising $\mathfrak f(4)$, $\mathfrak{su}(1,1|4)$ and $\mathfrak{osp}(4^*|4)$, asymptotic to AdS$_4\times S^7$ (candidate duals of defects in Chern–Simons-matter theories).'
-        status: 'From the abstract of [LLMac21]. Their explicit 11d solutions (eqs. 5.15, 5.30, 5.38) were tried against the field equations and do not pass as printed; for the U(4) case the electric flux as printed lacks the factor $e^{3A}$ of their own ansatz (its large-$r$ limit is then not AdS$_4\times S^7$), and restoring it is not enough. Not yet catalogued.'
+        status: 'From [LLMac21]. Of their three explicit solutions on squashed $S^7$: the $\mathfrak f_4$ (Spin(7)) solution passes as printed; the $\mathfrak{su}(1,1|4)$ (U(4)) solution passes after correcting typos in its flux; the $\mathfrak{osp}(4^*|4)$ (Sp(2)$\times$Sp(1)) metric admits an invariant flux solving Einstein, but the printed potential $C_3$ does not, so it is not yet catalogued. Throughout, $ds^2(\mathrm{AdS}_3)$ has radius $1/m$.'
+        solutions:
+          - id: u4-squashed-80
+            name: '$\mathfrak{su}(1,1|4)$: AdS$_3$ with U(4)-squashed $S^7$'
+            supercharges: 16
+            fields:
+              - 'ds^2=L^2\Big[\cosh^2(2mr)ds^2(\mathrm{AdS}_3)+dr^2+\frac1{m^2}\Big(ds^2(\mathbb{CP}^3)+\tanh^2(2mr)(V^0)^2\Big)\Big]'
+              - 'G=6mL^3\cosh^3(2mr)\tanh(2mr)\,\mathrm{vol}(\mathrm{AdS}_3)\wedge dr-\frac{2L^3}{m^3\cosh(2mr)}J^0\wedge J^0+\frac{2L^3\sinh(2mr)}{m^2\cosh^2(2mr)}dr\wedge V^0\wedge J^0'
+            check: m11/ads/u4-squashed-80.json
+            checked: 'field equations pass (orientation $+1$ in the file order). The flux printed in [LLMac21] eq. (5.15) fails; three typos were corrected: the electric term needs the warp factor $e^{3A}=L^3\cosh^3(2mr)$ (their ansatz is $G=e^{3A}\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4$), the magnetic terms carry $L^3$ not $L^2$, and $dG=0$ fixes the sign of the $dr\wedge V^0\wedge J^0$ term. Found by fitting the general closed U(4)-invariant flux to the Einstein equation pointwise'
+            notes: 'Interpolates between AdS$_4\times S^7$ as $r\to\infty$ and a regular end at $r=0$ where the U(1) fibre shrinks. Candidate dual of an $\mathfrak{su}(1,1|4)$ defect in ABJM. $V^0=\mathrm{Im}(\bar Z\cdot dZ)$, $J^0=\tfrac i2d\bar Z\wedge dZ$, $ds^2(\mathbb{CP}^3)=|dZ|^2-(V^0)^2$ for $Z\in S^7\subset\mathbb C^4$.'
+            references: [LLMac21]
+          - id: spin7-80
+            name: '$\mathfrak f_4$: AdS$_3$ with Spin(7)-invariant warped $S^7$'
+            supercharges: 16
+            fields:
+              - 'ds^2=\frac{L^2}{\cos^2\frac r2\sin^{4/3}\frac r2}\Big((5+3\cos r)ds^2(\mathrm{AdS}_3)+\frac9{4m^2}\frac{\sin^4\frac r2}{5+3\cos r}dr^2+\frac9{2m^2}\sin^2r\,ds^2(S^7)\Big)'
+              - 'G=-L^3\frac{(5+3\cos r)(1+7\cos r)}{2\sqrt2\sin^3\frac r2\cos^4\frac r2}\mathrm{vol}(\mathrm{AdS}_3)\wedge dr+\frac{54\sqrt2L^3}{m^3}d\big(\cos\tfrac r2\,\Phi^0\big)'
+            check: m11/ads/spin7-80.json
+            checked: 'field equations pass as printed in [LLMac21] eq. (5.30) (orientation $-1$ in the file order), with $\Phi^0$ the Spin(7)-invariant three-form on the unit $S^7$ built from the Cayley form'
+            notes: 'Interpolates between an O2-plane-like singularity at $r=0$ and AdS$_4\times S^7$ at $r\to\pi$; candidate dual of an $\mathfrak f_4$ defect in Chern–Simons-matter theory.'
+            references: [LLMac21]
         references: [LLMac21]
       - susy: 16
         name: 'Large $(4,4)$: $D(2,1;\gamma)\oplus D(2,1;\gamma)$'
