@@ -1,0 +1,109 @@
+{
+ "name": "AdS2 x H2 x S7 M2-branes on complex curves, one-parameter family in z (N. Kim)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "hx",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "hy",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "xi",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "th",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "ch",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "p1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p3",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p4",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "zz": [
+   0.27,
+   0.32
+  ]
+ },
+ "definitions": {
+  "ep2": "(6*zz-1 + sqrt((12*zz-1)*(4*zz-1)))/(2*zz)",
+  "eph": "sqrt(ep2)",
+  "X1": "eph**(-1/2)",
+  "X4": "eph**(3/2)",
+  "R2": "(sqrt(2)/(3/sqrt(eph) + eph**(3/2)))**2",
+  "g2": "R2*(12*zz-1)",
+  "m1": "sin(xi)*cos(th)",
+  "m2": "sin(xi)*sin(th)*cos(ch)",
+  "m3": "sin(xi)*sin(th)*sin(ch)",
+  "m4": "cos(xi)",
+  "Dl": "X1*(m1**2+m2**2+m3**2) + X4*m4**2",
+  "D1": "dp1 + 1*(-zz)*dhx/hy",
+  "D2": "dp2 + 1*(-zz)*dhx/hy",
+  "D3": "dp3 + 1*(-zz)*dhx/hy",
+  "D4": "dp4 + 1*(3*zz-1)*dhx/hy",
+  "UU": "X1**2*(m1**2+m2**2+m3**2)+X4**2*m4**2 - Dl*(3*X1+X4)"
+ },
+ "metric": "Dl**(2/3)*(R2*(-dt**2+dz**2)/z**2 + g2*(dhx**2+dhy**2)/hy**2) + 2*Dl**(-1/3)*(((cos(xi)*cos(th)*dxi - sin(xi)*sin(th)*dth)**2+m1**2*D1**2 + (cos(xi)*sin(th)*cos(ch)*dxi + sin(xi)*cos(th)*cos(ch)*dth - sin(xi)*sin(th)*sin(ch)*dch)**2+m2**2*D2**2 + (cos(xi)*sin(th)*sin(ch)*dxi + sin(xi)*cos(th)*sin(ch)*dth + sin(xi)*sin(th)*cos(ch)*dch)**2+m3**2*D3**2)/X1 + ((-sin(xi)*dxi)**2+m4**2*D4**2)/X4)",
+ "G": "sqrt(2)*(UU*R2*g2*dt*dz/z**2*dhx*dhy/hy**2) + 1*sqrt(2)/(12*zz-1)*((-zz*(d(m1**2)*D1 + d(m2**2)*D2 + d(m3**2)*D3)/X1**2 + (3*zz-1)*d(m4**2)*D4/X4**2)*dt*dz/z**2)",
+ "notes": "1311.7372: AdS2 x H2 fixed points of the U(1)^4 truncation of 4d N=8 gauged supergravity with charges (z,z,z,1-3z) and X_{1,2,3} = e^{-phi/2}, X_4 = e^{3phi/2}, e^{2phi} from eq. (2.10) (+ root), 1/R_AdS2 = (3e^{-phi/2} + e^{3phi/2})/(sqrt2 L), R_H2^2 = (12z-1) R_AdS2^2, L = 1, 1/4 < z < 1/3 (z = 1/3: CY4; z = 1/4: CY5). Metric from the U(1)^4 uplift eq. (2.3); the paper's eq. (3.1) omits its factor 2 in front of the S7 part (with 2 it passes, without it fails). The flux is not written in the paper; it has the standard uplift form G = sqrt2 [U vol_4 + (1/(12z-1)) sum_a X_a^{-2} d(mu_a^2) ^ Dphi_a ^ (*_4 F_a-direction)], U = sum X_a^2 mu_a^2 - Delta sum X_a, with coefficients fixed here by the field equations. Twists d(Dphi_{1,2,3}) = -z vol(H2), d(Dphi_4) = (3z-1) vol(H2) as in the paper."
+}
