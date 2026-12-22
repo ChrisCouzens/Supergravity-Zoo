@@ -1180,3 +1180,11 @@ AGK01:
   year: 2001
   page: "106003"
   arxiv: hep-th/0011190
+KK21:
+  authors: [H. Kim, N. Kim]
+  title: Uplifting dyonic AdS4 black holes on seven-dimensional Sasaki-Einstein manifolds
+  journal: JHEP
+  volume: "03"
+  year: 2021
+  page: "108"
+  arxiv: "2012.09757"

@@ -18,7 +18,7 @@ theory_section:
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).'
 name: Supersymmetric AdS solutions of M-theory
 summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
-status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed), $V_{5,2}$ and the squashed $S^7$; in AdS$_3$ AdS$_3\times S^3\times S^3\times T^2$, AdS$_3\times S^2\times\mathrm{CY}_3$, the general large (4,4) solution, the M-string solutions, the $\mathfrak f_4$ and $\mathfrak{su}(1,1|4)$ (8,0) solutions and M5-branes on co-associative $H^4$; in AdS$_2$ the universal-twist horizon AdS$_2\times H^2\times\mathrm{SE}_7$ and AdS$_2\times S^3\times\mathrm{CY}_3$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
+status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed), $V_{5,2}$ and the squashed $S^7$; in AdS$_3$ AdS$_3\times S^3\times S^3\times T^2$, AdS$_3\times S^2\times\mathrm{CY}_3$, the general large (4,4) solution, the M-string solutions, the $\mathfrak f_4$ and $\mathfrak{su}(1,1|4)$ (8,0) solutions and M5-branes on co-associative $H^4$; in AdS$_2$ the universal-twist horizon, baryonic and mesonic $Q^{1,1,1}$ and $M^{1,1,1}$ horizons, AdS$_2\times S^3\times\mathrm{CY}_3$ and near-horizon BMPV. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
 ansatz:
   - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
   - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
@@ -601,6 +601,38 @@ dimensions:
             checked: 'field equations pass for both orientations, with $\mathrm{SE}_7=Q^{1,1,1}$; radii, twist and flux fixed by fitting the structure of the minimal gauged supergravity uplift to the field equations. The twist and the $J$ term must have the same sign'
             notes: 'Near horizon of the 1/4-BPS magnetic black hole of 4d minimal gauged supergravity (M2-branes on $H^2/\Gamma$ with the universal twist), uplifted on any Sasaki–Einstein seven-manifold. A GK geometry: $Y_9$ is a U(1) bundle over $H^2\times\mathrm{KE}_6$. Unit-radius AdS$_2$ and $H^2$. Supercharge count from the literature.'
             references: [GK07, CGMS18]
+          - id: ads2-q111-betti
+            name: 'AdS$_2\times\Sigma\times Q^{1,1,1}$ with Betti multiplets'
+            supercharges: 4
+            fields:
+              - 'ds^2=e^{2A}\big(ds^2(\mathrm{AdS}_2)+(d\psi+P)^2\big)+e^{-A}\sum_{i=1}^4\frac1{l_i}ds^2(S^2_i),\qquad e^{-3A}=\sum_il_i,\ dP=-\sum_il_iJ_i'
+              - 'G=\widehat{\mathrm{vol}}(\mathrm{AdS}_2)\wedge\frac{\sum_i(\sum_jl_j-l_i)J_i}{\sum_jl_j}+2\sum_{i<j}m_{ij}J_i\wedge J_j,\quad m_{12}=m_{34},\ m_{13}=m_{24},\ m_{14}=m_{23}'
+              - '\sum_{i<j}l_il_j=2(m_{12}^2+m_{13}^2+m_{14}^2),\qquad m_{12}+m_{13}+m_{14}=0'
+            check: m11/ads/ads2-q111-betti.json
+            checked: 'field equations pass (orientation $-1$ in the file order) with [HMPZ19] eq. (3.18) as published, once the linear constraint $m_{12}+m_{13}+m_{14}=0$ (from $\sum_iL_i=0$ in their eq. (3.13)) is imposed; without it Maxwell fails'
+            notes: 'Near horizon of AdS$_4$ black holes with baryonic charges: the two Betti multiplets of $Q^{1,1,1}$ are turned on. First found by Donos–Gauntlett–Kim; one of the four $S^2$ factors is the Riemann surface (here $S^2$; the same local form holds for $H^2$).'
+            references: [HMPZ19]
+          - id: ads2-q111-mesonic
+            name: 'AdS$_2$ with mesonic and baryonic charges (Hong–Macpherson–Pando Zayas)'
+            supercharges: 4
+            fields:
+              - 'ds^2=e^{2A}ds^2(\mathrm{AdS}_2)+e^{2C}(d\psi+\rho)^2+e^{-A}\Big(f\,ds^2(S^2)+f_1\Big(\frac{dx_1^2}U+U(d\phi_1+n_1x\,d\phi)^2\Big)+\sum_{i=2,3}f_i\,ds^2(S^2_i)\Big)'
+              - 'U=\frac{f+\beta f^2}{f_1n_1^2},\quad f=f_0+f_1n_1x_1,\quad \beta=\frac{2(f_2+f_3)-\sqrt{4(f_2+f_3)^2+3f_2^2f_3^2\big(c_1^2-\frac4{3f_2f_3}\big)}}{3f_2f_3}'
+              - 'G=e^1\wedge e^2\wedge G_2+G_4,\qquad G_2=-e^{-2A}\big[e^{2A+C}d\rho+e^AJ-e^{-C}V\wedge d(e^{2A+C})\big]'
+            check: m11/ads/ads2-q111-mesonic.json
+            checked: 'field equations pass (orientation $-1$ in the file order) with the general ansatz, $\mathcal N=(2,0)$ conditions (3.10), Bianchi solution (3.11) at $c_2=0$ and polynomial $U$ (3.14) of [HMPZ19]. $G_2$ is not written in the paper; it is taken from their BPS condition (2.27). Their frame $e^{2i+4}$ ($i=2,3$) should have $dx_i$ for $dx_1$'
+            notes: 'A new solution of [HMPZ19] in a branch disconnected from $n_1=0$: the mesonic parameter $n_1$ fibres $\phi_1$ over the Riemann surface, and baryonic charges are forced on. Local check with $k=m=1$, $f_0=2$, $f_1=1$.'
+            references: [HMPZ19]
+          - id: ads2-h2-m111-kk
+            name: 'Magnetic black-hole horizon on $M^{1,1,1}$ with baryonic charge (Kim–Kim)'
+            supercharges: 4
+            fields:
+              - 'ds^2=\tfrac14\Big(\frac{v_1(3-v_1^2)}{2(9-2v_1^2+v_1^4)}\Big)^{2/3}\Big[ds^2(\mathrm{AdS}_2)+16\big(\theta-\tfrac14P_\Sigma\big)^2+(9-2v_1^2+v_1^4)\Big(\frac{ds^2(S^2)}{4v_1^2}+\frac{ds^2(\mathbb{CP}^2)}{6-2v_1^2}+\frac{ds^2(H^2)}{3+2v_1^2-v_1^4}\Big)\Big]'
+              - 'G=L^3\,\mathrm{vol}(\mathrm{AdS}_2)\wedge\Big(\frac{12}{(3-v_1^2)(1+v_1^2)}J_{H^2}+\frac{3+v_1^4}{2(3-v_1^2)}J_{\mathbb{CP}^2}+\frac{(3-v_1^2)^2}{4v_1^2}J_{S^2}\Big)'
+            check: m11/ads/ads2-h2-m111-kk.json
+            checked: 'field equations pass for both orientations with [KK21] eqs. (4.4) and (4.7) as published ($\kappa=-1$). The graviphoton twist $\sqrt2A^0=-\tfrac14P_\Sigma$, $dP_\Sigma=\mathrm{vol}(H^2)$, is not written explicitly there and was fixed by the field equations'
+            notes: 'Uplift on $M^{1,1,1}$ of the near horizon of magnetically charged AdS$_4$ black holes of Halmagyi–Petrini–Zaffaroni with baryonic charge; $\theta=d\psi+\eta$, $d\eta=\tfrac14(J_{\mathbb{CP}^2}+J_{S^2})$, $\mathbb{CP}^2$ with $R=4$. A one-parameter family in $v_1$; $v_1=1$ is the universal twist.'
+            references: [KK21]
       - susy: 'even'
         name: 'Wrapped M2-branes and near-horizon geometries'
         summary: 'A systematic study of wrapped M2-branes with AdS$_2$ limits derives the AdS$_2$ conditions (matching the LLM bubbling geometries) and classifies minimally supersymmetric AdS$_2$ geometries in M-theory [MO06]. For horizons in general: static supersymmetric horizons are warped products of $\mathbb R^{1,1}$ or AdS$_2$ with a space of $\mathrm{Spin}(7)$ or $SU(4)$ structure [GuP11]; near-horizon geometries preserve an even number of supercharges and with flux contain AdS$_2$ [GuP13].'

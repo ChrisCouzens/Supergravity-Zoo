@@ -1,0 +1,122 @@
+{
+ "name": "AdS2 x Sigma x Q111 with two Betti multiplets (Donos-Gauntlett-Kim; Hong-Macpherson-Pando Zayas)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "psi",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "f1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "f2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "x3",
+   "range": [
+    -0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "f3",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "x4",
+   "range": [
+    -0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "f4",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "l1": [
+   0.8,
+   1.2
+  ],
+  "l2": [
+   0.8,
+   1.2
+  ],
+  "l3": [
+   0.8,
+   1.2
+  ],
+  "l4": [
+   0.8,
+   1.2
+  ],
+  "m12": [
+   0.1,
+   0.4
+  ]
+ },
+ "definitions": {
+  "eA": "(l1+l2+l3+l4)**(-1/3)",
+  "P": "x1*df1+x2*df2+x3*df3+x4*df4",
+  "J1": "-dx1*df1/l1",
+  "J2": "-dx2*df2/l2",
+  "J3": "-dx3*df3/l3",
+  "J4": "-dx4*df4/l4",
+  "SS": "l1*l2+l1*l3+l1*l4+l2*l3+l2*l4+l3*l4",
+  "m13": "(-2*m12 + sqrt(4*m12**2 - 8*(2*m12**2 - SS/2)))/4",
+  "m14": "-(m12+m13)",
+  "m34": "m12",
+  "m24": "m13",
+  "m23": "m14"
+ },
+ "metric": "eA**2*(-r**2*dt**2+dr**2/r**2+(dpsi+P)**2) + 1/eA*((dx1**2/(1-x1**2)+(1-x1**2)*df1**2)/l1 + (dx2**2/(1-x2**2)+(1-x2**2)*df2**2)/l2 + (dx3**2/(1-x3**2)+(1-x3**2)*df3**2)/l3 + (dx4**2/(1-x4**2)+(1-x4**2)*df4**2)/l4)",
+ "G": "dt*dr*((l2+l3+l4)*J1+(l1+l3+l4)*J2+(l1+l2+l4)*J3+(l1+l2+l3)*J4)/(l1+l2+l3+l4) + 1*(2*m12*J1*J2 + 2*m13*J1*J3 + 2*m14*J1*J4 + 2*m23*J2*J3 + 2*m24*J2*J4 + 2*m34*J3*J4)",
+ "orientation": -1,
+ "notes": "1908.08518 eq. (3.18): ds^2 = e^{2A}(AdS2 + (dpsi+P)^2) + e^{-A} sum_i (1/l_i) ds^2(S2_i), e^{-3A} = sum l_i, P = sum x_i dph_i, J_i = -dx_i^dph_i/l_i, F = dt^dr^[sum_i (L - l_i) J_i]/L + sum_{i<j} 2 m_ij J_i^J_j with m12=m34, m13=m24, m14=m23. Constraints: sum_{i<j} l_i l_j = 2(m12^2+m13^2+m14^2) (their 3.19) and m12 + m13 + m14 = 0 (from sum L_i = 0 in their 3.13; not repeated in 3.18 and required by the Maxwell equation). Here Sigma = S2 (k = 1, the first S2); the same local form holds with H2. Passes with sigma = -1."
+}
