@@ -1,0 +1,91 @@
+{
+ "name": "AdS2 x H2 x SE7 (universal twist, GK geometry)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "hx",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "hy",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "th1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "th2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "th3",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph3",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "psi",
+   "range": [
+    0,
+    12
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ]
+ },
+ "metric": "L**2*((1/4*(-dt**2+dz**2)/z**2 + 1/2*(dhx**2+dhy**2)/hy**2)/4 + (dth1**2+sin(th1)**2*dph1**2+dth2**2+sin(th2)**2*dph2**2+dth3**2+sin(th3)**2*dph3**2)/8 + ((dpsi+cos(th1)*dph1+cos(th2)*dph2+cos(th3)*dph3)/4 + (1/4)*dhx/hy)**2)",
+ "G": "L**3*(3/64*dt*dz/z**2*dhx*dhy/hy**2 + 1/8*dt*dz/z**2*(sin(th1)*dth1*dph1+sin(th2)*dth2*dph2+sin(th3)*dth3*dph3)/8)",
+ "notes": "Near horizon of the magnetically charged 1/4-BPS black hole of 4d minimal gauged supergravity (universal twist), uplifted on a Sasaki-Einstein SE7, here Q111 (eta = (dpsi + sum cos th_i dph_i)/4, KE6 = S2 x S2 x S2 with Ric = 8). ds^2 = L^2[(1/16) ds^2(AdS2) + (1/8) ds^2(H2) + ds^2(KE6) + (eta + (1/4) dx/y)^2], G = L^3[(3/64) vol(AdS2)^vol(H2) + (1/8) vol(AdS2)^J], unit AdS2 and H2 (upper half plane). The radii, twist 1/4 and flux were fixed by fitting the Gauntlett-Varela uplift structure to the field equations; the twist and the J term must have the same sign."
+}

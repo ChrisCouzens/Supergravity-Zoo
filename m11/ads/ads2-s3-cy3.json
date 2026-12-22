@@ -1,0 +1,91 @@
+{
+ "name": "AdS2 x S3 x CY3",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "a",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "c",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "w1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w3",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w4",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w5",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "w6",
+   "range": [
+    -1,
+    1
+   ]
+  }
+ ],
+ "parameters": {
+  "l": [
+   0.5,
+   2
+  ]
+ },
+ "metric": "l**2*(-dt**2+dz**2)/z**2 + 4*l**2*(da**2+sin(a)**2*(db**2+sin(b)**2*dc**2)) + dw1**2+dw2**2+dw3**2+dw4**2+dw5**2+dw6**2",
+ "G": "l*dt*dz/z**2*(dw1*dw2+dw3*dw4+dw5*dw6)",
+ "notes": "Near horizon of the static 5d BPS black hole from M2-branes on 2-cycles of a CY3 (flat local patch, Kahler form J = dw12 + dw34 + dw56): AdS2 of radius l, S3 of radius 2l, G = l vol(unit AdS2) ^ J = (1/l) vol(AdS2) ^ J. Radii and flux derived here from the field equations."
+}
