@@ -1,0 +1,114 @@
+{
+ "name": "Lukas-Saffin N=1 AdS4 x S3xS3 (nearly Kahler)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "a1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "a2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "a3",
+   "range": [
+    0,
+    12
+   ]
+  },
+  {
+   "name": "b1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "b3",
+   "range": [
+    0,
+    12
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    0,
+    0.05
+   ]
+  }
+ ],
+ "parameters": {
+  "l": "1/2"
+ },
+ "odes": [
+  {
+   "variable": "y",
+   "equations": {
+    "A": "qf*cos(chi)/6",
+    "qf": "((7+cos(chi)**2)*qf**2 - 24*sin(chi)*l*exp(-A)*qf - 108*(l*exp(-A))**2)/(12*cos(chi))",
+    "chi": "-qf*sin(chi)/2 - 2*l*exp(-A)"
+   },
+   "initial": {
+    "at": "0",
+    "values": {
+     "A": "0",
+     "qf": "1",
+     "chi": "3/10"
+    }
+   }
+  }
+ ],
+ "definitions": {
+  "cc": "-1/3",
+  "h": "(qf*sin(chi)/4 - 3*l*exp(-A)/2)/(3*cos(chi))",
+  "ema": "cc/h",
+  "c1": "-sin(chi)*qf/4 - 3*exp(-A)*l/2",
+  "om": "(0)*da1*da2 + (sqrt(3)*sin(a3)*sin(b3)/2 + sqrt(3)*cos(a3)*cos(b3)/2)*da1*db1 + (-sqrt(3)*sin(a3)*sin(b1)*cos(b3)/2 + sqrt(3)*sin(b1)*sin(b3)*cos(a3)/2)*da1*db2 + (sqrt(3)*sin(a1)*sin(a3)*cos(b3)/2 - sqrt(3)*sin(a1)*sin(b3)*cos(a3)/2)*da2*db1 + (sqrt(3)*sin(a1)*sin(a3)*sin(b1)*sin(b3)/2 + sqrt(3)*sin(a1)*sin(b1)*cos(a3)*cos(b3)/2 + sqrt(3)*cos(a1)*cos(b1)/2)*da2*db2 + (0)*db1*db2 + (0)*da2*da3 + (sqrt(3)/2)*da3*db3 + (sqrt(3)*cos(b1)/2)*da3*db2 + (sqrt(3)*cos(a1)/2)*da2*db3 + (0)*db2*db3",
+  "Op": "(sin(a1))*da1*da2*da3 + (-sin(a1)/2)*da1*da2*db3 + (-sin(a1)*cos(b1)/2 + sin(b1)*cos(a1)*cos(a3 - b3)/2)*da1*da2*db2 + (sin(a3 - b3)/2)*da1*da3*db1 + (sin(a3 - b3)*cos(a1)/2)*da1*da2*db1 + (-sin(a3 - b3)/2)*da1*db1*db3 + (-sin(a3 - b3)*cos(b1)/2)*da1*db1*db2 + (sin(b1)*cos(a3 - b3)/2)*da1*da3*db2 + (-sin(b1)*cos(a3 - b3)/2)*da1*db2*db3 + (-sin(a1)*cos(a3 - b3)/2)*da2*da3*db1 + (sin(a1)*cos(a3 - b3)/2)*da2*db1*db3 + (sin(a1)*cos(b1)*cos(a3 - b3)/2 - sin(b1)*cos(a1)/2)*da2*db1*db2 + (sin(a1)*sin(b1)*sin(a3 - b3)/2)*da2*da3*db2 + (-sin(a1)*sin(b1)*sin(a3 - b3)/2)*da2*db2*db3 + (-sin(b1)/2)*da3*db1*db2 + (sin(b1))*db1*db2*db3"
+ },
+ "metric": "exp(2*A)*(-dt**2+dx1**2+dx2**2+dz**2)/(l**2*z**2) + ema**2*((((cos(a3)*da1 + sin(a3)*sin(a1)*da2)+(cos(b3)*db1 + sin(b3)*sin(b1)*db2))/2)**2 + (sqrt(3)*((cos(a3)*da1 + sin(a3)*sin(a1)*da2)-(cos(b3)*db1 + sin(b3)*sin(b1)*db2))/2)**2 + (((-sin(a3)*da1 + cos(a3)*sin(a1)*da2)+(-sin(b3)*db1 + cos(b3)*sin(b1)*db2))/2)**2 + (sqrt(3)*((-sin(a3)*da1 + cos(a3)*sin(a1)*da2)-(-sin(b3)*db1 + cos(b3)*sin(b1)*db2))/2)**2 + (((da3 + cos(a1)*da2)+(db3 + cos(b1)*db2))/2)**2 + (sqrt(3)*((da3 + cos(a1)*da2)-(db3 + cos(b1)*db2))/2)**2) + dy**2",
+ "G": "-qf/6*ema**4*om*om - c1*ema**3*Op*dy",
+ "notes": "hep-th/0403235 sec. 5, formulas as published: ds^2 = e^{2A} ds^2(AdS4, radius 1/Lambda_2) + e^{-2 alpha} ds^2(nK) + dy^2, F = -(1/6) Q e^{-4 alpha} w^w - c1 e^{-3 alpha} Omega_+ ^ dy, with A, Q (here qf), chi from eqs. (5.3)-(5.5), c1 from (5.2), e^{-alpha} = c/h. Nearly-Kahler S3 x S3: frames E_i = (A_i + B_i)/2, F_i = -sqrt3 (A_i - B_i)/2 from left-invariant forms, w = sum E_i F_i, Omega = prod (E_i + i F_i) rotated by pi, so that dw = 3c Omega_-, dOmega_+ = 2c w^w with c = -1/3 (checked symbolically). Lambda_2 = 1/2, A(0) = 0, Q(0) = 1, chi(0) = 3/10, y in [0, 0.05]."
+}

@@ -1,0 +1,91 @@
+{
+ "name": "AdS4 x V52",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "f1",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "f2",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "f3",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "f4",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "m1",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "m2",
+   "range": [
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "name": "m3",
+   "range": [
+    0.3,
+    1.3
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ]
+ },
+ "metric": "L**2/z**2*(-dt**2+dx1**2+dx2**2+dz**2) + 4*L**2*(9/16*(-df1*sin(f2)*sin(f3)*sin(f4)*cos(m1) + df2*sin(f3)*sin(f4)*sin(m1)*cos(m2) - df3*sin(f4)*sin(m1)*sin(m2)*cos(m3) + df4*sin(m1)*sin(m2)*sin(m3))**2 + 3/4*((df4**2*sin(f4)**2/2 + (df3*sin(f3)*sin(f4) - df4*cos(f3)*cos(f4))**2/2 + (-df2*sin(f2)*sin(f3)*sin(f4) + df3*sin(f4)*cos(f2)*cos(f3) + df4*sin(f3)*cos(f2)*cos(f4))**2/2 + (df1*sin(f1)*sin(f2)*sin(f3)*sin(f4) - df2*sin(f3)*sin(f4)*cos(f1)*cos(f2) - df3*sin(f2)*sin(f4)*cos(f1)*cos(f3) - df4*sin(f2)*sin(f3)*cos(f1)*cos(f4))**2/2 + (df1*sin(f2)*sin(f3)*sin(f4)*cos(f1) + df2*sin(f1)*sin(f3)*sin(f4)*cos(f2) + df3*sin(f1)*sin(f2)*sin(f4)*cos(f3) + df4*sin(f1)*sin(f2)*sin(f3)*cos(f4))**2/2 + (df4*sin(m1)*sin(m2)*sin(m3)*cos(f4) + dm1*sin(f4)*sin(m2)*sin(m3)*cos(m1) + dm2*sin(f4)*sin(m1)*sin(m3)*cos(m2) + dm3*sin(f4)*sin(m1)*sin(m2)*cos(m3))**2/2 + (df3*(-sin(f3)*sin(m1)*sin(m2)*sin(m3)*cos(f4) + sin(m1)*sin(m2)*cos(f3)*cos(m3)) - df4*sin(f4)*sin(m1)*sin(m2)*sin(m3)*cos(f3) + dm1*(sin(f3)*sin(m2)*cos(m1)*cos(m3) + sin(m2)*sin(m3)*cos(f3)*cos(f4)*cos(m1)) + dm2*(sin(f3)*sin(m1)*cos(m2)*cos(m3) + sin(m1)*sin(m3)*cos(f3)*cos(f4)*cos(m2)) + dm3*(-sin(f3)*sin(m1)*sin(m2)*sin(m3) + sin(m1)*sin(m2)*cos(f3)*cos(f4)*cos(m3)))**2/2 + (df2*(sin(f2)*sin(f3)*sin(m1)*sin(m2)*sin(m3)*cos(f4) - sin(f2)*sin(m1)*sin(m2)*cos(f3)*cos(m3) + sin(m1)*cos(f2)*cos(m2)) + df3*(-sin(f3)*sin(m1)*sin(m2)*cos(f2)*cos(m3) - sin(m1)*sin(m2)*sin(m3)*cos(f2)*cos(f3)*cos(f4)) + df4*sin(f3)*sin(f4)*sin(m1)*sin(m2)*sin(m3)*cos(f2) + dm1*(sin(f2)*cos(m1)*cos(m2) - sin(f3)*sin(m2)*sin(m3)*cos(f2)*cos(f4)*cos(m1) + sin(m2)*cos(f2)*cos(f3)*cos(m1)*cos(m3)) + dm2*(-sin(f2)*sin(m1)*sin(m2) - sin(f3)*sin(m1)*sin(m3)*cos(f2)*cos(f4)*cos(m2) + sin(m1)*cos(f2)*cos(f3)*cos(m2)*cos(m3)) + dm3*(-sin(f3)*sin(m1)*sin(m2)*cos(f2)*cos(f4)*cos(m3) - sin(m1)*sin(m2)*sin(m3)*cos(f2)*cos(f3)))**2/2 + (df1*(-sin(f1)*cos(m1) - sin(f2)*sin(f3)*sin(m1)*sin(m2)*sin(m3)*cos(f1)*cos(f4) + sin(f2)*sin(m1)*sin(m2)*cos(f1)*cos(f3)*cos(m3) - sin(m1)*cos(f1)*cos(f2)*cos(m2)) + df2*(sin(f1)*sin(f2)*sin(m1)*cos(m2) - sin(f1)*sin(f3)*sin(m1)*sin(m2)*sin(m3)*cos(f2)*cos(f4) + sin(f1)*sin(m1)*sin(m2)*cos(f2)*cos(f3)*cos(m3)) + df3*(-sin(f1)*sin(f2)*sin(f3)*sin(m1)*sin(m2)*cos(m3) - sin(f1)*sin(f2)*sin(m1)*sin(m2)*sin(m3)*cos(f3)*cos(f4)) + df4*sin(f1)*sin(f2)*sin(f3)*sin(f4)*sin(m1)*sin(m2)*sin(m3) + dm1*(-sin(f1)*sin(f2)*sin(f3)*sin(m2)*sin(m3)*cos(f4)*cos(m1) + sin(f1)*sin(f2)*sin(m2)*cos(f3)*cos(m1)*cos(m3) - sin(f1)*cos(f2)*cos(m1)*cos(m2) - sin(m1)*cos(f1)) + dm2*(-sin(f1)*sin(f2)*sin(f3)*sin(m1)*sin(m3)*cos(f4)*cos(m2) + sin(f1)*sin(f2)*sin(m1)*cos(f3)*cos(m2)*cos(m3) + sin(f1)*sin(m1)*sin(m2)*cos(f2)) + dm3*(-sin(f1)*sin(f2)*sin(f3)*sin(m1)*sin(m2)*cos(f4)*cos(m3) - sin(f1)*sin(f2)*sin(m1)*sin(m2)*sin(m3)*cos(f3)))**2/2 + (df1*(-sin(f1)*sin(f2)*sin(f3)*sin(m1)*sin(m2)*sin(m3)*cos(f4) + sin(f1)*sin(f2)*sin(m1)*sin(m2)*cos(f3)*cos(m3) - sin(f1)*sin(m1)*cos(f2)*cos(m2) + cos(f1)*cos(m1)) + df2*(-sin(f2)*sin(m1)*cos(f1)*cos(m2) + sin(f3)*sin(m1)*sin(m2)*sin(m3)*cos(f1)*cos(f2)*cos(f4) - sin(m1)*sin(m2)*cos(f1)*cos(f2)*cos(f3)*cos(m3)) + df3*(sin(f2)*sin(f3)*sin(m1)*sin(m2)*cos(f1)*cos(m3) + sin(f2)*sin(m1)*sin(m2)*sin(m3)*cos(f1)*cos(f3)*cos(f4)) - df4*sin(f2)*sin(f3)*sin(f4)*sin(m1)*sin(m2)*sin(m3)*cos(f1) + dm1*(-sin(f1)*sin(m1) + sin(f2)*sin(f3)*sin(m2)*sin(m3)*cos(f1)*cos(f4)*cos(m1) - sin(f2)*sin(m2)*cos(f1)*cos(f3)*cos(m1)*cos(m3) + cos(f1)*cos(f2)*cos(m1)*cos(m2)) + dm2*(sin(f2)*sin(f3)*sin(m1)*sin(m3)*cos(f1)*cos(f4)*cos(m2) - sin(f2)*sin(m1)*cos(f1)*cos(f3)*cos(m2)*cos(m3) - sin(m1)*sin(m2)*cos(f1)*cos(f2)) + dm3*(sin(f2)*sin(f3)*sin(m1)*sin(m2)*cos(f1)*cos(f4)*cos(m3) + sin(f2)*sin(m1)*sin(m2)*sin(m3)*cos(f1)*cos(f3)))**2/2) - (-df1*sin(f2)*sin(f3)*sin(f4)*cos(m1) + df2*sin(f3)*sin(f4)*sin(m1)*cos(m2) - df3*sin(f4)*sin(m1)*sin(m2)*cos(m3) + df4*sin(m1)*sin(m2)*sin(m3))**2))",
+ "G": "3*L**3/z**4*dt*dx1*dx2*dz",
+ "notes": "V52 as the link of sum z_i^2 = 0 in C^5: z = (n1 + i n2)/sqrt2, n1 = R e5 on S4, n2 = R m with m on the S3 orthogonal to e5, R a product of plane rotations in angles f1..f4; m in angles m1..m3. eta = Im(zbar.dz), g_T = |dz|^2 - eta^2 (induced Fubini-Study on the quadric Q3, Ric = 6). Sasaki-Einstein: (9/16) eta^2 + (3/4) g_T, Ric = 6g, scaled by 4L^2."
+}

@@ -18,7 +18,7 @@ theory_section:
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).'
 name: Supersymmetric AdS solutions of M-theory
 summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
-status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed) and the squashed $S^7$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. Not yet catalogued in AdS$_4$: $V_{5,2}$ (no explicit Kähler–Einstein base metric used yet) and the nearly-Kähler members of the Lukas–Saffin family. The general forms are still as transcribed from the papers and not yet checked on random data.'
+status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed), $V_{5,2}$ and the squashed $S^7$. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
 ansatz:
   - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
   - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
@@ -336,6 +336,16 @@ dimensions:
             checked: 'field equations pass for both orientations (they cannot tell the two squashings apart); the overall factor $\tfrac95$ was fixed by the check'
             notes: '$S^3$ bundle over $S^4$ with $\omega_i=\sigma_i-\Sigma_i$, $\nu_i=\sigma_i+\Sigma_i$ from two sets of SU(2) left-invariant forms; $\lambda^2=1$ with factor 1 is the round $S^7$. Weak $G_2$ holonomy; one orientation preserves $\mathcal N=1$, the skew-whiffed one none [DNP86].'
             references: [DNP86]
+          - id: v52
+            name: 'AdS$_4\times V_{5,2}$'
+            supercharges: 8
+            fields:
+              - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
+              - 'ds^2(Y_7)=\tfrac9{16}\eta^2+\tfrac34\big(|dz|^2-\eta^2\big),\qquad \eta=\mathrm{Im}(\bar z\cdot dz),\quad z=\tfrac1{\sqrt2}(n_1+in_2),\ n_1\perp n_2\in S^4'
+            check: m11/ads/v52.json
+            checked: 'field equations pass for both orientations; the metric is Einstein with $\mathrm{Ric}=6g$ (checked numerically before adding the flux)'
+            notes: 'Sasaki–Einstein Stiefel manifold, the link of $\sum_iz_i^2=0$ in $\mathbb C^5$. Built here from the round $S^9$: $|dz|^2-\eta^2$ is the induced Fubini–Study metric on the quadric $Q_3\subset\mathbb{CP}^4$ (Kähler–Einstein with $\mathrm{Ric}=6$), rescaled to $\mathrm{Ric}=8$ with the Reeb fibre to match. $\mathcal N=2$ (count from the literature).'
+            references: [DNP86, AFHS98]
           - id: n010
             name: 'AdS$_4\times N^{0,1,0}$'
             supercharges: 12
@@ -415,6 +425,17 @@ dimensions:
             check: m11/ads/lukas-saffin-cy.json
             checked: 'field equations pass for both orientations with the formulas exactly as published (flat local patch of the Calabi–Yau, $A(y)$ integrated by the checker)'
             notes: 'The $c=0$ member of the [LS04] family of SU(3)-structure solutions with singlet flux. It lives on a half-line in $y$, from $A=\tfrac15\ln(\Lambda_2/k)$ at $y\to-\infty$ to a curvature singularity where $A$ diverges. The general family has a nearly-Kähler six-manifold in place of CY$_3$ and is defined by three ODEs; not yet catalogued.'
+            references: [LS04]
+          - id: lukas-saffin-nk
+            name: 'Lukas–Saffin: AdS$_4$ with a nearly-Kähler $S^3\times S^3$'
+            supercharges: 4
+            fields:
+              - 'ds^2=e^{2A}ds^2(\mathrm{AdS}_4)+e^{-2\alpha}ds^2_{\mathrm{nK}}+dy^2,\qquad e^{-\alpha}=c/h'
+              - 'G=-\tfrac16Qe^{-4\alpha}\omega\wedge\omega-c_1e^{-3\alpha}\Omega_+\wedge dy,\qquad c_1=-\tfrac14Q\sin\chi-\tfrac32\Lambda_2e^{-A}'
+              - 'A^\prime=\tfrac16Q\cos\chi,\quad Q^\prime=\frac{(7+\cos^2\chi)Q^2-24\Lambda_2e^{-A}Q\sin\chi-108\Lambda_2^2e^{-2A}}{12\cos\chi},\quad \chi^\prime=-\tfrac12Q\sin\chi-2\Lambda_2e^{-A}'
+            check: m11/ads/lukas-saffin-nk.json
+            checked: 'field equations pass for both orientations with the formulas exactly as published; the three ODEs are integrated by the checker from $y=0$'
+            notes: 'The general [LS04] solution with $c\neq0$, here on the homogeneous nearly-Kähler $S^3\times S^3$ (frames $\tfrac12(A_i+B_i)$, $\tfrac{\sqrt3}2(A_i-B_i)$ from two sets of left-invariant forms; $d\omega=3c\,\Omega_-$, $d\Omega_+=2c\,\omega\wedge\omega$ with $c=-\tfrac13$, checked symbolically). [LS04] found numerically that these solutions live on a finite interval in $y$ with curvature singularities at both ends. Local check near $y=0$ with $\Lambda_2=\tfrac12$, $A=0$, $Q=1$, $\chi=\tfrac3{10}$.'
             references: [LS04]
     examples:
       - {name: 'AdS$_4\times S^7$ and ABJM AdS$_4\times S^7/\mathbb Z_k$', references: [FR80, ABJM08]}

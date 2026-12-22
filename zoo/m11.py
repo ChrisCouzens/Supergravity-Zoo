@@ -36,10 +36,10 @@ def load_solution(spec):
     flocal = {**{n: x for n, x in zip(names, X)}, **sol['P'],
               'sqrt': sp.sqrt, 'log': sp.log, 'exp': sp.exp, 'd': B.make_d(X)}
     flocal.update({'d' + n: B.Form({(i,): sp.Integer(1)}, 1) for i, n in enumerate(names)})
+    for sy in sol['odes']:              # ODE unknowns first: definitions may use them
+        flocal.update(dict(zip(sy['names'], sy['funcs'])))
     for k, v in spec.get('definitions', {}).items():
         flocal[k] = B._parse(v, flocal)
-    for sy in sol['odes']:
-        flocal.update(dict(zip(sy['names'], sy['funcs'])))
     Gf = B.Form.of(B._parse(G, flocal))
     if Gf.c and Gf.deg != 4:
         raise ValueError(f'G should be a 4-form, got a {Gf.deg}-form')
