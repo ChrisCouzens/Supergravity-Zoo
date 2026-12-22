@@ -616,6 +616,16 @@ dimensions:
             checked: 'field equations pass for both orientations (flat local patch of the Calabi–Yau); radii and flux derived here from the field equations'
             notes: 'Near horizon of the static BPS black hole of 5d supergravity from M2-branes wrapped on two-cycles of a Calabi–Yau threefold. Supercharge count from the literature.'
             references: [GuP13]
+          - id: nh-bmpv-cy3
+            name: 'Near-horizon BMPV $\times\,\mathrm{CY}_3$ (rotating)'
+            supercharges: 8
+            fields:
+              - 'ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathbb R^4)+ds^2(\mathrm{CY}_3),\qquad f^{-1}=\frac\mu{r^2},\ \omega=\frac j{2r^2}\sigma_3'
+              - 'G=\tfrac2{\sqrt3}\,F\wedge J,\qquad A=\tfrac{\sqrt3}2f(dt+\omega)'
+            check: m11/ads/nh-bmpv-cy3.json
+            checked: 'field equations pass (orientation $-1$, as for the 5d solution); the lift normalisation $2/\sqrt3$ from the 5d conventions of theories.yaml was fixed by the Einstein equation. $G\wedge G\neq0$, so the Chern–Simons term is tested'
+            notes: 'The 5d near-horizon BMPV solution of this repository (solutions/nh-bmpv) lifted on a Calabi–Yau threefold: AdS$_2$ fibred over a squashed $S^3$, the horizon of the rotating BPS black hole. $j=0$ is AdS$_2\times S^3\times\mathrm{CY}_3$.'
+            references: [GuP13]
     examples:
       - {name: 'GK geometries $Y_9$ (M2-branes on Riemann surfaces in Calabi–Yau four-folds)', references: [GKW06, GMS19]}
       - {name: 'Near-horizon limits of supersymmetric AdS$_4$ black holes', references: [CGMS18]}
