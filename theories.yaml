@@ -29,6 +29,7 @@
   maxwell: 'd{\star}G+\tfrac12\,G\wedge G=0'
   killing: '\begin{aligned}&\nabla_M\epsilon+\tfrac{1}{288}\Big(\Gamma_M{}^{N_1\cdots N_4}-8\,\delta_M^{N_1}\Gamma^{N_2N_3N_4}\Big)\\ &\qquad\times G_{N_1\cdots N_4}\,\epsilon=0\end{aligned}'
   conventions_status: calibrated 2026-12-19 by scripts/check_m11.py (AdS4xS7, AdS7xS4, M2, M5, and M2 with transverse (anti-)self-dual flux fixing the Chern-Simons sign; see m11/README.md)
+  killing_status: calibrated 2026-12-22 by scripts/calibrate_killing11.py (REP = sigma; AdS4xS7, AdS7xS4 32; M2, M5 16)
   reference: GaP03
 iib:
   name: type IIB supergravity

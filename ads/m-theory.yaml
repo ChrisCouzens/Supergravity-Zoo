@@ -18,7 +18,7 @@ theory_section:
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. They are the proposed storage conventions for solutions on this tab: before any solution is added they will be calibrated by the verifier, as for 5d (AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes fixing the Chern–Simons sign and the orientation).'
 name: Supersymmetric AdS solutions of M-theory
 summary: 'Warped products $\mathrm{AdS}_n\times_w M_{11-n}$ of eleven-dimensional supergravity preserving some supersymmetry, organised by $n$. For each $n$: how many supercharges are possible, which amounts are realised, the general local form of the solutions where a classification exists, and the results that rule cases out. The catalogue of known solutions in each dimension is the next step; the examples named below are those that appear in the classification papers themselves.'
-status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed), $V_{5,2}$ and the squashed $S^7$; in AdS$_3$ AdS$_3\times S^3\times S^3\times T^2$, AdS$_3\times S^2\times\mathrm{CY}_3$, the general large (4,4) solution, the M-string solutions, the $\mathfrak f_4$ and $\mathfrak{su}(1,1|4)$ (8,0) solutions and M5-branes on co-associative $H^4$; in AdS$_2$ the universal-twist horizon, baryonic and mesonic $Q^{1,1,1}$ and $M^{1,1,1}$ horizons, the M2-brane STU family on $H^2$, AdS$_2\times S^3\times\mathrm{CY}_3$ and near-horizon BMPV. Supercharge counts are from the literature: the Killing spinor counter is so far five-dimensional. The general forms are still as transcribed from the papers and not yet checked on random data.'
+status: 'Known solutions are being catalogued under each case, from AdS$_7$ downwards, each with a JSON file checked against the eleven-dimensional field equations by scripts/check_m11.py (conventions calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$, the M2 and M5 branes and an M2-brane with self-dual transverse flux). Done so far: AdS$_7$ (complete); in AdS$_5$ Maldacena–Núñez $\mathcal N=2$ and $\mathcal N=1$ and the GMSW families; in AdS$_4$ AdS$_4\times S^7$, ABJM, Corrado–Pilch–Warner, M5-branes on SLag and associative $H^3$, Lukas–Saffin and the Freund–Rubin solutions on $Q^{1,1,1}$, $M^{1,1,1}$, $N^{0,1,0}$ (3-Sasakian and squashed), $V_{5,2}$ and the squashed $S^7$; in AdS$_3$ AdS$_3\times S^3\times S^3\times T^2$, AdS$_3\times S^2\times\mathrm{CY}_3$, the general large (4,4) solution, the M-string solutions, the $\mathfrak f_4$ and $\mathfrak{su}(1,1|4)$ (8,0) solutions and M5-branes on co-associative $H^4$; in AdS$_2$ the universal-twist horizon, baryonic and mesonic $Q^{1,1,1}$ and $M^{1,1,1}$ horizons, the M2-brane STU family on $H^2$, AdS$_2\times S^3\times\mathrm{CY}_3$ and near-horizon BMPV. Supercharges are now counted with an eleven-dimensional Killing spinor counter (zoo/killing11.py, calibrated on AdS$_4\times S^7$, AdS$_7\times S^4$ and the M2 and M5 branes); every listed count is confirmed locally, with the differences noted per solution. The general forms are still as transcribed from the papers and not yet checked on random data.'
 ansatz:
   - 'ds^2_{11}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{11-n})\Big]'
   - 'n=2:\ G=\mathrm{vol}(\mathrm{AdS}_2)\wedge F_2+F_4,\qquad n=3:\ G=\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4'
@@ -73,6 +73,7 @@ dimensions:
             fields:
               - 'ds^2=\frac{4L^2}{z^2}\big(-dt^2+d\vec x_5^{\,2}+dz^2\big)+L^2d\Omega_4^2'
               - 'G=3L^3\,\mathrm{vol}(S^4)'
+            susy_counted: '32'
             check: m11/ads/ads7xs4.json
             checked: 'field equations pass for both orientations ($G\wedge G=0$)'
             notes: 'Near-horizon limit of $N$ M5-branes, with $L^3=\pi N\ell_p^3$.'
@@ -89,6 +90,7 @@ dimensions:
             fields:
               - 'ds^2=4L^2ds^2(\mathrm{AdS}_7)+L^2\Big[d\alpha^2+\tfrac14\sin^2\!\alpha\big((d\psi+\cos\beta\,d\phi)^2+d\beta^2+\sin^2\!\beta\,d\phi^2\big)\Big]'
               - 'G=\tfrac38L^3\sin^3\!\alpha\,\sin\beta\;d\alpha\wedge d\beta\wedge d\phi\wedge d\psi,\qquad \psi\sim\psi+4\pi/k'
+            susy_counted: 'local count 32 (locally AdS$_7\times S^4$); the $\mathbb Z_k$ quotient keeps 16'
             check: m11/ads/ads7xs4-zk.json
             checked: 'field equations pass for both orientations (local check; the quotient is global)'
             notes: 'Locally AdS$_7\times S^4$. The $\mathbb Z_k$ acts on the Hopf fibre of the $S^3$ at fixed $\alpha$, freely except at the poles $\alpha=0,\pi$; with the orientation fixed by the Killing spinors it keeps one chirality and so 16 supercharges. Dual to M5-branes probing $\mathbb C^2/\mathbb Z_k$.'
@@ -148,6 +150,7 @@ dimensions:
               - 'e^D=\frac{4\big(\tfrac14-y^2\big)}{(1-u_1^2-u_2^2)^2},\qquad 0<y<\tfrac12'
               - 'ds^2=\kappa^{2/3}e^{2\tilde\lambda}\Big[4ds^2(\mathrm{AdS}_5)+y^2e^{-6\tilde\lambda}d\Omega_2^2+\frac{4\,(d\chi+v)^2}{1-y\partial_yD}-\frac{\partial_yD}{y}\big(dy^2+e^D(du_1^2+du_2^2)\big)\Big]'
               - 'G=2\kappa\,d\big[y^3e^{-6\tilde\lambda}(d\chi+v)\big]\wedge\mathrm{vol}(S^2)'
+            susy_counted: '16'
             check: m11/ads/maldacena-nunez-n2.json
             checked: 'field equations pass for both orientations, with the general flux above (whose $-y\,dv+\tfrac12\partial_ye^D\,dx_1\wedge dx_2$ part vanishes here)'
             notes: 'M5-branes wrapped on a Riemann surface $H^2/\Gamma$ of genus $g>1$ (here the Poincaré disc, curvature $-1$), with the $\mathcal N=2$ twist. The LLM solution with $D$ separable in $y$; $\partial_\chi$ is the U(1)$_r$ and the $S^2$ the SU(2)$_R$.'
@@ -158,6 +161,7 @@ dimensions:
             fields:
               - 'V=\eta\log\rho+\epsilon(\rho^2-2\eta^2),\qquad y=\rho\partial_\rho V,\qquad \log r=\partial_\eta V,\qquad e^D=\rho^2/r^2'
               - '\text{metric and flux: the general form above, with }x_1+ix_2=re^{i\beta}'
+            susy_counted: '16'
             check: m11/ads/llm-axisymmetric-example.json
             checked: 'field equations pass for both orientations; the Toda equation holds identically (checked symbolically). This is the solution that fixes the general flux'
             notes: 'A local solution built by the Gaiotto–Maldacena electrostatic map [GM09], chosen because $D$ does not separate in $y$. No regularity or flux quantisation is imposed: it is a test of the general form, not a physical Gaiotto–Maldacena background (those need line charges along $\rho=0$).'
@@ -185,6 +189,7 @@ dimensions:
               - 'ds^2=e^{2\lambda}\Big[ds^2(\mathrm{AdS}_5)+e^{-6\lambda}\big(F_1d\tilde s^2(C_1)+F_2d\tilde s^2(C_2)+\sec^2\!\zeta\,dy^2\big)+\tfrac{1}{9m^2}\cos^2\!\zeta\,(d\psi+\tilde P)^2\Big],\quad F_i=\tfrac13(a_i-k_iy^2)'
               - 'k_1=-k_2=1,\ m=1,\ a_2=3a_1=a,\ c=0:\qquad e^{6\lambda}=y^2+a,\qquad \cos^2\!\zeta=\frac{a-3y^2}{a+y^2}'
               - '\tilde P=-\cos\theta\,d\nu-\frac{dX}{Y},\qquad G\ \text{from the product-base flux of [GMSW04] §5.3}'
+            susy_counted: '8'
             check: m11/ads/maldacena-nunez-n1.json
             checked: 'field equations pass for both orientations, with the formulas exactly as published'
             notes: 'M5-branes on a holomorphic curve $H^2/\Gamma$ in a Calabi–Yau threefold. The degenerate limit of the $S^2\times H^2$ product solution [GMSW04, §5.4]; smooth with $\psi\sim\psi+4\pi$, as a squashed $S^4$ fibred over $H^2$.'
@@ -196,6 +201,7 @@ dimensions:
               - 'ds^2=e^{2\lambda}\Big[ds^2(\mathrm{AdS}_5)+\tfrac13e^{-6\lambda}(1-y^2)d\tilde s^2(\mathrm{KE}_4)+e^{-6\lambda}\sec^2\!\zeta\,dy^2+\tfrac1{9m^2}\cos^2\!\zeta\,(d\psi+\tilde P)^2\Big]'
               - 'e^{6\lambda}=\frac{2m^2(1-y^2)^2}{cy+2+2y^2},\qquad\cos^2\!\zeta=\frac{1-6y^2-2cy^3-3y^4}{(1-y^2)^2},\qquad d\tilde P=\tilde J'
               - 'G=\frac{4y^3+3cy^2+12y+c}{18m^2(y^2-1)}\widetilde{\mathrm{vol}}_4+\frac{y^4-6y^2-2cy-3}{9m^2(y^2-1)^2}\tilde J\wedge dy\wedge(d\psi+\tilde P)'
+            susy_counted: '8'
             check: m11/ads/gmsw-ke-s2xs2.json
             checked: 'field equations pass for both orientations, with the formulas exactly as published'
             notes: 'Kähler–Einstein base with $k=1$, $b=1$ [GMSW04, §4.1]; regular for $0\le c<4$ between the two real roots of $3y^4+2cy^3+6y^2-1$, with $\psi\sim\psi+2\pi$. Checked with $0\le c<1$.'
@@ -205,6 +211,7 @@ dimensions:
             supercharges: 8
             fields:
               - '\text{as above, with }d\tilde s^2(\mathbb{CP}^2)=6\Big[d\mu^2+\tfrac14\sin^2\!\mu\big(\sigma_1^2+\sigma_2^2+\cos^2\!\mu\,\sigma_3^2\big)\Big],\quad\tilde P=\tfrac32\sin^2\!\mu\,\sigma_3'
+            susy_counted: '8'
             check: m11/ads/gmsw-ke-cp2.json
             checked: 'field equations pass for both orientations'
             notes: 'The same family on $\mathbb{CP}^2$ [GMSW04, §4.1]. The connection coefficient $\tfrac32$ was fixed by the check.'
@@ -215,6 +222,7 @@ dimensions:
             fields:
               - 'e^{6\lambda}=\frac{2m^2(a-y^2)}{1-cy},\qquad\cos^2\!\zeta=\frac{a-3y^2+2cy^3}{a-y^2},\qquad F_1=\tfrac{1-cy}{6m^2}e^{6\lambda},\ F_2=1'
               - 'G=\frac{ca-2y+cy^2}{6m^2(a-y^2)}\mathrm{vol}(S^2)\wedge\mathrm{vol}(T^2)-\frac{2(1-cy)}{9m^2}dy\wedge(d\psi+\tilde P)\wedge\mathrm{vol}(S^2)-\frac{a+y^2-2acy}{3m^2(a-y^2)^2}dy\wedge(d\psi+\tilde P)\wedge\mathrm{vol}(T^2)'
+            susy_counted: '8'
             check: m11/ads/gmsw-s2xt2.json
             checked: 'field equations pass for both orientations, with the formulas exactly as published'
             notes: '[GMSW04, §5.1], $k=1$. Regular and compact for $0<a<1$, $c=1$, with $y$ between the two smallest roots of $a-3y^2+2y^3$. Checked with $c=1$, $0.4<a<0.6$.'
@@ -225,6 +233,7 @@ dimensions:
             fields:
               - 'ds^2=e^{2\lambda}\Big[ds^2(\mathrm{AdS}_5)+e^{-6\lambda}\big(F_1d\tilde s^2(C_1)+F_2d\tilde s^2(C_2)+\sec^2\!\zeta\,dy^2\big)+\tfrac{1}{9m^2}\cos^2\!\zeta\,(d\psi+\tilde P)^2\Big],\quad F_i=\tfrac13(a_i-k_iy^2)'
               - 'e^{6\lambda}=\frac{2m^2(y^2-k_1a_1)(y^2-k_2a_2)}{2y^2+cy+k_1a_1+k_2a_2},\qquad\cos^2\!\zeta=\frac{k_1k_2a_1a_2-3(k_1a_1+k_2a_2)y^2-2cy^3-3y^4}{(y^2-k_1a_1)(y^2-k_2a_2)}'
+            susy_counted: '8'
             check: m11/ads/gmsw-s2xs2-product.json
             checked: 'field equations pass for both orientations, with the formulas exactly as published'
             notes: 'General product solution [GMSW04, §5.3], a three-parameter family $(a_1,a_2,c)$; $a_1=a_2$ gives the KE case. Flux in [GMSW04] §5.3 (in m11/ads). Checked with $k_1=k_2=1$, $a_1=1$, $1.5<a_2<2$, $0\le c<0.3$.'
@@ -234,6 +243,7 @@ dimensions:
             supercharges: 8
             fields:
               - '\text{as above with }k_1=1,\ k_2=-1'
+            susy_counted: '8'
             check: m11/ads/gmsw-s2xh2-product.json
             checked: 'field equations pass for both orientations, with the formulas exactly as published'
             notes: '[GMSW04, §5.3]. Regular but non-compact; its degenerate limit is Maldacena–Núñez $\mathcal N=1$. Checked with $a_1=1$, $3<a_2<4$.'
@@ -244,6 +254,7 @@ dimensions:
             fields:
               - 'ds^2=y^{-1/3}\Big[ds^2(\mathrm{AdS}_5)+y\,d\tilde s^2(\mathbb R^4)+\frac{y\,dy^2}{1-4m^2y^3}+\tfrac{1-4m^2y^3}{9m^2}d\psi^2\Big]'
               - 'G=-\widetilde{\mathrm{vol}}_4-\tfrac43\,y\,dy\wedge d\psi\wedge\tilde J'
+            susy_counted: '8'
             check: m11/ads/gmsw-flat-base.json
             checked: 'field equations pass for both orientations, with the formulas exactly as published'
             notes: 'The $k=0$ case of [GMSW04] with $c=1$; locally $T^4$ or K3 base. Not regular and compact.'
@@ -282,6 +293,7 @@ dimensions:
             fields:
               - 'ds^2=\frac{L^2}{z^2}\big(-dt^2+dx_1^2+dx_2^2+dz^2\big)+4L^2d\Omega_7^2'
               - 'G=\frac{3L^3}{z^4}\,dt\wedge dx_1\wedge dx_2\wedge dz'
+            susy_counted: '32'
             check: m11/ads/ads4xs7.json
             checked: 'field equations pass for both orientations'
             notes: 'Near-horizon limit of $N$ M2-branes.'
@@ -292,6 +304,7 @@ dimensions:
             fields:
               - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
               - 'ds^2(S^7)=d\alpha^2+\cos^2\!\alpha\,d\Omega_3^2+\sin^2\!\alpha\,d\tilde\Omega_3^2,\qquad (\psi_1,\psi_2)\sim(\psi_1,\psi_2)+\tfrac{4\pi}k(1,1)'
+            susy_counted: 'local count 32 (locally AdS$_4\times S^7$); the $\mathbb Z_k$ quotient keeps 24 for $k>2$'
             check: m11/ads/abjm.json
             checked: 'field equations pass for both orientations (local check; the quotient is global)'
             notes: 'Each $S^3$ is written as a Hopf fibration with fibre angle $\psi_i$; the $\mathbb Z_k$ is the overall phase of $\mathbb C^4$. Dual to U$(N)_k\times$U$(N)_{-k}$ Chern–Simons-matter theory. Supercharge count from [ABJM08], not machine-checked.'
@@ -312,6 +325,7 @@ dimensions:
             fields:
               - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
               - 'ds^2(Y_7)=\tfrac1{16}\Big(d\psi+\sum_{i=1}^3\cos\theta_i\,d\phi_i\Big)^2+\tfrac18\sum_{i=1}^3\big(d\theta_i^2+\sin^2\!\theta_i\,d\phi_i^2\big)'
+            susy_counted: '8'
             check: m11/ads/q111.json
             checked: 'field equations pass for both orientations'
             notes: 'Sasaki–Einstein; U(1) bundle over $S^2\times S^2\times S^2$. $\mathcal N=2$ (count from [DNP86], not machine-checked).'
@@ -322,6 +336,7 @@ dimensions:
             fields:
               - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
               - 'ds^2(Y_7)=\tfrac1{16}\big(d\psi+\tfrac32\sin^2\!\mu\,\sigma_3+\cos\theta\,d\phi\big)^2+\tfrac34\Big[d\mu^2+\tfrac14\sin^2\!\mu\big(\sigma_1^2+\sigma_2^2+\cos^2\!\mu\,\sigma_3^2\big)\Big]+\tfrac18\big(d\theta^2+\sin^2\!\theta\,d\phi^2\big)'
+            susy_counted: '8'
             check: m11/ads/m111.json
             checked: 'field equations pass for both orientations; the coefficient $\tfrac32$ of the $\mathbb{CP}^2$ connection was fixed by the check'
             notes: 'Sasaki–Einstein; U(1) bundle over $\mathbb{CP}^2\times S^2$, with $\sigma_i$ left-invariant forms on SU(2). $\mathcal N=2$ (count from [DNP86], not machine-checked).'
@@ -332,6 +347,7 @@ dimensions:
             fields:
               - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
               - 'ds^2(Y_7)=\tfrac95\Big[d\mu^2+\tfrac14\sin^2\!\mu\,\omega_i\omega_i+\tfrac{\lambda^2}4\big(\nu_i+\cos\mu\,\omega_i\big)^2\Big],\qquad\lambda^2=\tfrac15'
+            susy_counted: '4 for the orientation in the file; the other orientation is not supersymmetric'
             check: m11/ads/squashed-s7.json
             checked: 'field equations pass for both orientations (they cannot tell the two squashings apart); the overall factor $\tfrac95$ was fixed by the check'
             notes: '$S^3$ bundle over $S^4$ with $\omega_i=\sigma_i-\Sigma_i$, $\nu_i=\sigma_i+\Sigma_i$ from two sets of SU(2) left-invariant forms; $\lambda^2=1$ with factor 1 is the round $S^7$. Weak $G_2$ holonomy; one orientation preserves $\mathcal N=1$, the skew-whiffed one none [DNP86].'
@@ -342,6 +358,7 @@ dimensions:
             fields:
               - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
               - 'ds^2(Y_7)=\tfrac9{16}\eta^2+\tfrac34\big(|dz|^2-\eta^2\big),\qquad \eta=\mathrm{Im}(\bar z\cdot dz),\quad z=\tfrac1{\sqrt2}(n_1+in_2),\ n_1\perp n_2\in S^4'
+            susy_counted: '8'
             check: m11/ads/v52.json
             checked: 'field equations pass for both orientations; the metric is Einstein with $\mathrm{Ric}=6g$ (checked numerically before adding the flux)'
             notes: 'Sasaki–Einstein Stiefel manifold, the link of $\sum_iz_i^2=0$ in $\mathbb C^5$. Built here from the round $S^9$: $|dz|^2-\eta^2$ is the induced Fubini–Study metric on the quadric $Q_3\subset\mathbb{CP}^4$ (Kähler–Einstein with $\mathrm{Ric}=6$), rescaled to $\mathrm{Ric}=8$ with the Reeb fibre to match. $\mathcal N=2$ (count from the literature).'
@@ -352,6 +369,7 @@ dimensions:
             fields:
               - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
               - 'ds^2(Y_7)=\tfrac12\Big[ds^2(\mathbb{CP}^2)+\tfrac12\sum_i\big(\Sigma_i+A_i\big)^2\Big]'
+            susy_counted: '12: the curvature kernel alone gives 16, and the derivative condition $D_PR_{MN}$ cuts it to 12'
             check: m11/ads/n010.json
             checked: 'field equations pass for both orientations; the fibre size $\tfrac12$ and the coupling to $A_i$ were fixed by the check (Einstein with $\mathrm{Ric}=3g$ before rescaling)'
             notes: '3-Sasakian: an SO(3) bundle over $\mathbb{CP}^2$ (Fubini–Study, $\mathrm{Ric}=6g$ as written in m11/ads/n010.json), with $A_i$ the anti-self-dual part of the Levi-Civita connection and $\Sigma_i$ left-invariant forms on SO(3). 3d $\mathcal N=3$ (count from [DNP86], not machine-checked).'
@@ -362,6 +380,7 @@ dimensions:
             fields:
               - 'G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4),\qquad ds^2=L^2ds^2(\mathrm{AdS}_4)+4L^2ds^2(Y_7)'
               - 'ds^2(Y_7)=\tfrac9{10}\Big[ds^2(\mathbb{CP}^2)+\tfrac1{10}\sum_i\big(\Sigma_i+A_i\big)^2\Big]'
+            susy_counted: '4'
             check: m11/ads/n010-squashed.json
             checked: 'field equations pass for both orientations; $\lambda^2=\tfrac1{10}$ found by the check (Einstein with $\mathrm{Ric}=\tfrac{27}5g$ before rescaling)'
             notes: 'The second Einstein metric on the 3-Sasakian space, with the fibre squashed by $\tfrac15$ as for the squashed $S^7$; a proper weak-$G_2$ structure, so 3d $\mathcal N=1$ for one orientation. Count from the literature, not machine-checked.'
@@ -384,6 +403,7 @@ dimensions:
               - 'ds^2=\Delta^{-1}\big[e^{2r/L}(-dt^2+dx_1^2+dx_2^2)+dr^2\big]+3^{3/2}L^2\Delta^{1/2}ds^2_7,\qquad \Delta=\big(\tfrac32\xi^2\big)^{-2/3}'
               - 'ds^2_7=\rho^2|dz|^2+\rho^{-6}|dw|^2+\frac{\sinh^2\chi}{\xi^2}\big(\mathrm{Im}(\bar z\cdot dz)-\mathrm{Im}(\bar w\,dw)\big)^2,\quad \xi^2=\rho^{-2}|z|^2+\rho^6|w|^2,\quad \rho=3^{1/8},\ \sinh^2\chi=\tfrac12'
               - 'G=2\,d\Big[\tfrac{3^{3/4}}4e^{3r/L}dt\wedge dx_1\wedge dx_2+3^{11/4}L^3\,\mathrm{Re}\,\frac{z^{[1}dz^2\wedge dz^{3]}\wedge d\bar w-\bar w\,dz^1\wedge dz^2\wedge dz^3}{2(|z|^2+3|w|^2)}\Big]'
+            susy_counted: '8'
             check: m11/ads/cpw.json
             checked: 'field equations pass with $\epsilon_{t x_1x_2r\cdots}=-1$ in the coordinate order of the file, as written by [KPR09] with their $F$ doubled ($G=2F$) to match the 11d conventions here, and the antisymmetrisation of weight $\tfrac13$'
             notes: 'The IR fixed point of the mass deformation of ABJM [CPW02], with SU(3)$\times$U(1) symmetry. $(z^1,z^2,z^3,w)\in\mathbb C^4$ with $|z|^2+|w|^2=1$ is the $S^7$. Topologically $S^7$ but stretched, warped and with internal flux. The GMPS form [GMPS12, §4.2] (with $\mathbb{CP}^2$ base) was tried first and did not pass as read; the embedding form here is from [KPR09].'
@@ -395,6 +415,7 @@ dimensions:
               - 'm^2ds^2=\Delta^{-2/5}\Big[\frac{a_1}{u^2}\big(dx^2_{1,2}+du^2\big)+a_2\,ds^2(H^3)\Big]+\Delta^{4/5}\Big[e^{2q\Lambda}DY^aDY^a+e^{-2p\Lambda}dY^\alpha dY^\alpha\Big],\quad \Delta^{-6/5}=e^{-2q\Lambda}\big(Y^aY^a+e^{10\Lambda}Y^\alpha Y^\alpha\big)'
               - 'p=3,\ q=2,\ e^{10\Lambda}=2,\ a_1=e^{8\Lambda},\ a_2=2e^{-2\Lambda},\ m=1;\qquad DY^a=dY^a+\omega^a{}_bY^b,\ F^{ab}=R^{ab}(H^3)'
               - 'G=-\frac{U}{\Delta_C^2}\,\tfrac1{4!}\epsilon_{i_1\cdots i_5}Y^{i_1}DY^{i_2}\cdots DY^{i_5}+\frac1{4\Delta_C}\epsilon_{i_1\cdots i_5}F^{i_1i_2}\wedge DY^{i_3}\wedge DY^{i_4}\,T_{i_5j}Y^j,\quad \Delta_C=T_{ij}Y^iY^j,\ U=2T_{ij}T_{jk}Y^iY^k-\Delta_C\,T_{ii}'
+            susy_counted: '8'
             check: m11/ads/m5-slag-h3.json
             checked: 'field equations pass for both orientations. The metric is [GMMW06] eq. (81) with its Table 2 values, except that unit-curvature $H^3$ ($R=-6$) needs $a_2=2e^{-2\Lambda}$ (the table is consistent with $R=-3$). The flux has the form of the $S^4$ reduction with $T=c\,\mathrm{diag}(1,1,1,2,2)$, $c^5=\tfrac14$; its two coefficients were fixed by $dG=0$ and the field equations'
             notes: 'Pernici–Sezgin solution of 7d gauged supergravity, uplifted: M5-branes wrapped on a special Lagrangian $H^3/\Gamma$ in a Calabi–Yau threefold, dual to 3d $\mathcal N=2$ SCFTs (the 3d–3d correspondence). Upper half-space $H^3$ with spin connection $\omega$; $Y^a$ on the twisted $S^2$, $Y^\alpha$ on the U(1)$_R$ circle.'
@@ -412,6 +433,7 @@ dimensions:
               - 'm^2ds^2=\Delta^{-2/5}\Big[\frac{a_1}{u^2}\big(dx^2_{1,2}+du^2\big)+a_2\,ds^2(H^3)\Big]+\Delta^{4/5}\Big[e^{2q\Lambda}DY^aDY^a+e^{-2p\Lambda}dY^\alpha dY^\alpha\Big],\quad \Delta^{-6/5}=e^{-2q\Lambda}\big(Y^aY^a+e^{10\Lambda}Y^\alpha Y^\alpha\big)'
               - 'p=4,\ q=1,\ e^{10\Lambda}=\tfrac85,\ a_1=\tfrac{25}{16}e^{4\Lambda},\ a_2=2e^{-6\Lambda},\ m=1;\qquad B^{ij}=\tfrac12\omega^{ij},\ B^{i4}=\tfrac14\epsilon_{ijk}\omega^{jk}'
               - 'G=-\frac{U}{\Delta_C^2}\,\tfrac1{4!}\epsilon_{i_1\cdots i_5}Y^{i_1}DY^{i_2}\cdots DY^{i_5}+\frac1{4\Delta_C}\epsilon_{i_1\cdots i_5}F^{i_1i_2}\wedge DY^{i_3}\wedge DY^{i_4}\,T_{i_5j}Y^j,\quad \Delta_C=T_{ij}Y^iY^j,\ U=2T_{ij}T_{jk}Y^iY^k-\Delta_C\,T_{ii}'
+            susy_counted: '4'
             check: m11/ads/m5-associative-h3.json
             checked: 'field equations pass for both orientations, with the same factor 2 in $a_2$ as for SLag; the twist (one SU(2) factor of SO(4)) and the flux coefficients were fixed by the check'
             notes: 'Acharya–Gauntlett–Kim solution [AGK01], uplifted: M5-branes on an associative $H^3/\Gamma$ in a $G_2$-holonomy manifold, dual to 3d $\mathcal N=1$ SCFTs. [GMMW06] §9.4 gives the same metric as $4\Delta^{1/3}X^8[ds^2(\mathrm{AdS}_4)+\tfrac45ds^2(\Sigma_3)]+\dots$ with $X=(5/8)^{1/5}$.'
@@ -422,6 +444,7 @@ dimensions:
             fields:
               - 'ds^2=e^{2A}ds^2(\mathrm{AdS}_4)+e^{-2A}ds^2(\mathrm{CY}_3)+dy^2,\qquad R(\mathrm{AdS}_4)\text{ of radius }1/\Lambda_2'
               - 'G=-k\,\omega\wedge\omega+3\Lambda_2e^{-4A}\,\mathrm{Re}\,\Omega\wedge dy,\qquad A^\prime=\sqrt{k^2e^{8A}-\Lambda_2^2e^{-2A}}'
+            susy_counted: '4'
             check: m11/ads/lukas-saffin-cy.json
             checked: 'field equations pass for both orientations with the formulas exactly as published (flat local patch of the Calabi–Yau, $A(y)$ integrated by the checker)'
             notes: 'The $c=0$ member of the [LS04] family of SU(3)-structure solutions with singlet flux. It lives on a half-line in $y$, from $A=\tfrac15\ln(\Lambda_2/k)$ at $y\to-\infty$ to a curvature singularity where $A$ diverges. The general family has a nearly-Kähler six-manifold in place of CY$_3$ and is defined by three ODEs; not yet catalogued.'
@@ -433,6 +456,7 @@ dimensions:
               - 'ds^2=e^{2A}ds^2(\mathrm{AdS}_4)+e^{-2\alpha}ds^2_{\mathrm{nK}}+dy^2,\qquad e^{-\alpha}=c/h'
               - 'G=-\tfrac16Qe^{-4\alpha}\omega\wedge\omega-c_1e^{-3\alpha}\Omega_+\wedge dy,\qquad c_1=-\tfrac14Q\sin\chi-\tfrac32\Lambda_2e^{-A}'
               - 'A^\prime=\tfrac16Q\cos\chi,\quad Q^\prime=\frac{(7+\cos^2\chi)Q^2-24\Lambda_2e^{-A}Q\sin\chi-108\Lambda_2^2e^{-2A}}{12\cos\chi},\quad \chi^\prime=-\tfrac12Q\sin\chi-2\Lambda_2e^{-A}'
+            susy_counted: '4'
             check: m11/ads/lukas-saffin-nk.json
             checked: 'field equations pass for both orientations with the formulas exactly as published; the three ODEs are integrated by the checker from $y=0$'
             notes: 'The general [LS04] solution with $c\neq0$, here on the homogeneous nearly-Kähler $S^3\times S^3$ (frames $\tfrac12(A_i+B_i)$, $\tfrac{\sqrt3}2(A_i-B_i)$ from two sets of left-invariant forms; $d\omega=3c\,\Omega_-$, $d\Omega_+=2c\,\omega\wedge\omega$ with $c=-\tfrac13$, checked symbolically). [LS04] found numerically that these solutions live on a finite interval in $y$ with curvature singularities at both ends. Local check near $y=0$ with $\Lambda_2=\tfrac12$, $A=0$, $Q=1$, $\chi=\tfrac3{10}$.'
@@ -470,6 +494,7 @@ dimensions:
             fields:
               - 'ds^2=L^2\Big[\cosh^2(2mr)ds^2(\mathrm{AdS}_3)+dr^2+\frac1{m^2}\Big(ds^2(\mathbb{CP}^3)+\tanh^2(2mr)(V^0)^2\Big)\Big]'
               - 'G=6mL^3\cosh^3(2mr)\tanh(2mr)\,\mathrm{vol}(\mathrm{AdS}_3)\wedge dr-\frac{2L^3}{m^3\cosh(2mr)}J^0\wedge J^0+\frac{2L^3\sinh(2mr)}{m^2\cosh^2(2mr)}dr\wedge V^0\wedge J^0'
+            susy_counted: '16'
             check: m11/ads/u4-squashed-80.json
             checked: 'field equations pass (orientation $+1$ in the file order). The flux printed in [LLMac21] eq. (5.15) fails; three typos were corrected: the electric term needs the warp factor $e^{3A}=L^3\cosh^3(2mr)$ (their ansatz is $G=e^{3A}\mathrm{vol}(\mathrm{AdS}_3)\wedge F_1+F_4$), the magnetic terms carry $L^3$ not $L^2$, and $dG=0$ fixes the sign of the $dr\wedge V^0\wedge J^0$ term. Found by fitting the general closed U(4)-invariant flux to the Einstein equation pointwise'
             notes: 'Interpolates between AdS$_4\times S^7$ as $r\to\infty$ and a regular end at $r=0$ where the U(1) fibre shrinks. Candidate dual of an $\mathfrak{su}(1,1|4)$ defect in ABJM. $V^0=\mathrm{Im}(\bar Z\cdot dZ)$, $J^0=\tfrac i2d\bar Z\wedge dZ$, $ds^2(\mathbb{CP}^3)=|dZ|^2-(V^0)^2$ for $Z\in S^7\subset\mathbb C^4$.'
@@ -480,6 +505,7 @@ dimensions:
             fields:
               - 'ds^2=\frac{L^2}{\cos^2\frac r2\sin^{4/3}\frac r2}\Big((5+3\cos r)ds^2(\mathrm{AdS}_3)+\frac9{4m^2}\frac{\sin^4\frac r2}{5+3\cos r}dr^2+\frac9{2m^2}\sin^2r\,ds^2(S^7)\Big)'
               - 'G=-L^3\frac{(5+3\cos r)(1+7\cos r)}{2\sqrt2\sin^3\frac r2\cos^4\frac r2}\mathrm{vol}(\mathrm{AdS}_3)\wedge dr+\frac{54\sqrt2L^3}{m^3}d\big(\cos\tfrac r2\,\Phi^0\big)'
+            susy_counted: '16'
             check: m11/ads/spin7-80.json
             checked: 'field equations pass as printed in [LLMac21] eq. (5.30) (orientation $-1$ in the file order), with $\Phi^0$ the Spin(7)-invariant three-form on the unit $S^7$ built from the Cayley form'
             notes: 'Interpolates between an O2-plane-like singularity at $r=0$ and AdS$_4\times S^7$ at $r\to\pi$; candidate dual of an $\mathfrak f_4$ defect in Chern–Simons-matter theory.'
@@ -500,6 +526,7 @@ dimensions:
             fields:
               - 'ds^2=L^2ds^2(\mathrm{AdS}_3)+R_1^2d\Omega_3^2+R_2^2d\tilde\Omega_3^2+dy_1^2+dy_2^2,\qquad \frac1{L^2}=\frac1{R_1^2}+\frac1{R_2^2}'
               - 'G=2\Big[\frac{\mathrm{vol}(\mathrm{AdS}_3)}L+\frac{\mathrm{vol}(S^3_1)}{R_1}+\frac{\mathrm{vol}(S^3_2)}{R_2}\Big]\wedge dy_1'
+            susy_counted: '16'
             check: m11/ads/ads3-s3-s3-t2.json
             checked: 'field equations pass for both orientations; radii and flux derived here from the field equations'
             notes: 'Large $\mathcal N=(4,4)$ with $D(2,1;\gamma)^2$ symmetry, $\gamma=R_1^2/R_2^2$; the lift of the IIA solution AdS$_3\times S^3\times S^3\times S^1$ ($y_2$ the M-theory circle). The flat-$\Sigma$ member of the [DEGK08] class. Supercharge count from the literature.'
@@ -511,6 +538,7 @@ dimensions:
               - 'ds^2=f_1^2ds^2(\mathrm{AdS}_3)+f_2^2d\Omega_3^2+f_3^2d\tilde\Omega_3^2+\rho^2|dw|^2,\qquad C=b_1\hat e^{012}+b_2\hat e^{345}+b_3\hat e^{678}'
               - 'f_1^6=\frac{h^2W_+W_-}{c_1^6(|G|^2-1)^2},\ f_2^6=\frac{h^2(|G|^2-1)W_-}{c_2^3c_3^3W_+^2},\ f_3^6=\frac{h^2(|G|^2-1)W_+}{c_2^3c_3^3W_-^2},\ \rho^6=\frac{|\partial_wh|^6(|G|^2-1)W_+W_-}{c_2^3c_3^3h^4}'
               - 'W_+=|G+i|^2+\gamma(|G|^2-1),\quad W_-=|G-i|^2+\gamma^{-1}(|G|^2-1),\qquad \partial_wG=\tfrac12(G+\bar G)\partial_w\ln h'
+            susy_counted: '16'
             check: m11/ads/degk-example.json
             checked: 'field equations pass (orientation $+1$) for $h=y$ on the upper half-plane and $\Phi=\tfrac12(y^2+pxy^2+qx)$, with $\gamma$, $p$, $q$ sampled, using the metric factors and potentials $b_i$ of [BDEK13] eqs. (2.11), (3.3)–(3.4) as published. One correction: $\Phi$ must be normalised by $\partial_w\Phi=\bar G\,\partial_wh$ (their eq. (3.2)); the coordinate form written just after it, $G=\tfrac12(\partial_y\Phi-i\partial_x\Phi)$, is off by a factor 2 and fails'
             notes: 'The local form of all half-BPS solutions with $D(2,1;\gamma)\oplus D(2,1;\gamma)$ symmetry [DEGK08, BDEK13], specified by a harmonic $h$ and a complex $G$ on $\Sigma$. The example is local (no regularity imposed); regular global solutions glue AdS$_4\times S^7$ and AdS$_7\times S^4$ regions and M5-brane sources [BDEK13].'
@@ -526,6 +554,7 @@ dimensions:
             supercharges: 8
             fields:
               - 'ds^2=L^2ds^2(\mathrm{AdS}_3)+\tfrac{L^2}4d\Omega_2^2+ds^2(\mathrm{CY}_3),\qquad G=\tfrac L2\,\mathrm{vol}(S^2_{\text{unit}})\wedge J'
+            susy_counted: '8'
             check: m11/ads/ads3-s2-cy3.json
             checked: 'field equations pass for both orientations, in the form of [GMMW06] eq. (CYsol) with $m=1/L$ (flat local patch of the Calabi–Yau)'
             notes: 'Near-horizon limit of M5-branes on a Kähler (ample) divisor of a Calabi–Yau threefold, the Maldacena–Strominger–Witten black string; dual to 2d $\mathcal N=(4,0)$ SCFTs (small $\mathcal N=4$, SU(2) from the $S^2$). Appears in [GMMW06] in both the Kähler four-cycle and co-associative classes.'
@@ -537,6 +566,7 @@ dimensions:
               - 'ds^2=\Delta\Big(\frac{u}{\sqrt{\hat h_4h_8}}ds^2(\mathrm{AdS}_3)+\sqrt{\frac{\hat h_4}{h_8}}ds^2(\mathrm{CY}_2)+\frac{\sqrt{\hat h_4h_8}}u\,d\rho^2\Big)+\frac{h_8^2}{\Delta^2}ds^2(S^3/\mathbb Z_k),\quad \Delta=\frac{h_8^{1/2}(4\hat h_4h_8+u^{\prime2})^{1/3}}{2^{2/3}\hat h_4^{1/6}u^{1/3}}'
               - 'G=-d\Big(\frac{uu^\prime}{2\hat h_4}+2\rho h_8\Big)\wedge\widehat{\mathrm{vol}}_{\mathrm{AdS}_3}+2h_8\,d\Big(-\rho+\frac{uu^\prime}{4\hat h_4h_8+u^{\prime2}}\Big)\wedge\widehat{\mathrm{vol}}_{S^3/\mathbb Z_k}-\partial_\rho\hat h_4\,\widehat{\mathrm{vol}}_{\mathrm{CY}_2}'
               - 'u,\ \hat h_4\ \text{linear in }\rho,\qquad h_8=k'
+            susy_counted: '16 locally on the flat patch of CY$_2$, also with the derivative condition (enhanced on $T^4$); 8 for a generic CY$_2$'
             check: m11/ads/m-strings.json
             checked: 'field equations pass with the formulas exactly as published (orientation $+1$ in the file order; flat local patch of CY$_2$; $u$, $\hat h_4$ linear with sampled coefficients)'
             notes: 'Lift of massless IIA AdS$_3\times S^2\times\mathrm{CY}_2$ solutions with D2-D4-D6-NS5 branes; the D6 charge becomes the $\mathbb Z_k$ of the $S^3$. Dual to (0,4) quivers of M-strings [LNRS20]. Piecewise-linear $\hat h_4$, $u$ glue such local pieces into global solutions.'
@@ -554,6 +584,7 @@ dimensions:
               - 'm^2ds^2=\Delta^{-2/5}\Big[\frac{a_1}{u^2}\big(-dt^2+dx^2+du^2\big)+a_2\,ds^2(H^4)\Big]+\Delta^{4/5}\Big[e^{4\Lambda}DY^aDY^a+e^{-6\Lambda}dY^\alpha dY^\alpha\Big],\quad \Delta^{-6/5}=e^{-4\Lambda}\big(Y^aY^a+e^{10\Lambda}Y^\alpha Y^\alpha\big)'
               - 'e^{10\Lambda}=3,\ a_1=\tfrac49e^{8\Lambda},\ a_2=3e^{-2\Lambda},\ m=1;\qquad DY^a=dY^a-\epsilon_{abc}A^cY^b,\ A^c=\tfrac12\omega_{ij}J^{c\,ij}'
               - 'G=-\frac{U}{\Delta_C^2}\,\tfrac1{4!}\epsilon_{i_1\cdots i_5}Y^{i_1}DY^{i_2}\cdots DY^{i_5}+\frac1{4\Delta_C}\epsilon_{i_1\cdots i_5}F^{i_1i_2}\wedge DY^{i_3}\wedge DY^{i_4}\,T_{i_5j}Y^j,\quad T=c\,\mathrm{diag}(1,1,1,3,3)'
+            susy_counted: '4'
             check: m11/ads/m5-coassociative-h4.json
             checked: 'field equations pass for both orientations. As for the AdS$_4$ wrapped-M5 solutions, unit-curvature $H^4$ ($R=-12$) needs $a_2$ three times the Table 2 value of [GMMW06], whose normalisation is $R=-4$ (their §9.2); flux coefficients fixed by $dG=0$ and the field equations'
             notes: 'Gauntlett–Kim–Waldram solution of 7d gauged supergravity [GKW00], uplifted: M5-branes on a co-associative $H^4/\Gamma$ in a $G_2$-holonomy manifold, with the $S^2\subset S^4$ twisted by the self-dual part of the $H^4$ spin connection. Dual to 2d $\mathcal N=(2,0)$ SCFTs [GMMW06].'
@@ -597,6 +628,7 @@ dimensions:
             fields:
               - 'ds^2=L^2\Big[\tfrac1{16}ds^2(\mathrm{AdS}_2)+\tfrac18ds^2(H^2)+ds^2(\mathrm{KE}_6)+\big(\eta+\tfrac14P\big)^2\Big],\qquad dP=\mathrm{vol}(H^2),\ d\eta=2J'
               - 'G=L^3\Big[\tfrac3{64}\mathrm{vol}(\mathrm{AdS}_2)\wedge\mathrm{vol}(H^2)+\tfrac18\mathrm{vol}(\mathrm{AdS}_2)\wedge J\Big]'
+            susy_counted: '4'
             check: m11/ads/ads2-h2-se7.json
             checked: 'field equations pass for both orientations, with $\mathrm{SE}_7=Q^{1,1,1}$; radii, twist and flux fixed by fitting the structure of the minimal gauged supergravity uplift to the field equations. The twist and the $J$ term must have the same sign'
             notes: 'Near horizon of the 1/4-BPS magnetic black hole of 4d minimal gauged supergravity (M2-branes on $H^2/\Gamma$ with the universal twist), uplifted on any Sasaki–Einstein seven-manifold. A GK geometry: $Y_9$ is a U(1) bundle over $H^2\times\mathrm{KE}_6$. Unit-radius AdS$_2$ and $H^2$. Supercharge count from the literature.'
@@ -608,6 +640,7 @@ dimensions:
               - 'ds^2=e^{2A}\big(ds^2(\mathrm{AdS}_2)+(d\psi+P)^2\big)+e^{-A}\sum_{i=1}^4\frac1{l_i}ds^2(S^2_i),\qquad e^{-3A}=\sum_il_i,\ dP=-\sum_il_iJ_i'
               - 'G=\widehat{\mathrm{vol}}(\mathrm{AdS}_2)\wedge\frac{\sum_i(\sum_jl_j-l_i)J_i}{\sum_jl_j}+2\sum_{i<j}m_{ij}J_i\wedge J_j,\quad m_{12}=m_{34},\ m_{13}=m_{24},\ m_{14}=m_{23}'
               - '\sum_{i<j}l_il_j=2(m_{12}^2+m_{13}^2+m_{14}^2),\qquad m_{12}+m_{13}+m_{14}=0'
+            susy_counted: '4'
             check: m11/ads/ads2-q111-betti.json
             checked: 'field equations pass (orientation $-1$ in the file order) with [HMPZ19] eq. (3.18) as published, once the linear constraint $m_{12}+m_{13}+m_{14}=0$ (from $\sum_iL_i=0$ in their eq. (3.13)) is imposed; without it Maxwell fails'
             notes: 'Near horizon of AdS$_4$ black holes with baryonic charges: the two Betti multiplets of $Q^{1,1,1}$ are turned on. First found by Donos–Gauntlett–Kim; one of the four $S^2$ factors is the Riemann surface (here $S^2$; the same local form holds for $H^2$).'
@@ -619,6 +652,7 @@ dimensions:
               - 'ds^2=e^{2A}ds^2(\mathrm{AdS}_2)+e^{2C}(d\psi+\rho)^2+e^{-A}\Big(f\,ds^2(S^2)+f_1\Big(\frac{dx_1^2}U+U(d\phi_1+n_1x\,d\phi)^2\Big)+\sum_{i=2,3}f_i\,ds^2(S^2_i)\Big)'
               - 'U=\frac{f+\beta f^2}{f_1n_1^2},\quad f=f_0+f_1n_1x_1,\quad \beta=\frac{2(f_2+f_3)-\sqrt{4(f_2+f_3)^2+3f_2^2f_3^2\big(c_1^2-\frac4{3f_2f_3}\big)}}{3f_2f_3}'
               - 'G=e^1\wedge e^2\wedge G_2+G_4,\qquad G_2=-e^{-2A}\big[e^{2A+C}d\rho+e^AJ-e^{-C}V\wedge d(e^{2A+C})\big]'
+            susy_counted: '4'
             check: m11/ads/ads2-q111-mesonic.json
             checked: 'field equations pass (orientation $-1$ in the file order) with the general ansatz, $\mathcal N=(2,0)$ conditions (3.10), Bianchi solution (3.11) at $c_2=0$ and polynomial $U$ (3.14) of [HMPZ19]. $G_2$ is not written in the paper; it is taken from their BPS condition (2.27). Their frame $e^{2i+4}$ ($i=2,3$) should have $dx_i$ for $dx_1$'
             notes: 'A new solution of [HMPZ19] in a branch disconnected from $n_1=0$: the mesonic parameter $n_1$ fibres $\phi_1$ over the Riemann surface, and baryonic charges are forced on. Local check with $k=m=1$, $f_0=2$, $f_1=1$.'
@@ -629,6 +663,7 @@ dimensions:
             fields:
               - 'ds^2=\tfrac14\Big(\frac{v_1(3-v_1^2)}{2(9-2v_1^2+v_1^4)}\Big)^{2/3}\Big[ds^2(\mathrm{AdS}_2)+16\big(\theta-\tfrac14P_\Sigma\big)^2+(9-2v_1^2+v_1^4)\Big(\frac{ds^2(S^2)}{4v_1^2}+\frac{ds^2(\mathbb{CP}^2)}{6-2v_1^2}+\frac{ds^2(H^2)}{3+2v_1^2-v_1^4}\Big)\Big]'
               - 'G=L^3\,\mathrm{vol}(\mathrm{AdS}_2)\wedge\Big(\frac{12}{(3-v_1^2)(1+v_1^2)}J_{H^2}+\frac{3+v_1^4}{2(3-v_1^2)}J_{\mathbb{CP}^2}+\frac{(3-v_1^2)^2}{4v_1^2}J_{S^2}\Big)'
+            susy_counted: '4'
             check: m11/ads/ads2-h2-m111-kk.json
             checked: 'field equations pass for both orientations with [KK21] eqs. (4.4) and (4.7) as published ($\kappa=-1$). The graviphoton twist $\sqrt2A^0=-\tfrac14P_\Sigma$, $dP_\Sigma=\mathrm{vol}(H^2)$, is not written explicitly there and was fixed by the field equations'
             notes: 'Uplift on $M^{1,1,1}$ of the near horizon of magnetically charged AdS$_4$ black holes of Halmagyi–Petrini–Zaffaroni with baryonic charge; $\theta=d\psi+\eta$, $d\eta=\tfrac14(J_{\mathbb{CP}^2}+J_{S^2})$, $\mathbb{CP}^2$ with $R=4$. A one-parameter family in $v_1$; $v_1=1$ is the universal twist. The dyonic black holes of [KK21] (their §4.2) are not catalogued: the paper gives their 11d metric but not the four-form, which has to be constructed from their uplift formula (3.12) with the Halmagyi–Petrini–Zaffaroni near-horizon data.'
@@ -640,6 +675,7 @@ dimensions:
               - 'ds^2=\Delta^{2/3}\big(R^2ds^2(\mathrm{AdS}_2)+(12z-1)R^2ds^2(H^2)\big)+2\Delta^{-1/3}\sum_\alpha X_\alpha^{-1}\big(d\mu_\alpha^2+\mu_\alpha^2D\phi_\alpha^2\big),\quad \Delta=\sum_\alpha X_\alpha\mu_\alpha^2'
               - 'X_{1,2,3}=e^{-\phi/2},\ X_4=e^{3\phi/2},\quad e^{2\phi}=\frac{6z-1+\sqrt{(12z-1)(4z-1)}}{2z},\quad \frac1R=\frac{3e^{-\phi/2}+e^{3\phi/2}}{\sqrt2},\quad dD\phi_{1,2,3}=-z\,\mathrm{vol}(H^2),\ dD\phi_4=(3z-1)\mathrm{vol}(H^2)'
               - 'G=\sqrt2\Big[U\mathrm{vol}_4+\frac1{12z-1}\Big(\sum_{\alpha\le3}\frac{-z\,d\mu_\alpha^2\wedge D\phi_\alpha}{X_\alpha^2}+\frac{(3z-1)d\mu_4^2\wedge D\phi_4}{X_4^2}\Big)\wedge\widehat{\mathrm{vol}}(\mathrm{AdS}_2)\Big],\quad U=\sum_\alpha X_\alpha^2\mu_\alpha^2-\Delta\sum_\alpha X_\alpha'
+            susy_counted: '4'
             check: m11/ads/ads2-h2-s7-kim.json
             checked: 'field equations pass for both orientations, $z$ sampled in $(0.27,0.32)$. The metric needs the factor 2 of the uplift formula (2.3) of [Kim14], which their eq. (3.1) drops. The four-form is not written in the paper; it has the standard U(1)$^4$ uplift structure, with its two coefficients fixed here by the field equations'
             notes: 'AdS$_2\times H^2$ fixed points of the U(1)$^4$ STU truncation with charges $(z,z,z,1-3z)$, uplifted on $S^7$: M2-branes on a hyperbolic Riemann surface, interpolating between the Calabi–Yau four-fold ($z=1/3$) and five-fold ($z=1/4$) twists for $1/4<z<1/3$. GK geometries [Kim14].'
@@ -655,6 +691,7 @@ dimensions:
             supercharges: 8
             fields:
               - 'ds^2=\ell^2ds^2(\mathrm{AdS}_2)+4\ell^2d\Omega_3^2+ds^2(\mathrm{CY}_3),\qquad G=\ell\,\widehat{\mathrm{vol}}(\mathrm{AdS}_2)\wedge J'
+            susy_counted: '8'
             check: m11/ads/ads2-s3-cy3.json
             checked: 'field equations pass for both orientations (flat local patch of the Calabi–Yau); radii and flux derived here from the field equations'
             notes: 'Near horizon of the static BPS black hole of 5d supergravity from M2-branes wrapped on two-cycles of a Calabi–Yau threefold. Supercharge count from the literature.'
@@ -665,6 +702,7 @@ dimensions:
             fields:
               - 'ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathbb R^4)+ds^2(\mathrm{CY}_3),\qquad f^{-1}=\frac\mu{r^2},\ \omega=\frac j{2r^2}\sigma_3'
               - 'G=\tfrac2{\sqrt3}\,F\wedge J,\qquad A=\tfrac{\sqrt3}2f(dt+\omega)'
+            susy_counted: '8'
             check: m11/ads/nh-bmpv-cy3.json
             checked: 'field equations pass (orientation $-1$, as for the 5d solution); the lift normalisation $2/\sqrt3$ from the 5d conventions of theories.yaml was fixed by the Einstein equation. $G\wedge G\neq0$, so the Chern–Simons term is tested'
             notes: 'The 5d near-horizon BMPV solution of this repository (solutions/nh-bmpv) lifted on a Calabi–Yau threefold: AdS$_2$ fibred over a squashed $S^3$, the horizon of the rotating BPS black hole. $j=0$ is AdS$_2\times S^3\times\mathrm{CY}_3$.'

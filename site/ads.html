@@ -282,7 +282,7 @@ function drawDim() {
       ${c.form ? '<h4>General form</h4>' + eqs(c.form) : ''}${c.conditions ? '<h4>Conditions</h4>' + eqs(c.conditions) : ''}
       ${c.notes ? `<p class="small">${cite(c.notes)}</p>` : ''}
       <div class="stat"><b>Status.</b> ${cite(c.status || '')}</div>
-      ${(c.solutions || []).length ? `<h4>Known solutions</h4>${c.solutions.map(x => `<div class="sol" id="sol-${esc(x.id)}"><div class="hd"><b>${inl(x.name)}</b><span class="ntag">N = ${esc(x.supercharges)}</span></div>${eqs(x.fields)}${x.notes ? `<p class="small">${cite(x.notes)}</p>` : ''}<p class="small"><b>Checked:</b> ${cite(x.checked || 'not yet')}${x.check ? ` (<code>${esc(x.check)}</code>)` : ''}. ${(x.references || []).map(k => `<a href="#ref-${k}">[${k}]</a>`).join(' ')}</p></div>`).join('')}` : ''}
+      ${(c.solutions || []).length ? `<h4>Known solutions</h4>${c.solutions.map(x => `<div class="sol" id="sol-${esc(x.id)}"><div class="hd"><b>${inl(x.name)}</b><span class="ntag">N = ${esc(x.supercharges)}</span></div>${eqs(x.fields)}${x.notes ? `<p class="small">${cite(x.notes)}</p>` : ''}${x.susy_counted ? `<p class="small"><b>Supercharges counted:</b> ${inl(String(x.susy_counted))} <span class="pend">(Killing spinor counter, zoo/killing11.py)</span></p>` : ''}<p class="small"><b>Checked:</b> ${cite(x.checked || 'not yet')}${x.check ? ` (<code>${esc(x.check)}</code>)` : ''}. ${(x.references || []).map(k => `<a href="#ref-${k}">[${k}]</a>`).join(' ')}</p></div>`).join('')}` : ''}
       ${(c.references || []).length ? `<div class="cref">References: ${c.references.map(k => `<a href="#ref-${k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">[${k}]</a>`).join(' ')}</div>` : ''}</article>`;
   }).join('');
   drawConds(d);
