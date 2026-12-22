@@ -1165,3 +1165,18 @@ KPR09:
   year: 2009
   page: "019"
   arxiv: "0904.1009"
+PS85:
+  authors: [M. Pernici, E. Sezgin]
+  title: Spontaneous compactification of seven-dimensional supergravity theories
+  journal: Class. Quant. Grav.
+  volume: "2"
+  year: 1985
+  page: "673"
+AGK01:
+  authors: [B.S. Acharya, J.P. Gauntlett, N. Kim]
+  title: Five-branes wrapped on associative three cycles
+  journal: Phys. Rev. D
+  volume: "63"
+  year: 2001
+  page: "106003"
+  arxiv: hep-th/0011190

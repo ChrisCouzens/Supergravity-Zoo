@@ -1,0 +1,86 @@
+{
+ "name": "M5-branes on SLag 3-cycles: AdS4 x H3 (Pernici-Sezgin)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "u",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "hx",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "hy",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "hw",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "tau",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "th",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "be",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {},
+ "metric": "(2**(13/15)*(sin(tau)**2 + 1)**(1/3)/2)*(2**(4/5)/u**2*(-dt**2+dx1**2+dx2**2+du**2) + (2**(4/5))*(dhx**2+dhy**2+dhw**2)/hw**2) + (2**(4/15)/(sin(tau)**2 + 1)**(2/3))*(2**(2/5)*(((-sin(tau)*sin(th)*cos(ph))*dtau + (cos(ph)*cos(tau)*cos(th))*dth + (-sin(ph)*sin(th)*cos(tau))*dph + (-cos(tau)*cos(th)/hw)*dhx)**2 + ((-sin(ph)*sin(tau)*sin(th))*dtau + (sin(ph)*cos(tau)*cos(th))*dth + (sin(th)*cos(ph)*cos(tau))*dph + (-cos(tau)*cos(th)/hw)*dhy)**2 + ((-sin(tau)*cos(th))*dtau + (-sin(th)*cos(tau))*dth + (sin(th)*cos(ph)*cos(tau)/hw)*dhx + (sin(ph)*sin(th)*cos(tau)/hw)*dhy)**2) + 2**(2/5)/2*(((cos(be)*cos(tau))*dtau + (-sin(be)*sin(tau))*dbe)**2 + ((sin(be)*cos(tau))*dtau + (sin(tau)*cos(be))*dbe)**2))",
+ "G": "(-(cos(tau)**2 - 6)*sin(ph)*sin(tau)*cos(tau)**2*cos(th)/(hw*(sin(tau)**2 + 1)**2))*dhx*dtau*dth*dbe + ((cos(tau)**2 - 6)*sin(tau)*cos(ph)*cos(tau)**2*cos(th)/(hw*(sin(tau)**2 + 1)**2))*dhy*dtau*dth*dbe + (-(cos(tau)**2 - 6)*sin(tau)*sin(th)*cos(tau)**2/(sin(tau)**2 + 1)**2)*dtau*dth*dph*dbe + (-(cos(tau)**2 - 6)*sin(tau)*sin(th)*cos(ph)*cos(tau)**2/(hw*(sin(tau)**2 + 1)**2))*dhx*dtau*dph*dbe + (-(cos(tau)**2 - 6)*sin(ph)*sin(tau)*sin(th)*cos(tau)**2/(hw*(sin(tau)**2 + 1)**2))*dhy*dtau*dph*dbe + (2*(-sin(tau)**4 - 3*sin(tau)**2 + 2)*sin(tau)*cos(th)/(hw**2*(sin(tau)**2 + 1)**2))*dhx*dhy*dtau*dbe + (-2*sin(tau)**2*sin(th)*cos(tau)/(hw**2*(sin(tau)**2 + 1)))*dhx*dhy*dth*dbe + (sin(ph)*sin(tau)*sin(th)/hw**2)*dhx*dhw*dtau*dbe + (-2*sin(ph)*sin(tau)**2*cos(tau)*cos(th)/(hw**2*(sin(tau)**2 + 1)))*dhx*dhw*dth*dbe + (-2*sin(tau)**2*sin(th)*cos(ph)*cos(tau)/(hw**2*(sin(tau)**2 + 1)))*dhx*dhw*dph*dbe + (-4*sin(tau)**2*cos(tau)*cos(th)/(hw**3*(sin(tau)**2 + 1)))*dhx*dhy*dhw*dbe + (-sin(tau)*sin(th)*cos(ph)/hw**2)*dhy*dhw*dtau*dbe + (2*sin(tau)**2*cos(ph)*cos(tau)*cos(th)/(hw**2*(sin(tau)**2 + 1)))*dhy*dhw*dth*dbe + (-2*sin(ph)*sin(tau)**2*sin(th)*cos(tau)/(hw**2*(sin(tau)**2 + 1)))*dhy*dhw*dph*dbe",
+ "notes": "GMMW hep-th/0605146 eq. (81) with SLag values p=3, q=2, e^{10 Lambda}=2, a1=e^{8 Lambda}, m=1, H3 of unit curvature (R=-6) in upper half space, which needs a2 = 2 e^{-2 Lambda} (Table 2's a2 corresponds to R=-3). Twist B = H3 spin connection. G = -U Delta_C^{-2} (1/4!) eps Y DY^4 + Delta_C^{-1} (1/4) eps F DY DY T Y (S4 reduction with T = c diag(1,1,1,2,2), c^5 = 1/4); coefficients fixed by dG = 0 and the field equations."
+}
