@@ -1,0 +1,244 @@
+[
+ {
+  "name": "AdS4 extremal Janus (Assel-Tomasiello / Inverso-Samtleben-Trigiante), explicit fields of [AT18] with F5 from the DEG/ABEG formula",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "zz",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "a1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "b1c",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "a2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "b2c",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.2,
+     1.3
+    ]
+   }
+  ],
+  "parameters": {
+   "c": [
+    0.5,
+    2
+   ],
+   "chat": [
+    0.5,
+    2
+   ]
+  },
+  "definitions": {
+   "h1": "c*exp(x)*sin(y)",
+   "h2": "chat*exp(-x)*cos(y)",
+   "DD": "c*chat*cos(2*y)/2",
+   "CC": "-c*chat*x",
+   "h1x": "diff(h1,x)",
+   "h1y": "diff(h1,y)",
+   "h2x": "diff(h2,x)",
+   "h2y": "diff(h2,y)",
+   "WW": "(h1x*h2x+h1y*h2y)/2",
+   "Kx": "h1x*h2y-h1y*h2x",
+   "j1": "3*CC-3*DD-h1*h2*Kx/(2*WW)",
+   "j1x": "diff(j1,x)",
+   "j1y": "diff(j1,y)",
+   "f4s": "(c*chat)**(1/2)*2**(1/4)*(7-cos(4*y))**(1/4)",
+   "f1s": "(c*chat)**(1/2)*2**(3/2)*(2+cos(2*y))**(1/4)/(2-cos(2*y))**(3/4)*sin(y)**2",
+   "f2s": "(c*chat)**(1/2)*2**(3/2)*(2-cos(2*y))**(1/4)/(2+cos(2*y))**(3/4)*cos(y)**2",
+   "b1": "8*chat*sin(y)**3/(2-cos(2*y))*exp(-x)",
+   "b2": "-8*c*cos(y)**3/(2+cos(2*y))*exp(x)",
+   "w1": "sin(a1)*da1*db1c",
+   "w2": "sin(a2)*da2*db2c",
+   "w4": "dt*dx1*dx2*dzz/zz**4"
+  },
+  "metric": "f4s*(-dt**2+dx1**2+dx2**2+dzz**2)/zz**2+f1s*(da1**2+sin(a1)**2*db1c**2)+f2s*(da2**2+sin(a2)**2*db2c**2)+(c*chat)**(1/2)*2**(5/4)*(7-cos(4*y))**(1/4)*(dx**2+dy**2)",
+  "dilaton": "log(chat/c*((2+cos(2*y))/(2-cos(2*y)))**(1/2)*exp(-2*x))",
+  "C0": "0",
+  "H": "1*w1*d(b1)",
+  "F3": "w2*d(b2)",
+  "F5": "1*(-4*w4*d(j1)+4*f1s*f2s/f4s**2*w1*w2*(j1x*dy-j1y*dx))",
+  "expect": "pass"
+ },
+ {
+  "name": "AdS4 J_3-fold: SL(2,R)-transformed extremal Janus [AT18], n=3 (quotient by x ~ x+T with J_3 monodromy)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "zz",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "a1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "b1c",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "a2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "b2c",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.2,
+     1.3
+    ]
+   }
+  ],
+  "parameters": {
+   "c": [
+    0.5,
+    2
+   ],
+   "chat": [
+    0.5,
+    2
+   ]
+  },
+  "definitions": {
+   "h1": "c*exp(x)*sin(y)",
+   "h2": "chat*exp(-x)*cos(y)",
+   "DD": "c*chat*cos(2*y)/2",
+   "CC": "-c*chat*x",
+   "h1x": "diff(h1,x)",
+   "h1y": "diff(h1,y)",
+   "h2x": "diff(h2,x)",
+   "h2y": "diff(h2,y)",
+   "WW": "(h1x*h2x+h1y*h2y)/2",
+   "Kx": "h1x*h2y-h1y*h2x",
+   "j1": "3*CC-3*DD-h1*h2*Kx/(2*WW)",
+   "j1x": "diff(j1,x)",
+   "j1y": "diff(j1,y)",
+   "f4s": "(c*chat)**(1/2)*2**(1/4)*(7-cos(4*y))**(1/4)",
+   "f1s": "(c*chat)**(1/2)*2**(3/2)*(2+cos(2*y))**(1/4)/(2-cos(2*y))**(3/4)*sin(y)**2",
+   "f2s": "(c*chat)**(1/2)*2**(3/2)*(2-cos(2*y))**(1/4)/(2+cos(2*y))**(3/4)*cos(y)**2",
+   "b1": "8*chat*sin(y)**3/(2-cos(2*y))*exp(-x)",
+   "b2": "-8*c*cos(y)**3/(2+cos(2*y))*exp(x)",
+   "w1": "sin(a1)*da1*db1c",
+   "w2": "sin(a2)*da2*db2c",
+   "w4": "dt*dx1*dx2*dzz/zz**4",
+   "T": "log((3+sqrt(5))/2)",
+   "M11": "1/(1+exp(-T))",
+   "M12": "1/(1-exp(T))",
+   "M21": "-1/(1+exp(T))",
+   "M22": "1/(1-exp(-T))",
+   "ephi": "chat/c*((2+cos(2*y))/(2-cos(2*y)))**(1/2)*exp(-2*x)",
+   "tau2": "1/ephi",
+   "den": "M11**2+M12**2*tau2**2",
+   "tre": "(M21*M11+M22*M12*tau2**2)/den",
+   "tim": "(M22*M11-M21*M12)*tau2/den",
+   "Hs": "w1*d(b1)",
+   "Fs": "w2*d(b2)"
+  },
+  "metric": "f4s*(-dt**2+dx1**2+dx2**2+dzz**2)/zz**2+f1s*(da1**2+sin(a1)**2*db1c**2)+f2s*(da2**2+sin(a2)**2*db2c**2)+(c*chat)**(1/2)*2**(5/4)*(7-cos(4*y))**(1/4)*(dx**2+dy**2)",
+  "dilaton": "-log(tim)",
+  "C0": "tre",
+  "H": "M12*Fs+M11*Hs",
+  "F3": "(M22*Fs+M21*Hs)-tre*(M12*Fs+M11*Hs)",
+  "F5": "1*(-4*w4*d(j1)+4*f1s*f2s/f4s**2*w1*w2*(j1x*dy-j1y*dx))",
+  "expect": "pass"
+ }
+]

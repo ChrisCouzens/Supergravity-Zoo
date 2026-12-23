@@ -233,6 +233,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-86}$ level with $\alpha,\hat\alpha,\mu,\nu$ sampled (scripts/check_iib.py, numeric curvature); fails with the dilaton normalised as in [ABEG11]'
             notes: 'The $\mu=\nu=0$ member is AdS$_5\times S^5$; with $\mu,\nu\neq0$ this is a local test of the general form, not a regular global solution (no five-brane singularities are included).'
             references: [ABEG11, DEG07a]
+          - id: ads4-s-fold
+            name: 'S-folds ($J_n$-folds): AdS$_4\times S^1\times S^5$ (Inverso–Samtleben–Trigiante, Assel–Tomasiello)'
+            supercharges: 16
+            fields:
+              - 'h_1=c\,e^x\sin y,\quad h_2=\hat c\,e^{-x}\cos y\ \ \text{(extremal Janus)};\quad \text{metric independent of }x,\ e^{2\phi_{\rm AT}}=\tfrac{\hat c}{c}\Big(\tfrac{2+\cos2y}{2-\cos2y}\Big)^{1/2}e^{-2x}'
+              - 'b_1=8\hat c\,\frac{\sin^3y}{2-\cos2y}e^{-x},\quad b_2=-8c\,\frac{\cos^3y}{2+\cos2y}e^{x};\qquad \tau^\prime=M\cdot\tau,\ (H^\prime,F_3^\prime)=M(H,F_3),\ M\in SL(2,\mathbb R)\ \text{as in [AT18]}'
+            check: iib/ads/ads4-s-fold.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level for the explicit extremal-Janus fields of [AT18, §2.1] with $c,\hat c$ sampled ($F_5$ from the DEG/ABEG formula) and for the $M$-transformed fields with $n=3$; in the conventions here the transformed $F_3$ is $d C_2^\prime-C_0^\prime H^\prime$. The monodromy holds as $\tau^\prime(x+T)=J_n\cdot\tau^\prime(x)$ (checked for $n=3,4,7$).'
+            notes: 'The quotient $x\sim x+T$, $n=e^T+e^{-T}$, gives a compact $S^1$ with $J_n=\begin{pmatrix}n&1\\-1&0\end{pmatrix}$ monodromy; dual to the $T[U(N)]$ theory with its $U(N)\times U(N)$ symmetry gauged by $\mathcal N=4$ vector multiplets at Chern–Simons level $n$ [AT18]. The dilaton $\phi_{\rm AT}$ is half the standard one, as for [ABEG11].'
+            references: [AT18, IST16, ABEG11]
       - susy: 8
         name: '3d $\mathcal N=2$: Passias–Solard–Tomasiello'
         summary: 'Necessary and sufficient conditions from pure spinor equations, reducing to a system of PDEs for two functions, from which new analytic solutions follow [PST17].'
