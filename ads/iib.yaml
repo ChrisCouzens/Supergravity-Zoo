@@ -476,6 +476,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-120}$ level on a single linear segment with all six slopes and intercepts sampled ($u^\prime\neq0$ included), CY$_2=T^4$, string frame converted to Einstein frame, fluxes as printed'
             notes: 'Globally $\hat h_4,h_8$ are piecewise linear, with D3/D7-type sources at the kinks; locally in the Chiodaroli–Gutperle–Krym class. Related by double analytic continuation to the solutions of [LNRS20b].'
             references: [LNR21, LNRS20b]
+          - id: ads2-lnrs-tdual
+            name: 'AdS$_2\times S^2\times\mathrm{CY}_2\times S^1\times I$ from T-duality of the $(0,4)$ AdS$_3$ class (Lozano–Núñez–Ramirez–Speziali)'
+            supercharges: 8
+            fields:
+              - 'ds^2_{\rm str}=\frac{u}{\sqrt{\hat h_4h_8}}\Big(\tfrac14ds^2(\mathrm{AdS}_2)+\frac{\hat h_4h_8}{4\hat h_4h_8+u^{\prime2}}ds^2(S^2)\Big)+\sqrt{\tfrac{\hat h_4}{h_8}}ds^2(\mathrm{CY}_2)+\frac{\sqrt{\hat h_4h_8}}{u}(d\rho^2+d\psi^2)'
+              - 'e^{-2\Phi}=\frac{h_8}{4\hat h_4}\big(4\hat h_4h_8+u^{\prime2}\big),\quad H_3,F_1,F_3,F_5\ \text{as in [LNRS20b, §3]},\quad \hat h_4^{\prime\prime}=h_8^{\prime\prime}=u^{\prime\prime}=0'
+            check: iib/ads/ads2-lnrs-tdual.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level on a single linear segment with all six constants sampled, CY$_2=T^4$, string frame converted to Einstein frame, fluxes as printed'
+            notes: 'T-dual along the Hopf-like fibre of AdS$_3$ of the massive IIA $(0,4)$ solutions [LMNR19]; related to [LNR21] by double analytic continuation. Dual to $\mathcal N=4$ superconformal quantum mechanics.'
+            references: [LNRS20b, LMNR19]
     examples:
       - {name: 'Wilson-loop bubbling solutions', references: [DEG07b]}
       - {name: 'AdS$_2$ duals of $\mathcal N=4$ superconformal quantum mechanics', references: [LNRS20b]}
