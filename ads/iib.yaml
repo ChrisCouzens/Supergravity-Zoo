@@ -138,6 +138,17 @@ dimensions:
             checked: 'type IIB field equations pass for both orientations, with $a$ sampled in $(0.6,0.9)$ (local check)'
             notes: 'The local Sasaki–Einstein metrics of [GMSW04b]; for rational values of $a$ fixed by coprime $p>q$ they close up on $S^2\times S^3$ as $Y^{p,q}$. Dual to the $Y^{p,q}$ quivers. Supercharge count from the literature.'
             references: [GMSW04b]
+          - id: ads5xlabc
+            name: 'AdS$_5\times L^{a,b,c}$'
+            supercharges: 8
+            fields:
+              - 'F_5=\frac4L\big(\mathrm{vol}(\mathrm{AdS}_5)+\mathrm{vol}(Y_5)\big),\qquad ds^2(Y_5)=(d\tau+\sigma)^2+ds^2_4,\quad \sigma=\big(1-\tfrac x\alpha\big)\sin^2\theta\,d\phi+\big(1-\tfrac x\beta\big)\cos^2\theta\,d\psi'
+              - 'ds^2_4=\frac{\rho^2dx^2}{4\Delta_x}+\frac{\rho^2d\theta^2}{\Delta_\theta}+\frac{\Delta_x}{\rho^2}\Big(\frac{\sin^2\theta}\alpha d\phi+\frac{\cos^2\theta}\beta d\psi\Big)^2+\frac{\Delta_\theta\sin^2\theta\cos^2\theta}{\rho^2}\Big(\big(1-\tfrac x\alpha\big)d\phi-\big(1-\tfrac x\beta\big)d\psi\Big)^2'
+              - '\Delta_x=x(\alpha-x)(\beta-x)-\mu,\qquad \Delta_\theta=\alpha\cos^2\theta+\beta\sin^2\theta,\qquad \rho^2=\Delta_\theta-x'
+            check: iib/ads/ads5xlabc.json
+            checked: 'type IIB field equations pass for both orientations, with $\alpha$, $\beta$, $\mu$ sampled (local check)'
+            notes: 'The local Sasaki–Einstein metrics of Cvetič–Lü–Page–Pope with toric $U(1)^3$ isometry; for suitable $(\alpha,\beta,\mu)$ they close up as $L^{a,b,c}$, containing $Y^{p,q}$ as $L^{p-q,p+q,p}$. Dual to the $L^{a,b,c}$ quivers. Supercharge count from the literature.'
+            references: [CLPP05]
     examples:
       - {name: 'AdS$_5\times S^5$', references: [FOP02]}
       - {name: 'Sasaki–Einstein $Y^{p,q}$ and $L^{a,b,c}$', references: [GMSW04b, CLPP05]}
