@@ -248,7 +248,7 @@ def load_solution(spec):
         raise ValueError('derivatives must be "auto", "exact" or "numeric"')
     return dict(name=spec.get('name', '?'), X=X, P=P, params=params, coords=coords, g=g, phi=phi,
                 forms=forms, f5_full=f5_full, orientation=spec.get('orientation', 'either'),
-                expect=spec.get('expect', 'pass'), odes=systems, derivatives=deriv)
+                expect=spec.get('expect', 'pass'), odes=systems, derivatives=deriv, flocal=flocal)
 
 
 # ---------------------------------------------------------------- ODE-defined functions

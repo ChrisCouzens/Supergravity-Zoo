@@ -1,0 +1,296 @@
+[
+ {
+  "name": "Control: D8 with e^phi = H^(-1) (wrong power)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x4",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x5",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x6",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x7",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x8",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.5,
+     1.5
+    ]
+   }
+  ],
+  "parameters": {
+   "mm": [
+    0.3,
+    1
+   ],
+   "c": [
+    1,
+    2
+   ]
+  },
+  "definitions": {
+   "Hh": "c+mm*y"
+  },
+  "frame": "string",
+  "metric": "Hh**(-1/2)*(-dt**2+dx1**2+dx2**2+dx3**2+dx4**2+dx5**2+dx6**2+dx7**2+dx8**2)+Hh**(1/2)*dy**2",
+  "dilaton": "log(Hh**(-1))",
+  "F0": "mm",
+  "expect": "fail",
+  "notes": "NEGATIVE CONTROL"
+ },
+ {
+  "name": "Control: D2 with H harmonic in 6d, not 7d",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y1",
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   {
+    "name": "y2",
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   {
+    "name": "y3",
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   {
+    "name": "y4",
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   {
+    "name": "y5",
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   {
+    "name": "y6",
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   {
+    "name": "y7",
+    "range": [
+     0.3,
+     0.9
+    ]
+   }
+  ],
+  "parameters": {
+   "Q": [
+    0.5,
+    2
+   ]
+  },
+  "definitions": {
+   "Hh": "1+Q/(y1**2+y2**2+y3**2+y4**2+y5**2+y6**2+y7**2)**2"
+  },
+  "frame": "string",
+  "metric": "Hh**(-1/2)*(-dt**2+dx1**2+dx2**2)+Hh**(1/2)*(dy1**2+dy2**2+dy3**2+dy4**2+dy5**2+dy6**2+dy7**2)",
+  "dilaton": "log(Hh**(0.25))",
+  "expect": "fail",
+  "F4": "d(1/Hh)*dt*dx1*dx2",
+  "notes": "NEGATIVE CONTROL"
+ },
+ {
+  "name": "Control: black string chain with |H2|^2 term 1% off in h4",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "q",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x4",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0.2,
+     0.8
+    ]
+   }
+  ],
+  "parameters": {
+   "k": [
+    0.3,
+    0.8
+   ],
+   "h8": [
+    0.5,
+    2
+   ],
+   "a0": [
+    1,
+    2
+   ],
+   "a1": [
+    0.2,
+    1
+   ]
+  },
+  "definitions": {
+   "N2": "2*k**2",
+   "h4": "a0+a1*z-1.01*N2*z**2/(2*h8)",
+   "h4p": "diff(h4,z)",
+   "vS": "sin(q)*dq*dp",
+   "vA": "dt*dx*dr/r**3",
+   "H2": "k*(dx1*dx2-dx3*dx4)"
+  },
+  "frame": "string",
+  "metric": "(h4*h8)**(-1/2)*((-dt**2+dx**2+dr**2)/r**2+(dq**2+sin(q)**2*dp**2)/4)+(h4/h8)**(1/2)*(dx1**2+dx2**2+dx3**2+dx4**2)+(h4*h8)**(1/2)*dz**2",
+  "dilaton": "-log(h4**(1/4)*h8**(5/4))",
+  "F0": "0",
+  "H": "-1/2*dz*vS-dz*H2/h8",
+  "F2": "-h8/2*vS+H2",
+  "F4": "2*h8*dz*vA-h4p*dx1*dx2*dx3*dx4",
+  "expect": "fail",
+  "notes": "NEGATIVE CONTROL"
+ }
+]

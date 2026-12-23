@@ -43,5 +43,5 @@ iia:
   supercharges: 32
   signature: "(-,+,+,+,+,+,+,+,+,+)"
   fields: [metric, dilaton, NS-NS two-form B_2, R-R one-form C_1, R-R three-form C_3, Romans mass F_0]
-  conventions_status: not yet fixed; to be chosen and calibrated before solutions are added
+  conventions_status: calibrated 2026-12-23 by zoo/iia.py (Einstein frame, dF2 = F0 H, dF4 = H^F2; sign of the H-equation source fixed on the (0,4) black string chain whose 11d lift passes, Romans mass on the D8-brane; D2, D4, D6 examples and negative controls; see iia/README.md)
   reference: Rom86
