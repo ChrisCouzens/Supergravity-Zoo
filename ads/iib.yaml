@@ -305,8 +305,23 @@ dimensions:
       - susy: 16
         name: 'Half-BPS Wilson loops: AdS$_2\times S^2\times S^4\times\Sigma$'
         summary: 'Fully back-reacted solutions dual to half-BPS Wilson loops; regular solutions are labelled by hyperelliptic surfaces of genus $g$, and $g=0$ is AdS$_5\times S^5$ [DEG07b].'
-        status: 'From the abstract of [DEG07b].'
+        form:
+          - 'ds^2_{10}=f_1^2\,ds^2(\mathrm{AdS}_2)+f_2^2\,ds^2(S^2)+f_4^2\,ds^2(S^4)+4\rho^2|dw|^2,\qquad e^{2\phi}=-N_2/N_1'
+          - 'f_1^4=-4e^{2\phi}h_1^4\frac{W}{N_1},\quad f_2^4=4e^{-2\phi}h_2^4\frac{W}{N_2},\quad f_4^4=4e^{-2\phi}\frac{N_2}{W},\quad \rho^4=e^{-2\phi}\frac{WN_2}{h_1^2h_2^2}\qquad(N_1W<0)'
+          - 'H=\mathrm{vol}(\mathrm{AdS}_2)\wedge db_1,\quad F_3=\mathrm{vol}(S^2)\wedge db_2,\quad b_1=-2\frac{h_1^2h_2\tilde V}{N_1}+2\tilde h_2,\quad b_2=2\frac{h_1h_2^2\tilde V}{N_2}+2\tilde h_1,\quad V=i\tilde V'
+          - 'F_5=-\mathrm{vol}(S^4)\wedge dK-\frac{f_1^2f_2^2}{f_4^4}\,\mathrm{vol}(\mathrm{AdS}_2)\wedge\mathrm{vol}(S^2)\wedge *_2dK,\qquad K=12\,\mathrm{Im}\,\mathcal C+4\frac{h_1h_2\tilde V}{W}-6h_1\tilde h_2+6h_2\tilde h_1,\quad \partial\mathcal C=\tfrac14(\mathcal A\partial\mathcal B-\mathcal B\partial\mathcal A)'
+        status: 'Metric and dilaton transcribed from section 7 of [DEG07b] ($h_1=\mathcal A+\bar{\mathcal A}$, $h_2=\mathcal B+\bar{\mathcal B}$, $\tilde h_i$ their duals; written here with $\mathcal A,\mathcal B$ the holomorphic functions with $h_1=\mathrm{Re}\,\mathcal A$, $h_2=\mathrm{Re}\,\mathcal B$). $\phi$ here is the standard dilaton, twice that of [DEG07b]. [DEG07b] does not give $F_5$ in closed form: $K$ was found by fitting the $F_5$ Bianchi identity and the 3-form equations, and the relative sign of $b_1$ fixed the same way. Checked on a local solution (below).'
         references: [DEG07b]
+        solutions:
+          - id: ads2-deg-wilson-local
+            name: 'Local DEG Wilson-loop solution on the half-strip'
+            supercharges: 16
+            fields:
+              - 'h_1=\mathrm{Re}\big[\cosh z+\mu\cosh 3z\big],\qquad h_2=\mathrm{Re}\big[\sinh z+\nu\sinh 3z\big]'
+            check: iib/ads/ads2-deg-wilson-local.json
+            checked: 'type IIB field equations pass at the $10^{-88}$ level with $\mu,\nu$ sampled (scripts/check_iib.py, numeric curvature); $\mu=\nu=0$ is AdS$_5\times S^5$ [DEG07b, §8.1]'
+            notes: 'A local test of the general form near the AdS$_5\times S^5$ point; not a regular bubbling solution.'
+            references: [DEG07b]
       - susy: 'various'
         name: 'Constructions and horizons'
         summary: 'An infinite family of AdS$_2$ solutions with $\mathcal N=4$ supersymmetry, each with a proposed dual superconformal quantum mechanics [LNRS20b]. The Killing spinor equations for all supersymmetric near-horizon geometries are solved in [GGP13].'
