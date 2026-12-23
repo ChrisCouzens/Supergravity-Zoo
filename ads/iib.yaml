@@ -384,6 +384,16 @@ dimensions:
             correction: 'The flux $F$ of [GKW06, §3.1] is multiplied by 4 to match the GK normalisation used here.'
             notes: 'Regular compact $Y_7$ for $y$ between the two smallest roots of $q(y)=4y^3-9y^2+6ay-a^2$ [GMMW06b, GKW06].'
             references: [GMMW06b, GKW06]
+          - id: ads3-d3-spindle
+            name: 'D3-branes on a spindle (Ferrero–Gauntlett–Pérez Ipiña–Martelli–Sparks)'
+            supercharges: 4
+            fields:
+              - 'ds^2_5=\tfrac{4y}9ds^2(\mathrm{AdS}_3)+\frac{y}{q(y)}dy^2+\frac{q(y)}{36y^2}dz^2,\quad A=\tfrac14\big(1-\tfrac ay\big)dz,\quad q=4y^3-9y^2+6ay-a^2'
+              - 'ds^2_{10}=ds^2_5+\big(\tfrac13d\psi+\sigma+\tfrac23A\big)^2+ds^2(\mathrm{KE}_4),\quad F_5=4\mathrm{vol}_5-\tfrac23\star_5F\wedge J+\big(2J\wedge J-\tfrac23F\wedge J\big)\wedge\big(\tfrac13d\psi+\sigma+\tfrac23A\big)'
+            check: iib/ads/ads3-d3-spindle.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level with $a$ sampled, KE$_4=S^2\times S^2$ ($\mathcal R=6J$), $L=g_s=1$, using the $D=5$ solution and uplift formula exactly as printed in [FGPMS20]'
+            notes: 'Supersymmetry is not realised by a topological twist; $\Sigma=\mathbb{WCP}^1_{[n_-,n_+]}$. The uplift is the GMMW family above [GMMW06b], now interpreted as D3-branes on a spindle [FGPMS20].'
+            references: [FGPMS20, GMMW06b]
           - id: ads3-ftheory-universal-twist
             name: 'F-theory universal twist with varying $\tau$ over $\Sigma$ (Couzens–Martelli–Schäfer-Nameki)'
             supercharges: 4

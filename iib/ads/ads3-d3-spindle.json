@@ -1,0 +1,99 @@
+{
+ "name": "AdS3 x spindle uplifted on S2xS2-based SE5 [FGPMS20]: D=5 minimal sugra solution + Buchel-Liu uplift",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    0.17,
+    0.22
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ps",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "q1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "q2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f2",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "a": [
+   0.46,
+   0.56
+  ]
+ },
+ "definitions": {
+  "q": "4*y**3-9*y**2+6*a*y-a**2",
+  "Aa": "(1-a/y)*dz/4",
+  "F": "a/(4*y**2)*dy*dz",
+  "J": "(sin(q1)*dq1*df1+sin(q2)*dq2*df2)/6",
+  "sg": "-(cos(q1)*df1+cos(q2)*df2)/3",
+  "eta": "dps/3+sg+2*Aa/3",
+  "vA": "dt*dx*dr/r**3",
+  "vol5": "(4*y/9)**(3/2)*vA*dy*dz/(6*y**(1/2))",
+  "sF": "a/(4*y**2)*6*y**(1/2)*(4*y/9)**(3/2)*vA"
+ },
+ "metric": "4*y/9*(-dt**2+dx**2+dr**2)/r**2+y/q*dy**2+q/(36*y**2)*dz**2+eta**2+(dq1**2+sin(q1)**2*df1**2+dq2**2+sin(q2)**2*df2**2)/6",
+ "dilaton": "0",
+ "C0": "0",
+ "H": "0",
+ "F3": "0",
+ "F5": "4*vol5-2/3*(1)*sF*J+(2*J*J-2/3*F*J)*eta",
+ "expect": "pass"
+}
