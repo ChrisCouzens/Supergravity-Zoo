@@ -1,0 +1,230 @@
+[
+ {
+  "name": "AdS3 (2,2) Couzens-Macpherson-Passias, D3 on H2, general 5-parameter family, point 1 (corrected J6)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "X1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X2",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "tp",
+    "range": [
+     0.4,
+     0.6
+    ]
+   },
+   {
+    "name": "tm",
+    "range": [
+     1.6,
+     1.9
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ph1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ph2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {},
+  "definitions": {
+   "Rp": "1.445",
+   "Rm": "0.902",
+   "rp": "0.547",
+   "rm": "0.745",
+   "bp": "3.002",
+   "bm": "2.095",
+   "cc": "-2.921",
+   "kap": "-1",
+   "eps": "(cc*Rp*Rm*(rp+rm)+kap*(bp*Rm*rm+bm*Rp*rp)+sqrt(Rp*Rm*(rp-rm)**2*(cc**2*Rp*Rm-bm*bp)))/(kap*(bp*Rm+bm*Rp)+2*cc*Rp*Rm)",
+   "e4n": "kap/(16*Rp*Rm*(eps-rm)*(eps-rp))",
+   "y": "(1+eps)/2*tp+(1-eps)/2*tm",
+   "m0": "sqrt(y)",
+   "Mp": "bp-Rp*((1+rp)*tp+(1-rp)*tm)",
+   "Mm": "bm-Rm*((1+rm)*tp+(1-rm)*tm)",
+   "mp": "sqrt(Mp)",
+   "mm": "sqrt(Mm)",
+   "Lam": "y+(rm-eps)**2/(2*Rp*(rp-rm)**2)*Mp+(rp-eps)**2/(2*Rm*(rp-rm)**2)*Mm",
+   "V": "-dX1/X2",
+   "dV": "-dX1*dX2/X2**2",
+   "Q": "Rm*(rm-eps)**2*Mp+Rp*(rp-eps)**2*Mm",
+   "Dph": "dph-(eps-(rp+rm)/2)*kap*V",
+   "Dph2": "dph2+kap*V-(Rm*(rm-eps)*Mp+Rp*(rp-eps)*Mm)/Q*Dph",
+   "eta": "(dph1+(Rp*(rp-eps)**2*Mm+Rm*(rm-eps)**2*Mp)/(Rp*Rm*(rp-rm)**2*Lam)*Dph2)/2",
+   "J6": "4*e4n*Rp*Rm*(rp-rm)**2*Lam*dV-((1-eps)*dtm+(1+eps)*dtp)*Dph2/4-((1+rp)*Rp*(rp-eps)*Mm-(1+rm)*Rm*(eps-rm)*Mp)/(4*Q)*dtp*Dph-((1-rp)*Rp*(rp-eps)*Mm+(rm-1)*Rm*(eps-rm)*Mp)/(4*Q)*dtm*Dph",
+   "F2": "2*J6-d(Lam*eta)",
+   "vA": "dt*dx*du/u**3",
+   "dy": "((1+eps)/2*dtp+(1-eps)/2*dtm)",
+   "dMp": "(-Rp*((1+rp)*dtp+(1-rp)*dtm))",
+   "dMm": "(-Rm*((1+rm)*dtp+(1-rm)*dtm))"
+  },
+  "metric": "sqrt(Lam)*((-dt**2+dx**2+du**2)/u**2+4*Rp*Rm*(rp-rm)**2*e4n*(dX1**2+dX2**2)/X2**2)+1/sqrt(Lam)*(dy**2/(4*y)+dMp**2/(8*Rp*Mp)+dMm**2/(8*Rm*Mm)+Lam*eta**2+Mm*Mp/(2*Q)*Dph**2+y*Q/(2*Rp*Rm*(rp-rm)**2*y+Q)*Dph2**2)",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "0",
+  "F3": "0",
+  "F5_electric": "1*vA*F2",
+  "expect": "pass"
+ },
+ {
+  "name": "AdS3 (2,2) Couzens-Macpherson-Passias, D3 on H2, general 5-parameter family, point 2 (corrected J6)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "X1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X2",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "tp",
+    "range": [
+     0.9,
+     1.1
+    ]
+   },
+   {
+    "name": "tm",
+    "range": [
+     -3.1,
+     -2.9
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ph1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ph2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {},
+  "definitions": {
+   "Rp": "0.248",
+   "Rm": "2.841",
+   "rp": "1.377",
+   "rm": "0.639",
+   "bp": "4.053",
+   "bm": "3.847",
+   "cc": "-4.795",
+   "kap": "-1",
+   "eps": "(cc*Rp*Rm*(rp+rm)+kap*(bp*Rm*rm+bm*Rp*rp)+sqrt(Rp*Rm*(rp-rm)**2*(cc**2*Rp*Rm-bm*bp)))/(kap*(bp*Rm+bm*Rp)+2*cc*Rp*Rm)",
+   "e4n": "kap/(16*Rp*Rm*(eps-rm)*(eps-rp))",
+   "y": "(1+eps)/2*tp+(1-eps)/2*tm",
+   "m0": "sqrt(y)",
+   "Mp": "bp-Rp*((1+rp)*tp+(1-rp)*tm)",
+   "Mm": "bm-Rm*((1+rm)*tp+(1-rm)*tm)",
+   "mp": "sqrt(Mp)",
+   "mm": "sqrt(Mm)",
+   "Lam": "y+(rm-eps)**2/(2*Rp*(rp-rm)**2)*Mp+(rp-eps)**2/(2*Rm*(rp-rm)**2)*Mm",
+   "V": "-dX1/X2",
+   "dV": "-dX1*dX2/X2**2",
+   "Q": "Rm*(rm-eps)**2*Mp+Rp*(rp-eps)**2*Mm",
+   "Dph": "dph-(eps-(rp+rm)/2)*kap*V",
+   "Dph2": "dph2+kap*V-(Rm*(rm-eps)*Mp+Rp*(rp-eps)*Mm)/Q*Dph",
+   "eta": "(dph1+(Rp*(rp-eps)**2*Mm+Rm*(rm-eps)**2*Mp)/(Rp*Rm*(rp-rm)**2*Lam)*Dph2)/2",
+   "J6": "4*e4n*Rp*Rm*(rp-rm)**2*Lam*dV-((1-eps)*dtm+(1+eps)*dtp)*Dph2/4-((1+rp)*Rp*(rp-eps)*Mm-(1+rm)*Rm*(eps-rm)*Mp)/(4*Q)*dtp*Dph-((1-rp)*Rp*(rp-eps)*Mm+(rm-1)*Rm*(eps-rm)*Mp)/(4*Q)*dtm*Dph",
+   "F2": "2*J6-d(Lam*eta)",
+   "vA": "dt*dx*du/u**3",
+   "dy": "((1+eps)/2*dtp+(1-eps)/2*dtm)",
+   "dMp": "(-Rp*((1+rp)*dtp+(1-rp)*dtm))",
+   "dMm": "(-Rm*((1+rm)*dtp+(1-rm)*dtm))"
+  },
+  "metric": "sqrt(Lam)*((-dt**2+dx**2+du**2)/u**2+4*Rp*Rm*(rp-rm)**2*e4n*(dX1**2+dX2**2)/X2**2)+1/sqrt(Lam)*(dy**2/(4*y)+dMp**2/(8*Rp*Mp)+dMm**2/(8*Rm*Mm)+Lam*eta**2+Mm*Mp/(2*Q)*Dph**2+y*Q/(2*Rp*Rm*(rp-rm)**2*y+Q)*Dph2**2)",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "0",
+  "F3": "0",
+  "F5_electric": "1*vA*F2",
+  "expect": "pass"
+ }
+]

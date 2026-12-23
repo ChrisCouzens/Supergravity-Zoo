@@ -288,6 +288,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-120}$ level, with charges and harmonic-function constants sampled, for $H_{NS5^\prime}=c_0+c_1/\rho$, $H_{D5^\prime}=b_0+b_1/\rho$ and for $H_{NS5^\prime}=c_0$, $H_{D5^\prime}=b_0+b_1/(\rho^2+4z^2/c_0)$; the metric is in string frame. The full brane solution before the near-horizon limit also passes.'
             notes: 'Near-horizon limit of D3–D5–NS5 branes ending on D5$^\prime$–NS5$^\prime$ branes; T-dual along $\phi$ to the massless AdS$_3\times S^2\times\mathrm{CY}_2\times I$ solutions of IIA. Note that after the rescaling $\rho\to\rho/2$ of [FLP20] the D5$^\prime$ equation acquires the factor 4 shown.'
             references: [FLP20]
+          - id: ads3-cmp-22-h2
+            name: '$(2,2)$: D3-branes on H$^2$ (Couzens–Macpherson–Passias)'
+            supercharges: 8
+            fields:
+              - 'L^{-2}ds^2=\sqrt\Lambda\big[ds^2(\mathrm{AdS}_3)+4R^+R^-(r^+-r^-)^2e^{4\nu}ds^2(H^2)\big]+\Lambda^{-1/2}\big[d\mu_0^2+\tfrac{d\mu_+^2}{2R^+}+\tfrac{d\mu_-^2}{2R^-}+\Lambda\eta^2+\dots\big]\quad\text{[CMP21, §3.3]}'
+              - 'L^{-4}F_5=(1+\star)\,\mathrm{vol}(\mathrm{AdS}_3)\wedge F^{(2)},\qquad F^{(2)}=2J_6-d(\Lambda\eta)'
+            check: iib/ads/ads3-cmp-22-h2.json
+            checked: 'type IIB field equations pass at the $10^{-119}$ level at two independent points of the parameter space ($\kappa=-1$; $\epsilon$, $e^{4\nu}$ from the constraints of [CMP21]), with $d\mu^2$ read as $(d\mu)^2$, after correcting $J_6$ (both $dt^\pm\wedge D\phi$ terms change sign); as printed $J_6$ is not closed and the $F_5$ Bianchi identity fails'
+            notes: 'Generalises the $\mathcal N=(2,2)$ H$^2$ solution of Maldacena–Núñez; in the $(0,2)$ language $\eta$ is the R-symmetry one-form and $J_6$ the Kähler form of the base.'
+            references: [CMP21]
       - susy: 4
         name: '$(0,2)$: GK geometry and beyond'
         summary: 'With only five-form flux (D3-branes), the internal space is a U(1) fibration over a six-dimensional Kähler space [Kim05], determined by the Kähler metric [GK07]; the R-symmetry is fixed by the geometric dual of $c$-extremization [CGMS18]. With generic fluxes (including F-theory) the $(0,2)$ conditions are in [Cou19].'
