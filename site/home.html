@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supergravity Zoo: supersymmetric solutions of supergravity</title>
+<meta name="description" content="A catalogue of supersymmetric solutions of supergravity: black holes, black rings, strings and vacua of five-dimensional minimal supergravity, and AdS solutions of M-theory, type IIB and type IIA, with fields, classifications and references.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e3a33'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23cfe7dd' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top"><div class="w"><a class="brand" href="index.html">Supergravity Zoo</a>
+ __TABS__
+ <a class="repo" href="#">GitHub</a></div></header>
+
+<section class="hero"><div class="w two">
+ <div>
+  <h1>Supersymmetric solutions of supergravity</h1>
+  <p>A catalogue of known solutions and of the classifications that organise them. Each solution is listed with its fields, supersymmetry and references, and has been checked by computer against the field equations.</p>
+ </div>
+ <div>
+  <table class="atlas"><caption class="akey" style="text-align:left;margin:0 4px 8px;display:table-caption">Supersymmetric AdS solutions, by theory and dimension</caption><colgroup><col></colgroup><thead id="atlasHead"></thead><tbody id="atlasBody"></tbody></table>
+  <div class="akey"><span><i class="classified"></i>classified</span><span><i class="partial"></i>partially classified</span><span><i></i>no solutions exist</span><span>Numbers count the solutions listed.</span></div>
+ </div>
+</div></section>
+
+<section class="sec" id="sections"><div class="w">
+ <h2>What is in the zoo</h2>
+ <div id="sectionList" style="margin-top:22px"></div>
+</div></section>
+
+<section class="sec wash" id="verification"><div class="w">
+ <h2>How solutions are checked</h2>
+ <p class="lead">Every solution listed on this site, in all theories, has been tested by computer in the form in which it is written here.</p>
+ <div class="cols">
+  <div><h3>Field equations</h3><p>All field equations and Bianchi identities are evaluated to high precision at random points and for random values of the parameters. A solution is marked as verified only if every component vanishes to numerical precision. The same test rejects solutions that have been altered deliberately.</p></div>
+  <div><h3>Supersymmetry</h3><p>In five and eleven dimensions the number of Killing spinors is computed from the curvature of the supercovariant derivative, using only the metric and the flux. In type II, the numbers of supercharges are taken from the literature.</p></div>
+  <div><h3>What is not checked</h3><p>The checks are local and numerical, not proofs. Global properties, such as regularity and the absence of closed timelike curves, are stated on each entry where they have been examined. Relations between solutions and the conditions quoted from papers are taken from the literature.</p></div>
+ </div>
+</div></section>
+
+<footer class="foot"><div class="w">
+ <p>Please cite the original papers for any solution you use, and the Supergravity Zoo itself. Data are available under CC BY 4.0 and code under the MIT licence.</p>
+ <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
+</div></footer>
+
+<script>
+{
+const DATA = __DATA__;
+/* links made when the 5d solutions were on this page */
+if (/^#(sol-|class-|(map|catalogue|classification|theory|refs)$)/.test(location.hash)) location.replace(DATA.five.file + location.hash);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* front-page overview: one row per theory, one column per AdS dimension */
+const DIM = [7, 6, 5, 4, 3, 2];
+document.getElementById('atlasHead').innerHTML = `<tr><td></td>${DIM.map(n => `<th scope="col">AdS<sub>${n}</sub></th>`).join('')}</tr>`;
+document.getElementById('atlasBody').innerHTML = DATA.atlas.map(r => `<tr><th scope="row">${esc(r.name)}</th>${DIM.map(n => { const c = r.cells[n];
+  return c ? `<td><a class="cell ${esc(c.status)}" href="${esc(r.file)}#${esc(c.id)}" aria-label="AdS${n} in ${esc(r.name)}: ${c.status === 'none' ? 'no solutions exist' : esc(c.text.toLowerCase()) + ', ' + c.count + ' listed'}" title="${c.status === 'none' ? 'No solutions exist' : esc(c.text)}">${c.count || ''}</a></td>` : '<td></td>'; }).join('')}</tr>`).join('') +
+  `<tr><th scope="row">5d minimal</th><td colspan="6"><a class="cell wide" href="${esc(DATA.five.file)}"><span>Black holes, rings, strings, vacua</span><span>${DATA.five.count}</span></a></td></tr>`;
+document.getElementById('sectionList').innerHTML = DATA.sections.map(x => `<article class="case"><header><h3><a href="${esc(x.file)}">${esc(x.title)}</a></h3></header><div><p>${esc(x.text)}</p><p class="src">${x.count} solution${x.count === 1 ? '' : 's'} listed</p></div></article>`).join('');
+document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
+document.querySelectorAll('a.repo').forEach(a => a.href = DATA.build.repo);
+}
+</script>
+</body>
+</html>

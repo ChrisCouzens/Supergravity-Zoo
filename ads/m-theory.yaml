@@ -15,6 +15,7 @@ page:
   file: m-theory-ads
   tab: AdS in M-theory
   title: Supersymmetric AdS solutions of M-theory
+  blurb: 'AdS solutions of eleven-dimensional supergravity, from AdS₇ to AdS₂, including the duals of theories on M2-branes and M5-branes.'
 theory_section:
   heading: Eleven-dimensional supergravity
   lead: 'The bosonic fields are the metric and a closed four-form $G=dC$ [CJS78]. The equations below are in the conventions of Gauntlett and Pakis [GaP03], which most of the AdS classifications use. The listed solutions are written in these conventions; general forms are quoted in the conventions of the paper cited.'

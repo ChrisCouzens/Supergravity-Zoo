@@ -6,6 +6,7 @@ page:
   file: iia-ads
   tab: AdS in IIA
   title: Supersymmetric AdS solutions of type IIA
+  blurb: 'AdS solutions with and without Romans mass: what is classified in each dimension, the conditions for supersymmetry and the open problems.'
 theory_section:
   heading: Type IIA supergravity
   lead: 'The bosonic fields are the metric, the dilaton, the NS–NS two-form $B_2$ and the R–R potentials $C_1$ and $C_3$, together with the Romans mass $F_0$ [Rom86]. With $F_0=0$ every solution lifts to eleven dimensions, so the massless IIA solutions with a circle isometry are M-theory solutions; the genuinely new ones need $F_0\neq0$ (D8-branes and O8-planes). Every equation on this page is quoted in the conventions of the paper cited.'

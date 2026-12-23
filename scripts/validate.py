@@ -53,7 +53,7 @@ def main():
         where = f'ads/{th}.yaml'
         if ads.get('theory') not in theories:
             errors.append(f'{where}: unknown theory "{ads.get("theory")}"')
-        for k in ('file', 'tab', 'title'):
+        for k in ('file', 'tab', 'title', 'blurb'):
             if not ads.get('page', {}).get(k):
                 errors.append(f'{where}: page.{k} missing')
         listed = list(ads.get('counting', {}).get('references', []))

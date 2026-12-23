@@ -41,7 +41,8 @@ scripts/controls.py          negative controls: broken solutions the checkers mu
 scripts/calibrate_killing.py reproduces how the supercovariant connection's coefficients were fixed
 scripts/build.py             builds the static site into _site/ (plus _site/api/*.json)
 site/style.css               the stylesheet shared by every page
-site/template.html           the page template (front page: overview and 5d minimal)
+site/home.html               the home page template (overview grid, how solutions are checked)
+site/template.html           the page template for 5d minimal (_site/5d-minimal.html)
 site/ads.html                the page template for the AdS-by-dimension tabs
 .github/workflows/ci.yml     validate → controls → verify → build → deploy to GitHub Pages
 ```

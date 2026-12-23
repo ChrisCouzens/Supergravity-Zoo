@@ -6,6 +6,7 @@ page:
   file: iib-ads
   tab: AdS in IIB
   title: Supersymmetric AdS solutions of type IIB
+  blurb: 'AdS solutions with any combination of fluxes, including the Sasaki–Einstein solutions, wrapped D3-branes and F-theory solutions with varying axio-dilaton.'
 theory_section:
   heading: Type IIB supergravity
   lead: 'The bosonic fields are the metric, the dilaton $\phi$ and axion $C_0$, the NS–NS two-form $B_2$, the R–R potentials $C_2$ and $C_4$, with a self-dual five-form flux $F_5$ [Sch83]. Classifications are quoted in the conventions of the paper cited.'

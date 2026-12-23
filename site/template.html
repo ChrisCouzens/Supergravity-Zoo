@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supergravity Zoo: supersymmetric solutions of supergravity</title>
-<meta name="description" content="A catalogue of supersymmetric solutions of supergravity: black holes, black rings, strings and vacua of five-dimensional minimal supergravity, and AdS solutions of M-theory, type IIB and type IIA, with fields, classifications and references.">
+<title>Five-dimensional minimal supergravity | Supergravity Zoo</title>
+<meta name="description" content="Supersymmetric solutions of five-dimensional minimal supergravity, ungauged and gauged: black holes, black rings, strings, waves and vacua, with fields, relations, classification and references.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -17,22 +17,16 @@
  __TABS__
  <a class="repo" href="#">GitHub</a></div></header>
 
-<section class="hero"><div class="w two">
- <div>
-  <h1>Supersymmetric solutions of supergravity</h1>
-  <p>A catalogue of known solutions and of the classifications that organise them. Each solution is listed with its fields, supersymmetry and references, and has been checked by computer against the field equations.</p>
- </div>
- <div>
-  <table class="atlas"><caption class="akey" style="text-align:left;margin:0 4px 8px;display:table-caption">Supersymmetric AdS solutions, by theory and dimension</caption><colgroup><col></colgroup><thead id="atlasHead"></thead><tbody id="atlasBody"></tbody></table>
-  <div class="akey"><span><i class="classified"></i>classified</span><span><i class="partial"></i>partially classified</span><span><i></i>no solutions exist</span><span>Numbers count the solutions listed.</span></div>
- </div>
+<section class="hero"><div class="w">
+ <h1>Five-dimensional minimal supergravity</h1>
+ <p>The <span id="nSol">–</span> supersymmetric solutions listed here cover the ungauged and gauged theories: black holes, black rings, strings, waves, solitons and vacua, with a map of how they are related and the general form of every supersymmetric solution.</p>
 </div></section>
-<nav class="toc" aria-label="On this page"><div class="w"><a href="#map">Map of solutions</a><a href="#catalogue">Catalogue</a><a href="#classification">Classification</a><a href="#theory">Conventions</a><a href="#verification">How solutions are checked</a><a href="#refs">References</a></div></nav>
+<nav class="toc" aria-label="On this page"><div class="w"><a href="#map">Map of solutions</a><a href="#catalogue">Catalogue</a><a href="#classification">Classification</a><a href="#theory">Conventions</a><a href="#refs">References</a></div></nav>
 
 <section class="sec" id="map"><div class="w">
  <div class="maphead">
-  <div><h2>Five-dimensional minimal supergravity</h2>
-  <p class="lead">How the <span id="nSol">–</span> solutions of the ungauged and gauged theories are related. Arrows point from a solution to what it reduces to. Hover to trace a family, and select a solution to open it.</p></div>
+  <div><h2>How the solutions are related</h2>
+  <p class="lead">Arrows point from a solution to what it reduces to. Hover to trace a family, and select a solution to open it.</p></div>
   <div class="seg" role="group" aria-label="Map view">
    <button id="zFit" aria-pressed="true">Fit</button><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button>
    <button id="dirBtn" aria-pressed="false" title="Switch between left-to-right and top-to-bottom layout">Top to bottom</button>
@@ -96,17 +90,7 @@
  </div>
 </div></section>
 
-<section class="sec" id="verification"><div class="w">
- <h2>How solutions are checked</h2>
- <p class="lead">Every solution listed on this site, in all theories, has been tested by computer in the form in which it is written here.</p>
- <div class="cols">
-  <div><h3>Field equations</h3><p>All field equations and Bianchi identities are evaluated to high precision at random points and for random values of the parameters. A solution is marked as verified only if every component vanishes to numerical precision. The same test rejects solutions that have been altered deliberately.</p></div>
-  <div><h3>Supersymmetry</h3><p>In five and eleven dimensions the number of Killing spinors is computed from the curvature of the supercovariant derivative, using only the metric and the flux. In type II, the numbers of supercharges are taken from the literature.</p></div>
-  <div><h3>What is not checked</h3><p>The checks are local and numerical, not proofs. Global properties, such as regularity and the absence of closed timelike curves, are stated on each entry where they have been examined. Relations between solutions and the conditions quoted from papers are taken from the literature.</p></div>
- </div>
-</div></section>
-
-<section class="sec wash" id="refs"><div class="w">
+<section class="sec" id="refs"><div class="w">
  <h2>References</h2>
  <ul class="refs" id="allrefs" style="margin-top:18px"></ul>
 </div></section>
@@ -158,13 +142,6 @@ const tex = (s, d) => { try { return katex.renderToString(s, {displayMode:d, thr
 const inl = s => String(s).replace(/\$([^$]+)\$/g, (_, m) => tex(m, false));
 
 document.getElementById('nSol').textContent = SOLS.length;
-
-/* front-page overview: one row per theory, one column per AdS dimension */
-const DIM = [7, 6, 5, 4, 3, 2];
-document.getElementById('atlasHead').innerHTML = `<tr><td></td>${DIM.map(n => `<th scope="col">AdS<sub>${n}</sub></th>`).join('')}</tr>`;
-document.getElementById('atlasBody').innerHTML = DATA.atlas.map(r => `<tr><th scope="row">${esc(r.name)}</th>${DIM.map(n => { const c = r.cells[n];
-  return c ? `<td><a class="cell ${esc(c.status)}" href="${esc(r.file)}#${esc(c.id)}" aria-label="AdS${n} in ${esc(r.name)}: ${c.status === 'none' ? 'no solutions exist' : esc(c.text.toLowerCase()) + ', ' + c.count + ' listed'}" title="${c.status === 'none' ? 'No solutions exist' : esc(c.text)}">${c.count || ''}</a></td>` : '<td></td>'; }).join('')}</tr>`).join('') +
-  `<tr><th scope="row">5d minimal</th><td colspan="6"><a class="cell wide" href="#catalogue"><span>Black holes, rings, strings, vacua</span><span>${SOLS.length}</span></a></td></tr>`;
 
 /* ---------- graph layout and drawing (dagre for layout, hand-drawn SVG) ---------- */
 const measure = (() => { const c = document.createElement('canvas').getContext('2d');

@@ -8,6 +8,10 @@ status notes, transcription notes) stays in the repository; public_* below decid
 import argparse, copy, datetime, json, os, re, shutil
 from common import ROOT, load_yaml, load_records, load_classifications, load_ads, item_checks
 
+FIVE = '5d-minimal.html'
+FIVE_TEXT = ('Black holes, black rings, strings, waves and vacua of the ungauged and gauged theories, '
+             'with a map of how they reduce to one another and the general form of every supersymmetric solution.')
+
 def public_results(results, ids):
     """Per solution: did the field equations hold, supercharges found, surviving supercharges of quotients."""
     out = {}
@@ -62,7 +66,7 @@ def used_references(refs, *objs):
     return {k: v for k, v in refs.items() if k in found}
 
 def atlas(ads_all, order):
-    """Overview shown at the top of the front page: classification status and number of solutions, by theory and dimension."""
+    """Overview shown at the top of the home page: classification status and number of solutions, by theory and dimension."""
     rows = []
     for t in order:
         a = ads_all[t]
@@ -102,20 +106,31 @@ def main():
     ads_all = load_ads()
     pref = ['m-theory', 'iib', 'iia']
     ads_order = sorted(ads_all, key=lambda t: (pref.index(t) if t in pref else len(pref), t))
-    data['atlas'] = atlas(ads_all, ads_order)
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-    pages = [('index.html', '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order]
+    pages = [('index.html', 'Home'), (FIVE, '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order]
     def tabs(current):
         links = ''.join(f'<a href="{f}"' + (' aria-current="page"' if f == current else '') + f'>{l}</a>' for f, l in pages)
         return f'<nav class="ptabs" aria-label="Theories">{links}</nav>'
-    html = (ROOT / 'site' / 'template.html').read_text(encoding='utf-8').replace('__TABS__', tabs('index.html')).replace('__DATA__', blob)
+    html = (ROOT / 'site' / 'template.html').read_text(encoding='utf-8').replace('__TABS__', tabs(FIVE)).replace('__DATA__', blob)
     out = __import__('pathlib').Path(a.out)
     (out / 'api').mkdir(parents=True, exist_ok=True)
-    (out / 'index.html').write_text(html, encoding='utf-8')
+    (out / FIVE).write_text(html, encoding='utf-8')
     (out / 'api' / 'solutions.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
     (out / '.nojekyll').write_text('')
     shutil.copyfile(ROOT / 'site' / 'style.css', out / 'style.css')
-    print(f'Built {out / "index.html"} with {len(recs)} solutions, {len(data["results"])} verification results.')
+    print(f'Built {out / FIVE} with {len(recs)} solutions, {len(data["results"])} verification results.')
+    # Home page: the overview grid and one entry per page.
+    rows = atlas(ads_all, ads_order)
+    home = {
+        'atlas': rows,
+        'five': {'file': FIVE, 'count': len(recs)},
+        'sections': [{'file': FIVE, 'title': 'Five-dimensional minimal supergravity', 'text': FIVE_TEXT, 'count': len(recs)}]
+                  + [{'file': r['file'], 'title': ads_all[t]['page']['title'], 'text': ads_all[t]['page']['blurb'],
+                      'count': sum(c['count'] for c in r['cells'].values())} for t, r in zip(ads_order, rows)],
+        'build': build,
+    }
+    html = (ROOT / 'site' / 'home.html').read_text(encoding='utf-8').replace('__TABS__', tabs('index.html')).replace('__DATA__', json.dumps(home, ensure_ascii=False).replace('</', '<\\/'))
+    (out / 'index.html').write_text(html, encoding='utf-8')
     # AdS-by-dimension pages, one per ads/<theory>.yaml.
     theories = load_yaml(ROOT / 'theories.yaml')
     # Supersymmetry conditions transcribed from the classification papers: ads/conditions/<theory>/*.json.
