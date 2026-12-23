@@ -13,9 +13,11 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="w"><a class="brand" href="index.html">Supergravity Zoo</a>
  __TABS__
  <a class="repo" href="#">GitHub</a></div></header>
+<main id="main">
 
 <section class="hero"><div class="w">
  <h1>Five-dimensional minimal supergravity</h1>
@@ -46,6 +48,7 @@
 
 <section class="sec wash" id="catalogue"><div class="w">
  <h2>Catalogue</h2>
+ <p class="lead" style="margin-bottom:0">Select a solution to see its fields, or <a href="data/5d-minimal.json" download>download all of them (JSON)</a>.</p>
  <div class="bar" style="margin-top:18px">
   <input type="search" id="q" placeholder="Search by name, type or author" aria-label="Search solutions">
   <select id="fTheory" aria-label="Theory"></select><select id="fType" aria-label="Type of solution"></select><select id="fSusy" aria-label="Supersymmetry"></select><select id="fClass" aria-label="Supersymmetry class"></select>
@@ -94,6 +97,7 @@
  <h2>References</h2>
  <ul class="refs" id="allrefs" style="margin-top:18px"></ul>
 </div></section>
+</main>
 <footer class="foot"><div class="w">
  <p>Please cite the original papers for any solution you use, and the Supergravity Zoo itself. Data are available under CC BY 4.0 and code under the MIT licence.</p>
  <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
@@ -209,7 +213,7 @@ function drawInto(g, opt) {
     if (v.startsWith('cl:')) continue;
     const n = g.node(v), s = byId[v], x = n.x - n.width / 2, y = n.y - n.height / 2;
     const fill = SUSYC[s.susy];
-    h += `<g class="n${v === opt.sel ? ' sel' : ''}" data-id="${v}" tabindex="0" role="link" aria-label="${esc(s.name)}, ${s.susy} of 8 supercharges"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="3" style="fill:${fill}"/><text x="${n.x}" y="${n.y + 4.5}" text-anchor="middle" style="fill:var(--on)">${esc(s.short)}</text><title>${esc(s.name)}</title></g>`;
+    h += `<g class="n${v === opt.sel ? ' sel' : ''}" data-id="${v}" tabindex="0" role="link" aria-label="${esc(s.short)}: ${s.short === s.name ? '' : esc(s.name) + ', '}${s.susy} of 8 supercharges"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="3" style="fill:${fill}"/><text x="${n.x}" y="${n.y + 4.5}" text-anchor="middle" style="fill:var(--on)">${esc(s.short)}</text><title>${esc(s.name)}</title></g>`;
   }
   return {html: h, w: G.width, h: G.height};
 }
@@ -365,7 +369,8 @@ function drawDetail() {
    ${quotHTML(s)}
    ${hasRel ? `<h4 class="d-h">Related solutions</h4><div class="local"><svg id="localg" class="g" role="group" aria-label="Solutions within two steps of ${esc(s.name)}"></svg></div>
    <div class="rels">${rels(s.out, 1, 'Reduces to')}${rels(s.inn, -1, 'Obtained from')}</div>` : ''}
-   <h4 class="d-h">References</h4><ul class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ul>`;
+   <h4 class="d-h">References</h4><ul class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ul>
+   <p style="margin:26px 0 0"><a class="dl" href="data/5d-minimal/${s.id}.json" download>Download ${esc(s.name)} (JSON)</a></p>`;
   d.querySelectorAll('a[data-cls]').forEach(a => a.addEventListener('click', () => { clsTheory = a.dataset.cls; drawClassification(); }));
   if (hasRel && typeof dagre !== 'undefined') {
     const lsvg = document.getElementById('localg');
@@ -387,6 +392,11 @@ window.addEventListener('hashchange', route);
 
 document.getElementById('allrefs').innerHTML = Object.keys(REFS).sort((a, b) => a.localeCompare(b)).map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('');
 document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
+/* equations wider than their column can be scrolled from the keyboard */
+const reach = () => document.querySelectorAll('.eq, .ceq .katex-display').forEach(e => { if (e.scrollWidth > e.clientWidth + 1) { e.tabIndex = 0; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Equation, scrollable'); } else e.removeAttribute('tabindex'); });
+let reachT; const later = () => { clearTimeout(reachT); reachT = setTimeout(reach, 150); };
+new MutationObserver(later).observe(document.getElementById('main'), {childList: true, subtree: true});
+document.addEventListener('toggle', later, true); window.addEventListener('resize', later);
 document.querySelectorAll('a.repo').forEach(a => a.href = REPO);
 
 try { renderMathInElement(document.body, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], ignoredTags:["script","noscript","style","textarea","pre","code","button","svg"], ignoredClasses:["it","rels"]}); } catch (e) {}

@@ -13,9 +13,11 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="w"><a class="brand" href="index.html">Supergravity Zoo</a>
  __TABS__
  <a class="repo" href="#">GitHub</a></div></header>
+<main id="main">
 
 <section class="hero"><div class="w">
  <h1>__TITLE__</h1>
@@ -25,7 +27,7 @@
 
 <section class="sec" id="overview"><div class="w">
  <h2>Overview</h2>
- <p class="lead">The numbers of supercharges $N$ that a warped AdS$_n$ solution can preserve, out of 32, those realised by known solutions, and how far the classification goes. Select a row for the details.</p>
+ <p class="lead">The numbers of supercharges $N$ that a warped AdS$_n$ solution can preserve, out of 32, those realised by known solutions, and how far the classification goes. Select a row for the details, or <a id="dlAll" href="#" download>download all listed solutions (JSON)</a>.</p>
  <div class="scroll"><table class="ov"><thead><tr><th scope="col">Dimension</th><th scope="col">$N$ allowed</th><th scope="col">$N$ realised</th><th scope="col" class="alg">Superconformal algebra</th><th scope="col">Classification</th><th scope="col">Solutions listed</th></tr></thead><tbody id="ovBody"></tbody></table></div>
 </div></section>
 
@@ -59,6 +61,7 @@
  <h2>References</h2>
  <ul class="refs" id="allrefs" style="margin-top:18px"></ul>
 </div></section>
+</main>
 <footer class="foot"><div class="w">
  <p>Please cite the original papers for any solution you use, and the Supergravity Zoo itself. Data are available under CC BY 4.0 and code under the MIT licence.</p>
  <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
@@ -143,8 +146,10 @@ document.getElementById('countText').innerHTML = cite(A.counting.text);
 document.getElementById('general').innerHTML = A.general.map(g => `<div><h3>${esc(g.title)}</h3><p>${cite(g.text)}</p></div>`).join('');
 document.getElementById('ansatz').innerHTML = eqs(A.ansatz);
 document.getElementById('ansatzNote').innerHTML = cite(A.ansatz_notes);
+/* AdS label for screen readers: 'AdS$_7$' to 'AdS 7' */
+const plain = l => esc(l.replace(/\$/g, '').replace(/\\mathrm\{AdS\}|AdS/, 'AdS ').replace(/\\geq?\s*/g, ' at least ').replace(/[_{}]/g, '').replace(/\\[a-z]+/g, '').replace(/\s+/g, ' ').trim());
 const stChip = d => `<span class="st ${esc(d.status)}">${d.status === 'none' ? 'No solutions exist' : esc(d.status_text)}</span>`;
-document.getElementById('ovBody').innerHTML = DIMS.map(d => `<tr data-id="${d.id}"><th scope="row"><a href="#${d.id}">${inl(d.label)}</a></th><td>${inl(d.allowed)}</td><td>${esc(d.realised)}</td><td class="alg">${inl(d.superalgebras || '—')}</td><td>${stChip(d)}</td><td>${solCount(d.id) || '—'}</td></tr>`).join('');
+document.getElementById('ovBody').innerHTML = DIMS.map(d => `<tr data-id="${d.id}"><th scope="row" aria-label="${plain(d.label)}"><a href="#${d.id}" aria-label="${plain(d.label)}">${inl(d.label)}</a></th><td>${inl(d.allowed)}</td><td>${esc(d.realised)}</td><td class="alg">${inl(d.superalgebras || '—')}</td><td>${stChip(d)}</td><td>${solCount(d.id) || '—'}</td></tr>`).join('');
 const go = id => { location.hash = id; };
 document.getElementById('ovBody').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) { e.preventDefault(); go(r.dataset.id); } });
 
@@ -152,7 +157,7 @@ let cur = byId['ads5'] ? 'ads5' : DIMS[0].id;
 const ORDER = DIMS.map(d => d.id).filter(i => i !== 'ads-high').concat(byId['ads-high'] ? ['ads-high'] : []);
 function drawDim() {
   const d = byId[cur];
-  document.getElementById('dimTabs').innerHTML = ORDER.map(i => `<button data-id="${i}" aria-pressed="${i === cur}">${inl(byId[i].label)}</button>`).join('');
+  document.getElementById('dimTabs').innerHTML = ORDER.map(i => `<button data-id="${i}" aria-label="${plain(byId[i].label)}" aria-pressed="${i === cur}">${inl(byId[i].label)}</button>`).join('');
   document.getElementById('dimHead').innerHTML = `<h3>${inl(d.label)} ${stChip(d)}</h3>
     <p>${cite(d.summary)}</p>
     <dl class="kv" style="margin-top:20px">${d.allowed && d.allowed !== '—' ? `<dt>Supercharges allowed</dt><dd>${inl(d.allowed)}</dd><dt>Supercharges realised</dt><dd>${esc(d.realised)}</dd>` : ''}${d.superalgebras ? `<dt>Superalgebras</dt><dd>${inl(d.superalgebras)}</dd>` : ''}${d.dual ? `<dt>Holographic duals</dt><dd>${inl(d.dual)}</dd>` : ''}</dl>
@@ -166,7 +171,7 @@ function drawDim() {
       ${c.source ? `<p class="src">${c.source[0] === '[' || c.source.startsWith('Metric') ? 'Source: ' : ''}${cite(c.source)}</p>` : ''}
       ${(c.solutions || []).length ? `<div class="sols"><h4>Known solutions</h4>${c.solutions.map(x => `<details class="sol" id="sol-${esc(x.id)}"><summary><b>${inl(x.name)}</b>${nMark(x.supercharges)}</summary><div class="body">${eqs(x.fields)}
         ${x.notes ? `<p>${cite(x.notes)}</p>` : ''}${x.correction ? `<p class="differs">${cite(x.correction)}</p>` : ''}
-        ${x.verified ? `<p class="ok">Verified: field equations${x.susy_verified ? ' and supersymmetry' : ''}</p>` : ''}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}</div></details>`).join('')}</div>` : ''}</div></article>`).join('');
+        ${x.verified ? `<p class="ok">Verified: field equations${x.susy_verified ? ' and supersymmetry' : ''}</p>` : ''}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}<p><a class="dl" href="data/${esc(A.page.file)}/${esc(x.id)}.json" download>Download this solution (JSON)</a></p></div></details>`).join('')}</div>` : ''}</div></article>`).join('');
   drawConds(d);
   const ex = d.examples || [];
   document.getElementById('after').innerHTML = `${ex.length ? `<div><h4>Examples in the literature</h4><ul>${ex.map(e => `<li>${inl(e.name)} <span class="small">${refLinks(e.references)}</span></li>`).join('')}</ul></div>` : ''}
@@ -189,6 +194,12 @@ if (!TH.einstein && TS.fields) { document.getElementById('boxFields').hidden = f
 document.getElementById('thLead').innerHTML = cite(TS.lead || '');
 document.getElementById('allrefs').innerHTML = used.sort((a, b) => a.localeCompare(b)).map(k => `<li id="ref-${esc(k)}">[${esc(k)}] ${refHTML(k)}</li>`).join('');
 document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
+document.getElementById('dlAll').href = 'data/' + A.page.file + '.json';
+/* equations wider than their column can be scrolled from the keyboard */
+const reach = () => document.querySelectorAll('.eq, .ceq .katex-display').forEach(e => { if (e.scrollWidth > e.clientWidth + 1) { e.tabIndex = 0; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Equation, scrollable'); } else e.removeAttribute('tabindex'); });
+let reachT; const later = () => { clearTimeout(reachT); reachT = setTimeout(reach, 150); };
+new MutationObserver(later).observe(document.getElementById('main'), {childList: true, subtree: true});
+document.addEventListener('toggle', later, true); window.addEventListener('resize', later);
 document.querySelectorAll('a.repo').forEach(a => a.href = DATA.build.repo);
 try { renderMathInElement(document.getElementById('overview'), {delimiters: [{left: '$', right: '$', display: false}], ignoredTags: ['script', 'style', 'tbody']}); renderMathInElement(document.getElementById('theory'), {delimiters: [{left: '$', right: '$', display: false}]}); } catch (e) {}
 

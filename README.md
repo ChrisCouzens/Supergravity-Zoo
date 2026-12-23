@@ -39,6 +39,7 @@ scripts/validate.py          schema and cross-reference checks
 scripts/verify.py            runs the checker, writes results/verification.json
 scripts/controls.py          negative controls: broken solutions the checkers must reject
 scripts/calibrate_killing.py reproduces how the supercovariant connection's coefficients were fixed
+scripts/export.py            the downloadable JSON of each solution (_site/data/), called by build.py
 scripts/build.py             builds the static site into _site/ (plus _site/api/*.json)
 site/style.css               the stylesheet shared by every page
 site/home.html               the home page template (overview grid, how solutions are checked)

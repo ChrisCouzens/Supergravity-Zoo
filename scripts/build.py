@@ -7,6 +7,7 @@ status notes, transcription notes) stays in the repository; public_* below decid
 """
 import argparse, copy, datetime, json, os, re, shutil
 from common import ROOT, load_yaml, load_records, load_classifications, load_ads, item_checks
+import export
 
 FIVE = '5d-minimal.html'
 FIVE_TEXT = ('Black holes, black rings, strings, waves and vacua of the ungauged and gauged theories, '
@@ -119,6 +120,8 @@ def main():
     (out / '.nojekyll').write_text('')
     shutil.copyfile(ROOT / 'site' / 'style.css', out / 'style.css')
     print(f'Built {out / FIVE} with {len(recs)} solutions, {len(data["results"])} verification results.')
+    n = export.write_all(out, data['solutions'], ads_all, refs, load_yaml(ROOT / 'theories.yaml'), results)
+    print(f'Built {out / "data"}: {sum(n.values())} solution files.')
     # Home page: the overview grid and one entry per page.
     rows = atlas(ads_all, ads_order)
     home = {
