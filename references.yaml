@@ -1252,3 +1252,11 @@ CLMSW17:
   year: 2017
   page: "043"
   arxiv: "1705.04679"
+CMS18:
+  authors: [C. Couzens, D. Martelli, S. Schafer-Nameki]
+  title: F-theory and AdS3/CFT2 (2,0)
+  journal: JHEP
+  volume: "06"
+  year: 2018
+  page: "008"
+  arxiv: "1712.07631"

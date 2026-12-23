@@ -320,7 +320,7 @@ dimensions:
           - '\Box R=\tfrac12R^2-R_{ij}R^{ij}'
         notes: '$ds^2(K_6)$ is the transverse Kähler metric with Kähler form $J$, Ricci form $\rho$ and scalar curvature $R>0$. These are the $n=3$ case ($c=\tfrac12$) of the GK formulas of [CGMS18].'
         status: 'Transcribed from [CGMS18] eqs. (2.1), (2.5)–(2.7), (2.9) with $n=3$. Checked with $L=1$ (either sign of $F_5$ works, by orientation) on the solutions below; a base violating the GK condition fails (iib/controls/gk-wrong-curvature.json).'
-        references: [Kim05, GK07, CGMS18, Cou19]
+        references: [Kim05, GK07, CGMS18, Cou19, CMS18]
         solutions:
           - id: ads3-gk-s2s2h2
             name: 'GK with $K_6=S^2\times S^2\times H^2$ (D3-branes on a Riemann surface)'
@@ -342,6 +342,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-115}$ level or better, with $\alpha,\beta$ sampled (KE$_4^+=S^2\times S^2$), both in the GK form above and in the $(y,\psi)$ form of [GKW06, §3.1]; there the flux $F$ must be multiplied by 4 to match the GK normalisation used here, consistent with the convention change noted in [GKW06]'
             notes: 'Regular compact $Y_7$ for $y$ between the two smallest roots of $q(y)=4y^3-9y^2+6ay-a^2$ [GMMW06b, GKW06].'
             references: [GMMW06b, GKW06]
+          - id: ads3-ftheory-universal-twist
+            name: 'F-theory universal twist with varying $\tau$ over $\Sigma$ (Couzens–Martelli–Schäfer-Nameki)'
+            supercharges: 4
+            fields:
+              - 'ds^2=\tfrac23\Big[ds^2(\mathrm{AdS}_3)+\tfrac94\big(\tfrac19(d\chi+\rho)^2+ds^2(\mathcal M_4)+ds^2(\Sigma)\big)\Big],\quad \rho=-6\mathcal A_{\mathcal M_4}+3\mathcal A_\Sigma,\ d\mathcal A_i=J_i'
+              - 'F_5=-\tfrac23(1+\star)\mathrm{vol}(\mathrm{AdS}_3)\wedge(4J_\Sigma+J_{\mathcal M_4}),\quad \mathfrak R_{\mathcal M_4}=6J_{\mathcal M_4},\quad \mathfrak R_\Sigma+dQ=-3J_\Sigma,\quad \tau\ \text{holomorphic on}\ \Sigma'
+            check: iib/ads/ads3-ftheory-universal-twist.json
+            checked: 'type IIB field equations (with axion and dilaton) pass at the $10^{-120}$ level for $\mathcal M_4=S^2\times S^2$, $\tau=ik_0+cw$, $ds^2(\Sigma)=\tau_2h(v)|dw|^2$ with $(\log h)^{\prime\prime}=6\tau_2h$ integrated numerically; $k_0,c$ and the initial data sampled. The general (0,2) conditions with varying $\tau$ [CMS18, §2.5] are thereby checked in a non-trivial case.'
+            notes: 'With $\tau$ constant this is the universal twist of the GK solutions above with $\Sigma=H^2$; here the curve carries a varying axio-dilaton, i.e. a duality twist [CMS18]. Local check, away from the singular fibres.'
+            references: [CMS18]
       - susy: 2
         name: '$(1,1)$ and $(0,1)$'
         summary: 'Geometric conditions for $\mathcal N=(1,1)$, with the SU(3)-structure case classified and new solutions found [MT21].'

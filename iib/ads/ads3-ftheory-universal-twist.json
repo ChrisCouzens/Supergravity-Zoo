@@ -1,0 +1,127 @@
+{
+ "name": "AdS3 (0,2) F-theory universal twist, elliptic surface [CMS18]: M4=S2xS2 (KE, R=6J), Sigma with tau=i k0+c w, ds2=tau2 h(v)|dw|^2, (log h)''=6 tau2 h",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "ch",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "q1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "q2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "u",
+   "range": [
+    -0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "v",
+   "range": [
+    0.8,
+    1.2
+   ]
+  }
+ ],
+ "parameters": {
+  "k0": [
+   1,
+   2
+  ],
+  "c": [
+   0.1,
+   0.5
+  ],
+  "L0": [
+   -0.5,
+   0.5
+  ],
+  "Lp0": [
+   -0.5,
+   0.5
+  ]
+ },
+ "odes": [
+  {
+   "variable": "v",
+   "equations": {
+    "L": "Lp",
+    "Lp": "6*(k0+c*v)*exp(L)"
+   },
+   "initial": {
+    "at": 1,
+    "values": {
+     "L": "L0",
+     "Lp": "Lp0"
+    }
+   }
+  }
+ ],
+ "definitions": {
+  "h": "exp(L)",
+  "t2": "k0+c*v",
+  "t1": "c*u",
+  "JM": "(sin(q1)*dq1*df1+sin(q2)*dq2*df2)/6",
+  "AM": "-(cos(q1)*df1+cos(q2)*df2)/6",
+  "JS": "t2*h*du*dv",
+  "AS": "-Lp/6*du",
+  "rho": "-6*AM+3*AS",
+  "vA": "dt*dx*dr/r**3"
+ },
+ "metric": "2/3*((-dt**2+dx**2+dr**2)/r**2+9/4*((dch+rho)**2/9+(dq1**2+sin(q1)**2*df1**2+dq2**2+sin(q2)**2*df2**2)/6+t2*h*(du**2+dv**2)))",
+ "dilaton": "-log(t2)",
+ "C0": "t1",
+ "H": "0",
+ "F3": "0",
+ "F5_electric": "-1*(-2/3)*vA*(4*JS+JM)",
+ "expect": "pass"
+}
