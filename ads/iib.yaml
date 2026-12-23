@@ -68,7 +68,20 @@ dimensions:
         form:
           - 'ds^2_{10}=f_6^2\,ds^2(\mathrm{AdS}_6)+f_2^2\,ds^2(S^2)+4\rho^2\,|dw|^2'
         notes: 'Equivalent formulations: the pure-spinor analysis reduces the problem to two PDEs on a two-dimensional space over which $S^2$ is fibred [AFPRT14], and a Killing spinor analysis gives a matching canonical form [KKS15]. Necessary conditions without assuming factorised Killing spinors: the NS–NS and R–R three-forms are linearly independent, the internal space has an $\mathfrak{so}(3)$ action with codimension-two principal orbits, and $F\times S^2$ topologies are excluded [GuP17]. The non-Abelian T-dual of the Brandhuber–Oz solution was the first example [LORS12].'
-        status: 'Structure from the abstracts of [DGKU16], [DGU17a], [DGU17b], [AFPRT14], [KKS15] and [GuP17]; the functions $f_6$, $f_2$, $\rho$ and the fluxes in terms of $\mathcal A_\pm$ are not yet transcribed.'
+        status: 'Local solution from [DGKU16], in the form of [DGU17a] (metric functions, axion-dilaton and flux potential in terms of $\mathcal A_\pm$), checked against the IIB field equations for a polynomial choice of $\mathcal A_\pm$ (solution below). Global solutions from [DGU17a], [DGU17b]; see also [AFPRT14], [KKS15], [GuP17].'
+        solutions:
+          - id: ads6-dgku-local
+            name: 'Local solution with polynomial $\mathcal A_\pm$'
+            supercharges: 16
+            fields:
+              - 'ds^2=f_6^2ds^2(\mathrm{AdS}_6)+f_2^2ds^2(S^2)+4\rho^2|dw|^2,\quad f_6^2=\frac{\kappa^2(1+R)}{\rho^2(1-R)},\ f_2^2=\frac{\kappa^2(1-R)}{9\rho^2(1+R)},\ \rho^2=\frac{(R+R^2)^{1/2}(\kappa^2)^{3/2}}{|\partial_w\mathcal G|(1-R)^{3/2}}'
+              - '\kappa^2=-|\partial_w\mathcal A_+|^2+|\partial_w\mathcal A_-|^2,\quad \mathcal G=|\mathcal A_+|^2-|\mathcal A_-|^2+\mathcal B+\bar{\mathcal B},\quad R+\frac1R=2+\frac{6\kappa^2\mathcal G}{|\partial_w\mathcal G|^2}'
+              - 'B=\frac{\partial_w\mathcal A_+\partial_{\bar w}\mathcal G-R\,\overline{\partial_w\mathcal A_-}\partial_w\mathcal G}{R\,\overline{\partial_w\mathcal A_+}\partial_w\mathcal G-\partial_w\mathcal A_-\partial_{\bar w}\mathcal G},\qquad B_2+iC_2=\mathcal C\,\mathrm{vol}(S^2)'
+              - '\mathcal A_-=w,\quad \mathcal A_+=\epsilon w^2,\quad \mathcal B=b_0-\tfrac\epsilon3w^3'
+            check: iib/ads/ads6-dgku-local.json
+            checked: 'type IIB field equations pass for both orientations with the formulas of [DGU17a] eqs. (2.1)–(2.7) as published ($c_6=1$); the map to the conventions of iib/README.md ($e^{-\phi}=\mathrm{Im}\,\tau$, $C_0=\mathrm{Re}\,\tau$, $\mathcal C=B_2+iC_2$) was fixed by the checker'
+            notes: 'A local solution only: polynomial $\mathcal A_\pm$ near $w=0.3+0.25i$, chosen so that every function is elementary; it tests the general local form. Global solutions (5-brane webs) need $\mathcal A_\pm$ with logarithmic poles on the boundary [DGU17a].'
+            references: [DGKU16, DGU17a]
         references: [DGKU16, DGU17a, DGU17b, AFPRT14, KKS15, GuP17, LORS12]
     examples:
       - {name: 'Five-brane web solutions on the disk', references: [DGU17a]}
