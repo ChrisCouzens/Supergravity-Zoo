@@ -243,6 +243,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-120}$ level for the explicit extremal-Janus fields of [AT18, §2.1] with $c,\hat c$ sampled ($F_5$ from the DEG/ABEG formula) and for the $M$-transformed fields with $n=3$; in the conventions here the transformed $F_3$ is $d C_2^\prime-C_0^\prime H^\prime$. The monodromy holds as $\tau^\prime(x+T)=J_n\cdot\tau^\prime(x)$ (checked for $n=3,4,7$).'
             notes: 'The quotient $x\sim x+T$, $n=e^T+e^{-T}$, gives a compact $S^1$ with $J_n=\begin{pmatrix}n&1\\-1&0\end{pmatrix}$ monodromy; dual to the $T[U(N)]$ theory with its $U(N)\times U(N)$ symmetry gauged by $\mathcal N=4$ vector multiplets at Chern–Simons level $n$ [AT18]. The dilaton $\phi_{\rm AT}$ is half the standard one, as for [ABEG11].'
             references: [AT18, IST16, ABEG11]
+          - id: ads4-s-fold-n2
+            name: '$\mathcal N=2$ S-folds: AdS$_4\times S^1\times S^5$ (Guarino–Sterckx–Trigiante)'
+            supercharges: 8
+            fields:
+              - 'ds^2=\tfrac12\Delta^{-1}\big[ds^2(\mathrm{AdS}_4)+d\eta^2+ds^2(S^2)+\cos^2\theta\big(\sigma_2^2+8\Delta^4(\sigma_1^2+\sigma_3^2)\big)\big],\quad \Delta^{-1}=(6-2\cos2\theta)^{1/4}'
+              - '(B_2,C_2)=A(\eta)\,\mathfrak b,\quad m_{\alpha\beta}=A^{-T}\mathfrak m\,A^{-1},\quad A=\begin{pmatrix}\cosh\eta&\sinh\eta\\\sinh\eta&\cosh\eta\end{pmatrix};\ \mathfrak b,\ \mathfrak m,\ F_5\ \text{as in [GST20, §3.1]}'
+            check: iib/ads/ads4-s-fold-n2.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level, with the fields exactly as printed (Einstein-frame metric, $B^1=B_2$, $F_3=dC_2-C_0H$)'
+            notes: 'Local solution on $\mathbb R_\eta$; the S-fold is the quotient $\eta\sim\eta+T$ with hyperbolic monodromy $J_k=-ST^k$ ($k\geq3$), dual to 3d $\mathcal N=2$ SCFTs [GST20].'
+            references: [GST20]
       - susy: 8
         name: '3d $\mathcal N=2$: Passias–Solard–Tomasiello'
         summary: 'Necessary and sufficient conditions from pure spinor equations, reducing to a system of PDEs for two functions, from which new analytic solutions follow [PST17].'
@@ -257,7 +267,7 @@ dimensions:
       - {name: 'Supersymmetric Janus', references: [DEG07a]}
       - {name: 'Duals of 3d $\mathcal N=4$ SCFTs labelled by partitions', references: [ABEG11]}
       - {name: 'S-folds', references: [IST16, AT18]}
-    references: [HLP17, DEG07a, ABEG11, AT18, IST16, PST17, Tom11, BGGP18, BGP14, CSC16, CSC17, LT09]
+    references: [HLP17, DEG07a, ABEG11, AT18, IST16, GST20, PST17, Tom11, BGGP18, BGP14, CSC16, CSC17, LT09]
     gaps:
       - kind: open
         text: "For 3d $\\mathcal N=1$ (4 supercharges) only necessary conditions are known [LT09]; the general case is open."

@@ -1600,3 +1600,23 @@ Fro05:
   arxiv: hep-th/0503201
   inspire: 679125
   texkey: "Frolov:2005dj"
+GST20:
+  authors: [A. Guarino, C. Sterckx, M. Trigiante]
+  title: N=2 supersymmetric S-folds
+  journal: JHEP
+  volume: "04"
+  year: 2020
+  page: "050"
+  arxiv: "2002.03692"
+  inspire: 1779462
+  texkey: "Guarino:2020gfe"
+FGPMS20:
+  authors: [P. Ferrero, J.P. Gauntlett, J.M. Perez Ipina, D. Martelli, J. Sparks]
+  title: D3-Branes Wrapped on a Spindle
+  journal: Phys. Rev. Lett.
+  volume: "126"
+  year: 2021
+  page: "111601"
+  arxiv: "2011.10579"
+  inspire: 1832451
+  texkey: "Ferrero:2020laf"
