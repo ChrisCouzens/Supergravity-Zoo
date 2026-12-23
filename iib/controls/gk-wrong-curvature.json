@@ -1,0 +1,95 @@
+{
+ "name": "GK H2xS2xS2 with wrong curvatures (fails GK condition)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "y1",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "q1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "q2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f2",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {},
+ "definitions": {
+  "r2": "1/2",
+  "eB": "(2*(-2)+2*2+2*2)/8",
+  "JH": "dx1*dy1/(2*y1**2)",
+  "JS1": "r2*sin(q1)*dq1*df1",
+  "JS2": "r2*sin(q2)*dq2*df2",
+  "J": "JH+JS1+JS2",
+  "rhoF": "-2*JH+2*JS1+2*JS2",
+  "P": "-2*dx1/y1 - 2*r2*cos(q1)*df1 - 2*r2*cos(q2)*df2",
+  "Fm": "-2*J+1/2/eB*rhoF",
+  "vA": "dt*dx*dr/r**3"
+ },
+ "metric": "eB**(-1/2)*((-dt**2+dx**2+dr**2)/r**2 + (dz+P)**2/4 + eB*((dx1**2+dy1**2)/(2*y1**2) + r2*(dq1**2+sin(q1)**2*df1**2) + r2*(dq2**2+sin(q2)**2*df2**2)))",
+ "dilaton": "0",
+ "C0": "0",
+ "H": "0",
+ "F3": "0",
+ "F5_electric": "1*vA*Fm",
+ "expect": "fail"
+}

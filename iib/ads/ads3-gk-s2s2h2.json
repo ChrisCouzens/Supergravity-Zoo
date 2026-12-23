@@ -1,0 +1,104 @@
+{
+ "name": "AdS3 x Y7, GK: B6 = S2(k1) x S2(k2) x H2(-k1k2/(k1+k2)) (D3-branes on a Riemann surface)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "y1",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "q1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "q2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "f2",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "k1": [
+   0.5,
+   3
+  ],
+  "k2": [
+   0.5,
+   3
+  ]
+ },
+ "definitions": {
+  "k3": "-k1*k2/(k1+k2)",
+  "eB": "(2*k1+2*k2+2*k3)/8",
+  "JH": "dx1*dy1/((-k3)*y1**2)",
+  "JS1": "sin(q1)*dq1*df1/k1",
+  "JS2": "sin(q2)*dq2*df2/k2",
+  "J": "JH+JS1+JS2",
+  "rhoF": "k3*JH+k1*JS1+k2*JS2",
+  "P": "-dx1/y1 - cos(q1)*df1 - cos(q2)*df2",
+  "Fm": "-2*J+1/2/eB*rhoF",
+  "vA": "dt*dx*dr/r**3"
+ },
+ "metric": "eB**(-1/2)*((-dt**2+dx**2+dr**2)/r**2 + (dz+P)**2/4 + eB*((dx1**2+dy1**2)/((-k3)*y1**2) + (dq1**2+sin(q1)**2*df1**2)/k1 + (dq2**2+sin(q2)**2*df2**2)/k2))",
+ "dilaton": "0",
+ "C0": "0",
+ "H": "0",
+ "F3": "0",
+ "F5_electric": "vA*Fm",
+ "expect": "pass"
+}

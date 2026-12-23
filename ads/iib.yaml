@@ -287,8 +287,19 @@ dimensions:
         conditions:
           - '\Box R=\tfrac12R^2-R_{ij}R^{ij}'
         notes: '$ds^2(K_6)$ is the transverse Kähler metric with Kähler form $J$, Ricci form $\rho$ and scalar curvature $R>0$. These are the $n=3$ case ($c=\tfrac12$) of the GK formulas of [CGMS18].'
-        status: 'Transcribed from [CGMS18] eqs. (2.1), (2.5)–(2.7), (2.9) with $n=3$. Not yet checked.'
+        status: 'Transcribed from [CGMS18] eqs. (2.1), (2.5)–(2.7), (2.9) with $n=3$. Checked with $L=1$ (either sign of $F_5$ works, by orientation) on the solutions below; a base violating the GK condition fails (iib/controls/gk-wrong-curvature.json).'
         references: [Kim05, GK07, CGMS18, Cou19]
+        solutions:
+          - id: ads3-gk-s2s2h2
+            name: 'GK with $K_6=S^2\times S^2\times H^2$ (D3-branes on a Riemann surface)'
+            supercharges: 4
+            fields:
+              - 'K_6=S^2(k_1)\times S^2(k_2)\times H^2(k_3),\quad \mathrm{Ric}=k_i\,g\ \text{on each factor},\quad k_1k_2+k_1k_3+k_2k_3=0'
+              - 'e^B=\tfrac14(k_1+k_2+k_3),\qquad P=-\cos\theta_1d\phi_1-\cos\theta_2d\phi_2-dx/y'
+            check: iib/ads/ads3-gk-s2s2h2.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level with $k_1,k_2$ sampled (scripts/check_iib.py, exact curvature)'
+            notes: 'For a product of Kähler–Einstein factors the GK condition reduces to $\big(\sum_i n_ik_i\big)^2=\sum_i n_ik_i^2$ ($n_i$ the complex dimensions). With $k_1=k_2$ this is the universal twist of the Klebanov–Witten theory on a Riemann surface of genus $g>1$, a $T^{1,1}$ analogue of the twisted compactifications of N=4 SYM on curves.'
+            references: [GK07, CGMS18]
       - susy: 2
         name: '$(1,1)$ and $(0,1)$'
         summary: 'Geometric conditions for $\mathcal N=(1,1)$, with the SU(3)-structure case classified and new solutions found [MT21].'
