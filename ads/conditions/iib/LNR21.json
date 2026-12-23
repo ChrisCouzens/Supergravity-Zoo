@@ -23,7 +23,7 @@
   {
    "eq": "(2.1)",
    "latex": "\\text{d}s_{st}^{2}=\\frac{u\\sqrt{\\widehat{h}_{4}h_{8}}}{4\\widehat{h}_{4}h_{8}-(u^{\\prime})^{2}}\\text{d}s^{2}_{\\text{AdS}_{2}}+\\frac{u}{4\\sqrt{\\widehat{h}_{4}h_{8}}}\\text{d}s^{2}_{\\text{S}^{2}}+\\sqrt{\\frac{\\widehat{h}_{4}}{h_{8}}}\\text{d}s^{2}_{\\text{CY}_{2}}+\\frac{\\sqrt{\\widehat{h}_{4}h_{8}}}{u}(\\text{d}\\psi^{2}+\\text{d}\\rho^{2}),\\quad e^{-2\\phi}=\\frac{h_{8}}{4\\widehat{h}_{4}}\\big(4\\widehat{h}_{4}h_{8}-(u^{\\prime})^{2}\\big)",
-   "note": "H3 also in (2.1); RR fluxes F1..F9 in (2.2), not transcribed."
+   "note": "H3 also in (2.1); RR fluxes F1..F9 in (2.2)."
   }
  ],
  "conditions": [

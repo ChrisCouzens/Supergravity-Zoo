@@ -76,7 +76,7 @@
     {
      "eq": "(2.19)",
      "latex": null,
-     "note": "Fluxes solved in terms of (f_0, f_3, g_3), a, b, c, W and K.dA; as printed, not transcribed. Holds for every supersymmetric IIA AdS4 vacuum."
+     "note": "Fluxes solved in terms of (f_0, f_3, g_3), a, b, c, W and K.dA. Holds for every supersymmetric IIA AdS4 vacuum."
     },
     {
      "eq": "(2.20)",

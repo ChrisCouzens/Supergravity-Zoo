@@ -22,7 +22,7 @@ fields:
 orientation:
   sign: either
   display: either
-notes: 'Rotating the $(x_1,x_2)$ plane at rate $\mu$ puts it in the null-class form with $H=1$ and $\mathbf a=\mu(-x_2,x_1,0)$. There it is the one choice of the harmonic part of $\mathcal F$ for which the supercovariant connection is flat, which is how the verifier found it. It also has Killing spinors with timelike bilinears.'
+notes: 'Rotating the $(x_1,x_2)$ plane at rate $\mu$ puts it in the null-class form with $H=1$ and $\mathbf a=\mu(-x_2,x_1,0)$. There it is the one choice of the harmonic part of $\mathcal F$ for which the supercovariant connection is flat. It also has Killing spinors with timelike bilinears.'
 references:
 - Mee
 - CFS

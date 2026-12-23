@@ -16,7 +16,7 @@
  "conventions": {
   "where": "Appendix A",
   "signature": "(-,+,...,+)",
-  "notes": "Gamma_{012...10} = epsilon_{012...10} = 1; Majorana representation, C = Gamma_0. Hodge star contracts the LAST indices of epsilon: *w_{mu1..mu(11-p)} = sqrt(-g)/p! eps_{mu1..mu(11-p)}^{nu1..nup} w_{nu1..nup} (A.5) (the zoo checkers contract the first indices).",
+  "notes": "Gamma_{012...10} = epsilon_{012...10} = 1; Majorana representation, C = Gamma_0. Hodge star contracts the LAST indices of epsilon: *w_{mu1..mu(11-p)} = sqrt(-g)/p! eps_{mu1..mu(11-p)}^{nu1..nup} w_{nu1..nup} (A.5) (this site contracts the first indices).",
   "equations": [
    {
     "eq": "(A.2)",

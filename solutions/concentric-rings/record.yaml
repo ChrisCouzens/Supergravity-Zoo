@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{t\rho z\phi\psi}=+1$'
-notes: 'Rings at $z=d_1$ and $z=d_1+d_2$ on the axis. The coefficients $m_1$, $m_2$ follow from the regularity conditions, which the generator solves in closed form (see solution.py). More rings work the same way.'
+notes: 'Rings at $z=d_1$ and $z=d_1+d_2$ on the axis. The coefficients $m_1$, $m_2$ follow from the regularity conditions. More rings work the same way.'
 relations:
 - target: black-ring
   kind: special-case

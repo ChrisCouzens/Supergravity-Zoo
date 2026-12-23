@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{01234}=+1$'
-notes: 'Here $\sigma_i$ are left-invariant forms on $S^3$ with $d\sigma_3=-\sigma_1\wedge\sigma_2$. Setting $\mathcal F_i=0$ gives AdS$_5$. According to [GG], closed timelike curves appear at small $r$ when $\mathcal F_1^2+\mathcal F_2^2$ is large. The gauge field was derived from the relations in [GG] and confirmed by the verifier.'
+notes: 'Here $\sigma_i$ are left-invariant forms on $S^3$ with $d\sigma_3=-\sigma_1\wedge\sigma_2$. Setting $\mathcal F_i=0$ gives AdS$_5$. According to [GG], closed timelike curves appear at small $r$ when $\mathcal F_1^2+\mathcal F_2^2$ is large. The gauge field follows from the relations in [GG].'
 relations:
 - target: ads5
   kind: special-case

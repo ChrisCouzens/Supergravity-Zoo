@@ -24,7 +24,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{t\rho z\phi\psi}=+1$'
-notes: 'The horizon is at $r=0$, with topology $L(2,1)=\mathbb{RP}^3$; the second centre, at distance $a_1$, is smooth. The generator in zoo/gh.py reproduces the published regularity conditions exactly. The horizon, axis and causality inequalities of [KL14] hold for the sampled parameters, and $ZH>0$ and the absence of closed timelike curves were checked on a grid.'
+notes: 'The horizon is at $r=0$, with topology $L(2,1)=\mathbb{RP}^3$; the second centre, at distance $a_1$, is smooth. The horizon, axis and causality inequalities of [KL14] hold for the sampled parameters, and $ZH>0$ and the absence of closed timelike curves were checked on a grid.'
 relations:
 - target: nh-bmpv
   kind: near-horizon

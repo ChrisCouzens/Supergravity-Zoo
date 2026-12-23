@@ -54,7 +54,7 @@
   {
    "eq": "(2.9)",
    "latex": "0=\\left(\\mathcal{D}_{\\mu}+\\frac{\\mathrm{i}\\alpha m}{2}\\gamma_{\\mu}-\\frac{\\mathrm{e}^{-4\\Delta}}{8}F_{\\nu_{1}\\nu_{2}}\\gamma^{\\nu_{1}\\nu_{2}}{}_{\\mu}\\right)\\xi+\\frac{\\mathrm{e}^{-2\\Delta}}{4}\\left(\\mathrm{i}G_{\\text{AdS}}\\gamma_{\\mu}+\\frac{1}{2}G_{\\mu\\nu_{1}\\nu_{2}}\\gamma^{\\nu_{1}\\nu_{2}}\\right)\\xi^{c}",
-   "note": "gamma index placement reconstructed from garbled HTML (stacked indices)."
+   "note": "The placement of the stacked gamma indices is a reconstruction; compare with the paper."
   }
  ],
  "definitions": [

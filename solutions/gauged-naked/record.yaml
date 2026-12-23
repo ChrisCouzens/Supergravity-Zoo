@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: either
   display: either
-notes: 'The gauged analogue of extremal RN; it has a naked singularity at $r=0$ rather than a horizon. $\mu=0$ gives AdS$_5$. Preserves 4 supercharges (verified).'
+notes: 'The gauged analogue of extremal RN; it has a naked singularity at $r=0$ rather than a horizon. $\mu=0$ gives AdS$_5$. Preserves 4 supercharges.'
 relations:
 - target: ads5
   kind: special-case

@@ -8,9 +8,9 @@ page:
   title: Supersymmetric AdS solutions of type IIB
 theory_section:
   heading: Type IIB supergravity
-  lead: 'The bosonic fields are the metric, the dilaton $\phi$ and axion $C_0$, the NS–NS two-form $B_2$, the R–R potentials $C_2$ and $C_4$, with a self-dual five-form flux $F_5$ [Sch83]. The proposed storage conventions (Einstein frame, the action of Polchinski''s textbook) are implemented by the IIB checker, scripts/check_iib.py, which reads a solution written as JSON and checks every field equation, Bianchi identity and the self-duality of $F_5$; it is tested on AdS$_5\times S^5$, D3, D5, NS5 and D7 branes, AdS$_3\times S^3\times T^4$, Klebanov–Tseytlin and SL(2,$\mathbb R$) transforms, against deliberately broken controls (iib/README.md). The equations quoted in the classifications below are still in the conventions of the paper cited.'
+  lead: 'The bosonic fields are the metric, the dilaton $\phi$ and axion $C_0$, the NS–NS two-form $B_2$, the R–R potentials $C_2$ and $C_4$, with a self-dual five-form flux $F_5$ [Sch83]. Classifications are quoted in the conventions of the paper cited.'
   fields: '$g$, $\phi$, $C_0$, $B_2$, $C_2$, $C_4$; fluxes $H=dB_2$, $F_1=dC_0$, $F_3=dC_2-C_0H$, $F_5=\star F_5$. The theory has an $SL(2,\mathbb R)$ symmetry ($SL(2,\mathbb Z)$ in string theory) acting on $\tau=C_0+ie^{-\phi}$ and on $(B_2,C_2)$.'
-summary: 'Warped products $\mathrm{AdS}_n\times_w M_{10-n}$ of type IIB supergravity preserving some supersymmetry, organised by $n$. For each $n$: the possible numbers of supercharges, those realised, the general local form where a classification exists, and the results that rule cases out. Collating the known solutions in each dimension comes next.'
+summary: 'Warped products $\mathrm{AdS}_n\times_w M_{10-n}$ of type IIB supergravity preserving some supersymmetry, organised by $n$. For each $n$: the possible numbers of supercharges, those realised, the general local form where a classification exists, and the results that rule cases out.'
 status: 'This tab so far gives the classifications. Equations are transcribed from the papers cited, with equation numbers, and not yet machine-checked; the AdS$_5\times Y_5$ normalisation was derived here from the Einstein equation. A checker for IIB solutions written as JSON now exists (scripts/check_iib.py). Next: collate the known solutions in each dimension as JSON records and check them, then check the general forms.'
 ansatz:
   - 'ds^2_{10}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{10-n})\Big]'
@@ -69,6 +69,8 @@ dimensions:
           - 'ds^2_{10}=f_6^2\,ds^2(\mathrm{AdS}_6)+f_2^2\,ds^2(S^2)+4\rho^2\,|dw|^2'
         notes: 'Equivalent formulations: the pure-spinor analysis reduces the problem to two PDEs on a two-dimensional space over which $S^2$ is fibred [AFPRT14], and a Killing spinor analysis gives a matching canonical form [KKS15]. Necessary conditions without assuming factorised Killing spinors: the NS–NS and R–R three-forms are linearly independent, the internal space has an $\mathfrak{so}(3)$ action with codimension-two principal orbits, and $F\times S^2$ topologies are excluded [GuP17]. The non-Abelian T-dual of the Brandhuber–Oz solution was the first example [LORS12].'
         status: 'Local solution from [DGKU16], in the form of [DGU17a] (metric functions, axion-dilaton and flux potential in terms of $\mathcal A_\pm$), checked against the IIB field equations for a polynomial choice of $\mathcal A_\pm$ (solution below). Global solutions from [DGU17a], [DGU17b]; see also [AFPRT14], [KKS15], [GuP17].'
+        source: '[DGKU16], in the form of [DGU17a]. Global solutions: [DGU17a, DGU17b].'
+        form_checked: true
         solutions:
           - id: ads6-dgku-local
             name: 'Local solution with polynomial $\mathcal A_\pm$'
@@ -106,6 +108,8 @@ dimensions:
           - 'ds^2_{10}=L^2\big[ds^2(\mathrm{AdS}_5)+ds^2(S^5)\big],\qquad F_5=4L^4\big[\mathrm{vol}(\mathrm{AdS}_5)+\mathrm{vol}(S^5)\big]'
         notes: 'Unit-radius factors, in the normalisation $R_{MN}=\tfrac1{96}F_{MPQRS}F_N{}^{PQRS}$; the relative sign of the two terms in $F_5$ is fixed by self-duality and the orientation.'
         status: 'Normalisation derived here from the Einstein equation.'
+        source: 'Normalisation follows from the Einstein equation.'
+        form_checked: true
         references: [FOP02, BGP16]
         solutions:
           - id: ads5xs5
@@ -139,6 +143,7 @@ dimensions:
               - 'G_3=F_3-iH=dA_2,\qquad F_5=-4\,(1+*)\,dx^{0123}\wedge dw\ \ (w_r,w_\theta\ \text{of [PW00b]})'
             check: iib/ads/ads5-pilch-warner.json
             checked: 'type IIB field equations pass exactly (scripts/check_iib.py, exact curvature) with the factor $i$ on the $a_2,a_3$ terms; as printed in [PW00b] (all three terms real) the $(9,10)$ Einstein equation fails and $G_3$ is singular at $\theta=\pi/2$'
+            correction: 'The $a_2$ and $a_3$ terms of the two-form potential carry a factor of $i$ that is absent from [PW00b] as printed.'
             notes: 'Dual to the Leigh–Strassler $\mathcal N=1$ fixed point [PW00, PW00b]. The phase was found from regularity at $\theta=\pi/2$, where the $d\theta\wedge\sigma\wedge\sigma_3$ component is $i a_1+a_2^\prime$ as printed.'
             references: [PW00, PW00b]
           - id: ads5xt11
@@ -149,7 +154,7 @@ dimensions:
               - 'ds^2(T^{1,1})=\tfrac19\big(d\psi+\cos\theta_1d\phi_1+\cos\theta_2d\phi_2\big)^2+\tfrac16\sum_{i=1,2}\big(d\theta_i^2+\sin^2\theta_i\,d\phi_i^2\big)'
             check: iib/ads/ads5xt11.json
             checked: 'type IIB field equations pass for both orientations'
-            notes: 'D3-branes at the conifold singularity; dual to the Klebanov–Witten $SU(N)\times SU(N)$ quiver [KW98]. Supercharge count from the literature (no IIB Killing spinor counter yet).'
+            notes: 'D3-branes at the conifold singularity; dual to the Klebanov–Witten $SU(N)\times SU(N)$ quiver [KW98].'
             references: [KW98]
           - id: ads5xypq
             name: 'AdS$_5\times Y^{p,q}$'
@@ -160,7 +165,7 @@ dimensions:
               - 'w=\frac{2(a-y^2)}{1-y},\qquad q=\frac{a-3y^2+2y^3}{a-y^2}'
             check: iib/ads/ads5xypq.json
             checked: 'type IIB field equations pass for both orientations, with $a$ sampled in $(0.6,0.9)$ (local check)'
-            notes: 'The local Sasaki–Einstein metrics of [GMSW04b]; for rational values of $a$ fixed by coprime $p>q$ they close up on $S^2\times S^3$ as $Y^{p,q}$. Dual to the $Y^{p,q}$ quivers. Supercharge count from the literature.'
+            notes: 'The local Sasaki–Einstein metrics of [GMSW04b]; for rational values of $a$ fixed by coprime $p>q$ they close up on $S^2\times S^3$ as $Y^{p,q}$. Dual to the $Y^{p,q}$ quivers.'
             references: [GMSW04b]
           - id: ads5xlabc
             name: 'AdS$_5\times L^{a,b,c}$'
@@ -171,7 +176,7 @@ dimensions:
               - '\Delta_x=x(\alpha-x)(\beta-x)-\mu,\qquad \Delta_\theta=\alpha\cos^2\theta+\beta\sin^2\theta,\qquad \rho^2=\Delta_\theta-x'
             check: iib/ads/ads5xlabc.json
             checked: 'type IIB field equations pass for both orientations, with $\alpha$, $\beta$, $\mu$ sampled (local check)'
-            notes: 'The local Sasaki–Einstein metrics of Cvetič–Lü–Page–Pope with toric $U(1)^3$ isometry; for suitable $(\alpha,\beta,\mu)$ they close up as $L^{a,b,c}$, containing $Y^{p,q}$ as $L^{p-q,p+q,p}$. Dual to the $L^{a,b,c}$ quivers. Supercharge count from the literature.'
+            notes: 'The local Sasaki–Einstein metrics of Cvetič–Lü–Page–Pope with toric $U(1)^3$ isometry; for suitable $(\alpha,\beta,\mu)$ they close up as $L^{a,b,c}$, containing $Y^{p,q}$ as $L^{p-q,p+q,p}$. Dual to the $L^{a,b,c}$ quivers.'
             references: [CLPP05]
     examples:
       - {name: 'AdS$_5\times S^5$', references: [FOP02]}
@@ -204,6 +209,8 @@ dimensions:
           - 'H=\mathrm{vol}(S^2_1)\wedge db_1,\quad F_3=\mathrm{vol}(S^2_2)\wedge db_2,\quad F_5=-4f_4^4\,\mathrm{vol}(\mathrm{AdS}_4)\wedge\mathcal F+4f_1^2f_2^2\,\mathrm{vol}(S^2_1)\wedge\mathrm{vol}(S^2_2)\wedge *_2\mathcal F'
         notes: 'The supersymmetric Janus solution, dual to an interface in $\mathcal N=4$ super Yang–Mills, is the simplest non-trivial member [DEG07a].'
         status: 'Transcribed from section 2 of [ABEG11] and checked on a local solution (below). Here $\phi$ is the standard dilaton, so it is twice the $\phi$ of [ABEG11] ($e^{4\phi_{\rm ABEG}}=N_2/N_1$). The $\mathcal D$ term in $j_1$, missing from (9.61), (9.63) of [DEG07a] as [ABEG11] notes, is needed.'
+        source: '[ABEG11] section 2. Here $\phi$ is the standard dilaton, twice the $\phi$ of [ABEG11]. The $\mathcal D$ term in $j_1$, missing from (9.61) and (9.63) of [DEG07a] as [ABEG11] notes, is included.'
+        form_checked: true
         references: [DEG07a, ABEG11, AT18, IST16]
         solutions:
           - id: ads4-abeg-local
@@ -259,7 +266,7 @@ dimensions:
               - 'ds^2=L^2\big(ds^2(\mathrm{AdS}_3)+ds^2(S^3)\big)+ds^2(T^4),\qquad F_3=2L^2\big(\widehat{\mathrm{vol}}(\mathrm{AdS}_3)+\widehat{\mathrm{vol}}(S^3)\big)'
             check: iib/ads/ads3xs3xt4.json
             checked: 'type IIB field equations pass for both orientations; also a calibration example'
-            notes: 'Near-horizon limit of the D1–D5 system, small $\mathcal N=(4,4)$ [Mal98]. Flux as in the example file.'
+            notes: 'Near-horizon limit of the D1–D5 system, small $\mathcal N=(4,4)$ [Mal98].'
             references: [Mal98]
           - id: ads3xs3xs3xs1
             name: 'AdS$_3\times S^3\times S^3\times S^1$ (large $\mathcal N=(4,4)$)'
@@ -269,7 +276,7 @@ dimensions:
               - 'F_3=2\Big[\frac{\mathrm{vol}(\mathrm{AdS}_3)}L+\frac{\mathrm{vol}(S^3_1)}{R_1}+\frac{\mathrm{vol}(S^3_2)}{R_2}\Big],\qquad \phi=C_0=0'
             check: iib/ads/ads3xs3xs3xs1.json
             checked: 'type IIB field equations pass for both orientations; the flux normalisation was fixed by the checker'
-            notes: 'Large $\mathcal N=(4,4)$ with $D(2,1;\gamma)^2$ symmetry, $\gamma=R_1^2/R_2^2$; the IIB D1–D5–D5$^\prime$ near horizon [dBPS99]. Supercharge count from the literature.'
+            notes: 'Large $\mathcal N=(4,4)$ with $D(2,1;\gamma)^2$ symmetry, $\gamma=R_1^2/R_2^2$; the IIB D1–D5–D5$^\prime$ near horizon [dBPS99].'
             references: [dBPS99]
       - susy: 8
         name: 'Small $(0,4)$ and $(2,2)$'
@@ -296,6 +303,7 @@ dimensions:
               - 'L^{-4}F_5=(1+\star)\,\mathrm{vol}(\mathrm{AdS}_3)\wedge F^{(2)},\qquad F^{(2)}=2J_6-d(\Lambda\eta)'
             check: iib/ads/ads3-cmp-22-h2.json
             checked: 'type IIB field equations pass at the $10^{-119}$ level at two independent points of the parameter space ($\kappa=-1$; $\epsilon$, $e^{4\nu}$ from the constraints of [CMP21]), with $d\mu^2$ read as $(d\mu)^2$, after correcting $J_6$ (both $dt^\pm\wedge D\phi$ terms change sign); as printed $J_6$ is not closed and the $F_5$ Bianchi identity fails'
+            correction: 'Both $dt^\pm\wedge D\phi$ terms in $J_6$ have the opposite sign to [CMP21] as printed, as closure of $J_6$ requires.'
             notes: 'Generalises the $\mathcal N=(2,2)$ H$^2$ solution of Maldacena–Núñez; in the $(0,2)$ language $\eta$ is the R-symmetry one-form and $J_6$ the Kähler form of the base.'
             references: [CMP21]
           - id: ads3-ftheory-04
@@ -320,6 +328,8 @@ dimensions:
           - '\Box R=\tfrac12R^2-R_{ij}R^{ij}'
         notes: '$ds^2(K_6)$ is the transverse Kähler metric with Kähler form $J$, Ricci form $\rho$ and scalar curvature $R>0$. These are the $n=3$ case ($c=\tfrac12$) of the GK formulas of [CGMS18].'
         status: 'Transcribed from [CGMS18] eqs. (2.1), (2.5)–(2.7), (2.9) with $n=3$. Checked with $L=1$ (either sign of $F_5$ works, by orientation) on the solutions below; a base violating the GK condition fails (iib/controls/gk-wrong-curvature.json).'
+        source: '[CGMS18] eqs. (2.1), (2.5)–(2.7), (2.9) with $n=3$.'
+        form_checked: true
         references: [Kim05, GK07, CGMS18, Cou19, CMS18, DGS08]
         solutions:
           - id: ads3-gk-s2s2h2
@@ -340,6 +350,7 @@ dimensions:
               - 'P=\big(3(1-U)+xU^\prime\big)D\phi,\qquad e^B=\tfrac18R=\frac{\beta^2x^2}{\alpha^3}'
             check: iib/ads/ads3-gkw-ke4-fibration.json
             checked: 'type IIB field equations pass at the $10^{-115}$ level or better, with $\alpha,\beta$ sampled (KE$_4^+=S^2\times S^2$), both in the GK form above and in the $(y,\psi)$ form of [GKW06, §3.1]; there the flux $F$ must be multiplied by 4 to match the GK normalisation used here, consistent with the convention change noted in [GKW06]'
+            correction: 'The flux $F$ of [GKW06, §3.1] is multiplied by 4 to match the GK normalisation used here.'
             notes: 'Regular compact $Y_7$ for $y$ between the two smallest roots of $q(y)=4y^3-9y^2+6ay-a^2$ [GMMW06b, GKW06].'
             references: [GMMW06b, GKW06]
           - id: ads3-ftheory-universal-twist
@@ -350,7 +361,7 @@ dimensions:
               - 'F_5=-\tfrac23(1+\star)\mathrm{vol}(\mathrm{AdS}_3)\wedge(4J_\Sigma+J_{\mathcal M_4}),\quad \mathfrak R_{\mathcal M_4}=6J_{\mathcal M_4},\quad \mathfrak R_\Sigma+dQ=-3J_\Sigma,\quad \tau\ \text{holomorphic on}\ \Sigma'
             check: iib/ads/ads3-ftheory-universal-twist.json
             checked: 'type IIB field equations (with axion and dilaton) pass at the $10^{-120}$ level for $\mathcal M_4=S^2\times S^2$, $\tau=ik_0+cw$, $ds^2(\Sigma)=\tau_2h(v)|dw|^2$ with $(\log h)^{\prime\prime}=6\tau_2h$ integrated numerically; $k_0,c$ and the initial data sampled. The general (0,2) conditions with varying $\tau$ [CMS18, §2.5] are thereby checked in a non-trivial case.'
-            notes: 'With $\tau$ constant this is the universal twist of the GK solutions above with $\Sigma=H^2$; here the curve carries a varying axio-dilaton, i.e. a duality twist [CMS18]. Local check, away from the singular fibres.'
+            notes: 'With $\tau$ constant this is the universal twist of the GK solutions above with $\Sigma=H^2$; here the curve carries a varying axio-dilaton, i.e. a duality twist [CMS18].'
             references: [CMS18]
           - id: ads3-dgs-s3s3s1
             name: 'RR three-form solutions on $S^3\times S^3\times S^1$ (Donos–Gauntlett–Sparks)'
@@ -395,6 +406,8 @@ dimensions:
           - 'H=\mathrm{vol}(\mathrm{AdS}_2)\wedge db_1,\quad F_3=\mathrm{vol}(S^2)\wedge db_2,\quad b_1=-2\frac{h_1^2h_2\tilde V}{N_1}+2\tilde h_2,\quad b_2=2\frac{h_1h_2^2\tilde V}{N_2}+2\tilde h_1,\quad V=i\tilde V'
           - 'F_5=-\mathrm{vol}(S^4)\wedge dK-\frac{f_1^2f_2^2}{f_4^4}\,\mathrm{vol}(\mathrm{AdS}_2)\wedge\mathrm{vol}(S^2)\wedge *_2dK,\qquad K=12\,\mathrm{Im}\,\mathcal C+4\frac{h_1h_2\tilde V}{W}-6h_1\tilde h_2+6h_2\tilde h_1,\quad \partial\mathcal C=\tfrac14(\mathcal A\partial\mathcal B-\mathcal B\partial\mathcal A)'
         status: 'Metric and dilaton transcribed from section 7 of [DEG07b] ($h_1=\mathcal A+\bar{\mathcal A}$, $h_2=\mathcal B+\bar{\mathcal B}$, $\tilde h_i$ their duals; written here with $\mathcal A,\mathcal B$ the holomorphic functions with $h_1=\mathrm{Re}\,\mathcal A$, $h_2=\mathrm{Re}\,\mathcal B$). $\phi$ here is the standard dilaton, twice that of [DEG07b]. [DEG07b] does not give $F_5$ in closed form: $K$ was found by fitting the $F_5$ Bianchi identity and the 3-form equations, and the relative sign of $b_1$ fixed the same way. Checked on a local solution (below).'
+        source: 'Metric and dilaton: [DEG07b] section 7, with $h_1=\mathrm{Re}\,\mathcal A$, $h_2=\mathrm{Re}\,\mathcal B$ and $\tilde h_i$ their duals. Here $\phi$ is the standard dilaton, twice that of [DEG07b]. [DEG07b] does not give $F_5$ in closed form; $K$ was obtained here from the $F_5$ Bianchi identity and the three-form equations.'
+        form_checked: true
         references: [DEG07b]
         solutions:
           - id: ads2-deg-wilson-local

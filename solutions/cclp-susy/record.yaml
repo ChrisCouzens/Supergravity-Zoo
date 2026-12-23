@@ -26,7 +26,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{tr\theta\phi\psi}=+1$'
-notes: 'The general CCLP family is non-extremal; supersymmetry imposes $m=q(1+ag+bg)$, and the check uses that value. A regular horizon needs a further condition on $q$ in terms of $a$, $b$ and $g$; see [CCLP].'
+notes: 'The general CCLP family is non-extremal; supersymmetry imposes $m=q(1+ag+bg)$. A regular horizon needs a further condition on $q$ in terms of $a$, $b$ and $g$; see [CCLP].'
 relations:
 - target: gutowski-reall
   kind: special-case

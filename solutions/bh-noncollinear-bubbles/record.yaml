@@ -24,7 +24,7 @@ fields:
 orientation:
   sign: -1
   display: '$\epsilon_{txyz\psi}=-1$'
-notes: 'An explicit member, constructed here, of the class of supersymmetric black holes with a single axial symmetry classified by [KL22]: because the three centres are not collinear, the only rotational symmetry is the Gibbons–Hawking $U(1)$ along $\psi$. The generator in zoo/gh3d.py builds $\hat\omega$ without Dirac strings for centres in general position and derives the bubble equations (no Dirac–Misner strings at any centre); it reproduces the axisymmetric results when the centres are collinear. Sampled near $k_0=\tfrac14$, $k_1=2$, where $\ell_0\approx0.98$ and $k_2\approx0.28$. The horizon at the origin is regular ($k_0^2+\ell_0>0$ and the condition of [KL14b]), and $ZH>0$ and $g^{tt}<0$ were checked at 60,000 random points. The field equations are checked with finite differences because the expressions are large.'
+notes: 'An explicit member, constructed here, of the class of supersymmetric black holes with a single axial symmetry classified by [KL22]: because the three centres are not collinear, the only rotational symmetry is the Gibbons–Hawking $U(1)$ along $\psi$. The bubble equations impose that there are no Dirac–Misner strings at any centre. A regular example has $k_0=\tfrac14$, $k_1=2$, where $\ell_0\approx0.98$ and $k_2\approx0.28$. The horizon at the origin is regular ($k_0^2+\ell_0>0$ and the condition of [KL14b]), and $ZH>0$ and $g^{tt}<0$ were checked at 60,000 random points.'
 references:
 - KL22
 - KL14b

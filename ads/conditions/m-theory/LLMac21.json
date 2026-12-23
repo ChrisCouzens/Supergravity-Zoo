@@ -12,7 +12,7 @@
   "algebra": "\\mathfrak{osp}(8|2),\\ \\mathfrak{f}(4),\\ \\mathfrak{su}(1,1|4),\\ \\mathfrak{osp}(4^{*}|4)",
   "note": "An N=1 sub-sector plus R-symmetry covariance (2.3) implies the full N=(8,0) (sec. 2.1)."
  },
- "scope": "All AdS3 solutions of 11d supergravity with N=(8,0): internal space containing a round S^4 (sec. 5) or one of three squashed S^7 with U(4), Spin(7) or Sp(2) x Sp(1) isometry (sec. 6). The type II results (secs. 3-4) are filed under iib/iia.",
+ "scope": "All AdS3 solutions of 11d supergravity with N=(8,0): internal space containing a round S^4 (sec. 5) or one of three squashed S^7 with U(4), Spin(7) or Sp(2) x Sp(1) isometry (sec. 6). The type II results (secs. 3-4) are listed on the IIB and IIA pages.",
  "conventions": {
   "where": "sec. 5.1, App. A",
   "signature": "mostly plus",

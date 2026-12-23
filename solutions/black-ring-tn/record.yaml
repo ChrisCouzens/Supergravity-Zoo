@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{t\rho z\phi\psi}=+1$'
-notes: 'The ring sits at distance $d$ from the nut along the axis; $r_1$ is the distance from it. $M$ follows from the regularity conditions (no Dirac–Misner strings, and $\mu=0$ at the nut), which the generator in zoo/gh.py solves. At $h_0=0$ it is the flat-space black ring in Gibbons–Hawking form. Reducing on the Taub-NUT circle gives a supersymmetric rotating black hole in four dimensions [EEMR2].'
+notes: 'The ring sits at distance $d$ from the nut along the axis; $r_1$ is the distance from it. $M$ follows from the regularity conditions (no Dirac–Misner strings, and $\mu=0$ at the nut). At $h_0=0$ it is the flat-space black ring in Gibbons–Hawking form. Reducing on the Taub-NUT circle gives a supersymmetric rotating black hole in four dimensions [EEMR2].'
 relations:
 - target: black-ring
   kind: special-case

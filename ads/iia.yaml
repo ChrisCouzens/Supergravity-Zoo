@@ -8,9 +8,9 @@ page:
   title: Supersymmetric AdS solutions of type IIA
 theory_section:
   heading: Type IIA supergravity
-  lead: 'The bosonic fields are the metric, the dilaton, the NS–NS two-form $B_2$ and the R–R potentials $C_1$ and $C_3$, together with the Romans mass $F_0$ [Rom86]. With $F_0=0$ every solution lifts to eleven dimensions, so the massless IIA solutions with a circle isometry are the M-theory solutions on the previous tab; the genuinely new ones need $F_0\neq0$ (D8-branes and O8-planes). Storage conventions for IIA solutions have not been fixed yet; until they are, every equation on this tab is quoted in the conventions of the paper cited.'
+  lead: 'The bosonic fields are the metric, the dilaton, the NS–NS two-form $B_2$ and the R–R potentials $C_1$ and $C_3$, together with the Romans mass $F_0$ [Rom86]. With $F_0=0$ every solution lifts to eleven dimensions, so the massless IIA solutions with a circle isometry are M-theory solutions; the genuinely new ones need $F_0\neq0$ (D8-branes and O8-planes). Every equation on this page is quoted in the conventions of the paper cited.'
   fields: '$g$, $\phi$, $B_2$, $C_1$, $C_3$, and the constant $F_0$; fluxes $H=dB_2$, $F_2=dC_1+F_0B_2$, $F_4=dC_3-H\wedge C_1+\tfrac12F_0B_2\wedge B_2$ (one common convention).'
-summary: 'Warped products $\mathrm{AdS}_n\times_w M_{10-n}$ of type IIA supergravity, with or without Romans mass, preserving some supersymmetry, organised by $n$. For each $n$: the possible numbers of supercharges, those realised, the general local form where a classification exists, and the results that rule cases out. Collating the known solutions in each dimension comes next.'
+summary: 'Warped products $\mathrm{AdS}_n\times_w M_{10-n}$ of type IIA supergravity, with or without Romans mass, preserving some supersymmetry, organised by $n$. For each $n$: the possible numbers of supercharges, those realised, the general local form where a classification exists, and the results that rule cases out.'
 status: 'This tab so far gives the classifications. Equations are transcribed from the papers cited, with equation numbers, and not yet machine-checked. Next: collate the known solutions in each dimension as records, fix IIA conventions in the verifier (including the reduction from eleven dimensions), and check the general forms.'
 ansatz:
   - 'ds^2_{10}=e^{2A}\Big[ds^2(\mathrm{AdS}_n)+ds^2(M_{10-n})\Big]'
@@ -59,6 +59,7 @@ dimensions:
           - 'e^{\phi}=\frac{(-\beta''/y)^{5/4}}{12\sqrt{4\beta-y\beta''}},\qquad q\equiv-4y\frac{\sqrt\beta}{\beta''},\qquad \partial_y(q^2)=\frac29F_0'
         notes: 'String frame. The fluxes $F_2$ and $H$ are eq. (2.9) of [CT15]. For $F_0=0$, $\sqrt\beta=\tfrac2k(R_0^2-y^2)$, the reduction of AdS$_7\times S^4/\mathbb Z_k$; for $F_0\neq0$, $\sqrt\beta=\sqrt{8/F_0}\sqrt{y-y_0}\,(-2y_0-y)+\sqrt{\beta_0}$ (eqs. (2.10), (2.11) of [CT15]). The same solutions give AdS$_5$ and AdS$_4$ solutions by universal maps [AFPRT15].'
         status: 'Transcribed from [CT15] eqs. (2.6)–(2.8), (2.10), (2.11). Not yet checked.'
+        source: '[CT15] eqs. (2.6)–(2.8), (2.10), (2.11).'
         references: [AFRT13, CT15, AFPRT15]
     examples:
       - {name: 'Reduction of AdS$_7\times S^4/\mathbb Z_k$', references: [AFRT13]}

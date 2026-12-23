@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{t\rho z\phi\psi}=+1$'
-notes: 'The $n=3$ member of the L(n,1) family of [TN16], with $H=n/r_1-\sum_{i=2}^n1/r_i$: horizon at $r_1=0$ with topology $L(3,1)$ and $n-1$ smooth centres, whose positions are fixed by the $n-1$ bubble equations. Sampled near $k=(\tfrac74,\tfrac94,\tfrac52)$, $\ell_1=\tfrac{11}4$, where the bubble equations put the smooth centres at $z\approx1.61$ and $2.19$. The horizon and axis inequalities of [TN16] hold there; $ZH>0$ and the absence of closed timelike curves were checked on a grid.'
+notes: 'The $n=3$ member of the L(n,1) family of [TN16], with $H=n/r_1-\sum_{i=2}^n1/r_i$: horizon at $r_1=0$ with topology $L(3,1)$ and $n-1$ smooth centres, whose positions are fixed by the $n-1$ bubble equations. A regular example has $k=(\tfrac74,\tfrac94,\tfrac52)$, $\ell_1=\tfrac{11}4$, where the bubble equations put the smooth centres at $z\approx1.61$ and $2.19$. The horizon and axis inequalities of [TN16] hold there; $ZH>0$ and the absence of closed timelike curves were checked on a grid.'
 relations:
 - target: nh-bmpv
   kind: near-horizon

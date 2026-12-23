@@ -123,7 +123,7 @@
     {
      "eq": "(5.9)-(5.12)",
      "latex": null,
-     "note": "Remaining ODEs; as printed, not transcribed. Cases cos beta_1 = +-1 (D5/O5, sec. 5.1) and (e^{C1-C2})' = 0 (sec. 5.2)."
+     "note": "Remaining ODEs. Cases cos beta_1 = +-1 (D5/O5, sec. 5.1) and (e^{C1-C2})' = 0 (sec. 5.2)."
     }
    ]
   }

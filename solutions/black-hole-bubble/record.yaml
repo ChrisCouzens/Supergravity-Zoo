@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{t\rho z\phi\psi}=+1$'
-notes: 'The horizon at $r=0$ is a squashed $S^3$; smooth centres at $z=a_1,a_2$ on the axis are joined by a non-contractible 2-cycle (the bubble). The general family has four parameters; this entry is the special case $k_0=k_2=0$, where the bubble equations solve as shown. The generator in zoo/gh.py reproduces both published bubble equations exactly. $ZH>0$, the absence of closed timelike curves and horizon regularity were checked on a grid for the sampled range. Some members have the same conserved charges as BMPV, a case of supersymmetric black hole non-uniqueness.'
+notes: 'The horizon at $r=0$ is a squashed $S^3$; smooth centres at $z=a_1,a_2$ on the axis are joined by a non-contractible 2-cycle (the bubble). The general family has four parameters; this entry is the special case $k_0=k_2=0$, where the bubble equations solve as shown. $ZH>0$, the absence of closed timelike curves and horizon regularity were checked on a grid for the sampled range. Some members have the same conserved charges as BMPV, a case of supersymmetric black hole non-uniqueness.'
 relations:
 - target: bubbling-two-centre
   kind: related

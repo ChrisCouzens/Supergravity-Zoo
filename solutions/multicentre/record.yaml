@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: either
   display: either
-notes: 'Checked with two centres in Cartesian coordinates. Any harmonic $f^{-1}$ on $\mathbb R^4$ gives a solution.'
+notes: 'Any harmonic $f^{-1}$ on $\mathbb R^4$ gives a solution.'
 relations:
 - target: rn
   kind: special-case

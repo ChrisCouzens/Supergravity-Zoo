@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{t\rho z\phi\psi}=+1$'
-notes: 'Asymptotically Kaluza–Klein (a circle fibred over $\mathbb R^{1,3}$), with an $L(2,1)$ horizon at $r_1=0$ and a smooth centre at $z_2$. The generator in zoo/gh.py derives $m_0$ and $z_2$ in closed form; the expression for $m_0$ agrees with the asymptotic condition of [T18]. Sampled near $h_0=0.1$, $k_1=k_2=-3$, $\ell_1\in(0.8,1.5)$; $ZH>0$ and the absence of closed timelike curves were checked on a grid. $h_0=0$ gives the asymptotically flat black lens.'
+notes: 'Asymptotically Kaluza–Klein (a circle fibred over $\mathbb R^{1,3}$), with an $L(2,1)$ horizon at $r_1=0$ and a smooth centre at $z_2$. The constants $m_0$ and $z_2$ are fixed in closed form by regularity, and $m_0$ agrees with the asymptotic condition of [T18]. A regular example has $h_0=0.1$, $k_1=k_2=-3$, $\ell_1\in(0.8,1.5)$; $ZH>0$ and the absence of closed timelike curves were checked on a grid. $h_0=0$ gives the asymptotically flat black lens.'
 relations:
 - target: black-lens
   kind: special-case

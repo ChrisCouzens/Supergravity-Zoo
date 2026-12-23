@@ -3,289 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supergravity Zoo</title>
-<meta name="claude:search" content="A catalogue of supersymmetric solutions of supergravity, starting with five-dimensional minimal supergravity, ungauged and gauged. Browse an automatically laid-out map of how black holes, black rings, strings, vacua and near-horizon geometries are related by limits, then filter and search entries, each with its fields, references and an automated equations-of-motion check. Laid out like a scientific plate; a physics database in the spirit of LMFDB.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<title>Supergravity Zoo: supersymmetric solutions of supergravity</title>
+<meta name="description" content="A catalogue of supersymmetric solutions of supergravity: black holes, black rings, strings and vacua of five-dimensional minimal supergravity, and AdS solutions of M-theory, type IIB and type IIA, with fields, classifications and references.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#596070,#9aa2b1);--line:light-dark(#dfe2e8,#272d38);--wash:light-dark(#f4f6f9,#161b23);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--q:light-dark(#10131a,#e8eaef);--edge:light-dark(#3d4452,#aab2c0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
-a{color:var(--blue)}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e3a33'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23cfe7dd' stroke-width='3'/%3E%3C/svg%3E">
 </head>
 <body>
 
-<style>
-.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-.top .w{display:flex;gap:20px;align-items:center;min-height:56px;flex-wrap:wrap}
-.top b{font-weight:600}
-.top nav{display:flex;gap:16px;overflow-x:auto;margin-left:auto}
-.top nav a{color:var(--ink);text-decoration:none;white-space:nowrap;padding:12px 0;flex:none}
-.top nav a:hover{color:var(--red)}
-.ptabs{display:flex;gap:4px;align-self:stretch}
-.ptabs a{display:flex;align-items:center;padding:0 12px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
-.ptabs a:hover{color:var(--ink)}
-.ptabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
-@media(max-width:900px){.top{position:static}}
-</style>
-<header class="top"><div class="w"><b>Supergravity Zoo</b>
+<header class="top"><div class="w"><a class="brand" href="index.html">Supergravity Zoo</a>
  __TABS__
- <nav class="scroll"><a href="#map">Map</a><a href="#catalogue">Catalogue</a><a href="#classification">Classification</a><a href="#theory">Theory &amp; conventions</a><a href="#verification">Verification</a><a href="#schema">Schema</a><a href="#about">About</a><a class="repo" href="#">GitHub</a></nav></div></header>
+ <a class="repo" href="#">GitHub</a></div></header>
 
-<style>
-.hero{padding:34px 0 22px}
-.hero .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:end}
-.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05}
-.hero p{color:var(--mute);max-width:56ch;margin:16px 0 0}
-.figs{display:flex;flex-wrap:wrap;gap:22px 34px;justify-content:flex-end}
-.figs div{font-size:14px;color:var(--mute)}
-.figs strong{display:block;font-size:38px;line-height:1;color:var(--ink);font-weight:600}
-.figs .r strong{color:var(--red)}
-@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.figs{justify-content:flex-start}}
-</style>
-<section class="hero"><div class="w">
+<section class="hero"><div class="w two">
  <div>
   <h1>Supersymmetric solutions of supergravity</h1>
-  <p>A catalogue starting with 5d minimal supergravity. Every entry is written in one convention, signature $(-,+,+,+,+)$, linked to the solutions it reduces to, and machine-checked against the equations of motion.</p>
+  <p>A catalogue of known solutions and of the classifications that organise them. Each solution is listed with its fields, supersymmetry and references, and has been checked by computer against the field equations.</p>
  </div>
- <div class="figs">
-  <div><strong id="nSol">–</strong>solutions</div>
-  <div class="r"><strong id="nVer">–</strong>pass the EOM check</div>
-  <div><strong id="nRel">–</strong>relations</div>
+ <div>
+  <table class="atlas"><caption class="akey" style="text-align:left;margin:0 4px 8px;display:table-caption">Supersymmetric AdS solutions, by theory and dimension</caption><colgroup><col></colgroup><thead id="atlasHead"></thead><tbody id="atlasBody"></tbody></table>
+  <div class="akey"><span><i class="classified"></i>classified</span><span><i class="partial"></i>partially classified</span><span><i></i>no solutions exist</span><span>Numbers count the solutions listed.</span></div>
  </div>
 </div></section>
+<nav class="toc" aria-label="On this page"><div class="w"><a href="#map">Map of solutions</a><a href="#catalogue">Catalogue</a><a href="#classification">Classification</a><a href="#theory">Conventions</a><a href="#verification">How solutions are checked</a><a href="#refs">References</a></div></nav>
 
-<style>
-.mapsec{border-top:1px solid var(--line);padding:18px 0 26px}
-.maphead{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.maphead h2{font-size:22px}
-.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tools button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:44px;min-height:40px;padding:6px 12px;cursor:pointer;font-size:15px}
-.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mapbox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--wash);max-height:82vh}
-.mapbox svg{display:block;margin:0 auto}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin-top:10px;align-items:center}
-.legend svg{vertical-align:middle;margin-right:6px}
-.legend .sw{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px}
-#mapnote{font-size:14px;color:var(--mute)}
-svg.g text{font-family:Literata,Georgia,serif}
-svg.g .cl rect{fill:var(--bg);stroke:var(--line)}
-svg.g .th{font-size:15px;font-weight:600;fill:var(--ink)}
-svg.g .cl.d1 rect{fill:var(--bg);stroke:var(--line)}
-svg.g .cl.d1 text{font-size:12px;font-style:italic}
-svg.g .cl text{font-size:13px;fill:var(--mute)}
-svg.g .e path{fill:none;stroke:var(--edge);stroke-width:1.6}
-svg.g .e.k-limit path{stroke-dasharray:7 5}
-svg.g .e.k-near-horizon path{stroke-dasharray:1.5 4;stroke-linecap:round;stroke-width:2.4}
-svg.g .e.k-truncation path,svg.g .e.k-uplift path{stroke-dasharray:9 4 2 4}
-svg.g .e rect{fill:var(--bg)}
-svg.g .e text{font-size:12px;fill:var(--mute);font-style:italic}
-svg.g .n{cursor:pointer}
-svg.g .n rect{stroke-width:2}
-svg.g .n text{font-size:13.5px;font-weight:600;pointer-events:none}
-svg.g .n.sel rect{stroke:var(--ink);stroke-width:3.5}
-svg.g .n:focus{outline:none}
-svg.g .n:focus rect{stroke:var(--ink);stroke-width:3.5}
-svg.g.focus .n,svg.g.focus .e{opacity:.16}
-svg.g.focus .n.on,svg.g.focus .e.on{opacity:1}
-svg.g.focus .e.on path{stroke:var(--ink);stroke-width:2.4}
-svg.g .n.dim{opacity:.22}
-svg.g .e.dim{opacity:.2}
-svg.g *{transition:opacity .15s}
-</style>
-<section class="mapsec" id="map"><div class="w">
+<section class="sec" id="map"><div class="w">
  <div class="maphead">
-  <h2>How the solutions are related</h2>
-  <div class="tools" role="group" aria-label="Map view">
+  <div><h2>Five-dimensional minimal supergravity</h2>
+  <p class="lead">How the <span id="nSol">–</span> solutions of the ungauged and gauged theories are related. Arrows point from a solution to what it reduces to. Hover to trace a family, and select a solution to open it.</p></div>
+  <div class="seg" role="group" aria-label="Map view">
    <button id="zFit" aria-pressed="true">Fit</button><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button>
    <button id="dirBtn" aria-pressed="false" title="Switch between left-to-right and top-to-bottom layout">Top to bottom</button>
   </div>
  </div>
- <div class="mapbox" id="mapbox"><svg id="graph" class="g" role="img" aria-label="Map of limits between catalogued solutions"></svg></div>
+ <div class="mapbox" id="mapbox" tabindex="0" role="region" aria-label="Map of solutions, scrollable"><svg id="graph" class="g" role="group" aria-label="Map of limits between catalogued solutions"></svg></div>
  <div class="legend">
-  <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:1.6"/></svg>special case</span>
-  <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:1.6;stroke-dasharray:7 5"/></svg>limit</span>
-  <span><svg width="34" height="10"><line x1="1" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:2.4;stroke-dasharray:1.5 4;stroke-linecap:round"/></svg>near-horizon</span>
-  <span><i class="sw" style="background:var(--red)"></i>8 of 8 supercharges</span>
-  <span><i class="sw" style="background:var(--blue)"></i>4 of 8</span>
-  <span><i class="sw" style="border:2px solid var(--q)"></i>2 of 8</span>
-  <span id="mapnote">Arrows point from a solution to what it reduces to. Hover to trace a family; click to open.</span>
+  <span><i class="sw" style="background:var(--s1)"></i>all 8 supercharges</span>
+  <span><i class="sw" style="background:var(--s2)"></i>4 of 8</span>
+  <span><i class="sw" style="background:var(--s4)"></i>2 of 8</span>
+  <span><svg width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:1.6"/></svg>special case</span>
+  <span><svg width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:1.6;stroke-dasharray:7 5"/></svg>limit</span>
+  <span><svg width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="34" y2="5" style="stroke:var(--edge);stroke-width:2.4;stroke-dasharray:1.5 4;stroke-linecap:round"/></svg>near-horizon</span>
+  <span id="mapnote"></span>
  </div>
 </div></section>
 
-<style>
-.cat{background:var(--wash);padding:40px 0 48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cat h2{font-size:clamp(26px,3vw,34px)}
-.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 20px}
-.bar input[type=search]{font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px;flex:1 1 220px;max-width:340px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:start}
-#list{display:grid;gap:8px}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;cursor:pointer;width:100%}
-.it[aria-current=true]{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--red)}
-.it .dot{width:11px;height:11px;border-radius:50%;align-self:center}
-.it b{font-weight:600}
-.it small{grid-column:2/4;color:var(--mute);font-size:14px}
-.it .v{font-size:13px;color:var(--mute);white-space:nowrap}
-.it .v.ok{color:var(--blue)}
-#empty{color:var(--mute);display:none}
-#detail{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:26px 28px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
-#detail h3{font-size:30px}
-.aka{color:var(--mute);margin:6px 0 14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.tags span{font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
-.tags .s8{background:var(--red);color:var(--bg);border-color:var(--red)}
-.tags .s4{background:var(--blue);color:var(--bg);border-color:var(--blue)}
-dl.kv{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:0 0 18px;font-size:15.5px}
-dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
-.d-h{font-size:17px;margin:22px 0 8px;font-weight:600}
-.eq{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.eq .katex-display{margin:.5em 0}
-.ver{border-left:4px solid var(--blue);background:var(--wash);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px}
-.ver.pend{border-color:var(--mute)}
-.local{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-x:auto;margin-bottom:10px}
-.qt{border-collapse:collapse;font-size:14.5px;margin-top:4px}.qt th,.qt td{border-bottom:1px solid var(--line);padding:5px 9px;text-align:center;white-space:nowrap}.qt td:first-child,.qt th:first-child{text-align:left;white-space:normal}
-.small{font-size:14px;color:var(--mute)}
-.rels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;font-size:15px}
-.rels h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:400}
-.rels ul{margin:0;padding:0;list-style:none}
-.rels li{margin:0 0 4px}
-.rels em{color:var(--mute);font-size:13.5px}
-ol.refs{padding-left:1.4em;font-size:15px;margin:0}
-ol.refs li{margin-bottom:6px}
-.act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.btn{border:1px solid var(--ink);background:var(--bg);border-radius:8px;padding:9px 16px;cursor:pointer;min-height:44px;color:inherit;text-decoration:none;display:inline-flex;align-items:center}
-.btn.p{background:var(--ink);color:var(--bg)}
-pre.json{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.45;max-height:340px}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}#detail{position:static;max-height:none;padding:20px}}
-@media(max-width:520px){dl.kv,.rels{grid-template-columns:minmax(0,1fr)}dl.kv dt{margin-top:6px}}
-</style>
-<section class="cat" id="catalogue"><div class="w">
+<section class="sec wash" id="catalogue"><div class="w">
  <h2>Catalogue</h2>
- <div class="bar">
-  <input type="search" id="q" placeholder="Search name, type, author…" aria-label="Search solutions">
-  <div class="chips" id="fTheory" role="group" aria-label="Theory"></div>
-  <div class="chips" id="fSusy" role="group" aria-label="Supersymmetry"></div>
-  <div class="chips" id="fType" role="group" aria-label="Type"></div>
-  <div class="chips" id="fClass" role="group" aria-label="Supersymmetry class"></div>
+ <div class="bar" style="margin-top:18px">
+  <input type="search" id="q" placeholder="Search by name, type or author" aria-label="Search solutions">
+  <select id="fTheory" aria-label="Theory"></select><select id="fType" aria-label="Type of solution"></select><select id="fSusy" aria-label="Supersymmetry"></select><select id="fClass" aria-label="Supersymmetry class"></select>
  </div>
  <div class="layout">
-  <div><div id="list"></div><p id="empty">No solutions match these filters.</p></div>
-  <article id="detail" aria-live="polite"></article>
+  <div><div id="list"></div><p id="empty">No solutions match. Try a shorter search or reset the filters.</p></div>
+  <article id="detail"></article>
  </div>
 </div></section>
 
-<style>
-.sec{padding:48px 0}
-.sec h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
-.sec .lead{color:var(--mute);max-width:70ch;margin:0 0 22px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
-.cols h3{font-size:19px;margin:0 0 6px}
-.cols p{margin:0 0 10px;max-width:70ch}
-.box{border-top:2px solid var(--ink);padding-top:14px}
-</style>
-<style>
-.cls{padding:48px 0;border-bottom:1px solid var(--line)}
-.cls h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
-.cls .lead{color:var(--mute);max-width:75ch;margin:0 0 18px}
-#clsTabs{margin-bottom:18px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;align-items:start}
-.ccard{border:1px solid var(--line);border-radius:12px;padding:22px 24px;background:var(--bg);border-top:4px solid var(--ink)}
-.ccard h3{font-size:22px;margin-bottom:6px}
-.ccard h4{font-size:15px;font-weight:600;margin:16px 0 4px}
-.ccard p{margin:0 0 8px}
-.sub{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px;background:var(--wash)}
-.sub h4:first-child{margin-top:0}
-.stat{font-size:14.5px;border-left:4px solid var(--mute);padding:8px 12px;background:var(--wash);border-radius:0 8px 8px 0;margin-top:14px}
-.stat.ok{border-color:var(--blue)}
-.sub .stat{background:var(--bg)}
-.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.ex a{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;color:var(--ink);background:var(--bg);min-height:34px;display:inline-flex;align-items:center;gap:6px}
-.ex a i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.ex a.eqv{border-style:dashed}
-.ex span.miss{font-size:14.5px;color:var(--mute);padding:4px 6px}
-.small{font-size:14px;color:var(--mute)}
-</style>
-<section class="cls" id="classification"><div class="w">
+<section class="sec" id="classification"><div class="w">
  <h2>Classification</h2>
- <p class="lead">For each theory, the general form of every supersymmetric solution, split by whether the Killing vector built from a Killing spinor is timelike or null. Each catalogued solution is listed under the class it belongs to: a solid outline means its fields above are written in that class's form, a dashed one that it belongs to the class but is written differently.</p>
- <div class="chips" id="clsTabs" role="group" aria-label="Theory"></div>
- <p id="clsSummary" style="max-width:80ch;margin:0 0 20px"></p>
- <div class="cgrid" id="clsCases"></div>
+ <p class="lead">The general form of every supersymmetric solution, split by whether the Killing vector built from a Killing spinor is timelike or null.</p>
+ <div class="seg" id="clsTabs" role="group" aria-label="Theory" style="margin-bottom:20px"></div>
+ <p id="clsSummary" style="max-width:80ch;margin:0 0 30px"></p>
+ <div id="clsCases"></div>
 </div></section>
 
-<section class="sec" id="theory"><div class="w">
- <h2>Theory and conventions</h2>
- <p class="lead">Every entry is stored in these conventions: those of Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR] with the signature reversed, so $g\to-g$ with $A$ unchanged. Entries taken from papers written in other conventions record the map used to convert them, and the verifier checks that map too.</p>
+<section class="sec wash" id="theory"><div class="w">
+ <h2>Conventions</h2>
+ <p class="lead">Every solution in five dimensions is written in the conventions of Gauntlett, Gutowski, Hull, Pakis and Reall [GGHPR] with the signature reversed: $g\to-g$ with $A$ unchanged.</p>
  <div class="cols">
-  <div class="box">
+  <div>
    <h3>Ungauged theory</h3>
    <p>Signature $(-,+,+,+,+)$. Bosonic fields: the metric and a U(1) gauge field $A$, with $F=dA$. The equations of motion are</p>
-   <div class="eq">$$R_{ab}-2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F_{cd}F^{cd}\Big)=0,\qquad d{\star}F+\tfrac{2}{\sqrt3}\,F\wedge F=0 .$$</div>
-   <p>Here $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\Gamma^a_{ce}\Gamma^e_{bd}-\Gamma^a_{de}\Gamma^e_{bc}$, $R_{bd}=R^a{}_{bad}$, and $(\star F)_{cde}=\tfrac12\sqrt{|g|}\,\epsilon_{abcde}F^{ab}$. Because of the Chern–Simons term, a solution depends on the orientation, so each entry records the sign of $\epsilon_{01234}$ in its own coordinates.</p>
+   <div class="eq">$$R_{ab}-2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F_{cd}F^{cd}\Big)=0,$$</div>
+   <div class="eq">$$d{\star}F+\tfrac{2}{\sqrt3}\,F\wedge F=0 .$$</div>
+   <p>Here $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\Gamma^a_{ce}\Gamma^e_{bd}-\Gamma^a_{de}\Gamma^e_{bc}$, $R_{bd}=R^a{}_{bad}$, and $(\star F)_{cde}=\tfrac12\sqrt{|g|}\,\epsilon_{abcde}F^{ab}$. Because of the Chern–Simons term, a solution depends on the orientation, so each entry states the sign of $\epsilon_{01234}$ in its own coordinates.</p>
   </div>
-  <div class="box">
+  <div>
    <h3>Gauged theory</h3>
    <p>The same fields and Chern–Simons coupling, with a negative cosmological constant set by the AdS radius $\ell=1/g$:</p>
    <div class="eq">$$R_{ab}-2\Big(F_{ac}F_b{}^{c}-\tfrac16 g_{ab}F^2\Big)+\frac{4}{\ell^2}\,g_{ab}=0 .$$</div>
    <p>Solutions published by Chong, Cvetič, Lü and Pope [CCLP] already use this signature, but normalise the gauge field differently: $A^{\text{here}}=\tfrac12A^{\text{CCLP}}$.</p>
   </div>
-  <div class="box">
-   <h3>Timelike supersymmetric solutions</h3>
-   <p>When the Killing vector built from the Killing spinor is timelike, every supersymmetric solution of the ungauged theory takes the form [GGHPR]</p>
-   <div class="eq">$$ds^2=-f^2(dt+\omega)^2+f^{-1}ds^2(\mathcal B),\qquad F=\tfrac{\sqrt3}{2}\,d\big[f(dt+\omega)\big]-\tfrac{1}{\sqrt3}G^+ ,$$</div>
-   <p>where $\mathcal B$ is hyper-Kähler, $f\,d\omega=G^++G^-$ splits into self-dual and anti-self-dual parts, and $dG^+=0$, $\Delta f^{-1}=\tfrac49(G^+)^2$ with $(G^+)^2=\tfrac12G^+_{mn}G^{+mn}$. For a flat base, $ds^2(\mathbb R^4)=dr^2+\tfrac{r^2}{4}(\sigma_1^2+\sigma_2^2+\sigma_3^2)$ with $\sigma_3=d\psi+\cos\theta\,d\phi$ and $\sigma_1^2+\sigma_2^2=d\theta^2+\sin^2\theta\,d\phi^2$.</p>
-  </div>
-  <div class="box">
+  <div>
    <h3>Supersymmetry</h3>
    <p>Killing spinors are Dirac spinors (8 real components) annihilated by the supercovariant derivative</p>
    <div class="eq">$$\mathcal D_\mu=\nabla_\mu+\frac{i}{4\sqrt3}\big(\gamma_\mu{}^{\nu\rho}-4\delta_\mu^\nu\gamma^\rho\big)F_{\nu\rho}+\frac{1}{2\ell}\,\gamma_\mu-\frac{i\sqrt3}{\ell}A_\mu ,$$</div>
-   <p>with $\{\gamma_a,\gamma_b\}=2\eta_{ab}$ and $\gamma_{abcde}=i\,\epsilon_{abcde}$, where $\epsilon$ is the same orientation used in $\star F$; drop the last two terms in the ungauged theory. These coefficients were fixed by requiring that AdS$_2\times S^3$, NH-BMPV, the Gödel universe and AdS$_5$ have flat connections and that Gutowski–Reall preserves exactly 2 supercharges; every other entry then agrees with the literature.</p>
+   <p>with $\{\gamma_a,\gamma_b\}=2\eta_{ab}$ and $\gamma_{abcde}=i\,\epsilon_{abcde}$, where $\epsilon$ is the same orientation used in $\star F$; drop the last two terms in the ungauged theory.</p>
   </div>
  </div>
 </div></section>
 
-<section class="sec" id="verification" style="background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="w">
- <h2>How entries are verified</h2>
- <p class="lead">Each solution is stored as code: a metric and a gauge potential in SymPy, in <code>solutions/&lt;id&gt;/solution.py</code>. The verifier checks two things: every component of both equations of motion, and the number of Killing spinors.</p>
+<section class="sec" id="verification"><div class="w">
+ <h2>How solutions are checked</h2>
+ <p class="lead">Every solution listed on this site, in all theories, has been tested by computer in the form in which it is written here.</p>
  <div class="cols">
-  <div class="box"><h3>Method</h3><p>Derivatives of the metric and gauge potential are taken exactly, up to second order. Curvature and both field equations are then assembled in 50-digit arithmetic, at random points inside the coordinate chart (three per draw) and for two random draws of the parameters. Both orientations are tried, and the one that works is recorded. A pass means every residual is below $10^{-30}$; the passes sit at about $10^{-47}$, the round-off level. An independent, fully symbolic implementation (<code>zoo/symbolic.py</code>) agreed on the 13 entries it was run on when the catalogue was set up.</p></div>
-  <div class="box"><h3>Negative controls</h3><p>To show the check is sensitive, it is also run on deliberately broken solutions: BMPV with the gauge field scaled by 1%, the black string with the wrong magnetic charge, the black ring with one term changed, and AdS$_5$ with the wrong radius. All four fail, with residuals between $10^{-4}$ and $4$. While the catalogue was being set up, the check also caught a transcription error in the CCLP metric, which has since been fixed.</p></div>
-  <div class="box"><h3>Supersymmetry</h3><p>Killing spinors are parallel sections of $\mathcal D_\mu$, so their number is the dimension of the joint kernel of its curvature $[\mathcal D_\mu,\mathcal D_\nu]$ and that curvature's covariant derivative at a generic point. The verifier computes these from the metric and gauge field alone (an orthonormal frame, then nested high-order finite differences in 100-digit arithmetic) and takes the smallest count over random points and parameters. Zero and non-zero eigenvalues are separated by at least 36 orders of magnitude. Controls: a non-extremal black hole and an off-BPS CCLP black hole, both of which solve the field equations, give 0; extremal RN in other coordinates gives 4. The same machinery decides which supercharges survive a quotient by a U(1) isometry.</p></div>
-  <div class="box"><h3>Not machine-checked</h3><p>Relations between solutions, which are taken from the literature, and global properties beyond the conditions stated on each entry: for the multi-centre solutions, the absence of Dirac–Misner strings and the bubble equations are imposed exactly, but positivity and the absence of closed timelike curves were checked only on a grid. Checks at sample points are strong evidence, but they are not a symbolic proof.</p></div>
+  <div><h3>Field equations</h3><p>All field equations and Bianchi identities are evaluated to high precision at random points and for random values of the parameters. A solution is marked as verified only if every component vanishes to numerical precision. The same test rejects solutions that have been altered deliberately.</p></div>
+  <div><h3>Supersymmetry</h3><p>In five and eleven dimensions the number of Killing spinors is computed from the curvature of the supercovariant derivative, using only the metric and the flux. In type II, the numbers of supercharges are taken from the literature.</p></div>
+  <div><h3>What is not checked</h3><p>The checks are local and numerical, not proofs. Global properties, such as regularity and the absence of closed timelike curves, are stated on each entry where they have been examined. Relations between solutions and the conditions quoted from papers are taken from the literature.</p></div>
  </div>
 </div></section>
 
-<section class="sec" id="schema"><div class="w">
- <h2>Record schema</h2>
- <p class="lead">One file per solution in a git repository. The site is generated from these files, contributions arrive as pull requests, and continuous integration reruns the verifier on every change. Relations are stored once, on the solution they start from; the reverse links and the map are computed when the site is built. Below is the record for the entry selected above, as stored in <code>solutions/&lt;id&gt;/record.yaml</code>, together with its latest verification result.</p>
- <div class="act" style="margin:0 0 12px"><button class="btn p" id="copyJson">Copy JSON</button><span id="copied" style="color:var(--mute);align-self:center"></span></div>
- <pre class="json" id="jsonOut"></pre>
-</div></section>
-
-<style>
-.foot{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:15px}
-.foot ol{padding-left:1.4em}
-</style>
-<section class="sec" id="about"><div class="w">
- <h2>About</h2>
- <p class="lead">The catalogue currently holds <span id="nAbout">–</span> solutions of 5d minimal supergravity, ungauged and gauged: black holes, black rings (single, concentric and in Taub-NUT), a black lens, smooth bubbling solutions, strings, waves, every known maximally supersymmetric solution, near-horizon geometries and their lens-space quotients, and AdS black holes and strings. Every entry is checked against the field equations and has its supersymmetry counted by machine, and both classifications are given in full with their general constructions checked. Next steps: other theories (6d, 11d and the $\mathcal N=2$ theories with vector multiplets), relations across theories (truncations and uplifts), curvature invariants so the same solution in different coordinates can be spotted, and connecting to tools such as SolutionsX [SX].</p>
+<section class="sec wash" id="refs"><div class="w">
+ <h2>References</h2>
+ <ul class="refs" id="allrefs" style="margin-top:18px"></ul>
 </div></section>
 <footer class="foot"><div class="w">
- <h3 style="color:var(--ink);font-size:18px;margin-bottom:8px">References</h3>
- <ol id="allrefs"></ol>
- <p>Reference data from INSPIRE-HEP. <span id="built"></span> Source, data and verifier: <a class="repo" href="#">GitHub</a>. Data CC BY 4.0, code MIT.</p>
+ <p>Please cite the original papers for any solution you use, and the Supergravity Zoo itself. Data are available under CC BY 4.0 and code under the MIT licence.</p>
+ <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -324,22 +151,25 @@ for (const s of SOLS) for (const rel of (s.raw.relations || [])) {
   EDGES.push(e); s.out.push(e); byId[rel.target].inn.push(e);
 }
 const RES = DATA.results;
-const fmtRes = x => { if (x === 0) return '0 (exact)'; const e = Math.floor(Math.log10(x)); return Math.round(x / 10 ** e) + '×10<sup>' + String(e).replace('-', '−') + '</sup>'; };  // returns HTML
-for (const s of SOLS) { const r = RES[s.id]; s.ver = r ? {eom: r.status, maxResidual: fmtRes(r.residual), seconds: r.seconds, date: r.date} : null; }
+for (const s of SOLS) { const r = RES[s.id]; s.ok = !!r && r.status === 'pass'; s.found = r ? r.supercharges_found : null; }
 
-const SUSYC = {8:"var(--red)",4:"var(--blue)",2:"var(--bg)"};
+const SUSYC = {8: "var(--s1)", 4: "var(--s2)", 2: "var(--s4)"}, SUSYK = {8: "s1", 4: "s2", 2: "s4"};
 const tex = (s, d) => { try { return katex.renderToString(s, {displayMode:d, throwOnError:false}); } catch(e) { return '<code>' + esc(s) + '</code>'; } };
 const inl = s => String(s).replace(/\$([^$]+)\$/g, (_, m) => tex(m, false));
 
 document.getElementById('nSol').textContent = SOLS.length;
-document.getElementById('nAbout').textContent = SOLS.length;
-document.getElementById('nRel').textContent = EDGES.length;
-document.getElementById('nVer').textContent = SOLS.filter(s => s.ver && s.ver.eom === "pass").length;
+
+/* front-page overview: one row per theory, one column per AdS dimension */
+const DIM = [7, 6, 5, 4, 3, 2];
+document.getElementById('atlasHead').innerHTML = `<tr><td></td>${DIM.map(n => `<th scope="col">AdS<sub>${n}</sub></th>`).join('')}</tr>`;
+document.getElementById('atlasBody').innerHTML = DATA.atlas.map(r => `<tr><th scope="row">${esc(r.name)}</th>${DIM.map(n => { const c = r.cells[n];
+  return c ? `<td><a class="cell ${esc(c.status)}" href="${esc(r.file)}#${esc(c.id)}" aria-label="AdS${n} in ${esc(r.name)}: ${c.status === 'none' ? 'no solutions exist' : esc(c.text.toLowerCase()) + ', ' + c.count + ' listed'}" title="${c.status === 'none' ? 'No solutions exist' : esc(c.text)}">${c.count || ''}</a></td>` : '<td></td>'; }).join('')}</tr>`).join('') +
+  `<tr><th scope="row">5d minimal</th><td colspan="6"><a class="cell wide" href="#catalogue"><span>Black holes, rings, strings, vacua</span><span>${SOLS.length}</span></a></td></tr>`;
 
 /* ---------- graph layout and drawing (dagre for layout, hand-drawn SVG) ---------- */
 const measure = (() => { const c = document.createElement('canvas').getContext('2d');
   return (t, font) => { c.font = font; return c.measureText(t).width; }; })();
-const NODE_FONT = '600 13.5px Literata, Georgia, serif', EDGE_FONT = 'italic 12px Literata, Georgia, serif';
+const NODE_FONT = '600 13px "Libre Franklin", sans-serif', EDGE_FONT = 'italic 13.5px "STIX Two Text", serif';
 function edgeLabel(e) { return e.cond || KIND_WORD[e.kind] || ''; }
 function basis(pts) {           // cubic B-spline through dagre's control points
   if (pts.length < 3) return `M${pts[0].x},${pts[0].y}L${pts.at(-1).x},${pts.at(-1).y}`;
@@ -386,8 +216,13 @@ function drawInto(g, opt) {
   const G = g.graph();
   let h = '';
   if (opt.clusters) for (const v of g.nodes().filter(v => v.startsWith('cl:')).sort((a, b) => g.node(a).depth - g.node(b).depth)) {
-    const n = g.node(v), x = n.x - n.width / 2, y = n.y - n.height / 2;
-    h += `<g class="cl d${n.depth}"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="12"/><text x="${x + 12}" y="${y + 19}">${esc(n.label)}</text></g>`;
+    const n = g.node(v), x = n.x - n.width / 2, y = n.y - n.height / 2, tw = measure(n.label, '12.5px "Libre Franklin", sans-serif') + 8;
+    /* label along the top edge where no solution sits, otherwise in a strip added below */
+    const kids = g.children(v).map(k => g.node(k)); let lx = x + 12, ly = y + 17, H = n.height;
+    const hit = q => kids.some(k => k.y - k.height / 2 < y + 24 && k.x - k.width / 2 < q + tw && k.x + k.width / 2 > q - 6);
+    while (lx + tw < x + n.width && hit(lx)) lx += 6;
+    if (lx + tw >= x + n.width) { lx = x + 12; H += 16; ly = y + H - 9; }
+    h += `<g class="cl d${n.depth}"><rect x="${x}" y="${y}" width="${n.width}" height="${H}"/><text x="${lx}" y="${ly}">${esc(n.label)}</text></g>`;
   }
   for (const ed of g.edges()) {
     const l = g.edge(ed), e = l.e, L = edgeLabel(e);
@@ -396,8 +231,8 @@ function drawInto(g, opt) {
   for (const v of g.nodes()) {
     if (v.startsWith('cl:')) continue;
     const n = g.node(v), s = byId[v], x = n.x - n.width / 2, y = n.y - n.height / 2;
-    const fill = SUSYC[s.susy], txt = s.susy === 2 ? 'var(--ink)' : 'var(--bg)', stroke = s.susy === 2 ? 'var(--q)' : fill;
-    h += `<g class="n${v === opt.sel ? ' sel' : ''}" data-id="${v}" tabindex="0" role="link" aria-label="${esc(s.name)}, ${s.susy} of 8 supercharges"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="9" style="fill:${fill};stroke:${stroke}"/><text x="${n.x}" y="${n.y + 4.5}" text-anchor="middle" style="fill:${txt}">${esc(s.short)}</text><title>${esc(s.name)}</title></g>`;
+    const fill = SUSYC[s.susy];
+    h += `<g class="n${v === opt.sel ? ' sel' : ''}" data-id="${v}" tabindex="0" role="link" aria-label="${esc(s.name)}, ${s.susy} of 8 supercharges"><rect x="${x}" y="${y}" width="${n.width}" height="${n.height}" rx="3" style="fill:${fill}"/><text x="${n.x}" y="${n.y + 4.5}" text-anchor="middle" style="fill:var(--on)">${esc(s.short)}</text><title>${esc(s.name)}</title></g>`;
   }
   return {html: h, w: G.width, h: G.height};
 }
@@ -424,15 +259,7 @@ const caseOf = (th, id) => ((CLS[th] || {}).cases || []).find(c => c.id === id);
 const caseName = (th, id) => { const c = caseOf(th, id); return c ? c.name.replace(' class', '') + ' class' : id + ' class'; };
 let clsTheory = THEORY_ORDER.find(t => CLS[t]);
 function exChip(s) {
-  return `<a href="#sol-${s.id}" class="${s.clsForm === 'equivalent' ? 'eqv' : ''}" title="${esc(s.name)}${s.clsBase ? ' — ' + esc(s.clsBase.replace(/\$/g, '')) : ''}"><i style="background:${SUSYC[s.susy]};${s.susy === 2 ? 'border:1.5px solid var(--q)' : ''}"></i>${esc(s.short)}</a>`;
-}
-function statBox(item) {
-  const chks = (item.check ? [item.check] : []).concat(item.checks || []);
-  const rs = chks.map(c => RES['check:' + c.id]);
-  const ok = chks.length && rs.every(r => r && r.status === 'pass');
-  const sc = rs.filter(r => r && r.supercharges_found != null).map(r => r.supercharges_found);
-  const head = !chks.length ? '<b>Status.</b> ' : ok ? `<b>${chks.length > 1 ? chks.length + ' construction checks' : 'Construction check'}: pass</b> (largest residual ${fmtRes(Math.max(...rs.map(r => Math.max(r.residual, r.extra_residual || 0))))}${sc.length ? '; supercharges ' + [...new Set(sc)].join(', ') : ''}). ` : rs.some(r => r && r.status === 'fail') ? '<b>Construction check: fail.</b> ' : '<b>Construction check: not yet run.</b> ';
-  return `<div class="stat ${ok ? 'ok' : ''}">${head}${inl(esc(item.status || ''))}</div>`;
+  return `<a href="#sol-${s.id}" title="${esc(s.name)}"><i style="background:${SUSYC[s.susy]}"></i>${esc(s.short)}</a>`;
 }
 const eqs = list => (list || []).map(f => `<div class="eq">${tex(f, true)}</div>`).join('');
 function drawClassification() {
@@ -440,18 +267,18 @@ function drawClassification() {
   tabs.innerHTML = THEORY_ORDER.filter(t => CLS[t]).map(t => `<button data-t="${esc(t)}" aria-pressed="${t === clsTheory}">${esc(THEORY_NAME(t))}</button>`).join('');
   const C = CLS[clsTheory]; if (!C) return;
   document.getElementById('clsSummary').innerHTML = inl(esc(C.summary || ''));
+  const ok = x => x.verified ? '<p class="ok">General form verified on examples</p>' : '';
   const cards = (C.cases || []).map(c => {
     const mem = SOLS.filter(s => s.theoryId === clsTheory && s.cls === c.id);
-    const subs = (c.subclasses || []).map(sc => `<div class="sub"><h4>${esc(sc.name)}</h4><p>${inl(esc(sc.summary || ''))}</p>${eqs(sc.form)}${sc.conditions ? '<h4>Conditions</h4>' + eqs(sc.conditions) : ''}${sc.notes ? `<p class="small">${inl(esc(sc.notes))}</p>` : ''}${(sc.check || sc.checks) ? statBox(Object.assign({status: ''}, sc)) : ''}</div>`).join('');
-    return `<article class="ccard" id="class-${esc(clsTheory)}-${esc(c.id)}"><h3>${esc(c.name)}</h3><p>${inl(esc(c.summary || ''))}</p>
+    const subs = (c.subclasses || []).map(sc => `<div class="sub"><h4>${esc(sc.name)}</h4><p>${inl(esc(sc.summary || ''))}</p>${eqs(sc.form)}${sc.conditions ? '<h4>Conditions</h4>' + eqs(sc.conditions) : ''}${sc.notes ? `<p>${inl(esc(sc.notes))}</p>` : ''}${ok(sc)}</div>`).join('');
+    return `<article class="case" id="class-${esc(clsTheory)}-${esc(c.id)}"><header><h3>${esc(c.name)}</h3>${ok(c)}</header><div><p>${inl(esc(c.summary || ''))}</p>
       <h4>General form</h4>${eqs(c.form)}<h4>Conditions</h4>${eqs(c.conditions)}
-      ${c.notes ? `<p class="small">${inl(esc(c.notes))}</p>` : ''}${statBox(c)}${subs}
-      <h4>Catalogued solutions in this class</h4><div class="ex">${mem.map(exChip).join('') || '<span class="miss">none yet</span>'}</div></article>`;
+      ${c.notes ? `<p style="margin-top:14px">${inl(esc(c.notes))}</p>` : ''}${c.source ? `<p class="src">Source: ${inl(esc(c.source))}</p>` : ''}${subs}
+      ${mem.length ? `<h4>Solutions in this class</h4><div class="ex">${mem.map(exChip).join('')}</div>` : ''}</div></article>`;
   });
   const M = C.maximal;
-  if (M) cards.push(`<article class="ccard" style="border-top-color:var(--red)"><h3>Maximal supersymmetry</h3><p>${inl(esc(M.summary || ''))}</p>
-    <h4>Catalogued</h4><div class="ex">${(M.solutions || []).filter(i => byId[i]).map(i => exChip(byId[i])).join('')}${(M.missing || []).map(m => `<span class="miss">not yet catalogued: ${esc(m)}</span>`).join('')}</div>
-    <h4>References</h4><ol class="refs">${(C.references || []).map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ol></article>`);
+  if (M) cards.push(`<article class="case"><header><h3>Maximal supersymmetry</h3></header><div><p>${inl(esc(M.summary || ''))}</p>
+    <div class="ex">${(M.solutions || []).filter(i => byId[i]).map(i => exChip(byId[i])).join('')}</div></div></article>`);
   document.getElementById('clsCases').innerHTML = cards.join('');
 }
 document.getElementById('clsTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; clsTheory = b.dataset.t; drawClassification(); });
@@ -474,7 +301,7 @@ function drawMap() {
     if (!ids.length) continue;
     const r = drawInto(layout(ids, EDGES, {dir: mapDir, clusters: true}), {clusters: true, sel: cur, mid: 'graph'});
     html += `<text class="th" x="18" y="${y + 26}">${esc(THEORY_NAME(t))}</text><g transform="translate(0,${y + 30})">${r.html}</g>`;
-    y += r.h + 42; W = Math.max(W, r.w);
+    y += r.h + 52; W = Math.max(W, r.w);
   }
   W = Math.max(W, 360);
   mapSvg.setAttribute('viewBox', `0 0 ${W} ${y}`); mapSvg.innerHTML = html;
@@ -491,15 +318,14 @@ const ro = new ResizeObserver(() => mapSize.w && sizeMap()); ro.observe(mapBox);
 
 /* ---------- filters and list ---------- */
 const st = {theory:"all", susy:"all", type:"all", cls:"all", q:""};
-const FIL = {fTheory:["theory",[["all","All"],["ungauged","Ungauged"],["gauged","Gauged"]]],
-  fSusy:["susy",[["all","Any SUSY"],["8","8/8"],["4","4/8"],["2","2/8"]]],
-  fClass:["cls",[["all","Any class"],["timelike","Timelike class"],["null","Null class"]]],
-  fType:["type",[["all","All types"],["black hole","Black holes"],["black ring","Rings"],["string","Strings"],["near-horizon","Near-horizon"],["vacuum","Vacua"],["wave","Waves"],["soliton","Solitons"]]]};
+const FIL = {fTheory: ["theory", [["all", "Ungauged and gauged"], ["ungauged", "Ungauged"], ["gauged", "Gauged"]]],
+  fType: ["type", [["all", "All types"], ["black hole", "Black holes"], ["black ring", "Black rings"], ["string", "Strings"], ["near-horizon", "Near-horizon"], ["vacuum", "Vacua"], ["wave", "Waves"], ["soliton", "Solitons"], ["other", "Other"]]],
+  fSusy: ["susy", [["all", "Any supersymmetry"], ["8", "8 of 8 supercharges"], ["4", "4 of 8 supercharges"], ["2", "2 of 8 supercharges"]]],
+  fClass: ["cls", [["all", "Timelike and null"], ["timelike", "Timelike class"], ["null", "Null class"]]]};
 for (const [el, [key, opts]] of Object.entries(FIL)) {
   const box = document.getElementById(el);
-  box.innerHTML = opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === 'all'}">${l}</button>`).join('');
-  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v;
-    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawList(); applyDim(); });
+  box.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  box.addEventListener('change', () => { st[key] = box.value; drawList(); applyDim(); });
 }
 document.getElementById('q').addEventListener('input', e => { st.q = e.target.value.toLowerCase(); drawList(); applyDim(); });
 let cur = SOLS.find(s => s.id === 'bmpv') ? 'bmpv' : SOLS[0].id;
@@ -515,14 +341,12 @@ function applyDim() {
   const ok = new Set(SOLS.filter(match).map(s => s.id)), all = ok.size === SOLS.length;
   mapSvg.querySelectorAll('.n').forEach(n => n.classList.toggle('dim', !all && !ok.has(n.dataset.id)));
   mapSvg.querySelectorAll('.e').forEach(e => e.classList.toggle('dim', !all && !(ok.has(e.dataset.a) && ok.has(e.dataset.b))));
-  document.getElementById('mapnote').textContent = all ? 'Arrows point from a solution to what it reduces to. Hover to trace a family; click to open.' : `Showing ${ok.size} of ${SOLS.length} matching the catalogue filters; the rest are faded.`;
+  document.getElementById('mapnote').textContent = all ? '' : `Highlighting the ${ok.size} of ${SOLS.length} solutions that match the catalogue filters.`;
 }
 function drawList() {
   const L = SOLS.filter(match);
-  document.getElementById('list').innerHTML = L.map(s => `<button class="it" data-id="${s.id}" aria-current="${s.id === cur}">
-    <span class="dot" style="background:${SUSYC[s.susy]};${s.susy === 2 ? 'border:2px solid var(--q)' : ''}"></span>
-    <b>${esc(s.name)}</b><span class="v ${s.ver && s.ver.eom === 'pass' ? 'ok' : ''}">${s.ver ? (s.ver.eom === 'pass' ? 'EOM ✓' : 'EOM ✗') : 'pending'}</span>
-    <small>${esc(s.theory)} · ${esc(s.type)} · ${s.susy}/8 supercharges</small></button>`).join('');
+  document.getElementById('list').innerHTML = L.map(s => `<button class="it" data-id="${s.id}" aria-current="${s.id === cur}"><i style="background:${SUSYC[s.susy]}"></i>
+    <b>${esc(s.name)}</b><small>${s.type === 'other' ? '' : esc(s.type[0].toUpperCase() + s.type.slice(1)) + ', '}${esc(s.theory)}, ${s.susy} of 8</small></button>`).join('');
   document.getElementById('empty').style.display = L.length ? 'none' : 'block';
 }
 document.getElementById('list').addEventListener('click', e => { const b = e.target.closest('.it'); if (b) location.hash = 'sol-' + b.dataset.id; });
@@ -549,30 +373,22 @@ function quotHTML(s) {
   if (!q || !q.length) return '';
   const ps = Object.keys(q[0].surviving);
   const rows = q.map(e => `<tr><td>${inl(esc(e.label))}${q.length > 1 ? inl(`, $\\epsilon=${e.orientation > 0 ? '+1' : '-1'}$`) : ''}</td>${ps.map(p => `<td>${e.surviving[p]}</td>`).join('')}</tr>`).join('');
-  return `<div class="d-h">Quotients</div><div class="scroll"><table class="qt"><thead><tr><th>Quotient</th>${ps.map(p => `<th>p = ${p}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="small" style="margin:6px 0 0">${inl('Supercharges surviving a $\\mathbb Z_p$ quotient, computed by the verifier with the spin structure inherited from the cover.' + (q.length > 1 ? ' The two rows are the two orientations, which correspond to quotienting along the two Hopf fibres of the $S^3$; with $\\epsilon=-1$ this is the fibre along which BMPV rotates.' : ''))}</p>`;
+  return `<h4 class="d-h">Quotients</h4><div class="scroll"><table class="qt"><thead><tr><th>Quotient</th>${ps.map(p => `<th>p = ${p}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small" style="margin:6px 0 0">${inl('Supercharges surviving a $\\mathbb Z_p$ quotient, with the spin structure inherited from the cover.' + (q.length > 1 ? ' The two rows are the two orientations, which correspond to quotienting along the two Hopf fibres of the $S^3$; with $\\epsilon=-1$ this is the fibre along which BMPV rotates.' : ''))}</p>`;
 }
-function record(s) { return Object.assign({}, s.raw, {verification: RES[s.id] || null}); }
 function drawDetail() {
-  const s = byId[cur]; const d = document.getElementById('detail'); const v = s.ver;
+  const s = byId[cur]; const d = document.getElementById('detail');
   const hasRel = s.out.length || s.inn.length;
-  d.innerHTML = `<h3>${esc(s.name)}</h3><p class="aka">${esc(s.aka)}</p>
-   <div class="tags"><span class="s${s.susy}">${s.susy} of 8 supercharges</span><span>${esc(THEORY_NAME(s.theoryId))}</span><span>${esc(s.type)}</span></div>
-   <dl class="kv"><dt>Class</dt><dd>${s.cls ? `<a href="#classification" data-cls="${esc(s.theoryId)}">${esc(caseName(s.theoryId, s.cls))}</a>${s.clsBase ? ', ' + inl(esc(s.clsBase)) : ''}${s.clsForm === 'equivalent' ? ' <span class="small">(belongs to this class; written in a different form)</span>' : ''}` : '–'}</dd><dt>Isometry</dt><dd>${inl(s.sym)}</dd><dt>Parameters</dt><dd>${inl(s.params)}</dd><dt>Orientation</dt><dd>${inl(s.orient)}</dd></dl>
-   <div class="d-h">Fields</div>${s.fields.map(f => `<div class="eq">${tex(f, true)}</div>`).join('')}
-   <p style="font-size:15.5px;margin:10px 0 0">${inl(s.notes)}</p>
-   <div class="d-h">Verification</div>
-   <div class="ver ${v ? '' : 'pend'}">${v ? (v.eom === 'pass'
-      ? `<b>Equations of motion: pass.</b> Largest residual ${v.maxResidual} across all components, sample points and parameter draws; took ${esc(v.seconds)} s (run ${esc(v.date)}). Supersymmetry: ${(RES[s.id] || {}).supercharges_found != null ? `<b>${RES[s.id].supercharges_found} of 8 supercharges found</b> by the Killing spinor check${RES[s.id].supercharges_found === s.susy ? ', matching the literature' : `; the record says ${s.susy}`}.` : `${s.susy}/8 supercharges, from the literature.`}${(RES[s.id] || {}).extra_residual != null ? ` Regularity conditions hold to ${fmtRes(RES[s.id].extra_residual)}.` : ''}`
-      : `<b>Equations of motion: fail.</b> Largest residual ${v.maxResidual}.`) : 'Not yet run.'}</div>
+  const rels = (l, dir, h) => l.length ? `<div><h4>${h}</h4><ul>${l.map(e => relItem(e, dir)).join('')}</ul></div>` : '';
+  d.innerHTML = `<h3>${esc(s.name)}</h3>${s.aka ? `<p class="aka">${esc(s.aka)}</p>` : ''}
+   <div class="marks"><span class="nq ${SUSYK[s.susy]}">${s.susy} of 8 supercharges</span><span class="t">${esc(THEORY_NAME(s.theoryId))}</span>${s.ok ? `<span class="ok">Verified: field equations${s.found === s.susy ? ' and supersymmetry' : ''}</span>` : ''}</div>
+   <dl class="kv">${s.cls ? `<dt>Class</dt><dd><a href="#classification" data-cls="${esc(s.theoryId)}">${esc(caseName(s.theoryId, s.cls))}</a>${s.clsBase ? ', ' + inl(esc(s.clsBase)) : ''}${s.clsForm === 'equivalent' ? ' (written here in a different form)' : ''}</dd>` : ''}<dt>Isometry</dt><dd>${inl(s.sym)}</dd><dt>Parameters</dt><dd>${inl(s.params)}</dd><dt>Orientation</dt><dd>${inl(s.orient)}</dd></dl>
+   <h4 class="d-h">Fields</h4>${s.fields.map(f => `<div class="eq">${tex(f, true)}</div>`).join('')}
+   ${s.notes ? `<p style="margin:16px 0 0;max-width:75ch">${inl(s.notes)}</p>` : ''}
    ${quotHTML(s)}
-   <div class="d-h">Related solutions</div>
-   ${hasRel ? `<div class="local"><svg id="localg" class="g" role="img" aria-label="Solutions within two steps of ${esc(s.name)}"></svg></div>
-   <div class="rels"><div><h4>Reduces to</h4><ul>${s.out.map(e => relItem(e, 1)).join('') || '<li><em>none recorded</em></li>'}</ul></div>
-   <div><h4>Obtained from</h4><ul>${s.inn.map(e => relItem(e, -1)).join('') || '<li><em>none recorded</em></li>'}</ul></div></div>` : '<p style="color:var(--mute);margin:0">No relations recorded yet.</p>'}
-   <div class="d-h">References</div><ol class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ol>
-   <div class="act"><a class="btn" href="#schema">View record JSON</a></div>`;
-  d.scrollTop = 0;
+   ${hasRel ? `<h4 class="d-h">Related solutions</h4><div class="local"><svg id="localg" class="g" role="group" aria-label="Solutions within two steps of ${esc(s.name)}"></svg></div>
+   <div class="rels">${rels(s.out, 1, 'Reduces to')}${rels(s.inn, -1, 'Obtained from')}</div>` : ''}
+   <h4 class="d-h">References</h4><ul class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ul>`;
   d.querySelectorAll('a[data-cls]').forEach(a => a.addEventListener('click', () => { clsTheory = a.dataset.cls; drawClassification(); }));
   if (hasRel && typeof dagre !== 'undefined') {
     const lsvg = document.getElementById('localg');
@@ -580,31 +396,28 @@ function drawDetail() {
     lsvg.style.width = Math.round(Math.min(sz.w, Math.max(sz.w * 0.75, d.clientWidth - 60))) + 'px';
     wire(lsvg);
   }
-  document.getElementById('jsonOut').textContent = JSON.stringify(record(s), null, 2);
   mapSvg.querySelectorAll('.n').forEach(n => n.classList.toggle('sel', n.dataset.id === cur));
 }
 function route() {
   const h = location.hash.slice(1);
   if (h.startsWith('sol-') && byId[h.slice(4)]) {
     cur = h.slice(4); drawList(); drawDetail();
-    document.getElementById(window.innerWidth < 900 ? 'detail' : 'catalogue').scrollIntoView();
+    const it = document.querySelector('.it[aria-current=true]'); if (it) { const L = document.getElementById('list'); L.scrollTop = it.offsetTop - L.offsetTop - 80; }
+    document.getElementById(window.innerWidth < 940 ? 'detail' : 'catalogue').scrollIntoView();
   }
 }
 window.addEventListener('hashchange', route);
 
-document.getElementById('copyJson').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(document.getElementById('jsonOut').textContent); document.getElementById('copied').textContent = 'Copied'; }
-  catch (e) { document.getElementById('copied').textContent = 'Copy blocked; select the text instead'; }
-});
-document.getElementById('allrefs').innerHTML = Object.keys(REFS).map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('');
-document.getElementById('built').textContent = `Built ${DATA.build.date}${DATA.build.commit ? ' from commit ' + DATA.build.commit.slice(0, 7) : ''}.`;
+document.getElementById('allrefs').innerHTML = Object.keys(REFS).sort((a, b) => a.localeCompare(b)).map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('');
+document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
 document.querySelectorAll('a.repo').forEach(a => a.href = REPO);
 
 try { renderMathInElement(document.body, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], ignoredTags:["script","noscript","style","textarea","pre","code","button","svg"], ignoredClasses:["it","rels"]}); } catch (e) {}
 
 if (location.hash.startsWith('#sol-') && byId[location.hash.slice(5)]) cur = location.hash.slice(5);
 drawList(); drawDetail(); drawClassification(); drawMap();
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { drawMap(); drawDetail(); });
+(document.fonts ? Promise.all([document.fonts.load(NODE_FONT), document.fonts.load(EDGE_FONT), document.fonts.ready]) : Promise.resolve()).then(() => { drawMap(); drawDetail(); }, () => {});
+if (location.hash.length > 1) { if (location.hash.startsWith('#sol-')) route(); else { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } }
 }
 </script>
 </body>

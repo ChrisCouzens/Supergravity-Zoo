@@ -20,7 +20,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{tr\theta\phi\psi}=+1$'
-notes: Found in [GR] in the form a timelike supersymmetric solution takes in the gauged theory, with a Kähler base. Stored here as a specialisation of CCLP; showing that the two forms agree is a good test of duplicate detection.
+notes: Found in [GR] in the form a timelike supersymmetric solution takes in the gauged theory, with a Kähler base. Written here as a special case of CCLP.
 references:
 - GR
 - CCLP

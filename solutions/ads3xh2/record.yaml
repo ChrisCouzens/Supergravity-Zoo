@@ -20,7 +20,7 @@ fields:
 orientation:
   sign: either
   display: either
-notes: 'The field equations allow a one-parameter family of radii with magnetic flux on H$^2$. The verifier finds that supersymmetry picks out an AdS$_3$ radius of $2\ell/3$ and an H$^2$ radius of $\ell/\sqrt3$. A quotient of H$^2$ by a Fuchsian group gives a compact Riemann surface.'
+notes: 'The field equations allow a one-parameter family of radii with magnetic flux on H$^2$. Supersymmetry picks out an AdS$_3$ radius of $2\ell/3$ and an H$^2$ radius of $\ell/\sqrt3$. A quotient of H$^2$ by a Fuchsian group gives a compact Riemann surface.'
 references:
 - KS
 code: solution.py

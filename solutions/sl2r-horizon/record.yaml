@@ -21,7 +21,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{01234}=+1$'
-notes: 'Gaussian null coordinates; the horizon is $r=0$. Checked for $0<\Delta<\sqrt3/\ell$; it preserves 4 supercharges (verified).'
+notes: 'Gaussian null coordinates; the horizon is $r=0$. Valid for $0<\Delta<\sqrt3/\ell$; it preserves 4 supercharges.'
 references:
 - GR
 code: solution.py

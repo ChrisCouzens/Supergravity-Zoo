@@ -23,7 +23,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{t\rho z\phi\psi}=+1$'
-notes: 'Both centres are smooth ($l_j=-k_j^2/q_j$, $m_j=k_j^3/(2q_j^2)$), and the base is asymptotically $\mathbb R^4$ since the charges sum to 1. The bubble equation, derived by the generator in zoo/gh.py, fixes the separation $a$. $ZH>0$ and the absence of closed timelike curves were checked on a grid for the sampled range.'
+notes: 'Both centres are smooth ($l_j=-k_j^2/q_j$, $m_j=k_j^3/(2q_j^2)$), and the base is asymptotically $\mathbb R^4$ since the charges sum to 1. The bubble equation fixes the separation $a$. $ZH>0$ and the absence of closed timelike curves were checked on a grid for the sampled range.'
 references:
 - BW05
 - BGL05

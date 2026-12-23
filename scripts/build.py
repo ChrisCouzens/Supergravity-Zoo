@@ -1,9 +1,76 @@
 """Build the static site into _site/ from the data files.
 
+Only what a reader of the site needs is published. The working record (check files, residuals, dates,
+status notes, transcription notes) stays in the repository; public_* below decides what is dropped.
+
     python scripts/build.py [--results results/verification.json] [--repo URL]
 """
-import argparse, datetime, json, os, subprocess
-from common import ROOT, load_yaml, load_records, load_classifications, load_ads
+import argparse, copy, datetime, json, os, re, shutil
+from common import ROOT, load_yaml, load_records, load_classifications, load_ads, item_checks
+
+def public_results(results, ids):
+    """Per solution: did the field equations hold, supercharges found, surviving supercharges of quotients."""
+    out = {}
+    for k, v in results.items():
+        if k in ids:
+            out[k] = {'status': v.get('status'), 'supercharges_found': v.get('supercharges_found')}
+            if v.get('quotients'):
+                out[k]['quotients'] = [{q: e[q] for q in ('label', 'orientation', 'surviving')} for e in v['quotients']]
+    return out
+
+def public_classifications(classes, results):
+    classes = copy.deepcopy(classes)
+    for c in classes.values():
+        for case in c.get('cases', []):
+            for item in [case] + case.get('subclasses', []):
+                chks = item_checks(item)
+                item['verified'] = bool(chks) and all(results.get('check:' + k['id'], {}).get('status') == 'pass' for k in chks)
+                for k in ('status', 'check', 'checks'):
+                    item.pop(k, None)
+    return classes
+
+def public_ads(ads):
+    ads = copy.deepcopy(ads)
+    ads.pop('status', None)
+    for d in ads.get('dimensions', []):
+        for c in d.get('cases', []):
+            c.pop('status', None)
+            for x in c.get('solutions', []):
+                x['verified'] = bool(x.pop('check', None))
+                x.pop('checked', None)
+                # True only when the count itself (not a local count before a quotient) equals the listed number.
+                m = re.match(r'(\d+)\b', str(x.pop('susy_counted', '')))
+                x['susy_verified'] = bool(m) and m.group(1) == str(x['supercharges'])
+    return ads
+
+def public_conditions(c):
+    return {k: v for k, v in c.items() if k not in ('status', 'schema')}
+
+def used_references(refs, *objs):
+    """The references cited in objs: listed by key, or as [KEY] / [KEY1, KEY2] in prose."""
+    found = set()
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+        elif isinstance(o, str):
+            found.add(o)
+            for m in re.finditer(r'\[([^\[\]]+)\]', o):
+                found.update(re.split(r'[,;] ?', m.group(1)))
+    walk(list(objs))
+    return {k: v for k, v in refs.items() if k in found}
+
+def atlas(ads_all, order):
+    """Overview shown at the top of the front page: classification status and number of solutions, by theory and dimension."""
+    rows = []
+    for t in order:
+        a = ads_all[t]
+        cells = {str(d['n']): {'id': d['id'], 'status': d['status'], 'text': d['status_text'],
+                               'count': sum(len(c.get('solutions', [])) for c in d.get('cases', []))}
+                 for d in a['dimensions']}
+        rows.append({'name': a['page']['tab'].replace('AdS in ', ''), 'file': a['page']['file'] + '.html', 'cells': cells})
+    return rows
 
 def main():
     ap = argparse.ArgumentParser()
@@ -17,49 +84,51 @@ def main():
     except FileNotFoundError:
         print('No verification results found; entries will show as not yet run.')
         results = {}
-    try:
-        commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    except OSError:
-        commit = ''
+    refs = load_yaml(ROOT / 'references.yaml')
+    classes = public_classifications(load_classifications(), results)
+    build = {'date': datetime.date.today().isoformat(), 'repo': a.repo}
     data = {
         'solutions': list(recs.values()),
-        'references': load_yaml(ROOT / 'references.yaml'),
-        'theories': load_yaml(ROOT / 'theories.yaml'),
-        'classifications': load_classifications(),
-        'results': {k: v for k, v in results.items() if k in recs or k.startswith('check:')},
-        'build': {'date': datetime.date.today().isoformat(), 'commit': commit or os.environ.get('GITHUB_SHA', ''), 'repo': a.repo},
+        'references': used_references(refs, list(recs.values()), classes),
+        'theories': {k: v for k, v in load_yaml(ROOT / 'theories.yaml').items() if k in classes},
+        'classifications': classes,
+        'results': public_results(results, recs),
+        'build': build,
     }
     # Keep the solution order stable and meaningful: by theory, then the order in ORDER if present.
     order = (ROOT / 'solutions' / 'ORDER').read_text().split() if (ROOT / 'solutions' / 'ORDER').exists() else []
     data['solutions'].sort(key=lambda r: (order.index(r['id']) if r['id'] in order else len(order), r['id']))
-    blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     # Page tabs: the 5d page, then one tab per ads/<theory>.yaml (M-theory, IIB, IIA first).
     ads_all = load_ads()
     pref = ['m-theory', 'iib', 'iia']
     ads_order = sorted(ads_all, key=lambda t: (pref.index(t) if t in pref else len(pref), t))
+    data['atlas'] = atlas(ads_all, ads_order)
+    blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     pages = [('index.html', '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order]
     def tabs(current):
         links = ''.join(f'<a href="{f}"' + (' aria-current="page"' if f == current else '') + f'>{l}</a>' for f, l in pages)
-        return f'<div class="ptabs" role="navigation" aria-label="Sections of the zoo">{links}</div>'
+        return f'<nav class="ptabs" aria-label="Theories">{links}</nav>'
     html = (ROOT / 'site' / 'template.html').read_text(encoding='utf-8').replace('__TABS__', tabs('index.html')).replace('__DATA__', blob)
     out = __import__('pathlib').Path(a.out)
     (out / 'api').mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(html, encoding='utf-8')
     (out / 'api' / 'solutions.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
     (out / '.nojekyll').write_text('')
+    shutil.copyfile(ROOT / 'site' / 'style.css', out / 'style.css')
     print(f'Built {out / "index.html"} with {len(recs)} solutions, {len(data["results"])} verification results.')
     # AdS-by-dimension pages, one per ads/<theory>.yaml.
-    theories = data['theories']
+    theories = load_yaml(ROOT / 'theories.yaml')
     # Supersymmetry conditions transcribed from the classification papers: ads/conditions/<theory>/*.json.
     code = {'m-theory': '11d'}
     conds = {}
     cdir = ROOT / 'ads' / 'conditions'
     for f in sorted(cdir.glob('*/*.json')) if cdir.exists() else []:
-        c = json.loads(f.read_text(encoding='utf-8'))
+        c = public_conditions(json.loads(f.read_text(encoding='utf-8')))
+        public = json.dumps(c, ensure_ascii=False, indent=1)
         c['file'] = f'conditions/{f.parent.name}/{f.name}'
         conds.setdefault(f.parent.name, []).append(c)
         (out / 'conditions' / f.parent.name).mkdir(parents=True, exist_ok=True)
-        (out / 'conditions' / f.parent.name / f.name).write_text(f.read_text(encoding='utf-8'), encoding='utf-8')
+        (out / 'conditions' / f.parent.name / f.name).write_text(public, encoding='utf-8')
     def conditions_for(th):
         mine = list(conds.get(th, []))
         have = {c['reference'] for c in mine}
@@ -73,21 +142,22 @@ def main():
                         have.add(c['reference'])
         return mine
     for th in ads_order:
-        ads = ads_all[th]
+        ads = public_ads(ads_all[th])
+        cond = conditions_for(th)
+        theory = {k: v for k, v in theories.get(ads.get('theory', th), {}).items() if not k.endswith('_status')}
         page = {
             'ads': ads,
-            'theory': theories.get(ads.get('theory', th), {}),
-            'references': data['references'],
-            'solutions': [r for r in recs.values() if r.get('theory') == ads.get('theory', th)],
-            'build': data['build'],
-            'conditions': conditions_for(th),
+            'theory': theory,
+            'references': used_references(refs, ads, cond),
+            'build': build,
+            'conditions': cond,
         }
         blob = json.dumps(page, ensure_ascii=False).replace('</', '<\\/')
         name = ads['page']['file']
         html = (ROOT / 'site' / 'ads.html').read_text(encoding='utf-8').replace('__TABS__', tabs(name + '.html')).replace('__TITLE__', ads['page']['title']).replace('__DATA__', blob)
         (out / f'{name}.html').write_text(html, encoding='utf-8')
         (out / 'api' / f'{name}.json').write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding='utf-8')
-        print(f'Built {out / (name + ".html")}: {len(ads.get("dimensions", []))} AdS dimensions, {len(page["conditions"])} condition files.')
+        print(f'Built {out / (name + ".html")}: {len(ads.get("dimensions", []))} AdS dimensions, {len(cond)} condition files.')
 
 if __name__ == '__main__':
     main()

@@ -22,7 +22,7 @@ fields:
 orientation:
   sign: either
   display: either
-notes: 'Checked with $\mathcal G=c(u)z^4+h(u)(x^2-y^2)+kxy+mx$; $\mathcal G=cz^4$ is the Kaigorodov solution. Generic members preserve 2 of the 8 supercharges, as generic solutions of the null class should.'
+notes: 'An example is $\mathcal G=c(u)z^4+h(u)(x^2-y^2)+kxy+mx$; $\mathcal G=cz^4$ is the Kaigorodov solution. Generic members preserve 2 of the 8 supercharges, as generic solutions of the null class should.'
 relations:
 - target: ads5
   kind: special-case

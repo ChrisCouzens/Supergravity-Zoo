@@ -73,9 +73,9 @@ def main():
                     errors.append(f'{where}: {d["id"]}: gap kind must be open or unchecked')
                 prose.append(g.get('text'))
             for c in d.get('cases', []):
-                listed += c.get('references', []); prose += [c.get('summary'), c.get('notes'), c.get('status')]
+                listed += c.get('references', []); prose += [c.get('summary'), c.get('notes'), c.get('status'), c.get('source')]
                 for x in c.get('solutions', []):
-                    listed += x.get('references', []); prose += [x.get('notes'), x.get('checked')]
+                    listed += x.get('references', []); prose += [x.get('notes'), x.get('checked'), x.get('correction')]
                     for k in ('id', 'name', 'supercharges', 'fields'):
                         if k not in x:
                             errors.append(f'{where}: {d["id"]}: solution missing {k}')

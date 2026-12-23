@@ -21,7 +21,7 @@ fields:
 orientation:
   sign: 1
   display: '$\epsilon_{01234}=+1$'
-notes: 'Gaussian null coordinates; the horizon is $r=0$. It is not known to arise as the near-horizon limit of an asymptotically AdS$_5$ black hole. The general near-horizon solution has 2 supercharges; this one has 4 (verified).'
+notes: 'Gaussian null coordinates; the horizon is $r=0$. It is not known to arise as the near-horizon limit of an asymptotically AdS$_5$ black hole. The general near-horizon solution has 2 supercharges; this one has 4.'
 references:
 - GR
 code: solution.py
