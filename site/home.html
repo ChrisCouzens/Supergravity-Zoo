@@ -7,6 +7,7 @@
 <meta name="description" content="A catalogue of supersymmetric solutions of supergravity: black holes, black rings, strings and vacua of five-dimensional minimal supergravity, and AdS solutions of M-theory, type IIB and type IIA, with fields, classifications and references.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e3a33'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23cfe7dd' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -29,9 +30,21 @@
  </div>
 </div></section>
 
+<section class="sec wash" id="search"><div class="w">
+ <h2>Search all solutions</h2>
+ <form class="bar" role="search" style="margin-top:18px" onsubmit="return false">
+  <input type="search" id="q" placeholder="Name, author, arXiv number or type" aria-label="Search all solutions" autocomplete="off">
+  <select id="fTh" aria-label="Theory"></select>
+  <select id="fN" aria-label="Supersymmetry"><option value="">Any supersymmetry</option><option value="1">All supercharges</option><option value="2">Half</option><option value="4">A quarter</option><option value="8">An eighth or less</option></select>
+ </form>
+ <p class="count" id="count" role="status"></p>
+ <div class="hits" id="hits" hidden></div>
+</div></section>
+
 <section class="sec" id="sections"><div class="w">
  <h2>What is in the zoo</h2>
  <div id="sectionList" style="margin-top:22px"></div>
+ <p style="margin:26px 0 0">New to the subject? The <a href="guide.html">guide</a> explains how to read an entry and what the terms mean.</p>
 </div></section>
 
 <section class="sec wash" id="verification"><div class="w">
@@ -46,16 +59,24 @@
 
 <section class="sec" id="data"><div class="w">
  <h2>Download the data</h2>
- <p class="lead">Every solution can be downloaded as a JSON file from its own entry, or all together here. The files contain the fields in LaTeX, notes and references. All but a few also give the metric and fluxes as explicit expressions that SymPy can read and that are easy to adapt for Mathematica. Each file explains its own format.</p>
+ <p class="lead">Every solution can be downloaded as a JSON file from its own entry, or all together here. The files contain the fields in LaTeX, notes and references. All but a few also give the metric and fluxes as explicit expressions that SymPy can read and that are easy to adapt for Mathematica. Each file explains its own format, and a <a href="guide.html#example">worked example</a> shows how to use one.</p>
  <p><a class="dl" href="data/supergravity-zoo.json" download>Download every solution (JSON)</a></p>
 </div></section>
 
+<section class="sec wash" id="cite"><div class="w">
+ <h2>How to cite</h2>
+ <p class="lead">For a solution, please cite the original papers: each entry has a “Copy BibTeX” button with the records from INSPIRE. To cite the Supergravity Zoo itself, use</p>
+ <pre class="bib" id="bib" tabindex="0" role="group" aria-label="BibTeX entry"></pre>
+ <div id="bibBtn"></div>
+</div></section>
 </main>
 <footer class="foot"><div class="w">
  <p>Please cite the original papers for any solution you use, and the Supergravity Zoo itself. Data are available under CC BY 4.0 and code under the MIT licence.</p>
  <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
 </div></footer>
 
+<script src="common.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
 {
 const DATA = __DATA__;
@@ -69,6 +90,31 @@ document.getElementById('atlasBody').innerHTML = DATA.atlas.map(r => `<tr><th sc
   return c ? `<td><a class="cell ${esc(c.status)}" href="${esc(r.file)}#${esc(c.id)}" aria-label="AdS${n} in ${esc(r.name)}: ${c.status === 'none' ? 'no solutions exist' : esc(c.text.toLowerCase()) + ', ' + c.count + ' listed'}" title="${c.status === 'none' ? 'No solutions exist' : esc(c.text)}">${c.count || ''}</a></td>` : '<td></td>'; }).join('')}</tr>`).join('') +
   `<tr><th scope="row">5d minimal</th><td colspan="6"><a class="cell wide" href="${esc(DATA.five.file)}"><span>Black holes, rings, strings, vacua</span><span>${DATA.five.count}</span></a></td></tr>`;
 document.getElementById('sectionList').innerHTML = DATA.sections.map(x => `<article class="case"><header><h3><a href="${esc(x.file)}">${esc(x.title)}</a></h3></header><div><p>${esc(x.text)}</p><p class="src">${x.count} solution${x.count === 1 ? '' : 's'} listed</p></div></article>`).join('');
+const inl = s => String(s ?? '').replace(/AdS\$_/g, '$\\mathrm{AdS}_').split(/(\$[^$]+\$)/).map(p => { if (p.length < 2 || p[0] !== '$') return esc(p); try { return katex.renderToString(p.slice(1, -1), {throwOnError: false}); } catch (e) { return esc(p); } }).join('');
+
+/* search: every word typed must start a word of the entry (one or two characters: be a whole word); accents, sub- and
+   superscripts, maths mark-up and hyphens are ignored. Matches in the name come first. */
+const norm = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/×|\\times/g, ' x ').replace(/\\(mathcal|mathrm|mathbb|tfrac|tilde)\b/g, '').replace(/[$_{}^\\]/g, '').replace(/(\d),(?=\d)/g, '$1').replace(/[-–—/()\[\]:;,'’\"“”]/g, ' ').replace(/ø/g, 'o').replace(/\s+/g, ' ');
+const IDX = DATA.index.map(x => Object.assign({}, x, {title: ' ' + norm(x.name + ' ' + x.aka) + ' ', hay: ' ' + norm([x.id, x.name, x.aka, x.kind, x.where, x.refs, x.n + ' supercharges', 'N=' + x.n].join(' ')) + ' '}));
+const has = (hay, w) => hay.includes(' ' + w + (w.length < 3 ? ' ' : ''));
+const q = document.getElementById('q'), fTh = document.getElementById('fTh'), fN = document.getElementById('fN');
+fTh.innerHTML = '<option value="">All theories</option>' + [...new Set(IDX.map(x => x.theory))].map(t => `<option>${esc(t)}</option>`).join('');
+const SK = {1: 's1', 2: 's2', 4: 's4', 8: 's8'};
+function find() {
+  const words = norm(q.value).split(' ').filter(w => w && w !== 'x'), on = words.length || fTh.value || fN.value;
+  const R = on ? IDX.filter(x => words.every(w => has(x.hay, w)) && (!fTh.value || x.theory === fTh.value) && (!fN.value || String(x.frac) === fN.value)) : [];
+  const inName = x => words.filter(w => has(x.title, w)).length;
+  if (words.length) R.sort((a, b) => inName(b) - inName(a));
+  const box = document.getElementById('hits'); box.hidden = !R.length;
+  document.getElementById('count').textContent = !on ? `Searches all ${IDX.length} solutions. Try “black ring”, “Gauntlett”, “AdS5” or “0409174”.` : R.length ? `${R.length} solution${R.length === 1 ? '' : 's'}` : 'No solutions match. Try fewer words, or set the menus back to all.';
+  box.innerHTML = R.map(x => `<div class="hit"><a href="${esc(x.url)}">${inl(x.name)}</a><span class="nq ${SK[x.frac] || ''}">${inl(x.nText)}</span><p>${inl(x.where)}</p></div>`).join('');
+  try { history.replaceState(null, '', (q.value ? '?q=' + encodeURIComponent(q.value) : location.pathname) + location.hash); } catch (e) {}
+}
+q.value = new URLSearchParams(location.search).get('q') || '';
+q.addEventListener('input', find); fTh.addEventListener('change', find); fN.addEventListener('change', find); find();
+
+document.getElementById('bib').textContent = DATA.cite;
+document.getElementById('bibBtn').innerHTML = ZOO.copy('Copy BibTeX', DATA.cite);
 document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
 document.querySelectorAll('a.repo').forEach(a => a.href = DATA.build.repo);
 }

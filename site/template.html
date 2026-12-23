@@ -103,6 +103,7 @@
  <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
 </div></footer>
 
+<script src="common.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
@@ -369,8 +370,8 @@ function drawDetail() {
    ${quotHTML(s)}
    ${hasRel ? `<h4 class="d-h">Related solutions</h4><div class="local"><svg id="localg" class="g" role="group" aria-label="Solutions within two steps of ${esc(s.name)}"></svg></div>
    <div class="rels">${rels(s.out, 1, 'Reduces to')}${rels(s.inn, -1, 'Obtained from')}</div>` : ''}
-   <h4 class="d-h">References</h4><ul class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ul>
-   <p style="margin:26px 0 0"><a class="dl" href="data/5d-minimal/${s.id}.json" download>Download ${esc(s.name)} (JSON)</a></p>`;
+   <h4 class="d-h">References</h4><ul class="refs">${s.refs.map(k => `<li>[${esc(k)}] ${refHTML(k)}${ZOO.links(REFS[k])}</li>`).join('')}</ul>
+   ${ZOO.tools({name: s.name, fields: s.fields, keys: s.refs, refs: REFS, json: `data/5d-minimal/${s.id}.json`, repo: REPO, page: DATA.build.site + '5d-minimal.html', hash: 'sol-' + s.id})}`;
   d.querySelectorAll('a[data-cls]').forEach(a => a.addEventListener('click', () => { clsTheory = a.dataset.cls; drawClassification(); }));
   if (hasRel && typeof dagre !== 'undefined') {
     const lsvg = document.getElementById('localg');
@@ -390,7 +391,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
-document.getElementById('allrefs').innerHTML = Object.keys(REFS).sort((a, b) => a.localeCompare(b)).map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('');
+document.getElementById('allrefs').innerHTML = Object.keys(REFS).sort((a, b) => a.localeCompare(b)).map(k => `<li>[${esc(k)}] ${refHTML(k)}${ZOO.links(REFS[k])}</li>`).join('');
 document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
 /* equations wider than their column can be scrolled from the keyboard */
 const reach = () => document.querySelectorAll('.eq, .ceq .katex-display').forEach(e => { if (e.scrollWidth > e.clientWidth + 1) { e.tabIndex = 0; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Equation, scrollable'); } else e.removeAttribute('tabindex'); });

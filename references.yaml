@@ -7,6 +7,8 @@ GGHPR:
   year: 2003
   page: "4587"
   arxiv: hep-th/0209114
+  inspire: 594950
+  texkey: "Gauntlett:2002nw"
 GG:
   authors: [J.P. Gauntlett, J.B. Gutowski]
   title: All supersymmetric solutions of minimal gauged supergravity in five-dimensions
@@ -16,6 +18,8 @@ GG:
   page: "105009"
   erratum: Phys. Rev. D 70 (2004) 089901
   arxiv: hep-th/0304064
+  inspire: 616567
+  texkey: "Gauntlett:2003fk"
 BMPV:
   authors: [J.C. Breckenridge, R.C. Myers, A.W. Peet, C. Vafa]
   title: D-branes and spinning black holes
@@ -24,6 +28,8 @@ BMPV:
   year: 1997
   page: "93"
   arxiv: hep-th/9602065
+  inspire: 415906
+  texkey: "Breckenridge:1996is"
 GR:
   authors: [J.B. Gutowski, H.S. Reall]
   title: Supersymmetric AdS(5) black holes
@@ -32,6 +38,8 @@ GR:
   year: 2004
   page: "006"
   arxiv: hep-th/0401042
+  inspire: 642363
+  texkey: "Gutowski:2004ez"
 CCLP:
   authors: [Z.-W. Chong, M. Cvetic, H. Lu, C.N. Pope]
   title: General non-extremal rotating black holes in minimal five-dimensional gauged supergravity
@@ -40,6 +48,8 @@ CCLP:
   year: 2005
   page: "161301"
   arxiv: hep-th/0506029
+  inspire: 684027
+  texkey: "Chong:2005hr"
 EEMR:
   authors: [H. Elvang, R. Emparan, D. Mateos, H.S. Reall]
   title: A supersymmetric black ring
@@ -48,10 +58,14 @@ EEMR:
   year: 2004
   page: "211302"
   arxiv: hep-th/0407065
+  inspire: 654107
+  texkey: "Elvang:2004rt"
 CFS:
   authors: [A. Chamseddine, J.M. Figueroa-O'Farrill, W. Sabra]
   title: Supergravity vacua and Lorentzian Lie groups
   arxiv: hep-th/0306278
+  inspire: 622253
+  texkey: "Chamseddine:2003yy"
 GHT:
   authors: [G.W. Gibbons, G.T. Horowitz, P.K. Townsend]
   title: Higher dimensional resolution of dilatonic black hole singularities
@@ -60,6 +74,8 @@ GHT:
   year: 1995
   page: "297"
   arxiv: hep-th/9410073
+  inspire: 378026
+  texkey: "Gibbons:1994vm"
 GP:
   authors: [D.J. Gross, M.J. Perry]
   title: Magnetic monopoles in Kaluza-Klein theories
@@ -67,6 +83,8 @@ GP:
   volume: "226"
   year: 1983
   page: "29"
+  inspire: 13289
+  texkey: "Gross:1983hb"
 S:
   authors: [R.D. Sorkin]
   title: Kaluza-Klein monopole
@@ -74,6 +92,8 @@ S:
   volume: "51"
   year: 1983
   page: "87"
+  inspire: 194278
+  texkey: "Sorkin:1983ns"
 M:
   authors: [R.C. Myers]
   title: Higher dimensional black holes in compactified space-times
@@ -81,10 +101,14 @@ M:
   volume: "35"
   year: 1987
   page: "455"
+  inspire: 18396
+  texkey: "Myers:1986rx"
 SX:
   authors: [V. Dimitrov]
   title: "SolutionsX: supergravity theories/solutions as code, with an agentic workflow for machine-verifiable physics"
   arxiv: "2609.07826"
+  inspire: 3201112
+  texkey: "Dimitrov:2026hqg"
 Mee:
   authors: [P. Meessen]
   title: A small note on PP wave vacua in six-dimensions and five-dimensions
@@ -93,6 +117,8 @@ Mee:
   year: 2002
   page: "087501"
   arxiv: hep-th/0111031
+  inspire: 565546
+  texkey: "Meessen:2001vx"
 R03:
   authors: [H.S. Reall]
   title: Higher dimensional black holes and supersymmetry
@@ -102,6 +128,8 @@ R03:
   page: "024024"
   erratum: Phys. Rev. D 70 (2004) 089902
   arxiv: hep-th/0211290
+  inspire: 603351
+  texkey: "Reall:2002bh"
 KS:
   authors: [D. Klemm, W.A. Sabra]
   title: Supersymmetry of black strings in D = 5 gauged supergravities
@@ -110,6 +138,8 @@ KS:
   year: 2000
   page: "024003"
   arxiv: hep-th/0001131
+  inspire: 523184
+  texkey: "Klemm:2000nj"
 GSY:
   authors: [D. Gaiotto, A. Strominger, X. Yin]
   title: New connections between 4-D and 5-D black holes
@@ -118,6 +148,8 @@ GSY:
   year: 2006
   page: "024"
   arxiv: hep-th/0503217
+  inspire: 679191
+  texkey: "Gaiotto:2005gf"
 EEMR2:
   authors: [H. Elvang, R. Emparan, D. Mateos, H.S. Reall]
   title: Supersymmetric 4-D rotating black holes from 5-D black rings
@@ -126,6 +158,8 @@ EEMR2:
   year: 2005
   page: "042"
   arxiv: hep-th/0504125
+  inspire: 680492
+  texkey: "Elvang:2005sa"
 GG04:
   authors: [J.P. Gauntlett, J.B. Gutowski]
   title: General concentric black rings
@@ -134,6 +168,8 @@ GG04:
   year: 2005
   page: "045002"
   arxiv: hep-th/0408122
+  inspire: 656786
+  texkey: "Gauntlett:2004qy"
 KL14:
   authors: [H.K. Kunduri, J. Lucietti]
   title: Supersymmetric black holes with lens-space topology
@@ -142,6 +178,8 @@ KL14:
   year: 2014
   page: "211101"
   arxiv: "1408.6083"
+  inspire: 1312360
+  texkey: "Kunduri:2014kja"
 BW05:
   authors: [I. Bena, N.P. Warner]
   title: Bubbling supertubes and foaming black holes
@@ -150,6 +188,8 @@ BW05:
   year: 2006
   page: "066001"
   arxiv: hep-th/0505166
+  inspire: 682875
+  texkey: "Bena:2005va"
 BGL05:
   authors: [P. Berglund, E.G. Gimon, T.S. Levi]
   title: Supergravity microstates for BPS black holes and black rings
@@ -158,6 +198,8 @@ BGL05:
   year: 2006
   page: "007"
   arxiv: hep-th/0505167
+  inspire: 682876
+  texkey: "Berglund:2005vb"
 KL14b:
   authors: [H.K. Kunduri, J. Lucietti]
   title: Black hole non-uniqueness via spacetime topology in five dimensions
@@ -166,6 +208,8 @@ KL14b:
   year: 2014
   page: "082"
   arxiv: "1407.8002"
+  inspire: 1308900
+  texkey: "Kunduri:2014iga"
 TN16:
   authors: [S. Tomizawa, M. Nozawa]
   title: Supersymmetric black lenses in five dimensions
@@ -174,6 +218,8 @@ TN16:
   year: 2016
   page: "044037"
   arxiv: "1606.06643"
+  inspire: 1471511
+  texkey: "Tomizawa:2016kjh"
 T18:
   authors: [S. Tomizawa]
   title: Kaluza-Klein black lens in five dimensions
@@ -182,6 +228,8 @@ T18:
   year: 2018
   page: "024012"
   arxiv: "1803.11470"
+  inspire: 1665490
+  texkey: "Tomizawa:2018syg"
 BL17:
   authors: [V. Breunhölder, J. Lucietti]
   title: Moduli space of supersymmetric solitons and black holes in five dimensions
@@ -190,6 +238,8 @@ BL17:
   year: 2019
   page: "471"
   arxiv: "1712.07092"
+  inspire: 1644095
+  texkey: "Breunholder:2017ubu"
 KL22:
   authors: [D. Katona, J. Lucietti]
   title: Supersymmetric black holes with a single axial symmetry in five dimensions
@@ -198,6 +248,8 @@ KL22:
   year: 2023
   page: "1151"
   arxiv: "2206.11782"
+  inspire: 2100054
+  texkey: "Katona:2022bjp"
 LNO22:
   authors: [J. Lucietti, P. Ntokos, S.G. Ovchinnikov]
   title: On the uniqueness of supersymmetric AdS(5) black holes with toric symmetry
@@ -206,6 +258,8 @@ LNO22:
   year: 2022
   page: "245006"
   arxiv: "2208.00896"
+  inspire: 2129528
+  texkey: "Lucietti:2022fqj"
 
 # ---- M-theory AdS (ads/m-theory.yaml); data from INSPIRE-HEP, fetched 2026-12-16 ----
 CJS78:
@@ -215,6 +269,8 @@ CJS78:
   volume: "76"
   year: 1978
   page: "409"
+  inspire: 129517
+  texkey: "Cremmer:1978km"
 FR80:
   authors: [P.G.O. Freund, M.A. Rubin]
   title: Dynamics of dimensional reduction
@@ -222,6 +278,8 @@ FR80:
   volume: "97"
   year: 1980
   page: "233"
+  inspire: 154579
+  texkey: "Freund:1980xh"
 DNP86:
   authors: [M.J. Duff, B.E.W. Nilsson, C.N. Pope]
   title: Kaluza-Klein supergravity
@@ -229,6 +287,8 @@ DNP86:
   volume: "130"
   year: 1986
   page: "1"
+  inspire: 229417
+  texkey: "Duff:1986hr"
 AFHS98:
   authors: [B.S. Acharya, J.M. Figueroa-O'Farrill, C.M. Hull, B.J. Spence]
   title: Branes at conical singularities and holography
@@ -237,6 +297,8 @@ AFHS98:
   year: 1999
   page: "1249"
   arxiv: hep-th/9808014
+  inspire: 474212
+  texkey: "Acharya:1998db"
 MN00:
   authors: [J.M. Maldacena, C. Nunez]
   title: Supergravity description of field theories on curved manifolds and a no go theorem
@@ -245,6 +307,8 @@ MN00:
   year: 2001
   page: "822"
   arxiv: hep-th/0007018
+  inspire: 529613
+  texkey: "Maldacena:2000mw"
 GKW00:
   authors: [J.P. Gauntlett, N. Kim, D. Waldram]
   title: M-fivebranes wrapped on supersymmetric cycles
@@ -253,6 +317,8 @@ GKW00:
   year: 2001
   page: "126001"
   arxiv: hep-th/0012195
+  inspire: 539042
+  texkey: "Gauntlett:2000ng"
 FOP02:
   authors: [J.M. Figueroa-O'Farrill, G. Papadopoulos]
   title: Maximally supersymmetric solutions of ten-dimensional and eleven-dimensional supergravities
@@ -261,6 +327,8 @@ FOP02:
   year: 2003
   page: "048"
   arxiv: hep-th/0211089
+  inspire: 606404
+  texkey: "Figueroa-OFarrill:2002ecq"
 GaP03:
   authors: [J.P. Gauntlett, S. Pakis]
   title: The geometry of D = 11 Killing spinors
@@ -269,6 +337,8 @@ GaP03:
   year: 2003
   page: "039"
   arxiv: hep-th/0212008
+  inspire: 603459
+  texkey: "Gauntlett:2002fz"
 MS03:
   authors: [D. Martelli, J. Sparks]
   title: G-structures, fluxes and calibrations in M-theory
@@ -277,6 +347,8 @@ MS03:
   year: 2003
   page: "085014"
   arxiv: hep-th/0306225
+  inspire: 621993
+  texkey: "Martelli:2003ki"
 GMSW04:
   authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
   title: Supersymmetric AdS(5) solutions of M theory
@@ -285,6 +357,8 @@ GMSW04:
   year: 2004
   page: "4335"
   arxiv: hep-th/0402153
+  inspire: 644838
+  texkey: "Gauntlett:2004zh"
 LS04:
   authors: [A. Lukas, P.M. Saffin]
   title: M theory compactification, fluxes and AdS(4)
@@ -293,6 +367,8 @@ LS04:
   year: 2005
   page: "046005"
   arxiv: hep-th/0403235
+  inspire: 646924
+  texkey: "Lukas:2004ip"
 LLM04:
   authors: [H. Lin, O. Lunin, J.M. Maldacena]
   title: Bubbling AdS space and 1/2 BPS geometries
@@ -301,6 +377,8 @@ LLM04:
   year: 2004
   page: "025"
   arxiv: hep-th/0409174
+  inspire: 659502
+  texkey: "Lin:2004nb"
 GMSW05:
   authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
   title: Supersymmetric AdS backgrounds in string and M-theory
@@ -309,6 +387,8 @@ GMSW05:
   year: 2005
   page: "217"
   arxiv: hep-th/0411194
+  inspire: 665063
+  texkey: "Gauntlett:2004hs"
 GMMW06:
   authors: [J.P. Gauntlett, O.A.P. Mac Conamhna, T. Mateos, D. Waldram]
   title: AdS spacetimes from wrapped M5 branes
@@ -317,6 +397,8 @@ GMMW06:
   year: 2006
   page: "053"
   arxiv: hep-th/0605146
+  inspire: 716964
+  texkey: "Gauntlett:2006ux"
 KP06:
   authors: [N. Kim, J.-D. Park]
   title: Comments on AdS(2) solutions of D=11 supergravity
@@ -325,6 +407,8 @@ KP06:
   year: 2006
   page: "041"
   arxiv: hep-th/0607093
+  inspire: 721622
+  texkey: "Kim:2006qu"
 MO06:
   authors: [O.A.P. Mac Conamhna, E. Ó Colgáin]
   title: Supersymmetric wrapped membranes, AdS(2) spaces, and bubbling geometries
@@ -333,6 +417,8 @@ MO06:
   year: 2007
   page: "115"
   arxiv: hep-th/0612196
+  inspire: 734983
+  texkey: "MacConamhna:2006nb"
 GKW06:
   authors: [J.P. Gauntlett, N. Kim, D. Waldram]
   title: Supersymmetric AdS(3), AdS(2) and bubble solutions
@@ -341,6 +427,8 @@ GKW06:
   year: 2007
   page: "005"
   arxiv: hep-th/0612253
+  inspire: 735535
+  texkey: "Gauntlett:2006ns"
 FMO07:
   authors: [P. Figueras, O.A.P. Mac Conamhna, E. Ó Colgáin]
   title: Global geometry of the supersymmetric AdS(3)/CFT(2) correspondence in M-theory
@@ -349,6 +437,8 @@ FMO07:
   year: 2007
   page: "046007"
   arxiv: hep-th/0703275
+  inspire: 747525
+  texkey: "Figueras:2007cn"
 GK07:
   authors: [J.P. Gauntlett, N. Kim]
   title: Geometries with Killing spinors and supersymmetric AdS solutions
@@ -357,6 +447,8 @@ GK07:
   year: 2008
   page: "897"
   arxiv: "0710.2590"
+  inspire: 764105
+  texkey: "Gauntlett:2007ts"
 DEGK08:
   authors: [E. D'Hoker, J. Estes, M. Gutperle, D. Krym]
   title: 'Exact half-BPS flux solutions in M-theory. I: Local solutions'
@@ -365,6 +457,8 @@ DEGK08:
   year: 2008
   page: "028"
   arxiv: "0806.0605"
+  inspire: 787229
+  texkey: "DHoker:2008lup"
 ABJM08:
   authors: [O. Aharony, O. Bergman, D.L. Jafferis, J. Maldacena]
   title: N=6 superconformal Chern-Simons-matter theories, M2-branes and their gravity duals
@@ -373,6 +467,8 @@ ABJM08:
   year: 2008
   page: "091"
   arxiv: "0806.1218"
+  inspire: 787590
+  texkey: "Aharony:2008ug"
 GM09:
   authors: [D. Gaiotto, J. Maldacena]
   title: The gravity duals of N=2 superconformal field theories
@@ -381,6 +477,8 @@ GM09:
   year: 2012
   page: "189"
   arxiv: "0904.4466"
+  inspire: 818957
+  texkey: "Gaiotto:2009gz"
 GuP11:
   authors: [J. Gutowski, G. Papadopoulos]
   title: Static M-horizons
@@ -389,6 +487,8 @@ GuP11:
   year: 2012
   page: "005"
   arxiv: "1106.3085"
+  inspire: 913915
+  texkey: "Gutowski:2011xx"
 GuP12:
   authors: [J. Gutowski, G. Papadopoulos]
   title: M-horizons
@@ -397,6 +497,8 @@ GuP12:
   year: 2012
   page: "100"
   arxiv: "1207.7086"
+  inspire: 1124273
+  texkey: "Gutowski:2012eq"
 BBBW12:
   authors: [I. Bah, C. Beem, N. Bobev, B. Wecht]
   title: Four-dimensional SCFTs from M5-branes
@@ -405,6 +507,8 @@ BBBW12:
   year: 2012
   page: "005"
   arxiv: "1203.0303"
+  inspire: 1091523
+  texkey: "Bah:2012dg"
 GMPS12:
   authors: [M. Gabella, D. Martelli, A. Passias, J. Sparks]
   title: N=2 supersymmetric AdS4 solutions of M-theory
@@ -413,6 +517,8 @@ GMPS12:
   year: 2014
   page: "487"
   arxiv: "1207.3082"
+  inspire: 1122565
+  texkey: "Gabella:2012rc"
 FOH12:
   authors: [J. Figueroa-O'Farrill, N. Hustler]
   title: The homogeneity theorem for supergravity backgrounds
@@ -421,6 +527,8 @@ FOH12:
   year: 2012
   page: "014"
   arxiv: "1208.0553"
+  inspire: 1125602
+  texkey: "Figueroa-OFarrill:2012kws"
 Pas12:
   authors: [A. Passias]
   title: A note on supersymmetric AdS6 solutions of massive type IIA supergravity
@@ -429,6 +537,8 @@ Pas12:
   year: 2013
   page: "113"
   arxiv: "1209.3267"
+  inspire: 1185601
+  texkey: "Passias:2012vp"
 GuP13:
   authors: [J. Gutowski, G. Papadopoulos]
   title: Index theory and dynamical symmetry enhancement of M-horizons
@@ -437,6 +547,8 @@ GuP13:
   year: 2013
   page: "088"
   arxiv: "1303.0869"
+  inspire: 1222530
+  texkey: "Gutowski:2013kma"
 AFRT13:
   authors: [F. Apruzzi, M. Fazzi, D. Rosa, A. Tomasiello]
   title: All AdS7 solutions of type II supergravity
@@ -445,6 +557,8 @@ AFRT13:
   year: 2014
   page: "064"
   arxiv: "1309.2949"
+  inspire: 1253874
+  texkey: "Apruzzi:2013yva"
 BDEK13:
   authors: [C. Bachas, E. D'Hoker, J. Estes, D. Krym]
   title: M-theory solutions invariant under D(2,1;γ) ⊕ D(2,1;γ)
@@ -453,6 +567,8 @@ BDEK13:
   year: 2014
   page: "207"
   arxiv: "1312.5477"
+  inspire: 1272903
+  texkey: "Bachas:2013vza"
 GuP14:
   authors: [J.B. Gutowski, G. Papadopoulos]
   title: Supersymmetry of AdS and flat backgrounds in M-theory
@@ -461,6 +577,8 @@ GuP14:
   year: 2015
   page: "145"
   arxiv: "1407.5652"
+  inspire: 1307268
+  texkey: "Gutowski:2014ova"
 BGP16:
   authors: [S.W. Beck, J.B. Gutowski, G. Papadopoulos]
   title: AdS5 backgrounds with 24 supersymmetries
@@ -469,6 +587,8 @@ BGP16:
   year: 2016
   page: "126"
   arxiv: "1601.06645"
+  inspire: 1416864
+  texkey: "Beck:2016lwk"
 APW16:
   authors: [A. Ashmore, M. Petrini, D. Waldram]
   title: The exceptional generalised geometry of supersymmetric AdS flux backgrounds
@@ -477,6 +597,8 @@ APW16:
   year: 2016
   page: "146"
   arxiv: "1602.02158"
+  inspire: 1420168
+  texkey: "Ashmore:2016qvs"
 GuP17:
   authors: [J.B. Gutowski, G. Papadopoulos]
   title: On supersymmetric AdS6 solutions in 10 and 11 dimensions
@@ -485,6 +607,8 @@ GuP17:
   year: 2017
   page: "009"
   arxiv: "1702.06048"
+  inspire: 1514290
+  texkey: "Gutowski:2017edr"
 HLP17:
   authors: [A.S. Haupt, S. Lautz, G. Papadopoulos]
   title: AdS4 backgrounds with N>16 supersymmetries in 10 and 11 dimensions
@@ -493,6 +617,8 @@ HLP17:
   year: 2018
   page: "087"
   arxiv: "1711.08280"
+  inspire: 1637613
+  texkey: "Haupt:2017bnj"
 HLP18:
   authors: [A.S. Haupt, S. Lautz, G. Papadopoulos]
   title: A non-existence theorem for N>16 supersymmetric AdS3 backgrounds
@@ -501,6 +627,8 @@ HLP18:
   year: 2018
   page: "178"
   arxiv: "1803.08428"
+  inspire: 1663575
+  texkey: "Haupt:2018gap"
 GGP18:
   authors: [U. Gran, J. Gutowski, G. Papadopoulos]
   title: Classification, geometry and applications of supersymmetric backgrounds
@@ -509,6 +637,8 @@ GGP18:
   year: 2019
   page: "1"
   arxiv: "1808.07879"
+  inspire: 1691245
+  texkey: "Gran:2018ijr"
 CGMS18:
   authors: [C. Couzens, J.P. Gauntlett, D. Martelli, J. Sparks]
   title: A geometric dual of c-extremization
@@ -517,6 +647,8 @@ CGMS18:
   year: 2019
   page: "212"
   arxiv: "1810.11026"
+  inspire: 1700584
+  texkey: "Couzens:2018wnk"
 GMS19:
   authors: [J.P. Gauntlett, D. Martelli, J. Sparks]
   title: Toric geometry and the dual of I-extremization
@@ -525,6 +657,8 @@ GMS19:
   year: 2019
   page: "140"
   arxiv: "1904.04282"
+  inspire: 1729004
+  texkey: "Gauntlett:2019roi"
 LNRS20:
   authors: [Y. Lozano, C. Nunez, A. Ramirez, S. Speziali]
   title: M-strings and AdS3 solutions to M-theory with small N=(0,4) supersymmetry
@@ -533,6 +667,8 @@ LNRS20:
   year: 2020
   page: "118"
   arxiv: "2005.06561"
+  inspire: 1796391
+  texkey: "Lozano:2020bxo"
 LLMac21:
   authors: [A. Legramandi, G. Lo Monaco, N.T. Macpherson]
   title: All N=(8,0) AdS3 solutions in 10 and 11 dimensions
@@ -541,6 +677,8 @@ LLMac21:
   year: 2021
   page: "263"
   arxiv: "2012.10507"
+  inspire: 1837622
+  texkey: "Legramandi:2020txf"
 
 # ---- Type IIB and IIA AdS (ads/iib.yaml, ads/iia.yaml); data from INSPIRE-HEP, fetched 2026-12-16 ----
 Nahm78:
@@ -550,6 +688,8 @@ Nahm78:
   volume: "135"
   year: 1978
   page: "149"
+  inspire: 120988
+  texkey: "Nahm:1977tg"
 Sch83:
   authors: [J.H. Schwarz]
   title: Covariant field equations of chiral N=2 D=10 supergravity
@@ -557,6 +697,8 @@ Sch83:
   volume: "226"
   year: 1983
   page: "269"
+  inspire: 13743
+  texkey: "Schwarz:1983qr"
 Rom86:
   authors: [L.J. Romans]
   title: Massive N=2a supergravity in ten-dimensions
@@ -564,6 +706,8 @@ Rom86:
   volume: "169"
   year: 1986
   page: "374"
+  inspire: 17727
+  texkey: "Romans:1985tz"
 AFM98:
   authors: [O. Aharony, A. Fayyazuddin, J.M. Maldacena]
   title: The large N limit of N=2, N=1 field theories from three-branes in F theory
@@ -572,6 +716,8 @@ AFM98:
   year: 1998
   page: "013"
   arxiv: hep-th/9806159
+  inspire: 472028
+  texkey: "Aharony:1998xz"
 dBPS99:
   authors: [J. de Boer, A. Pasquinucci, K. Skenderis]
   title: AdS/CFT dualities involving large 2-D N=4 superconformal symmetry
@@ -580,6 +726,8 @@ dBPS99:
   year: 1999
   page: "577"
   arxiv: hep-th/9904073
+  inspire: 498082
+  texkey: "deBoer:1999gea"
 BO99:
   authors: [A. Brandhuber, Y. Oz]
   title: The D-4 - D-8 brane system and five-dimensional fixed points
@@ -588,6 +736,8 @@ BO99:
   year: 1999
   page: "307"
   arxiv: hep-th/9905148
+  inspire: 500364
+  texkey: "Brandhuber:1999np"
 PW00b:
   authors: [K. Pilch, N.P. Warner]
   title: N=1 supersymmetric renormalization group flows from IIB supergravity
@@ -596,6 +746,8 @@ PW00b:
   year: 2002
   page: "627"
   arxiv: hep-th/0006066
+  inspire: 528462
+  texkey: "Pilch:2000fu"
 PW00:
   authors: [K. Pilch, N.P. Warner]
   title: A new supersymmetric compactification of chiral IIB supergravity
@@ -604,6 +756,8 @@ PW00:
   year: 2000
   page: "22"
   arxiv: hep-th/0002192
+  inspire: 524276
+  texkey: "Pilch:2000ej"
 GMSW04b:
   authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
   title: Sasaki-Einstein metrics on S^2 x S^3
@@ -612,6 +766,8 @@ GMSW04b:
   year: 2004
   page: "711"
   arxiv: hep-th/0403002
+  inspire: 645414
+  texkey: "Gauntlett:2004yd"
 BC04:
   authors: [K. Behrndt, M. Cvetic]
   title: General N=1 supersymmetric fluxes in massive type IIA string theory
@@ -620,6 +776,8 @@ BC04:
   year: 2005
   page: "45"
   arxiv: hep-th/0407263
+  inspire: 655438
+  texkey: "Behrndt:2004mj"
 LT04:
   authors: [D. Lust, D. Tsimpis]
   title: Supersymmetric AdS(4) compactifications of IIA supergravity
@@ -628,6 +786,8 @@ LT04:
   year: 2005
   page: "027"
   arxiv: hep-th/0412250
+  inspire: 667748
+  texkey: "Lust:2004ig"
 LM05:
   authors: [O. Lunin, J.M. Maldacena]
   title: Deforming field theories with U(1) x U(1) global symmetry and their gravity duals
@@ -636,6 +796,8 @@ LM05:
   year: 2005
   page: "033"
   arxiv: hep-th/0502086
+  inspire: 676359
+  texkey: "Lunin:2005jy"
 CLPP05:
   authors: [M. Cvetic, H. Lu, D.N. Page, C.N. Pope]
   title: New Einstein-Sasaki spaces in five and higher dimensions
@@ -644,6 +806,8 @@ CLPP05:
   year: 2005
   page: "071101"
   arxiv: hep-th/0504225
+  inspire: 681623
+  texkey: "Cvetic:2005ft"
 GMSW06:
   authors: [J.P. Gauntlett, D. Martelli, J. Sparks, D. Waldram]
   title: Supersymmetric AdS(5) solutions of type IIB supergravity
@@ -652,6 +816,8 @@ GMSW06:
   year: 2006
   page: "4693"
   arxiv: hep-th/0510125
+  inspire: 695282
+  texkey: "Gauntlett:2005ww"
 Kim05:
   authors: [N. Kim]
   title: AdS(3) solutions of IIB supergravity from D3-branes
@@ -660,6 +826,8 @@ Kim05:
   year: 2006
   page: "094"
   arxiv: hep-th/0511029
+  inspire: 696855
+  texkey: "Kim:2005ez"
 DEG07a:
   authors: [E. D'Hoker, J. Estes, M. Gutperle]
   title: 'Exact half-BPS type IIB interface solutions. I. Local solution and supersymmetric Janus'
@@ -668,6 +836,8 @@ DEG07a:
   year: 2007
   page: "021"
   arxiv: "0705.0022"
+  inspire: 749642
+  texkey: "DHoker:2007zhm"
 DEG07b:
   authors: [E. D'Hoker, J. Estes, M. Gutperle]
   title: Gravity duals of half-BPS Wilson loops
@@ -676,6 +846,8 @@ DEG07b:
   year: 2007
   page: "063"
   arxiv: "0705.1004"
+  inspire: 750077
+  texkey: "DHoker:2007mci"
 KLT08:
   authors: [P. Koerber, D. Lust, D. Tsimpis]
   title: Type IIA AdS(4) compactifications on cosets, interpolations and domain walls
@@ -684,6 +856,8 @@ KLT08:
   year: 2008
   page: "017"
   arxiv: "0804.0614"
+  inspire: 782706
+  texkey: "Koerber:2008rx"
 GT09:
   authors: [D. Gaiotto, A. Tomasiello]
   title: The gauge dual of Romans mass
@@ -692,6 +866,8 @@ GT09:
   year: 2010
   page: "015"
   arxiv: "0901.0969"
+  inspire: 810532
+  texkey: "Gaiotto:2009mv"
 GGPSW09:
   authors: [M. Gabella, J.P. Gauntlett, E. Palti, J. Sparks, D. Waldram]
   title: AdS(5) solutions of type IIB supergravity and generalized complex geometry
@@ -700,6 +876,8 @@ GGPSW09:
   year: 2010
   page: "365"
   arxiv: "0906.4109"
+  inspire: 823836
+  texkey: "Gabella:2010laf"
 CGK09:
   authors: [M. Chiodaroli, M. Gutperle, D. Krym]
   title: Half-BPS solutions locally asymptotic to AdS(3) x S**3 and interface conformal field theories
@@ -708,6 +886,8 @@ CGK09:
   year: 2010
   page: "066"
   arxiv: "0910.0466"
+  inspire: 832906
+  texkey: "Chiodaroli:2009yw"
 ABEG11:
   authors: [B. Assel, C. Bachas, J. Estes, J. Gomis]
   title: Holographic duals of D=3 N=4 superconformal field theories
@@ -716,6 +896,8 @@ ABEG11:
   year: 2011
   page: "087"
   arxiv: "1106.4253"
+  inspire: 914375
+  texkey: "Assel:2011xz"
 Tom11:
   authors: [A. Tomasiello]
   title: Generalized structures of ten-dimensional supersymmetric solutions
@@ -724,6 +906,8 @@ Tom11:
   year: 2012
   page: "073"
   arxiv: "1109.2603"
+  inspire: 927183
+  texkey: "Tomasiello:2011eb"
 LORS12:
   authors: [Y. Lozano, E. Ó Colgáin, D. Rodríguez-Gómez, K. Sfetsos]
   title: Supersymmetric AdS6 via T duality
@@ -732,6 +916,8 @@ LORS12:
   year: 2013
   page: "231601"
   arxiv: "1212.1043"
+  inspire: 1205668
+  texkey: "Lozano:2012au"
 GGP13:
   authors: [U. Gran, J. Gutowski, G. Papadopoulos]
   title: IIB horizons
@@ -740,6 +926,8 @@ GGP13:
   year: 2013
   page: "205004"
   arxiv: "1304.6539"
+  inspire: 1229784
+  texkey: "Gran:2013kfa"
 AFPRT14:
   authors: [F. Apruzzi, M. Fazzi, A. Passias, D. Rosa, A. Tomasiello]
   title: AdS6 solutions of type II supergravity
@@ -749,6 +937,8 @@ AFPRT14:
   page: "099"
   erratum: JHEP 05 (2015) 012
   arxiv: "1406.0852"
+  inspire: 1299158
+  texkey: "Apruzzi:2014qva"
 BGP14:
   authors: [S.W. Beck, J.B. Gutowski, G. Papadopoulos]
   title: Supersymmetry of AdS and flat IIB backgrounds
@@ -757,6 +947,8 @@ BGP14:
   year: 2015
   page: "020"
   arxiv: "1410.3431"
+  inspire: 1321683
+  texkey: "Beck:2014zda"
 GGKP14:
   authors: [U. Gran, J. Gutowski, U. Kayani, G. Papadopoulos]
   title: Dynamical symmetry enhancement near IIA horizons
@@ -765,6 +957,8 @@ GGKP14:
   year: 2015
   page: "139"
   arxiv: "1409.6303"
+  inspire: 1318673
+  texkey: "Gran:2014fsa"
 GGKP14b:
   authors: [U. Gran, J. Gutowski, U. Kayani, G. Papadopoulos]
   title: Dynamical symmetry enhancement near massive IIA horizons
@@ -773,6 +967,8 @@ GGKP14b:
   year: 2015
   page: "235004"
   arxiv: "1411.5286"
+  inspire: 1328780
+  texkey: "Gran:2014yqa"
 BGP15:
   authors: [S. Beck, J.B. Gutowski, G. Papadopoulos]
   title: Supersymmetry of IIA warped flux AdS and flat backgrounds
@@ -781,6 +977,8 @@ BGP15:
   year: 2015
   page: "135"
   arxiv: "1501.07620"
+  inspire: 1342257
+  texkey: "Beck:2015hpa"
 AFPRT15:
   authors: [F. Apruzzi, M. Fazzi, A. Passias, A. Rota, A. Tomasiello]
   title: Six-dimensional superconformal theories and their compactifications from type IIA supergravity
@@ -789,6 +987,8 @@ AFPRT15:
   year: 2015
   page: "061601"
   arxiv: "1502.06616"
+  inspire: 1346276
+  texkey: "Apruzzi:2015wna"
 AFPT15:
   authors: [F. Apruzzi, M. Fazzi, A. Passias, A. Tomasiello]
   title: Supersymmetric AdS5 solutions of massive IIA supergravity
@@ -797,6 +997,8 @@ AFPT15:
   year: 2015
   page: "195"
   arxiv: "1502.06620"
+  inspire: 1346279
+  texkey: "Apruzzi:2015zna"
 KKS15:
   authors: [H. Kim, N. Kim, M. Suh]
   title: Supersymmetric AdS6 solutions of type IIB supergravity
@@ -805,6 +1007,8 @@ KKS15:
   year: 2015
   page: "484"
   arxiv: "1506.05480"
+  inspire: 1376967
+  texkey: "Kim:2015hya"
 CT15:
   authors: [S. Cremonesi, A. Tomasiello]
   title: 6d holographic anomaly match as a continuum limit
@@ -813,6 +1017,8 @@ CT15:
   year: 2016
   page: "031"
   arxiv: "1512.02225"
+  inspire: 1408766
+  texkey: "Cremonesi:2015bld"
 DGKU16:
   authors: [E. D'Hoker, M. Gutperle, A. Karch, C.F. Uhlemann]
   title: 'Warped AdS6 x S2 in type IIB supergravity I: Local solutions'
@@ -821,6 +1027,8 @@ DGKU16:
   year: 2016
   page: "046"
   arxiv: "1606.01254"
+  inspire: 1467477
+  texkey: "DHoker:2016ujz"
 Cou16:
   authors: [C. Couzens]
   title: Supersymmetric AdS5 solutions of type IIB supergravity without D3 branes
@@ -829,6 +1037,8 @@ Cou16:
   year: 2017
   page: "041"
   arxiv: "1609.05039"
+  inspire: 1486901
+  texkey: "Couzens:2016iot"
 IST16:
   authors: [G. Inverso, H. Samtleben, M. Trigiante]
   title: Type II supergravity origin of dyonic gaugings
@@ -837,6 +1047,8 @@ IST16:
   year: 2017
   page: "066020"
   arxiv: "1612.05123"
+  inspire: 1504095
+  texkey: "Inverso:2016eet"
 DGU17a:
   authors: [E. D'Hoker, M. Gutperle, C.F. Uhlemann]
   title: 'Warped AdS6 x S2 in type IIB supergravity II: Global solutions and five-brane webs'
@@ -845,6 +1057,8 @@ DGU17a:
   year: 2017
   page: "131"
   arxiv: "1703.08186"
+  inspire: 1519185
+  texkey: "DHoker:2017mds"
 DGU17b:
   authors: [E. D'Hoker, M. Gutperle, C.F. Uhlemann]
   title: 'Warped AdS6 x S2 in type IIB supergravity III: Global solutions with seven-branes'
@@ -853,6 +1067,8 @@ DGU17b:
   year: 2017
   page: "200"
   arxiv: "1706.00433"
+  inspire: 1602487
+  texkey: "DHoker:2017zwj"
 PST17:
   authors: [A. Passias, G. Solard, A. Tomasiello]
   title: N=2 supersymmetric AdS4 solutions of type IIB supergravity
@@ -861,6 +1077,8 @@ PST17:
   year: 2018
   page: "005"
   arxiv: "1709.09669"
+  inspire: 1627651
+  texkey: "Passias:2017yke"
 AT18:
   authors: [B. Assel, A. Tomasiello]
   title: Holographic duals of 3d S-fold CFTs
@@ -869,6 +1087,8 @@ AT18:
   year: 2018
   page: "019"
   arxiv: "1804.06419"
+  inspire: 1668843
+  texkey: "Assel:2018vtq"
 PPT18:
   authors: [A. Passias, D. Prins, A. Tomasiello]
   title: A massive class of N=2 AdS4 IIA solutions
@@ -877,6 +1097,8 @@ PPT18:
   year: 2018
   page: "071"
   arxiv: "1805.03661"
+  inspire: 1672491
+  texkey: "Passias:2018zlm"
 DLPPT18:
   authors: [G. Dibitetto, G. Lo Monaco, A. Passias, N. Petri, A. Tomasiello]
   title: AdS3 solutions with exceptional supersymmetry
@@ -885,6 +1107,8 @@ DLPPT18:
   year: 2018
   page: "1800060"
   arxiv: "1807.06602"
+  inspire: 1683008
+  texkey: "Dibitetto:2018ftj"
 LMNR19:
   authors: [Y. Lozano, N.T. Macpherson, C. Nunez, A. Ramirez]
   title: AdS3 solutions in massive IIA with small N=(4,0) supersymmetry
@@ -893,6 +1117,8 @@ LMNR19:
   year: 2020
   page: "129"
   arxiv: "1908.09851"
+  inspire: 1751321
+  texkey: "Lozano:2019emq"
 LMNR19b:
   authors: [Y. Lozano, N.T. Macpherson, C. Nunez, A. Ramirez]
   title: Two dimensional N=(0,4) quivers dual to AdS3 solutions in massive IIA
@@ -901,6 +1127,8 @@ LMNR19b:
   year: 2020
   page: "140"
   arxiv: "1909.10510"
+  inspire: 1755460
+  texkey: "Lozano:2019zvg"
 Cou19:
   authors: [C. Couzens]
   title: N=(0,2) AdS3 solutions of type IIB and F-theory with generic fluxes
@@ -909,6 +1137,8 @@ Cou19:
   year: 2021
   page: "038"
   arxiv: "1911.04439"
+  inspire: 1764122
+  texkey: "Couzens:2019iog"
 LM19:
   authors: [A. Legramandi, N.T. Macpherson]
   title: AdS3 solutions with N=(3,0) from S3 x S3 fibrations
@@ -917,6 +1147,8 @@ LM19:
   year: 2020
   page: "2000014"
   arxiv: "1912.10509"
+  inspire: 1772276
+  texkey: "Legramandi:2019xqd"
 LNRS20b:
   authors: [Y. Lozano, C. Nunez, A. Ramirez, S. Speziali]
   title: New AdS2 backgrounds and N=4 conformal quantum mechanics
@@ -925,6 +1157,8 @@ LNRS20b:
   year: 2021
   page: "277"
   arxiv: "2011.00005"
+  inspire: 1827499
+  texkey: "Lozano:2020txg"
 CMP21:
   authors: [C. Couzens, N.T. Macpherson, A. Passias]
   title: N=(2,2) AdS3 from D3-branes wrapped on Riemann surfaces
@@ -933,6 +1167,8 @@ CMP21:
   year: 2022
   page: "189"
   arxiv: "2107.13562"
+  inspire: 1895185
+  texkey: "Couzens:2021tnv"
 MT21:
   authors: [N.T. Macpherson, A. Tomasiello]
   title: N=(1,1) supersymmetric AdS3 in 10 dimensions
@@ -941,6 +1177,8 @@ MT21:
   year: 2022
   page: "112"
   arxiv: "2110.01627"
+  inspire: 1938795
+  texkey: "Macpherson:2021lbr"
 MR22:
   authors: [N.T. Macpherson, A. Ramirez]
   title: AdS3 x S2 in IIB with small N=(4,0) supersymmetry
@@ -949,6 +1187,8 @@ MR22:
   year: 2022
   page: "143"
   arxiv: "2202.00352"
+  inspire: 2023722
+  texkey: "Macpherson:2022sbs"
 CMP22:
   authors: [C. Couzens, N.T. Macpherson, A. Passias]
   title: On type IIA AdS3 solutions and massive GK geometries
@@ -957,6 +1197,8 @@ CMP22:
   year: 2022
   page: "095"
   arxiv: "2203.09532"
+  inspire: 2054709
+  texkey: "Couzens:2022agr"
 HMPZ19:
   authors: [J. Hong, N.T. Macpherson, L.A. Pando Zayas]
   title: "Aspects of AdS2 classification in M-theory: solutions with mesonic and baryonic charges"
@@ -965,6 +1207,8 @@ HMPZ19:
   year: 2019
   page: "127"
   arxiv: "1908.08518"
+  inspire: 1750635
+  texkey: "Hong:2019wyi"
 MP25:
   authors: [N.T. Macpherson, A. Passias]
   title: G-structures for AdS2 solutions
@@ -973,6 +1217,8 @@ MP25:
   year: 2025
   page: "185"
   arxiv: "2504.19346"
+  inspire: 2915971
+  texkey: "Macpherson:2025aau"
 PP20:
   authors: [A. Passias, D. Prins]
   title: On AdS3 solutions of Type IIB
@@ -981,6 +1227,8 @@ PP20:
   year: 2020
   page: "048"
   arxiv: "1910.06326"
+  inspire: 1759243
+  texkey: "Passias:2019rga"
 PP21:
   authors: [A. Passias, D. Prins]
   title: On supersymmetric AdS3 solutions of Type II
@@ -989,6 +1237,8 @@ PP21:
   year: 2021
   page: "168"
   arxiv: "2011.00008"
+  inspire: 1827566
+  texkey: "Passias:2020ubv"
 MR23:
   authors: [N.T. Macpherson, A. Ramirez]
   title: AdS3 vacua realising osp(n|2) superconformal symmetry
@@ -997,6 +1247,8 @@ MR23:
   year: 2023
   page: "024"
   arxiv: "2304.12207"
+  inspire: 2653790
+  texkey: "Macpherson:2023cbl"
 Ash23:
   authors: [A. Ashmore]
   title: N=(2,0) AdS3 solutions of M-theory
@@ -1005,6 +1257,8 @@ Ash23:
   year: 2023
   page: "101"
   arxiv: "2209.10680"
+  inspire: 2155226
+  texkey: "Ashmore:2022ydf"
 CM25:
   authors: [A. Conti, N.T. Macpherson]
   title: N=(4,4) supersymmetric AdS3 solutions in d=11
@@ -1013,6 +1267,8 @@ CM25:
   year: 2025
   page: "163"
   arxiv: "2408.17303"
+  inspire: 2823285
+  texkey: "Conti:2024rqy"
 Gri18:
   authors: [S. Grigorian]
   title: G2-structures for N=1 supersymmetric AdS4 solutions of M-theory
@@ -1021,10 +1277,14 @@ Gri18:
   year: 2018
   page: "085012"
   arxiv: "1711.10619"
+  inspire: 1639476
+  texkey: "Grigorian:2017okn"
 Con26:
   authors: [A. Conti]
   title: N=3 supersymmetric AdS4 solutions in d=11 supergravity
   arxiv: "2610.00468"
+  inspire: 3210454
+  texkey: "Conti:2026cyd"
 Ebe18:
   authors: [L. Eberhardt]
   title: Supersymmetric AdS3 supergravity backgrounds and holography
@@ -1033,6 +1293,8 @@ Ebe18:
   year: 2018
   page: "087"
   arxiv: "1710.09826"
+  inspire: 1632804
+  texkey: "Eberhardt:2017uup"
 BGGP18:
   authors: [S. Beck, U. Gran, J. Gutowski, G. Papadopoulos]
   title: All Killing superalgebras for warped AdS backgrounds
@@ -1041,6 +1303,8 @@ BGGP18:
   year: 2018
   page: "047"
   arxiv: "1710.03713"
+  inspire: 1629596
+  texkey: "Beck:2017wpm"
 LMPR22:
   authors: [Y. Lozano, N.T. Macpherson, N. Petri, C. Risco]
   title: New AdS3/CFT2 pairs in massive IIA with (0,4) and (4,4) supersymmetries
@@ -1049,6 +1313,8 @@ LMPR22:
   year: 2022
   page: "130"
   arxiv: "2206.13541"
+  inspire: 2102681
+  texkey: "Lozano:2022ouq"
 LMP24:
   authors: [A. Legramandi, N.T. Macpherson, A. Passias]
   title: G-structures for black hole near-horizon geometries
@@ -1057,6 +1323,8 @@ LMP24:
   year: 2024
   page: "056"
   arxiv: "2309.01714"
+  inspire: 2693566
+  texkey: "Legramandi:2023fjr"
 CDU18:
   authors: [D. Corbino, E. D'Hoker, C.F. Uhlemann]
   title: "AdS2 x S6 versus AdS6 x S2 in Type IIB supergravity"
@@ -1065,6 +1333,8 @@ CDU18:
   year: 2018
   page: "120"
   arxiv: "1712.04463"
+  inspire: 1643048
+  texkey: "Corbino:2017tfl"
 LNR21:
   authors: [Y. Lozano, C. Nunez, A. Ramirez]
   title: "AdS2 x S2 x CY2 solutions in Type IIB with 8 supersymmetries"
@@ -1073,6 +1343,8 @@ LNR21:
   year: 2021
   page: "110"
   arxiv: "2101.04682"
+  inspire: 1840536
+  texkey: "Lozano:2021rmk"
 Cor21:
   authors: [D. Corbino]
   title: "Warped AdS2 and SU(1,1|4) symmetry in Type IIB"
@@ -1081,6 +1353,8 @@ Cor21:
   year: 2021
   page: "060"
   arxiv: "2004.12613"
+  inspire: 1793047
+  texkey: "Corbino:2020lzq"
 OWY10:
   authors: [E. O Colgain, J.-B. Wu, H. Yavartanoo]
   title: "Supersymmetric AdS3 x S2 M-theory geometries with fluxes"
@@ -1089,6 +1363,8 @@ OWY10:
   year: 2010
   page: "114"
   arxiv: "1005.4527"
+  inspire: 856192
+  texkey: "OColgain:2010wlk"
 Mac19:
   authors: [N.T. Macpherson]
   title: "Type II solutions on AdS3 x S3 x S3 with large superconformal symmetry"
@@ -1097,6 +1373,8 @@ Mac19:
   year: 2019
   page: "089"
   arxiv: "1812.10172"
+  inspire: 1711289
+  texkey: "Macpherson:2018mif"
 DGK08:
   authors: [A. Donos, J.P. Gauntlett, N. Kim]
   title: "AdS solutions through transgression"
@@ -1105,6 +1383,8 @@ DGK08:
   year: 2008
   page: "021"
   arxiv: "0807.4375"
+  inspire: 791630
+  texkey: "Donos:2008ug"
 LT09:
   authors: [D. Lust, D. Tsimpis]
   title: "Classes of AdS4 type IIA/IIB compactifications with SU(3) x SU(3) structure"
@@ -1113,6 +1393,8 @@ LT09:
   year: 2009
   page: "111"
   arxiv: "0901.4474"
+  inspire: 812116
+  texkey: "Lust:2009zb"
 Bah13:
   authors: [I. Bah]
   title: "Quarter-BPS AdS5 solutions in M-theory with a T2 bundle over a Riemann surface"
@@ -1121,6 +1403,8 @@ Bah13:
   year: 2013
   page: "137"
   arxiv: "1304.4954"
+  inspire: 1228932
+  texkey: "Bah:2013qya"
 CSC16:
   authors: [A. Coimbra, C. Strickland-Constable]
   title: "Generalised structures for N=1 AdS backgrounds"
@@ -1129,10 +1413,14 @@ CSC16:
   year: 2016
   page: "092"
   arxiv: "1504.02465"
+  inspire: 1358955
+  texkey: "Coimbra:2015nha"
 CSC17:
   authors: [A. Coimbra, C. Strickland-Constable]
   title: "Supersymmetric AdS backgrounds and weak generalised holonomy"
   arxiv: "1710.04156"
+  inspire: 1629991
+  texkey: "Coimbra:2017fqv"
 CLM25:
   authors: [A. Conti, Y. Lozano, N.T. Macpherson]
   title: "N=6 supersymmetric AdS2 x CP3 x Sigma2"
@@ -1141,6 +1429,8 @@ CLM25:
   year: 2025
   page: "039"
   arxiv: "2503.23585"
+  inspire: 2906196
+  texkey: "Conti:2025djz"
 OS11:
   authors: [E. O Colgain, B. Stefanski]
   title: "A search for AdS5 x S2 IIB supergravity solutions dual to N=2 SCFTs"
@@ -1149,6 +1439,8 @@ OS11:
   year: 2011
   page: "061"
   arxiv: "1107.5763"
+  inspire: 920984
+  texkey: "OColgain:2011kej"
 ABB12:
   authors: [O. Aharony, L. Berdichevsky, M. Berkooz]
   title: "4d N=2 superconformal linear quivers with type IIA duals"
@@ -1157,6 +1449,8 @@ ABB12:
   year: 2012
   page: "131"
   arxiv: "1206.5916"
+  inspire: 1120042
+  texkey: "Aharony:2012tz"
 CPW02:
   authors: [R. Corrado, K. Pilch, N.P. Warner]
   title: An N=2 supersymmetric membrane flow
@@ -1165,6 +1459,8 @@ CPW02:
   year: 2002
   page: "74"
   arxiv: hep-th/0107220
+  inspire: 560644
+  texkey: "Corrado:2001nv"
 KPR09:
   authors: [I.R. Klebanov, S.S. Pufu, F.D. Rocha]
   title: The squashed, stretched, and warped gets perturbed
@@ -1173,6 +1469,8 @@ KPR09:
   year: 2009
   page: "019"
   arxiv: "0904.1009"
+  inspire: 817427
+  texkey: "Klebanov:2009kp"
 PS85:
   authors: [M. Pernici, E. Sezgin]
   title: Spontaneous compactification of seven-dimensional supergravity theories
@@ -1180,6 +1478,8 @@ PS85:
   volume: "2"
   year: 1985
   page: "673"
+  inspire: 210144
+  texkey: "Pernici:1984nw"
 AGK01:
   authors: [B.S. Acharya, J.P. Gauntlett, N. Kim]
   title: Five-branes wrapped on associative three cycles
@@ -1188,6 +1488,8 @@ AGK01:
   year: 2001
   page: "106003"
   arxiv: hep-th/0011190
+  inspire: 537271
+  texkey: "Acharya:2000mu"
 KK21:
   authors: [H. Kim, N. Kim]
   title: Uplifting dyonic AdS4 black holes on seven-dimensional Sasaki-Einstein manifolds
@@ -1196,6 +1498,8 @@ KK21:
   year: 2021
   page: "108"
   arxiv: "2012.09757"
+  inspire: 1837133
+  texkey: "Kim:2020qec"
 Kim14:
   authors: [N. Kim]
   title: Comments on AdS2 solutions from M2-branes on complex curves and the backreacted Kahler geometry
@@ -1204,6 +1508,8 @@ Kim14:
   year: 2014
   page: "2778"
   arxiv: "1311.7372"
+  inspire: 1266821
+  texkey: "Kim:2013xza"
 Mal98:
   authors: [J.M. Maldacena]
   title: The large N limit of superconformal field theories and supergravity
@@ -1212,6 +1518,8 @@ Mal98:
   year: 1998
   page: "231"
   arxiv: hep-th/9711200
+  inspire: 451647
+  texkey: "Maldacena:1997re"
 KW98:
   authors: [I.R. Klebanov, E. Witten]
   title: Superconformal field theory on three-branes at a Calabi-Yau singularity
@@ -1220,6 +1528,8 @@ KW98:
   year: 1998
   page: "199"
   arxiv: hep-th/9807080
+  inspire: 473137
+  texkey: "Klebanov:1998hh"
 FLP20:
   authors: [F. Faedo, Y. Lozano, N. Petri]
   title: New N=(0,4) AdS3 near-horizons in Type IIB
@@ -1228,6 +1538,8 @@ FLP20:
   year: 2021
   page: "028"
   arxiv: "2012.07148"
+  inspire: 1836412
+  texkey: "Faedo:2020lyw"
 CLPV21:
   authors: [C. Couzens, Y. Lozano, N. Petri, S. Vandoren]
   title: N=(0,4) black string chains
@@ -1236,6 +1548,8 @@ CLPV21:
   year: 2022
   page: "086015"
   arxiv: "2109.10413"
+  inspire: 1925678
+  texkey: "Couzens:2021veb"
 GMMW06b:
   authors: [J.P. Gauntlett, O.A.P. Mac Conamhna, T. Mateos, D. Waldram]
   title: Supersymmetric AdS(3) solutions of type IIB supergravity
@@ -1244,6 +1558,8 @@ GMMW06b:
   year: 2006
   page: "171601"
   arxiv: hep-th/0606221
+  inspire: 719895
+  texkey: "Gauntlett:2006af"
 CLMSW17:
   authors: [C. Couzens, C. Lawrie, D. Martelli, S. Schafer-Nameki, J.-M. Wong]
   title: F-theory and AdS3/CFT2
@@ -1252,6 +1568,8 @@ CLMSW17:
   year: 2017
   page: "043"
   arxiv: "1705.04679"
+  inspire: 1599417
+  texkey: "Couzens:2017way"
 CMS18:
   authors: [C. Couzens, D. Martelli, S. Schafer-Nameki]
   title: F-theory and AdS3/CFT2 (2,0)
@@ -1260,6 +1578,8 @@ CMS18:
   year: 2018
   page: "008"
   arxiv: "1712.07631"
+  inspire: 1644428
+  texkey: "Couzens:2017nnr"
 DGS08:
   authors: [A. Donos, J.P. Gauntlett, J. Sparks]
   title: AdS3 x (S3 x S3 x S1) Solutions of Type IIB String Theory
@@ -1268,3 +1588,5 @@ DGS08:
   year: 2009
   page: "065009"
   arxiv: "0810.1379"
+  inspire: 798865
+  texkey: "Donos:2008hd"

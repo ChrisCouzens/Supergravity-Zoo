@@ -67,6 +67,7 @@
  <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
 </div></footer>
 
+<script src="common.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -89,7 +90,7 @@ const cite = s => inl(s).replace(/\[([A-Za-z0-9]+(?:, ?[A-Za-z0-9]+)*)\]/g, (m, 
   const keys = ks.split(/, ?/); if (!keys.every(k => REFS[k])) return m;
   return '[' + keys.map(k => `<a href="#ref-${k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">${k}</a>`).join(', ') + ']';
 });
-const refList = ks => `<ul class="refs">${ks.map(k => `<li>[${esc(k)}] ${refHTML(k)}</li>`).join('')}</ul>`;
+const refList = ks => `<ul class="refs">${ks.map(k => `<li>[${esc(k)}] ${refHTML(k)}${ZOO.links(REFS[k])}</li>`).join('')}</ul>`;
 /* supersymmetry mark: coloured by the fraction of the 32 supercharges preserved */
 const nMark = v => { const n = /^\d+$/.test(String(v)) ? +v : 0; return `<span class="nq ${n === 32 ? 's1' : n === 16 ? 's2' : n === 8 ? 's4' : n && n <= 4 ? 's8' : ''}">${/^\d/.test(String(v)) ? 'N = ' : ''}${inl(v)}</span>`; };
 
@@ -124,7 +125,7 @@ function condBody(c) {
     ${all.length ? '<h4>Conditions for supersymmetry</h4>' + ceqs(loose) + conds : ''}
     ${L ? `<h4>Local form${at(L.where)}</h4>${L.metric ? `<div class="ceq"><span></span><div>${tex(L.metric, true)}</div></div>` : ''}${ceqs(L.definitions)}${ceqs(L.conditions)}${L.also ? `<p>${inl(L.also)}</p>` : ''}` : ''}
     ${U.statement ? `<h4>Sufficiency${at(U.where)}</h4><p>${inl(U.statement)}</p>` : ''}
-    <p class="small" style="margin-top:18px">${refHTML(c.reference)} <a href="${esc(c.file)}" download>Download these equations (JSON)</a></p>`;
+    <p class="small" style="margin-top:18px">${refHTML(c.reference)}${ZOO.links(REFS[c.reference])} <a href="${esc(c.file)}" download>Download these equations (JSON)</a></p>`;
 }
 function drawConds(d) {
   const list = CONDS.filter(c => condDims(c).includes(d.n));
@@ -162,16 +163,18 @@ function drawDim() {
     <p>${cite(d.summary)}</p>
     <dl class="kv" style="margin-top:20px">${d.allowed && d.allowed !== '—' ? `<dt>Supercharges allowed</dt><dd>${inl(d.allowed)}</dd><dt>Supercharges realised</dt><dd>${esc(d.realised)}</dd>` : ''}${d.superalgebras ? `<dt>Superalgebras</dt><dd>${inl(d.superalgebras)}</dd>` : ''}${d.dual ? `<dt>Holographic duals</dt><dd>${inl(d.dual)}</dd>` : ''}</dl>
     ${(d.gaps || []).length ? `<div class="gaps"><h4>Open problems</h4><ul>${d.gaps.map(g => `<li>${cite(g.text)}</li>`).join('')}</ul></div>` : ''}`;
-  const refLinks = ks => (ks || []).map(k => `<a href="#ref-${k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">${k}</a>`).join(', ');
+  /* under an entry, references go straight to INSPIRE; citations in the text go to the list on this page */
+  const refLinks = ks => (ks || []).map(k => `<a href="${REFS[k] && REFS[k].inspire ? ZOO.record(REFS[k]) : '#ref-' + k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">${k}</a>`).join(', ');
   document.getElementById('cases').innerHTML = d.cases.map(c => `<article class="case"><header><h3>${inl(c.name)}</h3>${nMark(c.susy)}
       ${c.form_checked ? '<p class="ok" style="color:var(--link)">General form verified</p>' : ''}${(c.references || []).length ? `<p>${refLinks(c.references)}</p>` : ''}</header>
       <div><p>${cite(c.summary)}</p>
       ${c.form ? '<h4>General form</h4>' + eqs(c.form) : ''}${c.conditions ? '<h4>Conditions</h4>' + eqs(c.conditions) : ''}
       ${c.notes ? `<p style="margin-top:14px">${cite(c.notes)}</p>` : ''}
+      ${c.form ? `<div class="tools" style="margin-top:14px">${ZOO.copy('Copy LaTeX', ZOO.latex(c.name, (c.form || []).concat(c.conditions || []), c.references, REFS))}${ZOO.copy('Copy BibTeX', ZOO.bibtex(c.references, REFS))}</div>` : ''}
       ${c.source ? `<p class="src">${c.source[0] === '[' || c.source.startsWith('Metric') ? 'Source: ' : ''}${cite(c.source)}</p>` : ''}
       ${(c.solutions || []).length ? `<div class="sols"><h4>Known solutions</h4>${c.solutions.map(x => `<details class="sol" id="sol-${esc(x.id)}"><summary><b>${inl(x.name)}</b>${nMark(x.supercharges)}</summary><div class="body">${eqs(x.fields)}
         ${x.notes ? `<p>${cite(x.notes)}</p>` : ''}${x.correction ? `<p class="differs">${cite(x.correction)}</p>` : ''}
-        ${x.verified ? `<p class="ok">Verified: field equations${x.susy_verified ? ' and supersymmetry' : ''}</p>` : ''}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}<p><a class="dl" href="data/${esc(A.page.file)}/${esc(x.id)}.json" download>Download this solution (JSON)</a></p></div></details>`).join('')}</div>` : ''}</div></article>`).join('');
+        ${x.verified ? `<p class="ok">Verified: field equations${x.susy_verified ? ' and supersymmetry' : ''}</p>` : ''}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}${ZOO.tools({name: x.name, fields: x.fields, keys: x.references, refs: REFS, json: `data/${A.page.file}/${x.id}.json`, repo: DATA.build.repo, page: DATA.build.site + A.page.file + '.html', hash: 'sol-' + x.id})}</div></details>`).join('')}</div>` : ''}</div></article>`).join('');
   drawConds(d);
   const ex = d.examples || [];
   document.getElementById('after').innerHTML = `${ex.length ? `<div><h4>Examples in the literature</h4><ul>${ex.map(e => `<li>${inl(e.name)} <span class="small">${refLinks(e.references)}</span></li>`).join('')}</ul></div>` : ''}
@@ -192,7 +195,7 @@ if (TH.einstein) document.getElementById('thEq').innerHTML = eqs([TH.einstein, T
 if (TH.killing) document.getElementById('thKse').innerHTML = eqs([TH.killing]); else document.getElementById('boxKse').hidden = true;
 if (!TH.einstein && TS.fields) { document.getElementById('boxFields').hidden = false; document.getElementById('thFields').innerHTML = cite(TS.fields); }
 document.getElementById('thLead').innerHTML = cite(TS.lead || '');
-document.getElementById('allrefs').innerHTML = used.sort((a, b) => a.localeCompare(b)).map(k => `<li id="ref-${esc(k)}">[${esc(k)}] ${refHTML(k)}</li>`).join('');
+document.getElementById('allrefs').innerHTML = used.sort((a, b) => a.localeCompare(b)).map(k => `<li id="ref-${esc(k)}">[${esc(k)}] ${refHTML(k)}${ZOO.links(REFS[k])}</li>`).join('');
 document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
 document.getElementById('dlAll').href = 'data/' + A.page.file + '.json';
 /* equations wider than their column can be scrolled from the keyboard */

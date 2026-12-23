@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: Please cite the original papers for any solution you use, and the Supergravity Zoo itself.
+type: dataset
+title: Supergravity Zoo
+authors:
+  - family-names: Couzens
+    given-names: Chris
+date-released: 2026-12-23
+url: https://chriscouzens.github.io/Supergravity-Zoo/
+repository-code: https://github.com/ChrisCouzens/Supergravity-Zoo
+license: CC-BY-4.0
+# After the first Zenodo release, add the "all versions" DOI here. The site then includes it in its citation.
+# doi: 10.5281/zenodo.0000000

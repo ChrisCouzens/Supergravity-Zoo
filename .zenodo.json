@@ -1,0 +1,9 @@
+{
+  "title": "Supergravity Zoo",
+  "upload_type": "dataset",
+  "description": "A catalogue of supersymmetric solutions of supergravity and of the classifications that organise them, with fields, references and machine-checked field equations.",
+  "creators": [{"name": "Couzens, Chris"}],
+  "license": "cc-by-4.0",
+  "keywords": ["supergravity", "supersymmetry", "AdS/CFT", "black holes", "exact solutions"],
+  "related_identifiers": [{"identifier": "https://chriscouzens.github.io/Supergravity-Zoo/", "relation": "isDocumentedBy", "scheme": "url"}]
+}

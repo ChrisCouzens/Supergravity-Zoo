@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide | Supergravity Zoo</title>
+<meta name="description" content="How to read an entry of the Supergravity Zoo, a short glossary of supergravity terms, and a worked example that checks a solution from its JSON file.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e3a33'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23cfe7dd' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="brand" href="index.html">Supergravity Zoo</a>
+ __TABS__
+ <a class="repo" href="#">GitHub</a></div></header>
+<main id="main">
+<section class="hero"><div class="w">
+ <h1>Guide</h1>
+ <p>How to read an entry, what the terms mean, and how to use the data in your own calculations.</p>
+</div></section>
+<nav class="toc" aria-label="On this page"><div class="w"><a href="#read">How to read an entry</a><a href="#glossary">Glossary</a><a href="#example">Worked example</a></div></nav>
+
+<section class="sec" id="read"><div class="w">
+ <h2>How to read an entry</h2>
+ <p style="max-width:76ch">The site collects supersymmetric solutions of supergravity: spacetimes that solve the field equations and preserve some supersymmetry. Many describe black holes, or the gravity side of the AdS/CFT correspondence. There are two kinds of page. The five-dimensional page lists solutions one by one, with a map of how they are related. The AdS pages are organised by the dimension of the AdS factor, then by the amount of supersymmetry.</p>
+ <ul class="steps">
+  <li><b>The coloured label</b> gives the number of supercharges preserved. The colour is the fraction of the maximum: <span class="nq s1">all</span> <span class="nq s2">half</span> <span class="nq s4">a quarter</span> <span class="nq s8">an eighth or less</span>. Labels without a colour are other amounts, or depend on the case.</li>
+  <li><b>Classification</b> says how much is known in general: <span class="st classified">classified</span>, <span class="st partial">partially classified</span>, or <span class="st none">no solutions exist</span>.</li>
+  <li><b>General form and conditions</b> describe every solution of a class at once. Known solutions are the explicit examples listed underneath.</li>
+  <li><b>Fields</b> are the metric and gauge fields or fluxes. Conventions differ between papers, so check the Conventions or Theory section of the page before you use a formula.</li>
+  <li><b>Verified</b> means that the field equations, and where stated the supersymmetry, were <a href="index.html#verification">checked by computer</a>.</li>
+  <li><b>A note with a coloured bar</b> says where the form given here differs from the one in the cited paper.</li>
+ </ul>
+</div></section>
+
+<section class="sec wash" id="glossary"><div class="w">
+ <h2>Glossary</h2>
+ <dl class="gloss">
+  <dt>Supergravity</dt><dd>A theory of gravity with local supersymmetry. In ten and eleven dimensions it describes string theory and M-theory at low energies.</dd>
+  <dt>Supersymmetric solution</dt><dd>A solution of the field equations that is invariant under some of the supersymmetries of the theory. Equivalently, it has at least one Killing spinor.</dd>
+  <dt>Killing spinor</dt><dd>A spinor annihilated by the supersymmetry variation of the gravitino and of any other fermions. The number of independent Killing spinors is the number of supercharges preserved.</dd>
+  <dt>Supercharges, $N$</dt><dd>The number of real supersymmetries preserved. The maximum is 8 in five-dimensional minimal supergravity and 32 in ten and eleven dimensions. On this site $N$ counts supercharges, and $\mathcal N$ is the amount of supersymmetry of the dual field theory.</dd>
+  <dt>AdS$_n$</dt><dd>Anti-de Sitter space in $n$ dimensions: the maximally symmetric spacetime with negative cosmological constant.</dd>
+  <dt>Warped product, $\times_w$</dt><dd>A product of two spaces in which the size of the first varies over the second: $ds^2=e^{2A(y)}ds^2(\mathrm{AdS}_n)+ds^2(M)$, with $y$ the coordinates on $M$. The function $A$ is the warp factor.</dd>
+  <dt>Internal space</dt><dd>The space $M$ that accompanies the AdS factor. When it is compact, the solution can be dual to a conformal field theory.</dd>
+  <dt>Flux</dt><dd>A field strength of the theory, such as the four-form $G$ in eleven dimensions or $F_5$ in type IIB.</dd>
+  <dt>Holographic dual</dt><dd>The conformal field theory in $n-1$ dimensions that is conjectured to be equivalent to string theory or M-theory on an AdS$_n$ solution.</dd>
+  <dt>Near-horizon geometry</dt><dd>The spacetime obtained by zooming in on the horizon of an extremal black hole or brane. It is a solution in its own right, and often contains an AdS factor.</dd>
+  <dt>Timelike and null classes</dt><dd>In five dimensions a Killing spinor defines a Killing vector that is either timelike or null. The general supersymmetric solution takes a different form in each case.</dd>
+  <dt>Base space</dt><dd>In the timelike class, the four-dimensional space transverse to the Killing vector. It is hyper-Kähler in the ungauged theory and Kähler in the gauged theory.</dd>
+  <dt>Bubble equations</dt><dd>Conditions on the positions and charges of the centres of a multi-centre solution. They remove Dirac–Misner strings, and with them closed timelike curves near the centres.</dd>
+  <dt>G-structure</dt><dd>A set of tensors, built from the Killing spinors, that reduces the structure group of the internal space. Supersymmetry becomes a set of differential conditions on these tensors.</dd>
+  <dt>Freund–Rubin solution</dt><dd>A direct product of AdS and an Einstein space, supported by flux proportional to the volume form of one of the factors.</dd>
+  <dt>Sasaki–Einstein space</dt><dd>An odd-dimensional Einstein space whose metric cone is Calabi–Yau. The five- and seven-dimensional ones give AdS$_5$ solutions of type IIB and AdS$_4$ solutions of M-theory.</dd>
+  <dt>GK geometry</dt><dd>The geometry of AdS$_3$ solutions of type IIB with only five-form flux, and of AdS$_2$ solutions of M-theory with electric four-form flux. It is fixed by a Kähler metric that satisfies one equation for its curvature. Named after Gauntlett and Kim.</dd>
+  <dt>Romans mass, $F_0$</dt><dd>The constant that deforms type IIA supergravity. Solutions with $F_0\neq0$ do not lift to eleven dimensions.</dd>
+  <dt>Classified (local)</dt><dd>The general form of the solutions is known near a point. Which of these extend to regular solutions with a compact internal space can remain open.</dd>
+  <dt>Orientation</dt><dd>The sign of $\epsilon_{01\ldots}$ in the order in which the coordinates are listed. It matters because of the Chern–Simons term.</dd>
+ </dl>
+</div></section>
+
+<section class="sec" id="example"><div class="w">
+ <h2>Worked example</h2>
+ <p class="lead">A short Jupyter notebook loads the BMPV black hole from its JSON file, builds the metric and gauge field in SymPy, and checks the Einstein and Maxwell equations at a point. It then breaks the solution on purpose to show that the check fails. It needs only Python and SymPy.</p>
+ <div class="tools"><a class="dl" href="examples/check_solution.ipynb" download>Download the notebook</a><a class="dl" id="colab" href="#">Open in Google Colab</a><a class="dl" id="ghnb" href="#">View on GitHub</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="w">
+ <p>Please cite the original papers for any solution you use, and the Supergravity Zoo itself. Data are available under CC BY 4.0 and code under the MIT licence.</p>
+ <p>To add a solution or report an error, visit the project on <a class="repo" href="#">GitHub</a>. Reference data are from INSPIRE-HEP. <span id="built"></span></p>
+</div></footer>
+
+<script src="common.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const BUILD = __DATA__;
+const NB = '/blob/main/examples/check_solution.ipynb';
+document.querySelectorAll('a.repo').forEach(a => a.href = BUILD.repo);
+document.getElementById('ghnb').href = BUILD.repo + NB;
+document.getElementById('colab').href = 'https://colab.research.google.com/github/' + BUILD.repo.replace('https://github.com/', '') + NB;
+document.getElementById('built').textContent = 'Last updated ' + new Date(BUILD.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
+try { renderMathInElement(document.getElementById('glossary'), {delimiters: [{left: '$', right: '$', display: false}]}); } catch (e) {}
+}
+</script>
+</body>
+</html>

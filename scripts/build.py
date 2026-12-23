@@ -13,6 +13,47 @@ FIVE = '5d-minimal.html'
 FIVE_TEXT = ('Black holes, black rings, strings, waves and vacua of the ungauged and gauged theories, '
              'with a map of how they reduce to one another and the general form of every supersymmetric solution.')
 
+def load_references():
+    """references.yaml, each entry with its INSPIRE BibTeX record from references.bib."""
+    refs = load_yaml(ROOT / 'references.yaml')
+    bib = {m.group(1): e.strip() for e in re.split(r'\n(?=@)', (ROOT / 'references.bib').read_text(encoding='utf-8'))
+           if (m := re.match(r'@\w+\{([^,]+),', e))}
+    for r in refs.values():
+        if r.get('texkey') in bib:
+            r['bibtex'] = bib[r['texkey']]
+    return refs
+
+def citation(site):
+    """BibTeX for the Zoo itself, from CITATION.cff; the DOI is included once CITATION.cff has one."""
+    c = load_yaml(ROOT / 'CITATION.cff')
+    who = ' and '.join(f"{a['family-names']}, {a['given-names']}" for a in c['authors'])
+    lines = [f'author = "{who}"', f'title = "{{{c["title"]}}}"', f'howpublished = "\\url{{{site}}}"', f'year = "{str(c["date-released"])[:4]}"']
+    if c.get('doi'):
+        lines.insert(2, f'doi = "{c["doi"]}"')
+    return '@misc{SupergravityZoo,\n    ' + ',\n    '.join(lines) + '\n}'
+
+def search_index(recs, ads_all, order, refs):
+    """One entry per solution for the search on the home page."""
+    def cited(keys):
+        return ' '.join(' '.join([*refs[k]['authors'], refs[k]['title'], refs[k].get('arxiv', ''), k]) for k in keys or [] if k in refs)
+    out = []
+    for r in recs:
+        n, of = r['supercharges']['preserved'], r['supercharges']['of']
+        th = '5d minimal gauged supergravity' if 'ungauged' not in r['theory'] else '5d minimal supergravity'
+        out.append({'id': r['id'], 'name': r['name'], 'aka': r.get('aka', ''), 'kind': r['type'], 'theory': '5d minimal', 'where': f"{th}, {r['type']}" if r['type'] != 'other' else th,
+                    'url': f"{FIVE}#sol-{r['id']}", 'n': str(n), 'nText': f'{n} of {of}', 'frac': of // n, 'refs': cited(r['references'])})
+    for t in order:
+        a = ads_all[t]
+        for d in a['dimensions']:
+            for c in d.get('cases', []):
+                for x in c.get('solutions', []):
+                    n = str(x['supercharges'])
+                    frac = {32: 1, 16: 2, 8: 4}.get(int(n), 8 if int(n) <= 4 else 0) if n.isdigit() else 0
+                    out.append({'id': x['id'], 'name': x['name'], 'aka': '', 'kind': 'AdS' + str(d['n']), 'theory': a['page']['tab'].replace('AdS in ', ''),
+                                'where': f"{a['page']['tab'].replace('AdS in ', '')}, {d['label']}, {c['name']}", 'url': f"{a['page']['file']}.html#sol-{x['id']}",
+                                'n': n, 'nText': n + ' of 32' if n.isdigit() else n, 'frac': frac, 'refs': cited(x.get('references'))})
+    return out
+
 def public_results(results, ids):
     """Per solution: did the field equations hold, supercharges found, surviving supercharges of quotients."""
     out = {}
@@ -89,9 +130,10 @@ def main():
     except FileNotFoundError:
         print('No verification results found; entries will show as not yet run.')
         results = {}
-    refs = load_yaml(ROOT / 'references.yaml')
+    refs = load_references()
     classes = public_classifications(load_classifications(), results)
-    build = {'date': datetime.date.today().isoformat(), 'repo': a.repo}
+    owner, name = a.repo.rstrip('/').split('/')[-2:]
+    build = {'date': datetime.date.today().isoformat(), 'repo': a.repo, 'site': f'https://{owner.lower()}.github.io/{name}/'}
     data = {
         'solutions': list(recs.values()),
         'references': used_references(refs, list(recs.values()), classes),
@@ -108,7 +150,7 @@ def main():
     pref = ['m-theory', 'iib', 'iia']
     ads_order = sorted(ads_all, key=lambda t: (pref.index(t) if t in pref else len(pref), t))
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-    pages = [('index.html', 'Home'), (FIVE, '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order]
+    pages = [('index.html', 'Home'), (FIVE, '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order] + [('guide.html', 'Guide')]
     def tabs(current):
         links = ''.join(f'<a href="{f}"' + (' aria-current="page"' if f == current else '') + f'>{l}</a>' for f, l in pages)
         return f'<nav class="ptabs" aria-label="Theories">{links}</nav>'
@@ -118,7 +160,12 @@ def main():
     (out / FIVE).write_text(html, encoding='utf-8')
     (out / 'api' / 'solutions.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
     (out / '.nojekyll').write_text('')
-    shutil.copyfile(ROOT / 'site' / 'style.css', out / 'style.css')
+    for f in ('style.css', 'common.js'):
+        shutil.copyfile(ROOT / 'site' / f, out / f)
+    (out / 'examples').mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / 'examples' / 'check_solution.ipynb', out / 'examples' / 'check_solution.ipynb')
+    html = (ROOT / 'site' / 'guide.html').read_text(encoding='utf-8').replace('__TABS__', tabs('guide.html')).replace('__DATA__', json.dumps(build))
+    (out / 'guide.html').write_text(html, encoding='utf-8')
     print(f'Built {out / FIVE} with {len(recs)} solutions, {len(data["results"])} verification results.')
     n = export.write_all(out, data['solutions'], ads_all, refs, load_yaml(ROOT / 'theories.yaml'), results)
     print(f'Built {out / "data"}: {sum(n.values())} solution files.')
@@ -126,6 +173,8 @@ def main():
     rows = atlas(ads_all, ads_order)
     home = {
         'atlas': rows,
+        'index': search_index(data['solutions'], ads_all, ads_order, refs),
+        'cite': citation(build['site']),
         'five': {'file': FIVE, 'count': len(recs)},
         'sections': [{'file': FIVE, 'title': 'Five-dimensional minimal supergravity', 'text': FIVE_TEXT, 'count': len(recs)}]
                   + [{'file': r['file'], 'title': ads_all[t]['page']['title'], 'text': ads_all[t]['page']['blurb'],

@@ -29,7 +29,7 @@ def conventions(theory, theories):
     return {**out, **CONVENTIONS.get(theory, {})}
 
 def references(keys, refs):
-    return [{'key': k, **refs[k]} for k in keys or [] if k in refs]
+    return [{'key': k, **{a: b for a, b in refs[k].items() if a != 'bibtex'}} for k in keys or [] if k in refs]
 
 def explicit_5d(sid):
     """Metric and gauge potential as strings with symbolic parameters; None if the parameters must be fixed numerically."""

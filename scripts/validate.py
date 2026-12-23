@@ -9,8 +9,12 @@ def main():
     theories = load_yaml(ROOT / 'theories.yaml')
     refs = load_yaml(ROOT / 'references.yaml')
     recs = load_records()
+    bib = set(re.findall(r'^@\w+\{([^,]+),', (ROOT / 'references.bib').read_text(encoding='utf-8'), re.M))
     classes = load_classifications()
     errors = []
+    for k, r in refs.items():
+        if not r.get('inspire') or r.get('texkey') not in bib:
+            errors.append(f'references.yaml: {k}: no INSPIRE record; run python scripts/fetch_inspire.py')
     for sid, rec in recs.items():
         for e in jsonschema.Draft202012Validator(schema).iter_errors(rec):
             errors.append(f'{sid}: {"/".join(map(str, e.path)) or "(record)"}: {e.message}')

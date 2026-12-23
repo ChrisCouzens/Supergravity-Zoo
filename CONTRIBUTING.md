@@ -15,7 +15,7 @@
 
 3. **Write `record.yaml`** following `schema/record.schema.json`. Fields are display-mode
    LaTeX, one equation per list item. Add new references to `references.yaml`, taking the data
-   from INSPIRE-HEP. Add `relations` for what this solution reduces to, each with a `kind`
+   from INSPIRE-HEP, then run `python scripts/fetch_inspire.py` to add its INSPIRE number and BibTeX. Add `relations` for what this solution reduces to, each with a `kind`
    (`special-case`, `limit`, `near-horizon`, …) and an optional short `condition` such as
    `j = 0`. Only record outgoing relations: if your new solution is a limit of an existing one,
    add the relation to the existing record instead. The map lays itself out; set `short_name`

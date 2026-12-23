@@ -24,6 +24,9 @@ classifications/checks/*.py  checks of the general constructions (same interface
 ads/<theory>.yaml            supersymmetric AdS solutions by AdS dimension (shown on their own tab)
 theories.yaml                theories and the conventions all records use
 references.yaml              bibliographic data (from INSPIRE-HEP), cited by key
+references.bib               the INSPIRE BibTeX record of each reference (scripts/fetch_inspire.py adds new ones)
+CITATION.cff, .zenodo.json   how to cite the Zoo; add the Zenodo DOI to CITATION.cff to show it on the site
+examples/                    worked example: a notebook that checks one solution from its JSON file
 schema/record.schema.json    JSON Schema every record.yaml must satisfy
 zoo/helpers.py               shared building blocks (timelike ansatz, flat base, samplers)
 zoo/check.py                 equations-of-motion checker used by CI
@@ -41,7 +44,8 @@ scripts/controls.py          negative controls: broken solutions the checkers mu
 scripts/calibrate_killing.py reproduces how the supercovariant connection's coefficients were fixed
 scripts/export.py            the downloadable JSON of each solution (_site/data/), called by build.py
 scripts/build.py             builds the static site into _site/ (plus _site/api/*.json)
-site/style.css               the stylesheet shared by every page
+site/style.css, common.js    the stylesheet and script shared by every page
+site/guide.html              the guide: how to read an entry, glossary, worked example
 site/home.html               the home page template (overview grid, how solutions are checked)
 site/template.html           the page template for 5d minimal (_site/5d-minimal.html)
 site/ads.html                the page template for the AdS-by-dimension tabs
