@@ -667,7 +667,7 @@ dimensions:
             references: [GK07, CGMS18]
           - id: ads2-m2-multicharge-spindle
             name: 'M2-branes on multi-charged spindles and discs (Couzens–Stemerdink–van de Heisteeg)'
-            supercharges: 2
+            supercharges: 4
             fields:
               - 'ds^2_4=\sqrt{P}\Big(ds^2(\mathrm{AdS}_2)+\frac fPdz^2+\frac{dw^2}f\Big),\quad A_I=-\frac{w}{2(w-q_I)}dz,\quad X^{(I)}=\frac{P^{1/4}}{w-q_I},\quad P=\prod_I(w-q_I),\ f=P-w^2'
               - 'ds^2_{11}=e^{2A}\Big(ds^2(\mathrm{AdS}_2)+\frac fPdz^2+\frac{dw^2}f+\frac4{PY}\sum_I(w-q_I)\big[d\mu_I^2+\mu_I^2(d\phi_I+A_I)^2\big]\Big),\quad e^{3A}=PY'
