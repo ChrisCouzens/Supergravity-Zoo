@@ -412,8 +412,8 @@ dimensions:
               - 'H=\prod_I(x+3K_I),\quad P=H-(x-\alpha)^2,\quad \textstyle\sum_IK_I=0;\ \text{uplift on }S^5\text{ via the }U(1)^3\text{ formula of [BPIS21]}'
             check: iib/ads/ads3-d3-multicharge-spindle.json
             checked: 'type IIB field equations pass at the $10^{-120}$ level with $K_1,K_2,\alpha$ sampled, using the general uplift formula with the sign of the $\star_5dX$ term as corrected in [GMMW06b] (relative to $\star_5F$)'
-            notes: 'Reduces to the single-charge spindle for $K_I=0$; locally the solutions of [GMMW06b, §5.2]. Twisted or anti-twisted depending on parameters [BPIS21].'
-            references: [BPIS21, FGPMS20, GMMW06b]
+            notes: 'Reduces to the single-charge spindle for $K_I=0$; locally the solutions of [GKW06, §5.2]. Twisted or anti-twisted depending on parameters [BPIS21].'
+            references: [BPIS21, FGPMS20, GKW06]
           - id: ads3-ftheory-universal-twist
             name: 'F-theory universal twist with varying $\tau$ over $\Sigma$ (Couzens–Martelli–Schäfer-Nameki)'
             supercharges: 4

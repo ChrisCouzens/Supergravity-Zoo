@@ -673,8 +673,8 @@ dimensions:
               - 'ds^2_{11}=e^{2A}\Big(ds^2(\mathrm{AdS}_2)+\frac fPdz^2+\frac{dw^2}f+\frac4{PY}\sum_I(w-q_I)\big[d\mu_I^2+\mu_I^2(d\phi_I+A_I)^2\big]\Big),\quad e^{3A}=PY'
             check: m11/ads/ads2-m2-multicharge-spindle.json
             checked: '11d field equations pass at the $10^{-120}$ level with all four $q_I$ sampled, using the printed 11d metric of [CSvdH21, §4.1] and $G_4$ from the standard $U(1)^4$ uplift on $S^7$ ($g=\tfrac12$)'
-            notes: 'Locally the solutions of [GMMW06b]; globally a spindle (smooth in 11d) or a topological disc with smeared M2-branes on the boundary [CSvdH21]. In GK form with Kähler $ds^2_8$ and $J_8$ as printed there.'
-            references: [CSvdH21, GMMW06b]
+            notes: 'Locally the solutions of [GKW06]; globally a spindle (smooth in 11d) or a topological disc with smeared M2-branes on the boundary [CSvdH21]. In GK form with Kähler $ds^2_8$ and $J_8$ as printed there.'
+            references: [CSvdH21, GKW06]
           - id: ads2-q111-betti
             name: 'AdS$_2\times\Sigma\times Q^{1,1,1}$ with Betti multiplets'
             supercharges: 4
