@@ -5,7 +5,7 @@ python scripts/check_m11.py m11/examples/*.json m11/controls/*.json m11/ads/*.js
 ```
 
 Same format and method as the type IIB checker (`iib/README.md`, `zoo/iib.py`), with eleven coordinates and
-one field, the four-form `G` (no dilaton, no frame). `zoo/m11.py` reuses the IIB geometry, finite-difference
+one field, the four-form `G` (no dilaton, no frame). Alternatively give `G_dual`, the 7-form $\star_{11}G$ (as many uplift formulas do); the checker then uses $G=-\star W$, since $\star\star=-1$ on 7-forms in eleven Lorentzian dimensions. `zoo/m11.py` reuses the IIB geometry, finite-difference
 and ODE code with N = 11.
 
 ## Conventions (theories.yaml, 11d; Gauntlett–Pakis)
