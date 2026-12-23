@@ -1,0 +1,112 @@
+{
+ "name": "GK control: k4 off by 10% (violates the GK equation)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "zz",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "u",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "a1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "a2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "a3",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b3",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "hx",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "hy",
+   "range": [
+    0.5,
+    2
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ],
+  "k1": [
+   0.5,
+   2
+  ],
+  "k2": [
+   0.5,
+   2
+  ],
+  "k3": [
+   0.5,
+   2
+  ]
+ },
+ "definitions": {
+  "k4": "-1.1*(k1*k2+k1*k3+k2*k3)/(k1+k2+k3)",
+  "RR": "2*(k1+k2+k3+k4)",
+  "eB": "RR/2",
+  "P": "-cos(a1)*db1 - cos(a2)*db2 - cos(a3)*db3 - dhx/hy",
+  "J": "sin(a1)*da1*db1/k1 + sin(a2)*da2*db2/k2 + sin(a3)*da3*db3/k3 + dhx*dhy/(-k4*hy**2)"
+ },
+ "metric": "L**2*eB**(-2/3)*((-dt**2+dzz**2)/zz**2 + (du+P)**2 + eB*((da1**2+sin(a1)**2*db1**2)/k1 + (da2**2+sin(a2)**2*db2**2)/k2 + (da3**2+sin(a3)**2*db3**2)/k3 + (dhx**2+dhy**2)/(-k4*hy**2)))",
+ "G": "L**3*dt*dzz/zz**2*(-1*J + 1*d((du+P)/eB))",
+ "orientation": "either",
+ "notes": "Checks the GK form on the page ([CGMS18] n = 4): ds^2 = L^2 e^{-2B/3}[AdS2 + (dz+P)^2 + e^B ds^2(K8)], e^B = R/2, dP = Ricci form, G = L^3 vol(AdS2)^(-J + d[e^{-B}(dz+P)]). K8 = S2(k1) x S2(k2) x S2(k3) x H2(k4) with k1..k3 random and k4 = -(k1k2+k1k3+k2k3)/(k1+k2+k3) from the GK equation Box R = R^2/2 - R_ij R^ij.",
+ "expect": "fail"
+}
