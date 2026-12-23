@@ -1260,3 +1260,11 @@ CMS18:
   year: 2018
   page: "008"
   arxiv: "1712.07631"
+DGS08:
+  authors: [A. Donos, J.P. Gauntlett, J. Sparks]
+  title: AdS3 x (S3 x S3 x S1) Solutions of Type IIB String Theory
+  journal: Class. Quant. Grav.
+  volume: "26"
+  year: 2009
+  page: "065009"
+  arxiv: "0810.1379"

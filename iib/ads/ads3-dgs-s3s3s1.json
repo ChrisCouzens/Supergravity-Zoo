@@ -1,0 +1,103 @@
+{
+ "name": "AdS3 x_w X7 with RR 3-form [DGS08], local solution (string-frame metric converted to Einstein frame)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    0.6,
+    1.2
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ps",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "th",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "u1",
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "u2",
+   "range": [
+    0,
+    1
+   ]
+  }
+ ],
+ "parameters": {
+  "be": [
+   0.45,
+   0.55
+  ],
+  "Q": [
+   0.4,
+   0.6
+  ]
+ },
+ "definitions": {
+  "U": "1-(1-y)**2/be**2-Q**2*y**2",
+  "W": "be**2-1+2*y-Q**2*y**2",
+  "gg": "y*(1-Q**2*y)/W",
+  "P": "-cos(th)*dph",
+  "J": "sin(th)*dth*dph",
+  "Dps": "dps+P",
+  "Dz": "dz-gg*Dps",
+  "vA": "dt*dx*dr/r**3",
+  "eph": "be/y**(1/2)"
+ },
+ "metric": "eph**(-1/2)*be/y**(1/2)*((-dt**2+dx**2+dr**2)/r**2+W/(4*be**2)*Dz**2+U/(4*W)*Dps**2+dy**2/(4*be**2*y**2*U)+(dth**2+sin(th)**2*dph**2)/(4*be**2)+(du1-Q*y/(2*be)*((1-gg)*Dps-Dz))**2+du2**2)",
+ "dilaton": "log(eph)",
+ "C0": "0",
+ "H": "0",
+ "F3": "-dy*Dps*Dz/(4*be**2)-y/(4*be**2)*J*Dz+(1-y*gg)/(4*be**2)*J*Dps+Q/(2*be)*du1*(dy*Dz-y*J-(1-gg)*dy*Dps)+(1)*2*vA",
+ "F5": "0",
+ "expect": "pass"
+}
