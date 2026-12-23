@@ -33,7 +33,7 @@ jobs:
       - name: Check equations of motion for every solution
         run: python scripts/verify.py
       - name: Check type IIB example solutions and controls
-        run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --out results/iib-verification.json
+        run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json iib/ads/*.json --out results/iib-verification.json
       - name: Check them again with the curvature by finite differences (cross-check of the two methods)
         run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --derivatives numeric
       - name: Check the 11d solutions (calibration examples, controls, AdS catalogue)

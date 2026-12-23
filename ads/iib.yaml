@@ -94,6 +94,17 @@ dimensions:
         notes: 'Unit-radius factors, in the normalisation $R_{MN}=\tfrac1{96}F_{MPQRS}F_N{}^{PQRS}$; the relative sign of the two terms in $F_5$ is fixed by self-duality and the orientation.'
         status: 'Normalisation derived here from the Einstein equation.'
         references: [FOP02, BGP16]
+        solutions:
+          - id: ads5xs5
+            name: 'AdS$_5\times S^5$'
+            supercharges: 32
+            fields:
+              - 'F_5=\frac4L\big(\mathrm{vol}(\mathrm{AdS}_5)+\mathrm{vol}(Y_5)\big),\qquad ds^2=L^2\big(ds^2(\mathrm{AdS}_5)+ds^2(Y_5)\big)'
+              - 'Y_5=S^5\ \text{(unit radius)},\qquad \phi,\ C_0\ \text{constant}'
+            check: iib/ads/ads5xs5.json
+            checked: 'type IIB field equations pass for both orientations (scripts/check_iib.py); also a calibration example'
+            notes: 'Near-horizon limit of $N$ D3-branes, dual to 4d $\mathcal N=4$ SYM [Mal98].'
+            references: [Mal98, FOP02]
       - susy: 16
         name: '4d $\mathcal N=2$'
         summary: 'No general classification. Examples include D3-branes probing F-theory seven-brane backgrounds, which give 4d $\mathcal N=2$ and $\mathcal N=1$ duals [AFM98].'
@@ -105,6 +116,28 @@ dimensions:
         notes: 'When only $F_5$ is on, $M_5$ is a Sasaki–Einstein manifold $Y_5$: $ds^2_{10}=L^2[ds^2(\mathrm{AdS}_5)+ds^2(Y_5)]$ with $\mathrm{Ric}(Y_5)=4g(Y_5)$ and $F_5$ as for $S^5$. Explicit examples: $Y^{p,q}$ on $S^2\times S^3$ [GMSW04b] and $L^{a,b,c}$ [CLPP05]. The $\beta$-deformation gives a family with all fluxes on [LM05].'
         status: 'From the abstracts of [GMSW06], [GGPSW09] and [Cou16]; the identity-structure conditions are not yet transcribed.'
         references: [GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05]
+        solutions:
+          - id: ads5xt11
+            name: 'AdS$_5\times T^{1,1}$ (Klebanov–Witten)'
+            supercharges: 8
+            fields:
+              - 'F_5=\frac4L\big(\mathrm{vol}(\mathrm{AdS}_5)+\mathrm{vol}(Y_5)\big),\qquad ds^2=L^2\big(ds^2(\mathrm{AdS}_5)+ds^2(Y_5)\big)'
+              - 'ds^2(T^{1,1})=\tfrac19\big(d\psi+\cos\theta_1d\phi_1+\cos\theta_2d\phi_2\big)^2+\tfrac16\sum_{i=1,2}\big(d\theta_i^2+\sin^2\theta_i\,d\phi_i^2\big)'
+            check: iib/ads/ads5xt11.json
+            checked: 'type IIB field equations pass for both orientations'
+            notes: 'D3-branes at the conifold singularity; dual to the Klebanov–Witten $SU(N)\times SU(N)$ quiver [KW98]. Supercharge count from the literature (no IIB Killing spinor counter yet).'
+            references: [KW98]
+          - id: ads5xypq
+            name: 'AdS$_5\times Y^{p,q}$'
+            supercharges: 8
+            fields:
+              - 'F_5=\frac4L\big(\mathrm{vol}(\mathrm{AdS}_5)+\mathrm{vol}(Y_5)\big),\qquad ds^2=L^2\big(ds^2(\mathrm{AdS}_5)+ds^2(Y_5)\big)'
+              - 'ds^2(Y_5)=\frac{1-y}6\big(d\theta^2+\sin^2\theta d\phi^2\big)+\frac{dy^2}{wq}+\frac{wq}{36}(d\beta+\cos\theta d\phi)^2+\tfrac19\big(d\psi-\cos\theta d\phi+y(d\beta+\cos\theta d\phi)\big)^2'
+              - 'w=\frac{2(a-y^2)}{1-y},\qquad q=\frac{a-3y^2+2y^3}{a-y^2}'
+            check: iib/ads/ads5xypq.json
+            checked: 'type IIB field equations pass for both orientations, with $a$ sampled in $(0.6,0.9)$ (local check)'
+            notes: 'The local Sasaki–Einstein metrics of [GMSW04b]; for rational values of $a$ fixed by coprime $p>q$ they close up on $S^2\times S^3$ as $Y^{p,q}$. Dual to the $Y^{p,q}$ quivers. Supercharge count from the literature.'
+            references: [GMSW04b]
     examples:
       - {name: 'AdS$_5\times S^5$', references: [FOP02]}
       - {name: 'Sasaki–Einstein $Y^{p,q}$ and $L^{a,b,c}$', references: [GMSW04b, CLPP05]}
@@ -170,6 +203,26 @@ dimensions:
         summary: '$(8,0)$ solutions are classified in 10 and 11 dimensions [LLMac21]. Large $(4,4)$: AdS$_3\times S^3\times S^3\times S^1$ [dBPS99]. Small $(4,4)$: AdS$_3\times S^3\times M_4$ and half-BPS solutions asymptotic to it, dual to interface CFTs [CGK09].'
         status: 'From the abstracts of [LLMac21], [dBPS99] and [CGK09].'
         references: [LLMac21, dBPS99, CGK09]
+        solutions:
+          - id: ads3xs3xt4
+            name: 'AdS$_3\times S^3\times T^4$ (D1–D5)'
+            supercharges: 16
+            fields:
+              - 'ds^2=L^2\big(ds^2(\mathrm{AdS}_3)+ds^2(S^3)\big)+ds^2(T^4),\qquad F_3=2L^2\big(\widehat{\mathrm{vol}}(\mathrm{AdS}_3)+\widehat{\mathrm{vol}}(S^3)\big)'
+            check: iib/ads/ads3xs3xt4.json
+            checked: 'type IIB field equations pass for both orientations; also a calibration example'
+            notes: 'Near-horizon limit of the D1–D5 system, small $\mathcal N=(4,4)$ [Mal98]. Flux as in the example file.'
+            references: [Mal98]
+          - id: ads3xs3xs3xs1
+            name: 'AdS$_3\times S^3\times S^3\times S^1$ (large $\mathcal N=(4,4)$)'
+            supercharges: 16
+            fields:
+              - 'ds^2=L^2ds^2(\mathrm{AdS}_3)+R_1^2d\Omega_3^2+R_2^2d\tilde\Omega_3^2+dy^2,\qquad \frac1{L^2}=\frac1{R_1^2}+\frac1{R_2^2}'
+              - 'F_3=2\Big[\frac{\mathrm{vol}(\mathrm{AdS}_3)}L+\frac{\mathrm{vol}(S^3_1)}{R_1}+\frac{\mathrm{vol}(S^3_2)}{R_2}\Big],\qquad \phi=C_0=0'
+            check: iib/ads/ads3xs3xs3xs1.json
+            checked: 'type IIB field equations pass for both orientations; the flux normalisation was fixed by the checker'
+            notes: 'Large $\mathcal N=(4,4)$ with $D(2,1;\gamma)^2$ symmetry, $\gamma=R_1^2/R_2^2$; the IIB D1–D5–D5$^\prime$ near horizon [dBPS99]. Supercharge count from the literature.'
+            references: [dBPS99]
       - susy: 8
         name: 'Small $(0,4)$ and $(2,2)$'
         summary: 'Warped AdS$_3\times S^2\times M_5$ with small $\mathcal N=(0,4)$: two identity-structure classes in IIB [MR22]. $\mathcal N=(2,2)$ solutions from D3-branes wrapped on Riemann surfaces [CMP21].'

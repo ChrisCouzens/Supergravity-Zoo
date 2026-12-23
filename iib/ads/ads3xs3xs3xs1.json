@@ -1,0 +1,93 @@
+{
+ "name": "AdS3 x S3 x S3 x S1 (large N=4, RR flux)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "a1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "c1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "a2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "c2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    0,
+    1
+   ]
+  }
+ ],
+ "parameters": {
+  "R1": [
+   0.6,
+   1.2
+  ],
+  "R2": [
+   0.6,
+   1.2
+  ]
+ },
+ "definitions": {
+  "L": "1/sqrt(1/R1**2+1/R2**2)"
+ },
+ "metric": "L**2/z**2*(-dt**2+dx**2+dz**2) + R1**2*(da1**2+sin(a1)**2*(db1**2+sin(b1)**2*dc1**2)) + R2**2*(da2**2+sin(a2)**2*(db2**2+sin(b2)**2*dc2**2)) + dy**2",
+ "dilaton": "0",
+ "C0": "0",
+ "F3": "2*(L**2/z**3*dt*dx*dz + R1**2*sin(a1)**2*sin(b1)*da1*db1*dc1 + R2**2*sin(a2)**2*sin(b2)*da2*db2*dc2)",
+ "notes": "Radii L, R1, R2 with 1/L^2 = 1/R1^2 + 1/R2^2, constant dilaton, F3 = 2[vol(AdS3)/L + vol(S3_1)/R1 + vol(S3_2)/R2] (volumes of the radius-L, R1, R2 factors), in the IIB conventions of iib/README.md. Normalisation fixed by the checker."
+}

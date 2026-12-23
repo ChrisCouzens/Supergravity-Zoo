@@ -1,0 +1,92 @@
+{
+ "name": "AdS5 x Y^{p,q}",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x3",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "th",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "ph",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    -0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "be",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "psi",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "L": [
+   0.5,
+   2
+  ],
+  "a": [
+   0.6,
+   0.9
+  ]
+ },
+ "definitions": {
+  "w": "2*(a-y**2)/(1-y)",
+  "q": "(a-3*y**2+2*y**3)/(a-y**2)"
+ },
+ "metric": "L**2/z**2*(-dt**2 + dx1**2 + dx2**2 + dx3**2 + dz**2) + L**2*((1-y)/6*(dth**2+sin(th)**2*dph**2) + dy**2/(w*q) + w*q/36*(dbe+cos(th)*dph)**2 + (dpsi - cos(th)*dph + y*(dbe+cos(th)*dph))**2/9)",
+ "F5_electric": "4*L**4/z**5*dt*dx1*dx2*dx3*dz",
+ "notes": "Gauntlett-Martelli-Sparks-Waldram local Sasaki-Einstein metric (Ric = 4g) with parameter 0 < a < 1; for special rational values of a, fixed by p and q, the space closes up into Y^{p,q} (hep-th/0403002). Local check for a in (0.6, 0.9)."
+}
