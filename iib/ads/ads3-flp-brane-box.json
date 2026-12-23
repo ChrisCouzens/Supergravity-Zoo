@@ -1,0 +1,234 @@
+[
+ {
+  "name": "AdS3 x S2 x S2 x S1 x I x I (0,4) brane box, Faedo-Lozano-Petri: H_NS5'=c0+c1/rho, H_D5'=b0+b1/rho",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "rh",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "Q3": [
+    0.5,
+    2
+   ],
+   "Q5": [
+    0.5,
+    2
+   ],
+   "c0": [
+    0.5,
+    2
+   ],
+   "c1": [
+    0.2,
+    1
+   ],
+   "b0": [
+    0.5,
+    2
+   ],
+   "b1": [
+    0.2,
+    1
+   ]
+  },
+  "definitions": {
+   "vA": "dt*dx*du/u**3",
+   "vS": "sin(q1)*dq1*df1",
+   "vT": "sin(q2)*dq2*df2",
+   "HN": "c0+c1/rh",
+   "HD": "b0+b1/rh",
+   "eph": "exp(log(Q3**(1/2)*Q5**(-1/2)*HD**(-1/2)*HN**(1/2)))"
+  },
+  "metric": "eph**(-1/2)*(Q3**(3/2)*Q5**(1/2)*HD**(-1/2)*((-dt**2+dx**2+du**2)/u**2+(dq1**2+sin(q1)**2*df1**2)/4)+Q3**(1/2)*Q5**(-1/2)*HD**(1/2)*dz**2+Q3**(-1/2)*Q5**(1/2)*HD**(-1/2)*HN*dph**2+Q3**(1/2)*Q5**(-1/2)*HD**(1/2)*HN*(drh**2+rh**2*(dq2**2+sin(q2)**2*df2**2))/4)",
+  "dilaton": "log(Q3**(1/2)*Q5**(-1/2)*HD**(-1/2)*HN**(1/2))",
+  "C0": "0",
+  "H": "-Q3/2*vS*dz+1/2*diff(HN,rh)*rh**2*vT*dph",
+  "F3": "Q5/2*vS*dph-1/2*diff(HD,rh)*rh**2*vT*dz+1/8*HN*diff(HD,z)*rh**2*drh*vT",
+  "F5": "2*Q3*Q5*vA*dz*dph-Q3/16*HD*HN*rh**2*vS*vT*drh",
+  "expect": "pass"
+ },
+ {
+  "name": "AdS3 x S2 x S2 x S1 x I x I (0,4) brane box, Faedo-Lozano-Petri: H_NS5'=c0, H_D5'=b0+b1/(rho^2+4z^2/c0)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "rh",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "Q3": [
+    0.5,
+    2
+   ],
+   "Q5": [
+    0.5,
+    2
+   ],
+   "c0": [
+    0.5,
+    2
+   ],
+   "c1": [
+    0.2,
+    1
+   ],
+   "b0": [
+    0.5,
+    2
+   ],
+   "b1": [
+    0.2,
+    1
+   ]
+  },
+  "definitions": {
+   "vA": "dt*dx*du/u**3",
+   "vS": "sin(q1)*dq1*df1",
+   "vT": "sin(q2)*dq2*df2",
+   "HN": "c0",
+   "HD": "b0+b1/(rh**2+4*z**2/c0)",
+   "eph": "exp(log(Q3**(1/2)*Q5**(-1/2)*HD**(-1/2)*HN**(1/2)))"
+  },
+  "metric": "eph**(-1/2)*(Q3**(3/2)*Q5**(1/2)*HD**(-1/2)*((-dt**2+dx**2+du**2)/u**2+(dq1**2+sin(q1)**2*df1**2)/4)+Q3**(1/2)*Q5**(-1/2)*HD**(1/2)*dz**2+Q3**(-1/2)*Q5**(1/2)*HD**(-1/2)*HN*dph**2+Q3**(1/2)*Q5**(-1/2)*HD**(1/2)*HN*(drh**2+rh**2*(dq2**2+sin(q2)**2*df2**2))/4)",
+  "dilaton": "log(Q3**(1/2)*Q5**(-1/2)*HD**(-1/2)*HN**(1/2))",
+  "C0": "0",
+  "H": "-Q3/2*vS*dz+1/2*diff(HN,rh)*rh**2*vT*dph",
+  "F3": "Q5/2*vS*dph-1/2*diff(HD,rh)*rh**2*vT*dz+1/8*HN*diff(HD,z)*rh**2*drh*vT",
+  "F5": "2*Q3*Q5*vA*dz*dph-Q3/16*HD*HN*rh**2*vS*vT*drh",
+  "expect": "pass"
+ }
+]

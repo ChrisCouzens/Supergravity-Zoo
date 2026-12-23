@@ -1220,3 +1220,19 @@ KW98:
   year: 1998
   page: "199"
   arxiv: hep-th/9807080
+FLP20:
+  authors: [F. Faedo, Y. Lozano, N. Petri]
+  title: New N=(0,4) AdS3 near-horizons in Type IIB
+  journal: JHEP
+  volume: "04"
+  year: 2021
+  page: "028"
+  arxiv: "2012.07148"
+CLPV21:
+  authors: [C. Couzens, Y. Lozano, N. Petri, S. Vandoren]
+  title: N=(0,4) black string chains
+  journal: Phys. Rev. D
+  volume: "105"
+  year: 2022
+  page: "086015"
+  arxiv: "2109.10413"

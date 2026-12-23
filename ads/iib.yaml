@@ -274,8 +274,20 @@ dimensions:
       - susy: 8
         name: 'Small $(0,4)$ and $(2,2)$'
         summary: 'Warped AdS$_3\times S^2\times M_5$ with small $\mathcal N=(0,4)$: two identity-structure classes in IIB [MR22]. $\mathcal N=(2,2)$ solutions from D3-branes wrapped on Riemann surfaces [CMP21].'
-        status: 'From the abstracts of [MR22] and [CMP21].'
-        references: [MR22, CMP21]
+        status: 'From the abstracts of [MR22] and [CMP21]; the $(0,4)$ brane-box solutions of [FLP20] checked below.'
+        references: [MR22, CMP21, FLP20, CLPV21]
+        solutions:
+          - id: ads3-flp-brane-box
+            name: '$(0,4)$ D3–D5–NS5 brane box: AdS$_3\times S^2\times\tilde S^2\times S^1\times I_\rho\times I_z$'
+            supercharges: 8
+            fields:
+              - 'ds^2_{\rm str}=Q_3^{3/2}Q_5^{1/2}H_{D5^\prime}^{-1/2}\big(ds^2(\mathrm{AdS}_3)+\tfrac14ds^2(S^2)\big)+Q_3^{1/2}Q_5^{-1/2}H_{D5^\prime}^{1/2}dz^2+Q_3^{-1/2}Q_5^{1/2}H_{D5^\prime}^{-1/2}H_{NS5^\prime}d\phi^2+\tfrac14Q_3^{1/2}Q_5^{-1/2}H_{D5^\prime}^{1/2}H_{NS5^\prime}\big(d\rho^2+\rho^2ds^2(\tilde S^2)\big)'
+              - 'e^\Phi=Q_3^{1/2}Q_5^{-1/2}H_{D5^\prime}^{-1/2}H_{NS5^\prime}^{1/2},\qquad \nabla^2_{\mathbb R^3_\rho}H_{NS5^\prime}=0,\qquad 4\nabla^2_{\mathbb R^3_\rho}H_{D5^\prime}+H_{NS5^\prime}\partial_z^2H_{D5^\prime}=0'
+              - 'H_3,\ F_3,\ F_5\ \text{as in [FLP20, §2.1]}'
+            check: iib/ads/ads3-flp-brane-box.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level, with charges and harmonic-function constants sampled, for $H_{NS5^\prime}=c_0+c_1/\rho$, $H_{D5^\prime}=b_0+b_1/\rho$ and for $H_{NS5^\prime}=c_0$, $H_{D5^\prime}=b_0+b_1/(\rho^2+4z^2/c_0)$; the metric is in string frame. The full brane solution before the near-horizon limit also passes.'
+            notes: 'Near-horizon limit of D3–D5–NS5 branes ending on D5$^\prime$–NS5$^\prime$ branes; T-dual along $\phi$ to the massless AdS$_3\times S^2\times\mathrm{CY}_2\times I$ solutions of IIA. Note that after the rescaling $\rho\to\rho/2$ of [FLP20] the D5$^\prime$ equation acquires the factor 4 shown.'
+            references: [FLP20]
       - susy: 4
         name: '$(0,2)$: GK geometry and beyond'
         summary: 'With only five-form flux (D3-branes), the internal space is a U(1) fibration over a six-dimensional Kähler space [Kim05], determined by the Kähler metric [GK07]; the R-symmetry is fixed by the geometric dual of $c$-extremization [CGMS18]. With generic fluxes (including F-theory) the $(0,2)$ conditions are in [Cou19].'
