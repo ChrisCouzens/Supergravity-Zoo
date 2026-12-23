@@ -188,9 +188,22 @@ dimensions:
         summary: 'Solutions with 16 supercharges on AdS$_4\times S^2\times S^2$ warped over a Riemann surface reduce, through an integrable system, to two holomorphic functions (equivalently two harmonic functions) on $\Sigma$ [DEG07a]. Global solutions are labelled by pairs of partitions of $N$ and dual to 3d $\mathcal N=4$ SCFTs; the supergravity conditions reproduce the field-theory constraints for the mirror quivers to flow to non-trivial fixed points [ABEG11]. Quotients by S-duality give non-geometric S-fold solutions with 3d $\mathcal N=4$ and $\mathcal N=3$ [AT18, IST16].'
         form:
           - 'ds^2_{10}=f_4^2\,ds^2(\mathrm{AdS}_4)+f_1^2\,ds^2(S^2_1)+f_2^2\,ds^2(S^2_2)+4\rho^2\,|dw|^2'
+          - 'f_4^8=16\frac{N_1N_2}{W^2},\quad f_1^8=16h_1^8\frac{N_2W^2}{N_1^3},\quad f_2^8=16h_2^8\frac{N_1W^2}{N_2^3},\quad \rho^8=\frac{N_1N_2W^2}{h_1^4h_2^4}'
+          - 'W=\partial\bar\partial(h_1h_2),\quad N_i=2h_1h_2|\partial h_i|^2-h_i^2W,\quad e^{2\phi}=N_2/N_1'
+          - 'H=\mathrm{vol}(S^2_1)\wedge db_1,\quad F_3=\mathrm{vol}(S^2_2)\wedge db_2,\quad F_5=-4f_4^4\,\mathrm{vol}(\mathrm{AdS}_4)\wedge\mathcal F+4f_1^2f_2^2\,\mathrm{vol}(S^2_1)\wedge\mathrm{vol}(S^2_2)\wedge *_2\mathcal F'
         notes: 'The supersymmetric Janus solution, dual to an interface in $\mathcal N=4$ super Yang–Mills, is the simplest non-trivial member [DEG07a].'
-        status: 'Structure from the abstracts of [DEG07a] and [ABEG11]; the functions in terms of $h_1,h_2$ are not yet transcribed.'
+        status: 'Transcribed from section 2 of [ABEG11] and checked on a local solution (below). Here $\phi$ is the standard dilaton, so it is twice the $\phi$ of [ABEG11] ($e^{4\phi_{\rm ABEG}}=N_2/N_1$). The $\mathcal D$ term in $j_1$, missing from (9.61), (9.63) of [DEG07a] as [ABEG11] notes, is needed.'
         references: [DEG07a, ABEG11, AT18, IST16]
+        solutions:
+          - id: ads4-abeg-local
+            name: 'Local DEG/ABEG solution on the strip'
+            supercharges: 16
+            fields:
+              - 'h_1=2\,\mathrm{Im}\big[\alpha\sinh z+\mu\sinh 3z\big],\qquad h_2=2\,\mathrm{Re}\big[\hat\alpha\cosh z+\nu\cosh 3z\big],\qquad 0<\mathrm{Im}z<\pi/2'
+            check: iib/ads/ads4-abeg-local.json
+            checked: 'type IIB field equations pass at the $10^{-86}$ level with $\alpha,\hat\alpha,\mu,\nu$ sampled (scripts/check_iib.py, numeric curvature); fails with the dilaton normalised as in [ABEG11]'
+            notes: 'The $\mu=\nu=0$ member is AdS$_5\times S^5$; with $\mu,\nu\neq0$ this is a local test of the general form, not a regular global solution (no five-brane singularities are included).'
+            references: [ABEG11, DEG07a]
       - susy: 8
         name: '3d $\mathcal N=2$: Passias–Solard–Tomasiello'
         summary: 'Necessary and sufficient conditions from pure spinor equations, reducing to a system of PDEs for two functions, from which new analytic solutions follow [PST17].'

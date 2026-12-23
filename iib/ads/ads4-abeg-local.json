@@ -1,0 +1,128 @@
+{
+ "name": "AdS4 x S2 x S2 x Sigma (DEG/ABEG local, h1=2 Im[a sinh z + mu sinh 3z], h2=2 Re[a cosh z + nu cosh 3z])",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "zz",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "a1",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b1c",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "a2",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "b2c",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    0.4,
+    1.1
+   ]
+  }
+ ],
+ "parameters": {
+  "al": [
+   0.8,
+   1.2
+  ],
+  "ah": [
+   0.8,
+   1.2
+  ],
+  "mu": [
+   0.05,
+   0.1
+  ],
+  "nu": [
+   0.05,
+   0.1
+  ]
+ },
+ "definitions": {
+  "h1": "2*al*sin(y)*cosh(x) + 2*mu*sin(3*y)*cosh(3*x)",
+  "h2": "2*ah*cos(y)*cosh(x) + 2*nu*cos(3*y)*cosh(3*x)",
+  "h1D": "2*al*cos(y)*sinh(x) + 2*mu*cos(3*y)*sinh(3*x)",
+  "h2D": "-2*ah*sin(y)*sinh(x) - 2*nu*sin(3*y)*sinh(3*x)",
+  "DD": "ah*al*sinh(2*x) + 2*ah*mu*sin(y)*sin(3*y)*sinh(x)*cosh(3*x) + 2*ah*mu*cos(y)*cos(3*y)*sinh(3*x)*cosh(x) + 2*al*nu*sin(y)*sin(3*y)*sinh(3*x)*cosh(x) + 2*al*nu*cos(y)*cos(3*y)*sinh(x)*cosh(3*x) + mu*nu*sinh(6*x)",
+  "CC": "((ah*mu - al*nu)*cos(4*y) + 4*(ah*mu + al*nu)*exp(2*x)*cos(2*y) - (8*x*(ah*al + 3*mu*nu) + (ah*mu - al*nu)*exp(4*x)*cos(4*y) + 4*(ah*mu + al*nu)*exp(2*x)*cos(2*y))*exp(4*x))*exp(-4*x)/4",
+  "h1x": "diff(h1,x)",
+  "h1y": "diff(h1,y)",
+  "h2x": "diff(h2,x)",
+  "h2y": "diff(h2,y)",
+  "WW": "(h1x*h2x+h1y*h2y)/2",
+  "Kx": "h1x*h2y-h1y*h2x",
+  "N1": "2*h1*h2*(h1x**2+h1y**2)/4 - h1**2*WW",
+  "N2": "2*h1*h2*(h2x**2+h2y**2)/4 - h2**2*WW",
+  "f4": "2**(1/2)*(N1*N2)**(1/8)*(-WW)**(-1/4)",
+  "rho": "(N1*N2)**(1/8)*(-WW)**(1/4)/(h1**(1/2)*h2**(1/2))",
+  "f1": "2**(1/2)*h1*N2**(1/8)*(-WW)**(1/4)*N1**(-3/8)",
+  "f2": "2**(1/2)*h2*N1**(1/8)*(-WW)**(1/4)*N2**(-3/8)",
+  "b1": "-h1**2*h2*Kx/N1 + 2*h2D",
+  "b2": "-h1*h2**2*Kx/N2 - 2*h1D",
+  "j1": "3*CC - 3*DD - h1*h2*Kx/(2*WW)",
+  "j1x": "diff(j1,x)",
+  "j1y": "diff(j1,y)",
+  "w45": "sin(a1)*da1*db1c",
+  "w67": "sin(a2)*da2*db2c",
+  "w0123": "dt*dx1*dx2*dzz/zz**4"
+ },
+ "metric": "f4**2*(-dt**2+dx1**2+dx2**2+dzz**2)/zz**2 + f1**2*(da1**2+sin(a1)**2*db1c**2) + f2**2*(da2**2+sin(a2)**2*db2c**2) + 4*rho**2*(dx**2+dy**2)",
+ "dilaton": "1/2*log(N2/N1)",
+ "C0": "0",
+ "H": "w45*d(b1)",
+ "F3": "w67*d(b2)",
+ "F5": "1*(-4*w0123*d(j1) + 4*f1**2*f2**2/f4**4*w45*w67*(j1x*dy - j1y*dx))",
+ "expect": "pass"
+}
