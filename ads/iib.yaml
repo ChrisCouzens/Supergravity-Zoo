@@ -322,6 +322,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-120}$ level with $k_1,k_2$ sampled (scripts/check_iib.py, exact curvature)'
             notes: 'For a product of Kähler–Einstein factors the GK condition reduces to $\big(\sum_i n_ik_i\big)^2=\sum_i n_ik_i^2$ ($n_i$ the complex dimensions). With $k_1=k_2$ this is the universal twist of the Klebanov–Witten theory on a Riemann surface of genus $g>1$, a $T^{1,1}$ analogue of the twisted compactifications of N=4 SYM on curves.'
             references: [GK07, CGMS18]
+          - id: ads3-gkw-ke4-fibration
+            name: 'GK with $K_6$ a fibration over KE$_4^+$ (Gauntlett–Mac Conamhna–Mateos–Waldram)'
+            supercharges: 4
+            fields:
+              - 'ds^2(K_6)=\frac1x\Big[\frac{dx^2}{4x^2U}+U\,D\phi^2+ds^2(\mathrm{KE}_4^+)\Big],\quad U=1-\frac{x(x-\beta)^2}{\alpha^3},\quad D\phi=d\phi+B,\ dB=2J_{KE},\ \mathcal R_{KE}=6J_{KE}'
+              - 'P=\big(3(1-U)+xU^\prime\big)D\phi,\qquad e^B=\tfrac18R=\frac{\beta^2x^2}{\alpha^3}'
+            check: iib/ads/ads3-gkw-ke4-fibration.json
+            checked: 'type IIB field equations pass at the $10^{-115}$ level or better, with $\alpha,\beta$ sampled (KE$_4^+=S^2\times S^2$), both in the GK form above and in the $(y,\psi)$ form of [GKW06, §3.1]; there the flux $F$ must be multiplied by 4 to match the GK normalisation used here, consistent with the convention change noted in [GKW06]'
+            notes: 'Regular compact $Y_7$ for $y$ between the two smallest roots of $q(y)=4y^3-9y^2+6ay-a^2$ [GMMW06b, GKW06].'
+            references: [GMMW06b, GKW06]
       - susy: 2
         name: '$(1,1)$ and $(0,1)$'
         summary: 'Geometric conditions for $\mathcal N=(1,1)$, with the SU(3)-structure case classified and new solutions found [MT21].'

@@ -1236,3 +1236,11 @@ CLPV21:
   year: 2022
   page: "086015"
   arxiv: "2109.10413"
+GMMW06b:
+  authors: [J.P. Gauntlett, O.A.P. Mac Conamhna, T. Mateos, D. Waldram]
+  title: Supersymmetric AdS(3) solutions of type IIB supergravity
+  journal: Phys. Rev. Lett.
+  volume: "97"
+  year: 2006
+  page: "171601"
+  arxiv: hep-th/0606221

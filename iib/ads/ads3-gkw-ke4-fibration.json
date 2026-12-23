@@ -1,0 +1,205 @@
+[
+ {
+  "name": "AdS3 GK, K6 = fibration over KE4+ (S2xS2), U=1-x(x-beta)^2/alpha^3 [GKW, GMMW]",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     0.6,
+     1.1
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "al": [
+    0.9,
+    1.1
+   ],
+   "be": [
+    0.4,
+    0.6
+   ]
+  },
+  "definitions": {
+   "U": "1-x*(x-be)**2/al**3",
+   "Up": "diff(U,x)",
+   "ff": "3*(1-U)+x*Up",
+   "B": "-1/3*(cos(q1)*df1+cos(q2)*df2)",
+   "Dph": "dph+B",
+   "JKE": "(sin(q1)*dq1*df1+sin(q2)*dq2*df2)/6",
+   "P": "ff*Dph",
+   "eB": "be**2*x**2/al**3",
+   "J": "-dx*Dph/(2*x**2)+JKE/x",
+   "Fm": "-2*J+1/2*d((dz+P)/eB)",
+   "vA": "dt*dX*du/u**3"
+  },
+  "metric": "al**(3/2)/(be*x)*((-dt**2+dX**2+du**2)/u**2+(dz+P)**2/4+eB*(1/x)*(dx**2/(4*x**2*U)+U*Dph**2+(dq1**2+sin(q1)**2*df1**2+dq2**2+sin(q2)**2*df2**2)/6))",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "0",
+  "F3": "0",
+  "F5_electric": "vA*Fm",
+  "expect": "pass"
+ },
+ {
+  "name": "Same, in the (y,psi) form of GKW sec. 3.1, a=1/2, F scaled by 4 to GK normalisation",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.15,
+     0.3
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "f2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "a": [
+    0.5,
+    0.5
+   ]
+  },
+  "definitions": {
+   "q": "4*y**3-9*y**2+6*a*y-a**2",
+   "gg": "(a-y)/(2*(y**2-2*y+a))",
+   "B": "-1/3*(cos(q1)*df1+cos(q2)*df2)",
+   "Dps": "dps+3*B",
+   "Dz": "dz-gg*Dps",
+   "JKE": "(sin(q1)*dq1*df1+sin(q2)*dq2*df2)/6",
+   "Fm": "-y*dy*dz/4+3*a/8*JKE",
+   "vA": "dt*dx*du/u**3"
+  },
+  "metric": "y*((-dt**2+dx**2+du**2)/u**2+(y**2-2*y+a)/(4*y**2)*Dz**2+9*dy**2/(4*q)+q*Dps**2/(16*y**2*(y**2-2*y+a))+9/(4*y)*(dq1**2+sin(q1)**2*df1**2+dq2**2+sin(q2)**2*df2**2)/6)",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "0",
+  "F3": "0",
+  "F5_electric": "4*vA*Fm",
+  "expect": "pass"
+ }
+]
