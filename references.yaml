@@ -1244,3 +1244,11 @@ GMMW06b:
   year: 2006
   page: "171601"
   arxiv: hep-th/0606221
+CLMSW17:
+  authors: [C. Couzens, C. Lawrie, D. Martelli, S. Schafer-Nameki, J.-M. Wong]
+  title: F-theory and AdS3/CFT2
+  journal: JHEP
+  volume: "08"
+  year: 2017
+  page: "043"
+  arxiv: "1705.04679"

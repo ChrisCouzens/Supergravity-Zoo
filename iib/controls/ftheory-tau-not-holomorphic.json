@@ -1,0 +1,105 @@
+{
+ "name": "F-theory AdS3xS3xB with non-holomorphic tau (fails)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "th",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "vp",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ps",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "u",
+   "range": [
+    -0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "v",
+   "range": [
+    -0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "a",
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "b",
+   "range": [
+    0,
+    1
+   ]
+  }
+ ],
+ "parameters": {
+  "k0": [
+   1,
+   2
+  ],
+  "c": [
+   0.2,
+   0.6
+  ],
+  "qq": [
+   0.1,
+   0.4
+  ]
+ },
+ "definitions": {
+  "t1": "c*u+qq*(u**2-v**2)",
+  "t2": "k0+c*v+2*qq*u*v+qq*u**2",
+  "s1": "-sin(ps)*dth+cos(ps)*sin(th)*dvp",
+  "s2": "cos(ps)*dth+sin(ps)*sin(th)*dvp",
+  "s3": "dps+cos(th)*dvp",
+  "JB": "t2*du*dv+da*db",
+  "vA": "dt*dx*dr/r**3"
+ },
+ "metric": "(-dt**2+dx**2+dr**2)/r**2+(s1**2+s2**2+s3**2)/4+t2*(du**2+dv**2)+da**2+db**2",
+ "dilaton": "-log(t2)",
+ "C0": "t1",
+ "H": "0",
+ "F3": "0",
+ "F5_electric": "-2*vA*JB",
+ "expect": "fail"
+}

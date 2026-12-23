@@ -275,7 +275,7 @@ dimensions:
         name: 'Small $(0,4)$ and $(2,2)$'
         summary: 'Warped AdS$_3\times S^2\times M_5$ with small $\mathcal N=(0,4)$: two identity-structure classes in IIB [MR22]. $\mathcal N=(2,2)$ solutions from D3-branes wrapped on Riemann surfaces [CMP21].'
         status: 'From the abstracts of [MR22] and [CMP21]; the $(0,4)$ brane-box solutions of [FLP20] checked below.'
-        references: [MR22, CMP21, FLP20, CLPV21]
+        references: [MR22, CMP21, FLP20, CLPV21, CLMSW17]
         solutions:
           - id: ads3-flp-brane-box
             name: '$(0,4)$ D3–D5–NS5 brane box: AdS$_3\times S^2\times\tilde S^2\times S^1\times I_\rho\times I_z$'
@@ -298,6 +298,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-119}$ level at two independent points of the parameter space ($\kappa=-1$; $\epsilon$, $e^{4\nu}$ from the constraints of [CMP21]), with $d\mu^2$ read as $(d\mu)^2$, after correcting $J_6$ (both $dt^\pm\wedge D\phi$ terms change sign); as printed $J_6$ is not closed and the $F_5$ Bianchi identity fails'
             notes: 'Generalises the $\mathcal N=(2,2)$ H$^2$ solution of Maldacena–Núñez; in the $(0,2)$ language $\eta$ is the R-symmetry one-form and $J_6$ the Kähler form of the base.'
             references: [CMP21]
+          - id: ads3-ftheory-04
+            name: '$(0,4)$ F-theory: AdS$_3\times S^3\times B$ with varying $\tau$ (Couzens–Lawrie–Martelli–Schäfer-Nameki–Wong)'
+            supercharges: 8
+            fields:
+              - 'ds^2=e^{2\Delta}\big[ds^2(\mathrm{AdS}_3)+\tfrac1{4m^2}\sigma_i\sigma_i+\tfrac1{M^2}ds^2(B)\big],\quad F_5=-(1+\star)\tfrac{2me^{4\Delta}}{M^2}J_B\wedge\mathrm{vol}(\mathrm{AdS}_3),\quad P=\tfrac{i}{2\tau_2}d\tau'
+              - 'B\ \text{Kähler},\ \tau\ \text{holomorphic},\ R_{mn}(B)=2P_{(m}P^*_{n)}\ \text{(base of an elliptic CY}_3);\ \text{example: } B=\Sigma\times T^2,\ ds^2(\Sigma)=\tau_2|dw|^2'
+            check: iib/ads/ads3-ftheory-04.json
+            checked: 'type IIB field equations (including axion and dilaton) pass at the $10^{-120}$ level for $\tau=ik_0+cw+qw^2$ with $k_0,c,q$ sampled ($m=M=1$, $\Delta=0$); a non-holomorphic $\tau$ fails (iib/controls/ftheory-tau-not-holomorphic.json)'
+            notes: 'Local test away from the discriminant locus. With trivial fibration ($\tau$ constant, $B=$ K3 or $T^4$) this is the D1–D5 solution with $(4,4)$ [CLMSW17].'
+            references: [CLMSW17]
       - susy: 4
         name: '$(0,2)$: GK geometry and beyond'
         summary: 'With only five-form flux (D3-branes), the internal space is a U(1) fibration over a six-dimensional Kähler space [Kim05], determined by the Kähler metric [GK07]; the R-symmetry is fixed by the geometric dual of $c$-extremization [CGMS18]. With generic fluxes (including F-theory) the $(0,2)$ conditions are in [Cou19].'
