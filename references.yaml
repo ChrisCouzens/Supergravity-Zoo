@@ -1660,3 +1660,13 @@ FGMS21:
   arxiv: "2105.13344"
   inspire: 1865841
   texkey: "Ferrero:2021wvk"
+CSvdH21:
+  authors: [C. Couzens, K. Stemerdink, D. van de Heisteeg]
+  title: M2-branes on discs and multi-charged spindles
+  journal: JHEP
+  volume: "04"
+  year: 2022
+  page: "107"
+  arxiv: "2110.00571"
+  inspire: 1938096
+  texkey: "Couzens:2021rlk"

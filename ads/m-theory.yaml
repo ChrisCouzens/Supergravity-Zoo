@@ -665,6 +665,16 @@ dimensions:
             checked: 'field equations pass for both orientations, with $\mathrm{SE}_7=Q^{1,1,1}$; radii, twist and flux fixed by fitting the structure of the minimal gauged supergravity uplift to the field equations. The twist and the $J$ term must have the same sign'
             notes: 'Near horizon of the 1/4-BPS magnetic black hole of 4d minimal gauged supergravity (M2-branes on $H^2/\Gamma$ with the universal twist), uplifted on any Sasaki–Einstein seven-manifold. A GK geometry: $Y_9$ is a U(1) bundle over $H^2\times\mathrm{KE}_6$. Unit-radius AdS$_2$ and $H^2$.'
             references: [GK07, CGMS18]
+          - id: ads2-m2-multicharge-spindle
+            name: 'M2-branes on multi-charged spindles and discs (Couzens–Stemerdink–van de Heisteeg)'
+            supercharges: 2
+            fields:
+              - 'ds^2_4=\sqrt{P}\Big(ds^2(\mathrm{AdS}_2)+\frac fPdz^2+\frac{dw^2}f\Big),\quad A_I=-\frac{w}{2(w-q_I)}dz,\quad X^{(I)}=\frac{P^{1/4}}{w-q_I},\quad P=\prod_I(w-q_I),\ f=P-w^2'
+              - 'ds^2_{11}=e^{2A}\Big(ds^2(\mathrm{AdS}_2)+\frac fPdz^2+\frac{dw^2}f+\frac4{PY}\sum_I(w-q_I)\big[d\mu_I^2+\mu_I^2(d\phi_I+A_I)^2\big]\Big),\quad e^{3A}=PY'
+            check: m11/ads/ads2-m2-multicharge-spindle.json
+            checked: '11d field equations pass at the $10^{-120}$ level with all four $q_I$ sampled, using the printed 11d metric of [CSvdH21, §4.1] and $G_4$ from the standard $U(1)^4$ uplift on $S^7$ ($g=\tfrac12$)'
+            notes: 'Locally the solutions of [GMMW06b]; globally a spindle (smooth in 11d) or a topological disc with smeared M2-branes on the boundary [CSvdH21]. In GK form with Kähler $ds^2_8$ and $J_8$ as printed there.'
+            references: [CSvdH21, GMMW06b]
           - id: ads2-q111-betti
             name: 'AdS$_2\times\Sigma\times Q^{1,1,1}$ with Betti multiplets'
             supercharges: 4
