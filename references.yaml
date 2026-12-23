@@ -1620,3 +1620,13 @@ FGPMS20:
   arxiv: "2011.10579"
   inspire: 1832451
   texkey: "Ferrero:2020laf"
+Suh21:
+  authors: [M. Suh]
+  title: D3-branes and M5-branes wrapped on a topological disc
+  journal: JHEP
+  volume: "03"
+  year: 2022
+  page: "043"
+  arxiv: "2108.01105"
+  inspire: 1898317
+  texkey: "Suh:2021ifj"

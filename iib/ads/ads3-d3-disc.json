@@ -1,0 +1,221 @@
+[
+ {
+  "name": "AdS3 D3-branes on a topological disc [Suh21]: printed uplift with the sign of the dxi^dz^vol(AdS3) term of G5 corrected",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     3,
+     5
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "xi",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p3",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "b": [
+    -0.6,
+    -0.4
+   ],
+   "CC": [
+    0.8,
+    1.2
+   ]
+  },
+  "definitions": {
+   "h": "b-4*y**(-4)*(1-y**2)",
+   "Dl": "y**(-2/3)*cos(xi)**2+y**(4/3)*sin(xi)**2",
+   "Az": "CC*(2/y**2-1)",
+   "D1": "dp1+Az/2*dz",
+   "D2": "dp2+Az/2*dz",
+   "D3": "dp3",
+   "vA": "dt*dX*dr/r**3",
+   "vS3": "cos(ps)*sin(ps)*dps*D1*D2",
+   "G5": "(1)*(-b**2*CC*y**(7/3)/(8*(1-y**2)**3)*(y**(2/3)+y**(-2/3)*Dl)*dy*dz*vA)+(-1)*( - b*CC*y**2*h/(8*(1-y**2))*cos(xi)*sin(xi)*dxi*dz*vA)+(1)*( + b/2*cos(xi)*sin(ps)*(sin(xi)*sin(ps)*dxi-cos(xi)*cos(ps)*dps)*D1*vA)+(1)*( + b/2*cos(xi)*cos(ps)*(sin(xi)*cos(ps)*dxi+cos(xi)*sin(ps)*dps)*D2*vA)",
+   "sG5": "-2/Dl**2*(y**(2/3)+y**(-2/3)*Dl)*cos(xi)**3*sin(xi)*dxi*vS3*dp3 - 2/(y**(1/3)*Dl**2)*cos(xi)**4*sin(xi)**2*dy*vS3*dp3 - 2*CC/y**3*cos(xi)*sin(xi)*dxi*(sin(ps)**2*dp1+cos(ps)**2*dp2)*dp3*dy*dz - 2*CC/(y**(5/3)*Dl)*cos(xi)**2*sin(xi)**2*cos(ps)*sin(ps)*dps*(dp1-dp2)*dp3*dy*dz"
+  },
+  "metric": "b*y**(4/3)*Dl**(1/2)/(4*(1-y**2))*((-dt**2+dX**2+dr**2)/r**2+4/(y**2*(1-y**2)*h)*dy**2+CC**2*h/b*dz**2+4*(1-y**2)/(b*y**2)*dxi**2+4*(1-y**2)/(b*y**(2/3)*Dl)*cos(xi)**2*(dps**2+sin(ps)**2*D1**2+cos(ps)**2*D2**2)+4*(1-y**2)/(b*y**(8/3)*Dl)*sin(xi)**2*dp3**2)",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "0",
+  "F3": "0",
+  "expect": "pass",
+  "F5_electric": "G5"
+ },
+ {
+  "name": "Same, from the D=5 U(1)^3 solution via the general uplift formula",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     3,
+     5
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "xi",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p3",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "b": [
+    -0.6,
+    -0.4
+   ],
+   "CC": [
+    0.8,
+    1.2
+   ]
+  },
+  "definitions": {
+   "h": "b-4*y**(-4)*(1-y**2)",
+   "f": "b*y**(4/3)/(4*(1-y**2))",
+   "g1": "b*y**(-2/3)/(h*(1-y**2)**2)",
+   "g2": "CC**2*y**(4/3)*h/(4*(1-y**2))",
+   "X1": "y**(-2/3)",
+   "X2": "y**(-2/3)",
+   "X3": "y**(4/3)",
+   "m1": "cos(xi)*sin(ps)",
+   "m2": "cos(xi)*cos(ps)",
+   "m3": "sin(xi)",
+   "Dl": "X1*m1**2+X2*m2**2+X3*m3**2",
+   "Az": "CC*(2/y**2-1)",
+   "Azp": "diff(Az,y)",
+   "D1": "dp1+Az/2*dz",
+   "D2": "dp2+Az/2*dz",
+   "D3": "dp3",
+   "vA": "dt*dX*dr/r**3",
+   "vol5": "f**(3/2)*sqrt(g1*g2)*vA*dy*dz",
+   "sdy": "f**(3/2)*sqrt(g2/g1)*vA*dz",
+   "sdydz": "f**(3/2)/sqrt(g1*g2)*vA",
+   "G5": "2*X1*(X1*m1**2-Dl)*vol5+2*X2*(X2*m2**2-Dl)*vol5+2*X3*(X3*m3**2-Dl)*vol5+(-1)*(d(m1**2)*diff(X1,y)/(2*X1)+d(m2**2)*diff(X2,y)/(2*X2)+d(m3**2)*diff(X3,y)/(2*X3))*sdy+(1)*(d(m1**2)*D1/(2*X1**2)+d(m2**2)*D2/(2*X2**2))*(Azp/2)*sdydz"
+  },
+  "metric": "sqrt(Dl)*(f*(-dt**2+dX**2+dr**2)/r**2+g1*dy**2+g2*dz**2)+1/sqrt(Dl)*(((-sin(xi)*sin(ps)*dxi+cos(xi)*cos(ps)*dps)**2+m1**2*D1**2)/X1+((-sin(xi)*cos(ps)*dxi-cos(xi)*sin(ps)*dps)**2+m2**2*D2**2)/X2+((cos(xi)*dxi)**2+m3**2*D3**2)/X3)",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "0",
+  "F3": "0",
+  "F5_electric": "G5",
+  "expect": "pass"
+ }
+]
