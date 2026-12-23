@@ -128,8 +128,19 @@ dimensions:
         summary: 'The most general solution with AdS$_5$ warped over a five-manifold $M_5$ and all fluxes on: the conditions are those of a local identity structure on $M_5$. A special case reduces to a second-order ODE, whose exact solution is the Pilch–Warner solution [GMSW06, PW00]. In generalised complex geometry, when $F_5\neq0$ the cone over $M_5$ is symplectic, which allows the central charge to be computed [GGPSW09]. With $F_5=0$ (no D3-branes) the general solution was classified in [Cou16].'
         notes: 'When only $F_5$ is on, $M_5$ is a Sasaki–Einstein manifold $Y_5$: $ds^2_{10}=L^2[ds^2(\mathrm{AdS}_5)+ds^2(Y_5)]$ with $\mathrm{Ric}(Y_5)=4g(Y_5)$ and $F_5$ as for $S^5$. Explicit examples: $Y^{p,q}$ on $S^2\times S^3$ [GMSW04b] and $L^{a,b,c}$ [CLPP05]. The $\beta$-deformation gives a family with all fluxes on [LM05].'
         status: 'From the abstracts of [GMSW06], [GGPSW09] and [Cou16]; the identity-structure conditions are not yet transcribed.'
-        references: [GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05]
+        references: [GMSW06, GGPSW09, Cou16, PW00, GMSW04b, CLPP05, LM05, PW00b]
         solutions:
+          - id: ads5-pilch-warner
+            name: 'Pilch–Warner (Leigh–Strassler fixed point)'
+            supercharges: 8
+            fields:
+              - 'ds^2_{10}\ \text{from the frames of [PW00b, §3.2] at}\ \cosh2\chi=\tfrac53,\ \rho^6=2,\ A=\tfrac23 2^{2/3}r\ (g=2);\ \tau=i'
+              - 'A_2=e^{-i\phi}\big(a_1\,d\theta+i\,a_2\,\sigma_3+i\,a_3\,d\phi\big)\wedge(\sigma_1-i\sigma_2),\quad a_1=\tfrac{\cos\theta}{4},\ a_2=\tfrac{\cos^2\theta\sin\theta}{4X_1},\ a_3=-\tfrac{\cos^2\theta\sin\theta}{4X_1}'
+              - 'G_3=F_3-iH=dA_2,\qquad F_5=-4\,(1+*)\,dx^{0123}\wedge dw\ \ (w_r,w_\theta\ \text{of [PW00b]})'
+            check: iib/ads/ads5-pilch-warner.json
+            checked: 'type IIB field equations pass exactly (scripts/check_iib.py, exact curvature) with the factor $i$ on the $a_2,a_3$ terms; as printed in [PW00b] (all three terms real) the $(9,10)$ Einstein equation fails and $G_3$ is singular at $\theta=\pi/2$'
+            notes: 'Dual to the Leigh–Strassler $\mathcal N=1$ fixed point [PW00, PW00b]. The phase was found from regularity at $\theta=\pi/2$, where the $d\theta\wedge\sigma\wedge\sigma_3$ component is $i a_1+a_2^\prime$ as printed.'
+            references: [PW00, PW00b]
           - id: ads5xt11
             name: 'AdS$_5\times T^{1,1}$ (Klebanov–Witten)'
             supercharges: 8

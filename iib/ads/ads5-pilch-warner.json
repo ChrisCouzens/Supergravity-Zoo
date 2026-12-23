@@ -1,0 +1,114 @@
+{
+ "name": "AdS5 Pilch-Warner (Leigh-Strassler point), corrected 2-form phase",
+ "coordinates": [
+  {
+   "name": "x0",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x3",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    -0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "t",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "a",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "b",
+   "range": [
+    0.3,
+    2.8
+   ]
+  },
+  {
+   "name": "c",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {},
+ "definitions": {
+  "g": "2",
+  "ch": "2/sqrt(3)",
+  "sh": "1/sqrt(3)",
+  "th": "1/2",
+  "rho": "2**(1/6)",
+  "k": "2*2**(2/3)/3",
+  "eA": "exp(k*r)",
+  "X1": "cos(t)**2+rho**6*sin(t)**2",
+  "X2": "cos(t)**2/ch+rho**6*ch*sin(t)**2",
+  "s1": "-(sin(c)*sin(b)*da+cos(c)*db)",
+  "s2": "-(cos(c)*sin(b)*da-sin(c)*db)",
+  "s3": "-(cos(b)*da+dc)",
+  "E0": "X1**(1/4)*ch**(1/2)/rho**(1/2)",
+  "e6": "2/g*X1**(1/4)/(rho**(3/2)*ch**(1/2))*dt",
+  "e7": "1/g*rho**(3/2)*cos(t)/(X1**(1/4)*ch**(1/2))*s1",
+  "e8": "1/g*rho**(3/2)*cos(t)/(X1**(1/4)*ch**(1/2))*s2",
+  "e9": "1/g*rho**(3/2)*X1**(1/4)*cos(t)/X2**(1/2)*s3",
+  "e10": "2/g*X2**(1/2)*sin(t)/(rho**(3/2)*X1**(3/4))*dp+1/g*rho**(9/2)*sh*th*cos(t)**2*sin(t)/(X1**(3/4)*X2**(1/2))*s3",
+  "A1": "2/g**2*th*cos(t)",
+  "A2": "1/g**2*rho**6*th/X1*cos(t)**2*sin(t)",
+  "A3": "-2/g**2*th/X1*cos(t)**2*sin(t)",
+  "P": "A1*dt-A2*s3-A3*dp",
+  "ReS": "cos(p)*s1-sin(p)*s2",
+  "ImS": "-(sin(p)*s1+cos(p)*s2)",
+  "wr": "g/8*eA**4*ch**2/rho**4*((2*ch**2-1-3)*cos(t)**2+rho**6*(2*rho**6*sh**2*sin(t)**2+cos(2*t)-3))",
+  "wt": "eA**4/(8*rho**2)*(2*ch**2+rho**6*(2*ch**2-1-3))*sin(2*t)",
+  "dx4": "dx0*dx1*dx2*dx3",
+  "Pr": "A1*dt",
+  "Pi": "A2*s3+A3*dp"
+ },
+ "metric": "E0**2*(-eA**2*dx0**2+eA**2*(dx1**2+dx2**2+dx3**2)+dr**2)+e6**2+e7**2+e8**2+e9**2+e10**2",
+ "dilaton": "0",
+ "C0": "0",
+ "F3": "1*d(Pr*ReS-Pi*ImS)",
+ "H": "-(1)*d(Pr*ImS+Pi*ReS)",
+ "F5_electric": "-4*dx4*(wr*dr+wt*dt)",
+ "expect": "pass"
+}

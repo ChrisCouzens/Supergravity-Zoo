@@ -588,6 +588,14 @@ BO99:
   year: 1999
   page: "307"
   arxiv: hep-th/9905148
+PW00b:
+  authors: [K. Pilch, N.P. Warner]
+  title: N=1 supersymmetric renormalization group flows from IIB supergravity
+  journal: Adv. Theor. Math. Phys.
+  volume: "4"
+  year: 2002
+  page: "627"
+  arxiv: hep-th/0006066
 PW00:
   authors: [K. Pilch, N.P. Warner]
   title: A new supersymmetric compactification of chiral IIB supergravity
