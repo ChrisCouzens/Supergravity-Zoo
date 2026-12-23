@@ -1590,3 +1590,11 @@ DGS08:
   arxiv: "0810.1379"
   inspire: 798865
   texkey: "Donos:2008hd"
+Fro05:
+  authors: [S. Frolov]
+  title: Lax pair for strings in Lunin-Maldacena background
+  journal: JHEP
+  volume: "05"
+  year: 2005
+  page: "069"
+  arxiv: hep-th/0503201

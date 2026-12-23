@@ -147,6 +147,16 @@ dimensions:
             correction: 'The $a_2$ and $a_3$ terms of the two-form potential carry a factor of $i$ that is absent from [PW00b] as printed.'
             notes: 'Dual to the Leigh–Strassler $\mathcal N=1$ fixed point [PW00, PW00b]. The phase was found from regularity at $\theta=\pi/2$, where the $d\theta\wedge\sigma\wedge\sigma_3$ component is $i a_1+a_2^\prime$ as printed.'
             references: [PW00, PW00b]
+          - id: ads5-lunin-maldacena
+            name: 'Lunin–Maldacena $\beta$-deformation'
+            supercharges: 8
+            fields:
+              - 'ds^2_{\rm str}=ds^2(\mathrm{AdS}_5)+\sum_i\big(dr_i^2+Gr_i^2d\phi_i^2\big)+\hat\gamma^2Gr_1^2r_2^2r_3^2\big(\sum_id\phi_i\big)^2,\quad G^{-1}=1+\hat\gamma^2(r_1^2r_2^2+r_2^2r_3^2+r_3^2r_1^2),\quad e^{2\phi}=G'
+              - 'B=\hat\gamma G\,(r_1^2r_2^2d\phi_1d\phi_2+\text{cyclic}),\quad C_2=-4\hat\gamma\,w_1\wedge\sum_id\phi_i,\quad F_5=4\big(\mathrm{vol}(\mathrm{AdS}_5)+G\,\mathrm{vol}(S^5)\big)'
+            check: iib/ads/ads5-lunin-maldacena.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level for real $\beta$ with $\hat\gamma$ sampled ($R=1$, $\phi_0=0$; string frame converted to Einstein frame), taken in the form of [Fro05]; the file also checks Frolov''s three-parameter TsT background with unequal $\hat\gamma_i$, which solves the equations but is not supersymmetric'
+            notes: 'Dual to the $\beta$-deformation of $\mathcal N=4$ SYM, obtained by TsT on the $(\phi_1,\phi_2)$ torus of $S^5$ [LM05, Fro05].'
+            references: [LM05, Fro05]
           - id: ads5xt11
             name: 'AdS$_5\times T^{1,1}$ (Klebanov–Witten)'
             supercharges: 8
