@@ -1,0 +1,120 @@
+{
+ "name": "AdS5 x spindle, M5-branes [FGMS21]: D=7 U(1)^2 solution uplifted on S4 (flux given as *G)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x1",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x2",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "x3",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "u",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    0.3,
+    0.7
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "xi",
+   "range": [
+    -1.2,
+    1.2
+   ]
+  },
+  {
+   "name": "ps",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "p1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p2",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "q1": [
+   0.9,
+   1.1
+  ],
+  "q2": [
+   1.1,
+   1.3
+  ]
+ },
+ "definitions": {
+  "h1": "y**2+q1",
+  "h2": "y**2+q2",
+  "PP": "h1*h2",
+  "QQ": "-y**3+PP/4",
+  "f": "(y*PP)**(1/5)",
+  "g1": "f*y/(4*QQ)",
+  "g2": "f*QQ/PP",
+  "X1": "(y*PP)**(2/5)/h1",
+  "X2": "(y*PP)**(2/5)/h2",
+  "X0": "(X1*X2)**(-2)",
+  "m0": "sin(xi)",
+  "m1": "cos(xi)*cos(ps)",
+  "m2": "cos(xi)*sin(ps)",
+  "Om": "X0*m0**2+X1*m1**2+X2*m2**2",
+  "A1": "q1/h1",
+  "A2": "q2/h2",
+  "D1": "dp1+A1*dz",
+  "D2": "dp2+A2*dz",
+  "vA": "dt*dx1*dx2*dx3*du/u**5",
+  "vol7": "f**(5/2)*sqrt(g1*g2)*vA*dy*dz",
+  "sdy": "f**(5/2)*sqrt(g2/g1)*vA*dz",
+  "sdydz": "f**(5/2)/sqrt(g1*g2)*vA",
+  "W": "2*((X0**2*m0**2-Om*X0)+(X1**2*m1**2-Om*X1)+(X2**2*m2**2-Om*X2))*vol7+Om*X0*vol7+(-1)*(diff(X0,y)/(2*X0)*d(m0**2)+diff(X1,y)/(2*X1)*d(m1**2)+diff(X2,y)/(2*X2)*d(m2**2))*sdy+(1)*(d(m1**2)*D1*diff(A1,y)/(2*X1**2)+d(m2**2)*D2*diff(A2,y)/(2*X2**2))*sdydz"
+ },
+ "metric": "Om**(1/3)*(f*(-dt**2+dx1**2+dx2**2+dx3**2+du**2)/u**2+g1*dy**2+g2*dz**2)+Om**(-2/3)*((cos(xi)*dxi)**2/X0+((-sin(xi)*cos(ps)*dxi-cos(xi)*sin(ps)*dps)**2+m1**2*D1**2)/X1+((-sin(xi)*sin(ps)*dxi+cos(xi)*cos(ps)*dps)**2+m2**2*D2**2)/X2)",
+ "G_dual": "W",
+ "expect": "pass"
+}

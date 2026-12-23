@@ -1650,3 +1650,13 @@ LPR21:
   arxiv: "2107.12277"
   inspire: 1892574
   texkey: "Lozano:2021fkk"
+FGMS21:
+  authors: [P. Ferrero, J.P. Gauntlett, D. Martelli, J. Sparks]
+  title: M5-branes wrapped on a spindle
+  journal: JHEP
+  volume: "11"
+  year: 2021
+  page: "002"
+  arxiv: "2105.13344"
+  inspire: 1865841
+  texkey: "Ferrero:2021wvk"

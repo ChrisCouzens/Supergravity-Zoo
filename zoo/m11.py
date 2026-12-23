@@ -30,7 +30,10 @@ def load_solution(spec):
     for k in ('dilaton', 'frame', 'C0', 'F1', 'H', 'F3', 'F5', 'F5_electric'):
         if k in s:
             raise ValueError(f'{k} is not an 11d field')
-    G = s.pop('G', '0')
+    if 'G' in s and 'G_dual' in s:
+        raise ValueError('give G or G_dual, not both')
+    dual = 'G_dual' in s
+    G = s.pop('G_dual') if dual else s.pop('G', '0')
     sol = B.load_solution(s)          # N = 11: parses coordinates, definitions, odes, metric
     X = sol['X']; names = [c['name'] for c in sol['coords']]
     flocal = {**{n: x for n, x in zip(names, X)}, **sol['P'],
@@ -41,9 +44,11 @@ def load_solution(spec):
     for k, v in spec.get('definitions', {}).items():
         flocal[k] = B._parse(v, flocal)
     Gf = B.Form.of(B._parse(G, flocal))
-    if Gf.c and Gf.deg != 4:
-        raise ValueError(f'G should be a 4-form, got a {Gf.deg}-form')
+    want = 7 if dual else 4
+    if Gf.c and Gf.deg != want:
+        raise ValueError(f'G{"_dual" if dual else ""} should be a {want}-form, got a {Gf.deg}-form')
     sol['forms'] = {'G': Gf}
+    sol['g_dual'] = dual
     return sol
 
 
@@ -54,6 +59,7 @@ class Compiled(B.Compiled):
         try:
             sol = dict(sol, f5_full=True)
             super().__init__(sol)
+            self.g_dual = sol.get('g_dual', False)
         finally:
             B.FORM_KEYS = saved
 
@@ -61,6 +67,9 @@ class Compiled(B.Compiled):
         geo = B.Geo(self.metric(x, p), self.blocks)
         ys = self.ode.values(x, p) if self.ode.sys else []
         G = {I: self.ev(f, x, p, ys) for I, f in self.forms['G'].items()}
+        if self.g_dual:      # given W = *G (a 7-form); in 11d Lorentzian signature **W = -W, so G = -*W
+            W = G
+            return {'G': B.scale(-1, geo.star(W, sigma)), 'sG': W}, geo, 0
         return {'G': G, 'sG': geo.star(G, sigma)}, geo, 0
 
 

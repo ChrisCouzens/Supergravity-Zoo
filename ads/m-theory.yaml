@@ -202,6 +202,16 @@ dimensions:
             checked: 'field equations pass for both orientations, with the formulas exactly as published'
             notes: 'M5-branes on a holomorphic curve $H^2/\Gamma$ in a Calabi–Yau threefold. The degenerate limit of the $S^2\times H^2$ product solution [GMSW04, §5.4]; smooth with $\psi\sim\psi+4\pi$, as a squashed $S^4$ fibred over $H^2$.'
             references: [MN00, GMSW04]
+          - id: ads5-m5-spindle
+            name: 'M5-branes on a spindle (Ferrero–Gauntlett–Martelli–Sparks)'
+            supercharges: 8
+            fields:
+              - 'ds^2_7=(y\mathcal P)^{1/5}\Big[ds^2(\mathrm{AdS}_5)+\frac{y\,dy^2}{4\mathcal Q}+\frac{\mathcal Q}{\mathcal P}dz^2\Big],\quad A_i=\frac{q_i}{h_i}dz,\quad X_i=\frac{(y\mathcal P)^{2/5}}{h_i},\quad h_i=y^2+q_i'
+              - '\mathcal P=h_1h_2,\quad \mathcal Q=-y^3+\tfrac14\mathcal P;\quad \text{uplift on }S^4\text{ [FGMS21, §3.1]}'
+            check: m11/ads/ads5-m5-spindle.json
+            checked: '11d field equations pass at the $10^{-120}$ level with $q_1,q_2$ sampled, with $\star_{11}G_4$ as in [FGMS21] (the checker takes the 7-form via G_dual); the relative sign of the $\star_7dX_a$ term is that of [GMMW06]-corrected uplift formulas'
+            notes: 'Supersymmetry not realised by a topological twist; dual to 4d $\mathcal N=1$ SCFTs from M5-branes on $\mathbb{WCP}^1_{[n_-,n_+]}$.'
+            references: [FGMS21]
           - id: gmsw-ke-s2xs2
             name: 'GMSW: $S^2$ bundle over KE$_4=S^2\times S^2$'
             supercharges: 8
