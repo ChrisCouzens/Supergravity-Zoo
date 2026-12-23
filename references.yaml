@@ -1630,3 +1630,13 @@ Suh21:
   arxiv: "2108.01105"
   inspire: 1898317
   texkey: "Suh:2021ifj"
+BPIS21:
+  authors: [A. Boido, J.M. Perez Ipina, J. Sparks]
+  title: Twisted D3-brane and M5-brane compactifications from multi-charge spindles
+  journal: JHEP
+  volume: "07"
+  year: 2021
+  page: "222"
+  arxiv: "2104.13287"
+  inspire: 1861017
+  texkey: "Boido:2021szx"

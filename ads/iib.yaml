@@ -404,6 +404,16 @@ dimensions:
             checked: 'type IIB field equations pass at the $10^{-120}$ level with $a$ sampled, KE$_4=S^2\times S^2$ ($\mathcal R=6J$), $L=g_s=1$, using the $D=5$ solution and uplift formula exactly as printed in [FGPMS20]'
             notes: 'Supersymmetry is not realised by a topological twist; $\Sigma=\mathbb{WCP}^1_{[n_-,n_+]}$. The uplift is the GMMW family above [GMMW06b], now interpreted as D3-branes on a spindle [FGPMS20].'
             references: [FGPMS20, GMMW06b]
+          - id: ads3-d3-multicharge-spindle
+            name: 'D3-branes on multi-charge spindles (Boido–Pérez Ipiña–Sparks)'
+            supercharges: 4
+            fields:
+              - 'ds^2_5=H^{1/3}\Big[ds^2(\mathrm{AdS}_3)+\frac{dx^2}{4P}+\frac PH d\phi^2\Big],\quad A^I=\frac{x-\alpha}{x+3K_I}d\phi,\quad X^I=\frac{H^{1/3}}{x+3K_I}'
+              - 'H=\prod_I(x+3K_I),\quad P=H-(x-\alpha)^2,\quad \textstyle\sum_IK_I=0;\ \text{uplift on }S^5\text{ via the }U(1)^3\text{ formula of [BPIS21]}'
+            check: iib/ads/ads3-d3-multicharge-spindle.json
+            checked: 'type IIB field equations pass at the $10^{-120}$ level with $K_1,K_2,\alpha$ sampled, using the general uplift formula with the sign of the $\star_5dX$ term as corrected in [GMMW06b] (relative to $\star_5F$)'
+            notes: 'Reduces to the single-charge spindle for $K_I=0$; locally the solutions of [GMMW06b, §5.2]. Twisted or anti-twisted depending on parameters [BPIS21].'
+            references: [BPIS21, FGPMS20, GMMW06b]
           - id: ads3-ftheory-universal-twist
             name: 'F-theory universal twist with varying $\tau$ over $\Sigma$ (Couzens–Martelli–Schäfer-Nameki)'
             supercharges: 4

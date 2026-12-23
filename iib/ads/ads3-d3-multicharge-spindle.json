@@ -1,0 +1,122 @@
+{
+ "name": "AdS3 D3-branes on multi-charge spindles [BPIS21, U(1)^3 uplift], K_I and alpha sampled",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "X",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "name": "x",
+   "range": [
+    1.4,
+    1.6
+   ]
+  },
+  {
+   "name": "ph",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "xi",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "ps",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "p1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p3",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "K1": [
+   0.05,
+   0.15
+  ],
+  "K2": [
+   -0.1,
+   0
+  ],
+  "al": [
+   0.9,
+   1.1
+  ]
+ },
+ "definitions": {
+  "K3": "-K1-K2",
+  "H": "(x+3*K1)*(x+3*K2)*(x+3*K3)",
+  "P": "H-(x-al)**2",
+  "f": "H**(1/3)",
+  "g1": "H**(1/3)/(4*P)",
+  "g2": "H**(1/3)*P/H",
+  "X1": "H**(1/3)/(x+3*K1)",
+  "X2": "H**(1/3)/(x+3*K2)",
+  "X3": "H**(1/3)/(x+3*K3)",
+  "m1": "cos(xi)*sin(ps)",
+  "m2": "cos(xi)*cos(ps)",
+  "m3": "sin(xi)",
+  "Dl": "X1*m1**2+X2*m2**2+X3*m3**2",
+  "A1": "(x-al)/(x+3*K1)",
+  "A2": "(x-al)/(x+3*K2)",
+  "A3": "(x-al)/(x+3*K3)",
+  "D1": "dp1+A1*dph",
+  "D2": "dp2+A2*dph",
+  "D3": "dp3+A3*dph",
+  "vA": "dt*dX*dr/r**3",
+  "vol5": "f**(3/2)*sqrt(g1*g2)*vA*dx*dph",
+  "sdy": "f**(3/2)*sqrt(g2/g1)*vA*dph",
+  "sdydz": "f**(3/2)/sqrt(g1*g2)*vA",
+  "G5": "2*X1*(X1*m1**2-Dl)*vol5+2*X2*(X2*m2**2-Dl)*vol5+2*X3*(X3*m3**2-Dl)*vol5+(-1)*(d(m1**2)*diff(X1,x)/(2*X1)+d(m2**2)*diff(X2,x)/(2*X2)+d(m3**2)*diff(X3,x)/(2*X3))*sdy+(1)*(d(m1**2)*D1*diff(A1,x)/(2*X1**2)+d(m2**2)*D2*diff(A2,x)/(2*X2**2)+d(m3**2)*D3*diff(A3,x)/(2*X3**2))*sdydz"
+ },
+ "metric": "sqrt(Dl)*(f*(-dt**2+dX**2+dr**2)/r**2+g1*dx**2+g2*dph**2)+1/sqrt(Dl)*(((-sin(xi)*sin(ps)*dxi+cos(xi)*cos(ps)*dps)**2+m1**2*D1**2)/X1+((-sin(xi)*cos(ps)*dxi-cos(xi)*sin(ps)*dps)**2+m2**2*D2**2)/X2+((cos(xi)*dxi)**2+m3**2*D3**2)/X3)",
+ "dilaton": "0",
+ "C0": "0",
+ "H": "0",
+ "F3": "0",
+ "F5_electric": "G5",
+ "expect": "pass"
+}
