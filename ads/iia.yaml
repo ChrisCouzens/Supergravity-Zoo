@@ -173,7 +173,19 @@ dimensions:
         name: 'Small $(0,4)$'
         summary: 'Two classes of AdS$_3\times S^2$ solutions of massive IIA with small $(0,4)$ [LMNR19], an infinite family with proposed dual quivers [LMNR19b], and an SU(2)-structure class [MR22].'
         status: 'From the abstracts of [LMNR19], [LMNR19b] and [MR22].'
-        references: [LMNR19, LMNR19b, MR22]
+        references: [LMNR19, LMNR19b, MR22, CLPV21]
+        solutions:
+          - id: ads3-clpv-black-string-chain
+            name: 'Black string chains: AdS$_3\times S^2\times\mathrm{CY}_2\times I$ with fractional D4-branes (Couzens–Lozano–Petri–Vandoren)'
+            supercharges: 8
+            fields:
+              - 'ds^2_{\rm str}=\frac{1}{\sqrt{h_4h_8}}\big(ds^2(\mathrm{AdS}_3)+\tfrac14ds^2(S^2)\big)+\sqrt{\tfrac{h_4}{h_8}}ds^2(\mathrm{CY}_2)+\sqrt{h_4h_8}\,dz^2,\quad e^{-\Phi}=h_4^{1/4}h_8^{5/4}'
+              - 'B=-\tfrac z2\mathrm{vol}(S^2)-\tfrac z{h_8}H_2,\quad F_2=-\tfrac{h_8}2\mathrm{vol}(S^2)+H_2,\quad F_4=2h_8\,dz\wedge\mathrm{vol}(\mathrm{AdS}_3)-h_8\star_4dh_4\wedge dz-\partial_zh_4\,\mathrm{vol}(\mathrm{CY}_2)'
+              - '\partial_z^2h_4+h_8\nabla^2_{\mathrm{CY}_2}h_4+\tfrac1{h_8}|H_2|^2=0,\qquad H_2\ \text{closed, anti-self-dual on CY}_2'
+            check: m11/ads/ads3-clpv-black-string-chain.json
+            checked: 'checked through the lift to 11d ($ds^2_{11}=e^{-2\Phi/3}ds^2_{\rm str}+e^{4\Phi/3}(dy+C_1)^2$, $G_4=F_4+H\wedge(dy+C_1)$, overall sign by orientation): 11d equations pass at the $10^{-120}$ level for CY$_2=T^4$, $H_2=k(dx^1dx^2-dx^3dx^4)$, $h_4=a_0+a_1z-k^2z^2/h_8$ with $k,h_8,a_0,a_1$ sampled; $|H_2|^2=\tfrac12H_{mn}H^{mn}$'
+            notes: 'Near-horizon of D2–D4–D6–NS5 with fractional D4-branes; in the class of [LMNR19] with $u^\prime=0$. Globally $h_4$ is piecewise quadratic, giving the chain of black strings along the interval [CLPV21].'
+            references: [CLPV21, LMNR19]
       - susy: '2, 4'
         name: '$(1,1)$ and $(0,2)$'
         summary: 'Geometric conditions for $(1,1)$ in ten dimensions, with the SU(3)-structure case classified [MT21]. $(0,2)$ solutions of massive IIA as a massive generalisation of GK geometry [CMP22].'
