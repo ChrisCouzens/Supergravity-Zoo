@@ -244,6 +244,16 @@ dimensions:
         form_checked: true
         references: [DEG07a, ABEG11, AT18, IST16]
         solutions:
+          - id: ads4-natd-abjm
+            name: 'Non-Abelian T-dual of AdS$_4\times\mathbb{CP}^3$ (Lozano-Macpherson)'
+            supercharges: 12
+            fields:
+              - 'ds^2=\frac{L^2}{4}ds^2(AdS_4)+L^2\big(d\zeta^2+\tfrac14\cos^2\zeta\,ds^2(S^2_1)\big)+ds^2_3,\ e^\phi=\frac{L}{k}\frac{1}{\sqrt{\det M}},\ \det M=\frac{L^2}{64}\sin^2\zeta\big(16r^2(\sin^2\chi+\cos^2\chi\cos^2\zeta)+L^4\sin^4\zeta\cos^2\zeta\big)'
+              - '\hat F=Fe^{-B_2}\ \text{as printed};\ F_3=\hat F_3+B_2\wedge F_1'
+            check: iib/ads/ads4-natd-abjm.json
+            checked: 'all IIB equations pass at the $10^{-85}$ level as printed, reading the RR fields as $\hat F=Fe^{-B_2}$'
+            notes: 'NATD on the SU(2) acting on one $S^2\subset\mathbb{CP}^3$; $\mathcal N=3$ preserved; the dual CFT has a spectral flow in the $r$ direction.'
+            references: [LM14]
           - id: ads4-abeg-local
             name: 'Local DEG/ABEG solution on the strip'
             supercharges: 16

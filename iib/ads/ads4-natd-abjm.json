@@ -1,0 +1,106 @@
+[
+ {
+  "name": "IIB AdS4 non-Abelian T-dual of ABJM (Lozano-Macpherson)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "rh",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "ze",
+    "range": [
+     0.3,
+     1.2
+    ]
+   },
+   {
+    "name": "t1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "chi",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "xi",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    1.5,
+    2
+   ],
+   "kk": [
+    0.5,
+    1
+   ]
+  },
+  "definitions": {
+   "dM": "LL**2/64*sin(ze)**2*(16*r**2*(sin(chi)**2+cos(chi)**2*cos(ze)**2)+LL**4*sin(ze)**4*cos(ze)**2)",
+   "vS1": "sin(t1)*dt1*dp1",
+   "vT": "sin(chi)*dchi*dxi",
+   "vA": "(1)*rh**2*dt*dx1*dx2*drh",
+   "B2": "(1)*LL**2*sin(ze)**2/(64*dM)*(-LL**4*r*cos(ze)**2*sin(ze)**4*cos(t1)*sin(chi)*dp1*dchi-16*r**2*(r*(cos(ze)**2*cos(chi)**2+sin(chi)**2)*vT+sin(ze)**2*sin(chi)**2*cos(chi)*dxi*dr)-cos(ze)**2*cos(t1)*cos(chi)*(LL**4*sin(ze)**4+16*r**2)*dr*dp1)",
+   "F1h": "kk/2*(r*sin(ze)**2*sin(chi)*dchi-sin(ze)**2*cos(chi)*dr-r*sin(2*ze)*cos(chi)*dze)",
+   "F3h": "-3/128*kk*LL**4*sin(2*ze)**3*dze*vS1+kk/2*(r*dr*(cos(ze)**2*vS1+sin(2*ze)*cos(t1)*dze*dp1+sin(2*ze)*sin(chi)**2*dze*dxi)-r**2*sin(2*ze)*cos(chi)*dze*vT)"
+  },
+  "frame": "string",
+  "metric": "LL**2/4*(rh**2*(-dt**2+dx1**2+dx2**2)+drh**2/rh**2)+LL**2*(dze**2+cos(ze)**2/4*(dt1**2+sin(t1)**2*dp1**2))+1/(16*dM)*(LL**4*sin(ze)**4*(dr**2+r**2*dchi**2-sin(ze)**2*(sin(chi)*dr+r*cos(chi)*dchi)**2+r**2*cos(ze)**2*sin(chi)**2*(dxi+cos(t1)*dp1)**2)+16*r**2*dr**2)",
+  "dilaton": "log(LL/kk)-log(dM)/2",
+  "H": "d(B2)",
+  "F1": "F1h",
+  "F3": "F3h+B2*F1h",
+  "F5_electric": "-1/64*kk*LL**6*sin(ze)**3*cos(ze)*vA*dze+3/8*kk*LL**2*r*vA*dr",
+  "expect": "pass",
+  "source": "Lozano:2014ata (1408.0912) eqs. (metric1)-(RR3); the printed RR fields are F-hat = F e^{-B2}, so F3 = F3hat + B2^F1; electric F5 from the AdS4 terms of F5hat with Vol(AdS4) of the unit metric rho^2 dx^2 + drho^2/rho^2. Check run with numeric curvature (--derivatives numeric)",
+  "derivatives": "numeric"
+ }
+]

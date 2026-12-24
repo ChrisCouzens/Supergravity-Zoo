@@ -2113,3 +2113,13 @@ BB13:
   arxiv: "1302.4451"
   inspire: 1220260
   texkey: "Benini:2013cda"
+LM14:
+  authors: [Y. Lozano, N. T. Macpherson]
+  title: "A new AdS4/CFT3 dual with extended SUSY and a spectral flow"
+  journal: JHEP
+  volume: "11"
+  year: 2014
+  page: "115"
+  arxiv: "1408.0912"
+  inspire: 1309906
+  texkey: "Lozano:2014ata"
