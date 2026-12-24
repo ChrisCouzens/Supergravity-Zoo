@@ -2103,3 +2103,13 @@ CMSH21:
   arxiv: "2011.07071"
   inspire: 1830433
   texkey: "Couzens:2020jgx"
+BB13:
+  authors: [F. Benini, N. Bobev]
+  title: "Two-dimensional SCFTs from wrapped branes and c-extremization"
+  journal: JHEP
+  volume: "06"
+  year: 2013
+  page: "005"
+  arxiv: "1302.4451"
+  inspire: 1220260
+  texkey: "Benini:2013cda"
