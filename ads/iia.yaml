@@ -380,7 +380,7 @@ dimensions:
             check: iia/ads/ads3-lmpr-d8d6ns5.json
             checked: 'all IIA equations pass at the $10^{-90}$ level for $h=A\rho+B-\tfrac{A^2}6|z|^2$ (localised in $z$), for $h=\sqrt{a+b\rho}$, and for the massless $(4,4)$ case, as published'
             notes: 'The general solution of the Imamura-type PDE is not known in closed form; the $T^3$ case with $F_0\neq0$ lives in Type I$^\prime$.'
-            references: [LMPR22b]
+            references: [LMPR22]
           - id: ads3-d2d4-surface-defect-7d
             name: 'AdS$_3\times S^3$ surface defect in 6d $(1,0)$ theories from minimal 7d supergravity (Dibitetto-Petri), uplifted to massive IIA'
             supercharges: 8
@@ -509,11 +509,11 @@ dimensions:
             supercharges: 4
             fields:
               - 'ds^2_{\rm str}=q_2^{3/2}q_1^{1/2}H_4^{-1/2}\big(ds^2(\mathrm{AdS}_2)+ds^2(S^2)\big)+\sqrt{\tfrac{q_2}{q_1}}H_4^{1/2}(dy^2+dz^2)+\sqrt{\tfrac{q_1}{q_2}}\tfrac{H_5}{\sqrt{H_4}}d\psi^2+\sqrt{\tfrac{q_2}{q_1}}H_5H_4^{1/2}\big(dr^2+r^2ds^2(\tilde S^2)\big)'
-              - 'e^\Phi=q_2^{3/4}q_1^{-3/4}H_5^{1/2}H_4^{-1/4},\ H,F_4\ \text{as in [LPR21b] (2.9)},\ \nabla^2_{\mathbb R^3}H_4+H_5\nabla^2_{yz}H_4=0,\ \nabla^2_{\mathbb R^3}H_5=0'
+              - 'e^\Phi=q_2^{3/4}q_1^{-3/4}H_5^{1/2}H_4^{-1/4},\ H,F_4\ \text{as in [LPR21] (2.9)},\ \nabla^2_{\mathbb R^3}H_4+H_5\nabla^2_{yz}H_4=0,\ \nabla^2_{\mathbb R^3}H_5=0'
             check: iia/ads/ads2-lpr-d4ns5-defect.json
             checked: 'all IIA equations pass at the $10^{-91}$ level for the semi-localised $H_5=q_5/r$, $H_4=1+q_4/(y^2+z^2+4q_5r)^2$, as published'
-            notes: 'Asymptotes locally to the T-dual of AdS$_5\times S^5/\mathbb Z_n$; the extension with D6-branes is in §5 of [LPR21b].'
-            references: [LPR21b]
+            notes: 'Asymptotes locally to the T-dual of AdS$_5\times S^5/\mathbb Z_n$; the extension with D6-branes is in §5 of [LPR21].'
+            references: [LPR21]
           - id: ads2-d4-h2h2
             name: 'AdS$_2\times\Sigma_{g_1}\times\Sigma_{g_2}$ horizon of D4-branes (Suh), uplifted from 6d $F(4)$'
             supercharges: 2

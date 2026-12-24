@@ -640,6 +640,16 @@ dimensions:
             checked: '11d field equations pass at the $10^{-91}$ level as printed for the exact reference solution'
             notes: 'Cohomogeneity-one GMMW ansatz; the $\psi$ circle closes smoothly at $r=0,1$. [Gre26] constructs regular non-polynomial deformations perturbatively around this solution.'
             references: [Gre26]
+          - id: ads3-m5-spindle-riemann-suh
+            name: 'AdS$_3\times\mathbb\Sigma\times\Sigma_{\mathfrak g}$ from M5-branes, multi-charged (Suh)'
+            supercharges: 2
+            fields:
+              - 'ds^2_7=e^{-4\varphi}H^{1/3}\big(ds^2(AdS_3)+\tfrac{dy^2}{4P}+\tfrac PHdz^2\big)+\tfrac{1}{g^2}e^{6\varphi}ds^2(\Sigma_{\mathfrak g}),\ H=(y+3K_1)^2(y+3K_3),\ P=H-(y-\alpha)^2,\ X=\tfrac{H^{1/3}}{y+3K_1}'
+              - 'e^{-\frac{10}{9}\lambda_1}=e^{\frac53\lambda_2}=e^{10\varphi}=2^{1/3}X,\ S^5=2^{2/3}(3K_1+\alpha)\mathrm{vol}(AdS_3),\ F^{12}=\tfrac1gd\big(\tfrac{y-\alpha}{y+3K_3}\big)\wedge dz+\tfrac1g\mathrm{vol}(\Sigma_{\mathfrak g}),\ F^{34}=\tfrac2gd\big(\tfrac{y-\alpha}{y+3K_1}\big)\wedge dz,\ g=2^{2/3}'
+            check: m11/ads/ads3-m5-spindle-riemann-suh.json
+            checked: '11d field equations pass at the $10^{-89}$ level as printed ($K_1$, $\alpha$ sampled, $K_3=-2K_1$)'
+            notes: 'Obtained from the AdS$_3\times$spindle solutions of 5d U(1)$^3$ supergravity via the consistent truncation of 7d supergravity on $\Sigma_{\mathfrak g}$.'
+            references: [Suh22c]
           - id: ads3-m5-disc-disc
             name: 'AdS$_3\times$disc$\times$disc from M5-branes (Suh)'
             supercharges: 2
