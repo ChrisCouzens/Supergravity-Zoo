@@ -1,0 +1,122 @@
+[
+ {
+  "name": "AdS2 x S7 x I from D0-F1-D8 (Dibitetto-Passias): S=r^-6 G(zeta), G=-4(alpha'^2-2 alpha alpha''), zeta=alpha'^2, alpha cubic",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     1,
+     2
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     1,
+     1.5
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q3",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q4",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q5",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q6",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q7",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "mm": [
+    0.8,
+    1.2
+   ],
+   "gs": [
+    0.8,
+    1.2
+   ],
+   "c0": [
+    0.9,
+    1.1
+   ],
+   "c1": [
+    0.9,
+    1.1
+   ],
+   "c2": [
+    0.25,
+    0.35
+   ],
+   "c3": [
+    0.08,
+    0.12
+   ]
+  },
+  "definitions": {
+   "s": "y*r**2",
+   "zt": "(-2*c2+sqrt(4*c2**2-12*c3*(c1-s)))/(6*c3)",
+   "al": "c0+c1*zt+c2*zt**2+c3*zt**3",
+   "ad": "c1+2*c2*zt+3*c3*zt**2",
+   "add": "2*c2+6*c3*zt",
+   "GG": "-4*(ad**2-2*al*add)",
+   "Gp": "diff(GG,y)/(2*y*r**4)",
+   "SS": "r**(-6)*GG",
+   "KK": "2/(mm*gs)*y*r**(-2)*Gp"
+  },
+  "frame": "string",
+  "metric": "-dt**2/(SS*sqrt(KK))+sqrt(KK)/SS*dy**2+sqrt(KK)*(dr**2+r**2*(dq1**2+sin(q1)**2*(dq2**2+sin(q2)**2*(dq3**2+sin(q3)**2*(dq4**2+sin(q4)**2*(dq5**2+sin(q5)**2*(dq6**2+sin(q6)**2*dq7**2)))))))",
+  "dilaton": "log(gs*KK**(3/4)/sqrt(SS))",
+  "F0": "mm",
+  "H": "d(dt*dy/SS)",
+  "F2": "d(dt/(gs*KK))+mm*dt*dy/SS",
+  "expect": "pass",
+  "source": "Dibitetto:2018gbk (1807.00555) eqs. (Imamura_Ansatz) with the alpha(z) parametrisation of sec. 2; the printed closed-form G(zeta) and its ODE are not correct (the ODE denominator should be 2 zeta (G+4 zeta))"
+ }
+]

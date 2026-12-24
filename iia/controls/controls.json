@@ -1024,5 +1024,113 @@
   "F4": "5*qq/W*(4/9)**3*cos(al)**(-6)*dt*dX*dz/z**3*dal",
   "expect": "fail",
   "source": "Dibitetto:2018ftj (1807.06602) eq. (dp); F4 = *F6 with F6 = 5q vol(S6)"
+ },
+ {
+  "name": "Control: D0-F1-D8 AdS2 with the printed closed-form G(zeta) of 1807.00555 eq. (ODE_G)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     1,
+     2
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     1,
+     1.5
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q3",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q4",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q5",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q6",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q7",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "mm": [
+    0.8,
+    1.2
+   ],
+   "gs": [
+    0.8,
+    1.2
+   ],
+   "g1": [
+    -1.2,
+    -0.8
+   ],
+   "g2": [
+    0.2,
+    0.4
+   ]
+  },
+  "definitions": {
+   "ze": "y**2*r**4",
+   "GG": "-3/8*g1**2+4/3*ze+g2*(y*r**2)+g2*sqrt(1-16/(3*g1)*(y*r**2))",
+   "Gp": "diff(GG,y)/(2*y*r**4)",
+   "SS": "r**(-6)*GG",
+   "KK": "2/(mm*gs)*y*r**(-2)*Gp"
+  },
+  "frame": "string",
+  "metric": "-dt**2/(SS*sqrt(KK))+sqrt(KK)/SS*dy**2+sqrt(KK)*(dr**2+r**2*(dq1**2+sin(q1)**2*(dq2**2+sin(q2)**2*(dq3**2+sin(q3)**2*(dq4**2+sin(q4)**2*(dq5**2+sin(q5)**2*(dq6**2+sin(q6)**2*dq7**2)))))))",
+  "dilaton": "log(gs*KK**(3/4)/sqrt(SS))",
+  "F0": "mm",
+  "H": "d(dt*dy/SS)",
+  "F2": "d(dt/(gs*KK))+mm*dt*dy/SS",
+  "expect": "fail",
+  "source": "Dibitetto:2018gbk (1807.00555) eqs. (Imamura_Ansatz) with the alpha(z) parametrisation of sec. 2; the printed closed-form G(zeta) and its ODE are not correct (the ODE denominator should be 2 zeta (G+4 zeta))"
  }
 ]

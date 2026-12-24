@@ -1734,3 +1734,13 @@ CLV03:
   arxiv: "hep-th/0303211"
   inspire: 615737
   texkey: "Cucu:2003bm"
+DP18:
+  authors: [G. Dibitetto, A. Passias]
+  title: AdS2 x S7 solutions from D0-F1-D8 intersections
+  journal: JHEP
+  volume: "10"
+  year: 2018
+  page: "190"
+  arxiv: "1807.00555"
+  inspire: 1680499
+  texkey: "Dibitetto:2018gbk"

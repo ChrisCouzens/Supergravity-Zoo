@@ -289,6 +289,16 @@ dimensions:
         status: 'Checked; see the solution record.'
         references: [CS22]
         solutions:
+          - id: ads2-d0-f1-d8
+            name: 'AdS$_2\times S^7\times I$ from D0–F1–D8 (Dibitetto–Passias)'
+            supercharges: 16
+            fields:
+              - 'ds^2_{\rm str}=-S^{-1}K^{-1/2}dt^2+S^{-1}K^{1/2}dy^2+K^{1/2}(dr^2+r^2ds^2(S^7)),\ e^\Phi=g_sK^{3/4}S^{-1/2},\ F_0=m,\ C_1=g_s^{-1}K^{-1}dt,\ B=S^{-1}dt\wedge dy'
+              - 'S=r^{-6}G(\zeta),\ K=\tfrac2{mg_s}yr^{-2}G^\prime(\zeta),\ \zeta=y^2r^4=\dot\alpha^2,\ G=-4(\dot\alpha^2-2\alpha\ddot\alpha),\ \alpha=c_0+c_1z+c_2z^2+c_3z^3'
+            check: iia/ads/ads2-d0-f1-d8.json
+            checked: 'all IIA equations pass at the $10^{-88}$ level ($m,g_s,c_i$ sampled). The closed form $G(\zeta)$ printed in [DP18] (and its ODE, whose denominator should be $2\zeta(G+4\zeta)$) does not solve the equations; the $\alpha$ parametrisation of the same paper does'
+            notes: '$\mathfrak{osp}(8|2)$; double analytic continuation of the AdS$_7$ solutions.'
+            references: [DP18]
           - id: ads2-d2-spindle
             name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
             supercharges: 2
