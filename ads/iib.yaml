@@ -337,6 +337,16 @@ dimensions:
             correction: 'Both $dt^\pm\wedge D\phi$ terms in $J_6$ have the opposite sign to [CMP21] as printed, as closure of $J_6$ requires.'
             notes: 'Generalises the $\mathcal N=(2,2)$ H$^2$ solution of Maldacena–Núñez; in the $(0,2)$ language $\eta$ is the R-symmetry one-form and $J_6$ the Kähler form of the base.'
             references: [CMP21]
+          - id: ads3-d3-r2
+            name: 'Magnetic AdS$_3\times\mathbb R^2$ from D3-branes (Almuhairi–Polchinski; Donos–Gauntlett–Pantelidou)'
+            supercharges: 4
+            fields:
+              - 'ds^2_5=L^2ds^2(\mathrm{AdS}_3)+dx_1^2+dx_2^2,\quad F^i=2q^i\,dx_1\wedge dx_2,\quad (q^i)^2=\bar X_i,\quad L^{-2}=\sum_i\bar X_i^{-1},\quad \prod_i\bar X_i=1'
+              - '\text{supersymmetric for }2\sum_i\bar X_i^2=\Big(\sum_i\bar X_i\Big)^2\text{ with signed }q^i\text{ summing to zero; uplift on }S^5'
+            check: iib/ads/ads3-d3-r2.json
+            checked: 'IIB equations pass at the $10^{-90}$ level on the supersymmetric locus ($\bar X_1$ sampled); the field equations hold off it too'
+            notes: 'D3-branes on $T^2$ with fluxes summing to zero (the $\kappa=0$ case of D3-branes on a Riemann surface); $\mathbb R^2$ can be quotiented to $T^2$.'
+            references: [DGP11]
           - id: ads3-d3-disc
             name: '$(2,2)$: D3-branes on a topological disc (Suh)'
             supercharges: 8
