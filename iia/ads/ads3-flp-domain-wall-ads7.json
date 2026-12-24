@@ -1,0 +1,111 @@
+[
+ {
+  "name": "AdS3 x S3/Z_k x S2 x I domain wall asymptoting to massless AdS7 (Faedo-Lozano-Petri)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "a1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a3",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "mu",
+    "range": [
+     0.3,
+     0.8
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.3,
+     0.7
+    ]
+   },
+   {
+    "name": "b1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "b2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "a0": [
+    0.8,
+    1.2
+   ],
+   "b0": [
+    1.5,
+    2
+   ]
+  },
+  "definitions": {
+   "gg": "2**(7/6)",
+   "X": "mu",
+   "e2U": "2**(-1/4)/sqrt(gg)*sqrt(mu/(1-mu**5))",
+   "e2V": "25/(2*gg**2)*mu**6/(1-mu**5)**2",
+   "bb": "(1)*(2)*(-2**(1/4)/gg**(3/2))*sqrt(mu**5/(1-mu**5))",
+   "al": "b0*y-a0*y**2/2",
+   "ald": "diff(al,y)",
+   "aldd": "diff(al,y,2)",
+   "DD": "ald**2-2*al*aldd*X**5",
+   "vA": "u**(-3)*dt*dx1*du",
+   "vS": "sin(a1)**2*sin(a2)*da1*da2*da3",
+   "v2": "sin(b1)*db1*db2",
+   "B3": "bb*(vA+vS)"
+  },
+  "frame": "string",
+  "metric": "16*pi/gg*sqrt(-al/aldd)*X**(-1/2)*(e2U*((-dt**2+dx1**2+du**2)/u**2+da1**2+sin(a1)**2*(da2**2+sin(a2)**2*da3**2))+e2V*dmu**2)+16*pi/gg**3*X**(5/2)*(sqrt(-aldd/al)*dy**2+sqrt(-al/aldd)*(-al*aldd)/DD*(db1**2+sin(b1)**2*db2**2))",
+  "dilaton": "1/2*log(3**8*2**6*pi**5/gg**3*X**(5/2)/DD*(-al/aldd)**(3/2))",
+  "H": "d(2**3*sqrt(2)*pi/gg**3*(-y+al*ald/DD)*v2)",
+  "F2": "-aldd/(162*pi**2)*v2",
+  "F4": "2**3/(3**4*pi)*(aldd*dy*B3+ald*d(B3))",
+  "expect": "pass",
+  "source": "Faedo:2020nol (2007.16167) eqs. (metricAdS7X)-(F4AdS7X) with the 7d domain wall (chargedDWsol7d); g^3=2^{7/2}; alpha = b0 y - a0 y^2/2. b(mu) taken as -e^{2U}X^2/h (self-duality (chargedDW7d1)), i.e. twice the printed b",
+  "notes": "The printed b in (chargedDWsol7d) is copied from 1707.06154, whose BPS equation is k'=-e^{2U+V}/X^2; with this paper's b'=-2e^{2U+V}/X^2 and self-duality b=-e^{2U}X^2/h it is doubled."
+ }
+]

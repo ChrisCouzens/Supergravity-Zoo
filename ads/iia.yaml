@@ -382,6 +382,16 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-90}$ level as printed, for a sample $z$-dependent solution of the PDE'
             notes: 'Massless; $\mathcal N=(0,4)$. Related in [FLP20] to a domain wall asymptoting to AdS$_7/\mathbb Z_k$ (surface defects in 6d (1,0) theories).'
             references: [FLP20]
+          - id: ads3-flp-domain-wall-ads7
+            name: 'AdS$_3\times S^3/\mathbb Z_k\times S^2\times I$ domain wall asymptoting to massless AdS$_7/\mathbb Z_k$ (Faedo-Lozano-Petri)'
+            supercharges: 8
+            fields:
+              - 'ds^2=\frac{16\pi}{g}\big(-\tfrac{\alpha}{\ddot\alpha}\big)^{1/2}X^{-1/2}ds^2_7+\frac{16\pi}{g^3}X^{5/2}\Big[\big(-\tfrac{\ddot\alpha}{\alpha}\big)^{1/2}dy^2+\big(-\tfrac{\alpha}{\ddot\alpha}\big)^{1/2}\frac{-\alpha\ddot\alpha}{\dot\alpha^2-2\alpha\ddot\alpha X^5}ds^2(S^2)\Big],\ \dddot\alpha=0'
+              - 'F_4=\frac{8}{81\pi}(\ddot\alpha\,dy\wedge\mathcal B_3+\dot\alpha\,d\mathcal B_3),\ \mathcal B_3=b(\mathrm{vol}(AdS_3)+\mathrm{vol}(S^3)),\ b=-\frac{e^{2U}X^2}{h}=-\frac{2^{5/4}}{g^{3/2}}\frac{\mu^{5/2}}{\sqrt{1-\mu^5}},\ g^3=2^{7/2}'
+            check: iia/ads/ads3-flp-domain-wall-ads7.json
+            checked: 'all IIA equations pass at the $10^{-93}$ level with $b$ fixed by the self-duality condition of [FLP20]; the printed $b$ in (chargedDWsol7d) is half of this and fails'
+            notes: 'Uplift of the 7d charged domain wall of [DP17]; locally equivalent to the near-horizon class ads3-flp-d2d4-ns5d6kk.'
+            references: [FLP20, DP17]
           - id: ads3-d4d8-surface-defect
             name: 'AdS$_3\times S^2\times S^3\times I_r\times I_\xi$: surface defect in the D4–D8 system (Dibitetto–Petri)'
             supercharges: 8
