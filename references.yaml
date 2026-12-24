@@ -2008,3 +2008,13 @@ LPR23:
   arxiv: "2212.11095"
   inspire: 2617054
   texkey: "Lozano:2022swp"
+BDF21:
+  authors: [J. R. Balaguer, G. Dibitetto, J. J. Fernandez-Melgarejo]
+  title: New IIB intersecting brane solutions yielding supersymmetric AdS3 vacua
+  journal: JHEP
+  volume: "07"
+  year: 2021
+  page: "134"
+  arxiv: "2104.03970"
+  inspire: 1857555
+  texkey: "Balaguer:2021wjf"

@@ -1,0 +1,108 @@
+[
+ {
+  "name": "AdS3 x S3 x T2 x Sigma from D3-D3'-D7 (Balaguer-Dibitetto-Fernandez-Melgarejo)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "rho",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "a1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a3",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "Q3": [
+    0.5,
+    1
+   ],
+   "Q3p": [
+    0.5,
+    1
+   ],
+   "h7": [
+    2,
+    3
+   ],
+   "q7": [
+    0.2,
+    0.5
+   ]
+  },
+  "definitions": {
+   "ll": "(Q3*Q3p)**(1/4)",
+   "H": "h7+q7*x1",
+   "vS": "dx1*dx2",
+   "vT": "r*dr*dph"
+  },
+  "frame": "string",
+  "metric": "ll**2*H**(-1/2)*(rho**2/ll**2*(-dt**2+dy**2)+drho**2/rho**2+H/Q3*(dx1**2+dx2**2)+1/Q3p*(dr**2+r**2*dph**2)+da1**2+sin(a1)**2*(da2**2+sin(a2)**2*da3**2))",
+  "dilaton": "-log(H)",
+  "F1": "(1)*q7*dx2",
+  "F5_electric": "d(ll**2*rho**2*dt*dy*(H/Q3*vS+1/Q3p*vT))",
+  "expect": "pass",
+  "source": "Balaguer:2021wjf (2104.03970) eqs. (AdS31_metric)-(AdS31_dilaton), F5 from C4 (self-dual completion by the checker), F1 dual to C8, with H = h7 + q7 x1 harmonic on Sigma"
+ }
+]
