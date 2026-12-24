@@ -2123,3 +2123,13 @@ LM14:
   arxiv: "1408.0912"
   inspire: 1309906
   texkey: "Lozano:2014ata"
+BBC16:
+  authors: [F. Benini, N. Bobev, P. M. Crichigno]
+  title: "Two-dimensional SCFTs from D3-branes"
+  journal: JHEP
+  volume: "07"
+  year: 2016
+  page: "020"
+  arxiv: "1511.09462"
+  inspire: 1407210
+  texkey: "Benini:2015bwz"

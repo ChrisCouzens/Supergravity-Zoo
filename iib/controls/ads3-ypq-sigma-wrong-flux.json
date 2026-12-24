@@ -1,0 +1,97 @@
+[
+ {
+  "name": "Control: Ypq over Sigma_g with the Riemann-surface flux halved",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.2,
+     0.4
+    ]
+   },
+   {
+    "name": "be",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "c": [
+    0.4,
+    0.6
+   ],
+   "a": [
+    0.5,
+    0.8
+   ]
+  },
+  "definitions": {
+   "Cy": "2*c*y**3-3*y**2+a",
+   "vA": "r**(-3)*dt*dz*dr",
+   "vSg": "x2**(-2)*dx1*dx2",
+   "vS2": "sin(th)*dth*dph"
+  },
+  "metric": "(-dt**2+dz**2+dr**2)/r**2+3/4*(dx1**2+dx2**2)/x2**2+3*(1-c*y)/8*(dth**2+sin(th)**2*dph**2)+9/8*(1-c*y)/Cy*dy**2+1/8*Cy/(1-c*y)*(dbe+c*cos(th)*dph)**2+1/4*(dps-cos(th)*dph+y*(dbe+c*cos(th)*dph)-dx1/x2)**2",
+  "dilaton": "0",
+  "F5_electric": "(1)*vA*(vSg+(1-c*y)/4*vS2+1/4*dy*(dbe+c*cos(th)*dph))",
+  "expect": "fail"
+ }
+]

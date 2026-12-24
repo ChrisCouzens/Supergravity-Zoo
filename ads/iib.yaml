@@ -345,6 +345,16 @@ dimensions:
         status: 'From the abstracts of [MR22] and [CMP21]; the $(0,4)$ brane-box solutions of [FLP20] checked below.'
         references: [MR22, CMP21, FLP20, CLPV21, CLMSW17]
         solutions:
+          - id: ads3-ypq-sigma-universal
+            name: 'AdS$_3\times Y^{p,q}$ fibred over $\Sigma_{\mathfrak g>1}$ (universal twist; Benini-Bobev-Crichigno)'
+            supercharges: 2
+            fields:
+              - 'ds^2=ds^2(AdS_3)+\tfrac34ds^2(\Sigma_{\mathfrak g})+\tfrac{3(1-cy)}{8}ds^2(S^2)+\tfrac98\frac{1-cy}{2cy^3-3y^2+a}dy^2+\tfrac18\frac{2cy^3-3y^2+a}{1-cy}(d\beta+c\cos\theta d\phi)^2+\tfrac14\big(d\psi-\cos\theta d\phi+y(d\beta+c\cos\theta d\phi)+A_\Sigma\big)^2'
+              - 'F_5=(1+\star)\,\mathrm{vol}(AdS_3)\wedge\big(2\mathrm{vol}(\Sigma_{\mathfrak g})+\tfrac{1-cy}{4}\mathrm{vol}(S^2)+\tfrac14dy\wedge(d\beta+c\cos\theta d\phi)\big),\ dA_\Sigma=-\mathrm{vol}(\Sigma_{\mathfrak g})'
+            check: iib/ads/ads3-ypq-sigma-universal.json
+            checked: 'all IIB equations pass at the $10^{-91}$ level as printed ($a$, $c$ sampled)'
+            notes: 'D3-branes at the $Y^{p,q}$ cone wrapped on $\Sigma_{\mathfrak g>1}$ with the universal twist; the fibration is only along the Reeb vector.'
+            references: [BBC16]
           - id: ads3-bb-d3-riemann
             name: 'AdS$_3\times\Sigma_{\mathfrak g}\times S^5$ from D3-branes on a Riemann surface with general twist (Benini-Bobev)'
             supercharges: 4
