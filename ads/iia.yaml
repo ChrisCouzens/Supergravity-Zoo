@@ -59,9 +59,20 @@ dimensions:
           - 'ds^2_{10}=e^{2A}\Big(ds^2(\mathrm{AdS}_7)-\frac{1}{16}\frac{\beta''\,dy^2}{\beta\,y}+\frac{\beta/4}{4\beta-y\beta''}\,ds^2(S^2)\Big),\qquad e^{2A}=\frac49\sqrt{-\frac{\beta''}{y}}'
           - 'e^{\phi}=\frac{(-\beta''/y)^{5/4}}{12\sqrt{4\beta-y\beta''}},\qquad q\equiv-4y\frac{\sqrt\beta}{\beta''},\qquad \partial_y(q^2)=\frac29F_0'
         notes: 'String frame. The fluxes $F_2$ and $H$ are eq. (2.9) of [CT15]. For $F_0=0$, $\sqrt\beta=\tfrac2k(R_0^2-y^2)$, the reduction of AdS$_7\times S^4/\mathbb Z_k$; for $F_0\neq0$, $\sqrt\beta=\sqrt{8/F_0}\sqrt{y-y_0}\,(-2y_0-y)+\sqrt{\beta_0}$ (eqs. (2.10), (2.11) of [CT15]). The same solutions give AdS$_5$ and AdS$_4$ solutions by universal maps [AFPRT15].'
-        status: 'Transcribed from [CT15] eqs. (2.6)–(2.8), (2.10), (2.11). Not yet checked.'
+        status: 'The equivalent $\alpha(z)$ form of [CT15] §3 is checked; see the solution record.'
         source: '[CT15] eqs. (2.6)–(2.8), (2.10), (2.11).'
         references: [AFRT13, CT15, AFPRT15]
+        solutions:
+          - id: ads7-afprt
+            name: 'AdS$_7\times M_3$ in the $\alpha(z)$ form (Cremonesi–Tomasiello)'
+            supercharges: 16
+            fields:
+              - '\tfrac1{\pi\sqrt2}ds^2_{\rm str}=8\sqrt{-\tfrac\alpha{\ddot\alpha}}ds^2(\mathrm{AdS}_7)+\sqrt{-\tfrac{\ddot\alpha}\alpha}\Big(dz^2+\frac{\alpha^2}{\dot\alpha^2-2\alpha\ddot\alpha}ds^2(S^2)\Big),\quad \dddot\alpha=-162\pi^3F_0'
+              - 'e^\phi=2^{5/4}\pi^{5/2}3^4\frac{(-\alpha/\ddot\alpha)^{3/4}}{\sqrt{\dot\alpha^2-2\alpha\ddot\alpha}},\ B=\pi\Big(-z+\frac{\alpha\dot\alpha}{\dot\alpha^2-2\alpha\ddot\alpha}\Big)\mathrm{vol}(S^2),\ F_2=\Big(\frac{\ddot\alpha}{162\pi^2}+\frac{\pi F_0\alpha\dot\alpha}{\dot\alpha^2-2\alpha\ddot\alpha}\Big)\mathrm{vol}(S^2)'
+            check: iia/ads/ads7-afprt.json
+            checked: 'all IIA equations pass at the $10^{-89}$ level for a generic cubic $\alpha$ ($F_0\neq0$) and for $F_0=0$, as published'
+            notes: 'Within each region $\alpha$ is a cubic; D8-branes are where $F_0$ jumps and $\ddot\alpha$ is continuous. Global solutions follow from the linear-quiver data.'
+            references: [CT15, AFPRT15]
     examples:
       - {name: 'Reduction of AdS$_7\times S^4/\mathbb Z_k$', references: [AFRT13]}
       - {name: 'Massive solutions with D8-branes ("crescent roll" $S^3$)', references: [AFRT13, CT15]}
