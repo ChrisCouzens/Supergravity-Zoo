@@ -1,0 +1,111 @@
+[
+ {
+  "name": "Control: BBBW with the sign of the *7F terms flipped",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "xi",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "zz": [
+    0.2,
+    0.7
+   ]
+  },
+  "definitions": {
+   "sq": "sqrt(1+3*zz**2)",
+   "X1": "((1+7*zz+7*zz**2+33*zz**3-(1+4*zz+19*zz**2)*sq)/(4*zz*(1-zz)**2))**(1/5)",
+   "X2": "X1*(2*zz+sq)/(1+zz)",
+   "X0": "(X1*X2)**(-2)",
+   "ef": "1/X0",
+   "e2g": "X1*X2/8*((1-zz)*X1+(1+zz)*X2)",
+   "m0": "sin(xi)",
+   "m1": "cos(xi)*cos(ps)",
+   "m2": "cos(xi)*sin(ps)",
+   "Dl": "X0*m0**2+X1*m1**2+X2*m2**2",
+   "A1": "(1+zz)/2*dx/y",
+   "A2": "(1-zz)/2*dx/y",
+   "vA": "dt*dz1*dz2*dz3*dr/r**5",
+   "e7": "ef**5*e2g*vA*dx*dy/y**2",
+   "sF1": "(-1)*(1+zz)/2*ef**5/e2g*vA",
+   "sF2": "(-1)*(1-zz)/2*ef**5/e2g*vA"
+  },
+  "metric": "Dl**(1/3)*(ef**2*(-dt**2+dz1**2+dz2**2+dz3**2+dr**2)/r**2+e2g*(dx**2+dy**2)/y**2)+1/4*Dl**(-2/3)*(cos(xi)**2*dxi**2/X0+((-sin(xi)*cos(ps)*dxi-cos(xi)*sin(ps)*dps)**2+m1**2*(dp1+(1+zz)/2*dx/y)**2)/X1+((-sin(xi)*sin(ps)*dxi+cos(xi)*cos(ps)*dps)**2+m2**2*(dp2+(1-zz)/2*dx/y)**2)/X2)",
+  "G_dual": "4*((X0**2*m0**2-Dl*X0)+(X1**2*m1**2-Dl*X1)+(X2**2*m2**2-Dl*X2))*e7+2*Dl*X0*e7+1/16*(X1**(-2)*d(m1**2)*(dp1+A1)*sF1+X2**(-2)*d(m2**2)*(dp2+A2)*sF2)",
+  "expect": "fail"
+ }
+]
