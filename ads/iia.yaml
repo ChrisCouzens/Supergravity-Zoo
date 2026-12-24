@@ -259,6 +259,17 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-91}$ level (CY$_2=T^4$, $H_2=0$, the six constants sampled, $u^\prime\neq0$) as published'
             notes: 'Piecewise-linear profiles with D4/D8 sources at the kinks give the global solutions dual to $(0,4)$ quivers [LMNR19b]. The CY$_2$-dependent $h_4$ with $H_2\neq0$ is checked via 11d in the black string chain entry.'
             references: [LMNR19, LMNR19b]
+          - id: ads3-lmpr-d8d6ns5
+            name: 'AdS$_3\times S^3\times\mathbb R^3\times I$ with D8–D6–NS5 sources, small $(0,4)$; and $(4,4)$ on $T^3$ (Lozano–Macpherson–Petri–Risco)'
+            supercharges: 8
+            fields:
+              - 'ds^2_{\rm str}=\frac q{\sqrt h}\big(ds^2(\mathrm{AdS}_3)+ds^2(S^3)\big)+g\Big(\frac{d\rho^2}{\sqrt h}+\sqrt h\,dz_idz_i\Big),\ e^{-\Phi}=\frac{h^{3/4}}{\sqrt g},\ F_0=\frac{\partial_\rho h}g'
+              - 'F_4=2q\big(\mathrm{vol}(\mathrm{AdS}_3)+\mathrm{vol}(S^3)\big)\wedge d\rho,\ F_2=-\tfrac12\epsilon_{ijk}\partial_{z_i}h\,dz_j\wedge dz_k,\ H=\partial_\rho(hg)dz_{123}-\tfrac12\epsilon_{ijk}\partial_{z_i}g\,dz_j\wedge dz_k\wedge d\rho'
+              - 'F_0\neq0:\ g=\partial_\rho h/F_0,\ \nabla^2_zh+\tfrac12\partial_\rho^2(h^2)=0;\qquad F_0=0:\ h=h_0,\ g^{\prime\prime}=0\ (\text{(4,4) on }T^3)'
+            check: iia/ads/ads3-lmpr-d8d6ns5.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level for $h=A\rho+B-\tfrac{A^2}6|z|^2$ (localised in $z$), for $h=\sqrt{a+b\rho}$, and for the massless $(4,4)$ case, as published'
+            notes: 'The general solution of the Imamura-type PDE is not known in closed form; the $T^3$ case with $F_0\neq0$ lives in Type I$^\prime$.'
+            references: [LMPR22b]
           - id: ads3-clpv-black-string-chain
             name: 'Black string chains: AdS$_3\times S^2\times\mathrm{CY}_2\times I$ with fractional D4-branes (Couzens–Lozano–Petri–Vandoren)'
             supercharges: 8

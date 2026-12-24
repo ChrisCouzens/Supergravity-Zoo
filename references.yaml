@@ -1754,3 +1754,13 @@ FM22:
   arxiv: "2111.13660"
   inspire: 1977015
   texkey: "Faedo:2021nub"
+LMPR22b:
+  authors: [Y. Lozano, N. T. Macpherson, N. Petri, C. Risco]
+  title: New AdS3/CFT2 pairs in massive IIA with (0,4) and (4,4) supersymmetries
+  journal: JHEP
+  volume: "09"
+  year: 2022
+  page: "130"
+  arxiv: "2206.13541"
+  inspire: 2102681
+  texkey: "Lozano:2022ouq"

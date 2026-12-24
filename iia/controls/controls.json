@@ -1242,5 +1242,111 @@
   "F4_dual": "gg*U*vol6+(-1)/gg**2*(X1**(-2)*m1*sF1*d(m1)*s1+X2**(-2)*m2*sF2*d(m2)*s2)+(1)/gg*(m0/X0*sdX0*d(m0)+m1/X1*sdX1*d(m1)+m2/X2*sdX2*d(m2))",
   "frame": "string",
   "expect": "fail"
+ },
+ {
+  "name": "Control: (0,4) D8-D6-NS5 with F4 coefficient 2q -> 2.2q",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "q3",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     1.5
+    ]
+   },
+   {
+    "name": "y1",
+    "range": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "y2",
+    "range": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "y3",
+    "range": [
+     0,
+     1
+    ]
+   }
+  ],
+  "parameters": {
+   "a0": [
+    0.8,
+    1.2
+   ],
+   "b0": [
+    0.3,
+    0.6
+   ],
+   "F0p": [
+    0.8,
+    1.2
+   ],
+   "qq": [
+    0.8,
+    1.2
+   ]
+  },
+  "definitions": {
+   "hh": "sqrt(a0+b0*r)",
+   "gg": "diff(hh,r)/F0p",
+   "vA": "dt*dX*dz/z**3",
+   "vS": "1/8*sin(q1)*dq1*dq2*dq3"
+  },
+  "frame": "string",
+  "metric": "qq/sqrt(hh)*((-dt**2+dX**2+dz**2)/z**2+1/4*(dq1**2+dq2**2+dq3**2+2*cos(q1)*dq2*dq3))+gg/sqrt(hh)*dr**2+gg*sqrt(hh)*(dy1**2+dy2**2+dy3**2)",
+  "dilaton": "-log(hh**(3/4)/sqrt(gg))",
+  "F0": "F0p",
+  "F4": "2.2*qq*(vA+(1)*vS)*dr",
+  "H": "diff(hh*gg,r)*dy1*dy2*dy3",
+  "expect": "fail"
  }
 ]
