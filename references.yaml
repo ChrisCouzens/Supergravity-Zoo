@@ -2053,3 +2053,23 @@ Gre26:
   arxiv: "2610.20853"
   inspire: 3215513
   texkey: "Gregory:2026tli"
+GKW01:
+  authors: [J. P. Gauntlett, N. Kim, D. Waldram]
+  title: "M-fivebranes wrapped on supersymmetric cycles. II"
+  journal: Phys.Rev.D
+  volume: "65"
+  year: 2002
+  page: "086003"
+  arxiv: "hep-th/0109039"
+  inspire: 562405
+  texkey: "Gauntlett:2001jj"
+BBBW11:
+  authors: [I. Bah, C. Beem, N. Bobev, B. Wecht]
+  title: "AdS/CFT Dual Pairs from M5-Branes on Riemann Surfaces"
+  journal: Phys.Rev.D
+  volume: "85"
+  year: 2012
+  page: "121901"
+  arxiv: "1112.5487"
+  inspire: 1082863
+  texkey: "Bah:2011vv"
