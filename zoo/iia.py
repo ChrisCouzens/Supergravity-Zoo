@@ -33,16 +33,19 @@ from zoo.iib import N, TOL, DPS, DPS_NUMERIC, Form, Geo, add, scale, wedge, resi
 
 S1, S2, S3 = 1, -1, 1     # fixed by calibration
 KEYS = ('F2', 'H', 'F4')
+ALLKEYS = KEYS + ('F4_dual',)   # F4_dual: the string-frame 6-form *_10 F4; then F4 = -*_s F4_dual
 
 
 def load_solution(spec):
-    base = {k: v for k, v in spec.items() if k not in ('F0', 'F2', 'H', 'F4', 'C0', 'F1', 'F3', 'F5', 'F5_electric')}
+    base = {k: v for k, v in spec.items() if k not in ('F0', 'F2', 'H', 'F4', 'F4_dual', 'C0', 'F1', 'F3', 'F5', 'F5_electric')}
+    if 'F4' in spec and 'F4_dual' in spec:
+        raise ValueError('give F4 or F4_dual, not both')
     sol = iib.load_solution(base)
     fl = sol['flocal']
     sol['F0'] = sp.sympify(iib._parse(spec.get('F0', 0), fl).c.get((), 0)) if isinstance(iib._parse(spec.get('F0', 0), fl), Form) \
         else sp.sympify(iib._parse(spec.get('F0', 0), fl))
-    forms = {k: Form.of(iib._parse(spec.get(k, 0), fl)) for k in KEYS}
-    for k, deg in (('F2', 2), ('H', 3), ('F4', 4)):
+    forms = {k: Form.of(iib._parse(spec.get(k, 0), fl)) for k in ALLKEYS}
+    for k, deg in (('F2', 2), ('H', 3), ('F4', 4), ('F4_dual', 6)):
         if forms[k].c and forms[k].deg != deg:
             raise ValueError(f'{k} should be a {deg}-form, got a {forms[k].deg}-form')
     sol['iia_forms'] = forms
@@ -57,9 +60,9 @@ class Compiled(iib.Compiled):
         args = X + Ps + self.ode.Y
         lam = lambda e: sp.lambdify(args, self.ode.reduce(e), modules='mpmath')
         self.m = lam(sol['F0'])
-        self.iforms = {k: {I: lam(v) for I, v in sol['iia_forms'][k].c.items()} for k in KEYS}
+        self.iforms = {k: {I: lam(v) for I, v in sol['iia_forms'][k].c.items()} for k in ALLKEYS}
         free = set(sol['g'].free_symbols) | sol['phi'].free_symbols | sp.sympify(sol['F0']).free_symbols
-        for k in KEYS:
+        for k in ALLKEYS:
             for v in sol['iia_forms'][k].c.values():
                 free |= v.free_symbols
         self.active = [i for i in range(N) if X[i] in free]
@@ -69,7 +72,10 @@ class Compiled(iib.Compiled):
         ys = self.ode.values(x, p) if self.ode.sys else []
         ph = self.ev(self.phi, x, p, ys)
         m = self.ev(self.m, x, p, ys)
-        F = {k: {I: self.ev(f, x, p, ys) for I, f in self.iforms[k].items()} for k in KEYS}
+        F = {k: {I: self.ev(f, x, p, ys) for I, f in self.iforms[k].items()} for k in ALLKEYS}
+        if F['F4_dual']:   # string-frame *F4 given: F4 = -*_s W = -e^{-phi/2} *_E W (6-form, ** = -1)
+            F['F4'] = scale(-mp.exp(-ph / 2), geo.star(F['F4_dual'], sigma))
+        F.pop('F4_dual')
         B = dict(F)
         B['m'] = {(): m}
         B['sF2'] = geo.star(F['F2'], sigma)

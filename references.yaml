@@ -1744,3 +1744,13 @@ DP18:
   arxiv: "1807.00555"
   inspire: 1680499
   texkey: "Dibitetto:2018gbk"
+FM22:
+  authors: [F. Faedo, D. Martelli]
+  title: D4-branes wrapped on a spindle
+  journal: JHEP
+  volume: "02"
+  year: 2022
+  page: "101"
+  arxiv: "2111.13660"
+  inspire: 1977015
+  texkey: "Faedo:2021nub"
