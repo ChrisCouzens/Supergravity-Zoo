@@ -1891,3 +1891,13 @@ DLMTV18:
   arxiv: "1805.04823"
   inspire: 1673008
   texkey: "DeLuca:2018buk"
+DPe19:
+  authors: [G. Dibitetto, N. Petri]
+  title: Surface defects in the D4-D8 brane system
+  journal: JHEP
+  volume: "01"
+  year: 2019
+  page: "193"
+  arxiv: "1807.07768"
+  inspire: 1683349
+  texkey: "Dibitetto:2018iar"
