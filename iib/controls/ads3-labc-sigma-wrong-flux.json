@@ -1,0 +1,93 @@
+[
+ {
+  "name": "Control: Labc over S2 with the -2J term of F5 halved",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "xi",
+    "range": [
+     0.68,
+     0.72
+    ]
+   },
+   {
+    "name": "eta",
+    "range": [
+     1.08,
+     1.12
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "zz",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {},
+  "definitions": {
+   "FF": "(-xi**3 + xi**2 - (xi - 1)**2)/xi",
+   "GG": "(eta**3 - eta**2 - (eta - 1)**2)/eta",
+   "HH": "eta*xi",
+   "ew": "(2*(eta + xi)/(eta*xi*(eta - xi)))/8",
+   "e1": "(dph+eta*dps+(eta)*x*dy)",
+   "e2": "(dph+xi*dps+(xi)*x*dy)",
+   "Pf": "1*x*dy+((3*xi**2 - 2)/(2*xi*(eta - xi)))*(dph+eta*dps+(eta)*x*dy)+((-3*eta**2 + 4*eta - 2)/(2*eta*(eta - xi)))*(dph+xi*dps+(xi)*x*dy)",
+   "J": "HH*dx*dy+dxi*(dph+eta*dps+(eta)*x*dy)+deta*(dph+xi*dps+(xi)*x*dy)",
+   "vA": "u**(-3)*dt*dz1*du"
+  },
+  "metric": "ew**(-1/2)*((-dt**2+dz1**2+du**2)/u**2+1/4*(dzz+Pf)**2+ew*(HH*(dx**2/(1-1*x**2)+(1-1*x**2)*dy**2)+(eta-xi)/FF*dxi**2+FF/(eta-xi)*(dph+eta*dps+(eta)*x*dy)**2+(eta-xi)/GG*deta**2+GG/(eta-xi)*(dph+xi*dps+(xi)*x*dy)**2))",
+  "dilaton": "0",
+  "F5_electric": "(1)*vA*(-J+1/2*d(1/ew*(dzz+Pf)))",
+  "expect": "fail"
+ }
+]

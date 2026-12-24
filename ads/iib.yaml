@@ -345,6 +345,16 @@ dimensions:
         status: 'From the abstracts of [MR22] and [CMP21]; the $(0,4)$ brane-box solutions of [FLP20] checked below.'
         references: [MR22, CMP21, FLP20, CLPV21, CLMSW17]
         solutions:
+          - id: ads3-labc-sigma
+            name: 'AdS$_3$ duals of $L^{a,b,c}$ quivers twisted on a Riemann surface (Couzens-het Lam-Mayer)'
+            supercharges: 2
+            fields:
+              - 'ds^2=e^{-w/2}\big(ds^2(AdS_3)+\tfrac14(dz+P)^2+e^wds^2(\mathcal M_6)\big),\ e^w=R/8,\ F_5=(1+\star)\mathrm{vol}(AdS_3)\wedge\big(-2J+\tfrac12d[e^{-w}(dz+P)]\big)'
+              - 'ds^2(\mathcal M_6)=\eta\xi\,ds^2(\Sigma)+\frac{\eta-\xi}{\mathcal F}d\xi^2+\frac{\mathcal F}{\eta-\xi}(d\phi+\eta d\psi+\eta A_\Sigma)^2+\frac{\eta-\xi}{\mathcal G}d\eta^2+\frac{\mathcal G}{\eta-\xi}(d\phi+\xi d\psi+\xi A_\Sigma)^2,\ \mathcal F=\frac{-A(\xi+C)^2+\kappa\xi^2+D\xi^3}{\xi},\ \mathcal G=\frac{-B(\eta+C)^2-\kappa\eta^2-D\eta^3}{\eta}'
+            check: iib/ads/ads3-labc-sigma.json
+            checked: 'all IIB equations pass at the $10^{-90}$ level as printed (sample $\kappa=1$, $(A,B,C,D)=(1,1,-1,-1)$), which also checks that this orthotoric metric solves the master equation'
+            notes: 'Twisted compactifications of the 4d $\mathcal N=1$ $L^{a,b,c}$ quiver theories on $\Sigma_g$; central charges match c-extremization.'
+            references: [CHM20]
           - id: ads3-ypq-sigma-universal
             name: 'AdS$_3\times Y^{p,q}$ fibred over $\Sigma_{\mathfrak g>1}$ (universal twist; Benini-Bobev-Crichigno)'
             supercharges: 2

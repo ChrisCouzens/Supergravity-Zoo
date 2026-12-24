@@ -2133,3 +2133,13 @@ BBC16:
   arxiv: "1511.09462"
   inspire: 1407210
   texkey: "Benini:2015bwz"
+CHM20:
+  authors: [C. Couzens, H. het Lam, K. Mayer]
+  title: "Twisted N=1 SCFTs and their AdS3 duals"
+  journal: JHEP
+  volume: "03"
+  year: 2020
+  page: "032"
+  arxiv: "1912.07605"
+  inspire: 1771359
+  texkey: "Couzens:2019mkh"
