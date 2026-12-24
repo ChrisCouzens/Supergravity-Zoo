@@ -3675,5 +3675,106 @@
   "F2": "-(gg/3)*m0**(2/3)*B6",
   "H": "d(-1/2*m0**(2/3)*B6)",
   "expect": "fail"
+ },
+ {
+  "name": "Control: NATD of KW without the rho^2 drho^2 term",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "rho",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "chi",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "xi",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "gs": [
+    0.5,
+    1
+   ]
+  },
+  "definitions": {
+   "l2": "1/9",
+   "l12": "1/6",
+   "P": "l2*cos(chi)**2+l12*sin(chi)**2",
+   "Q": "l2*l12**2+rho**2*P",
+   "v2": "sin(th)*dth*dph",
+   "B2": "LL**2*rho**2*sin(chi)/(2*Q)*((l2-l12)*sin(2*chi)*dxi*drho+2*P*rho*dxi*dchi)-LL**2*l2*cos(th)/Q*((l12**2+rho**2)*cos(chi)*drho*dph-l12**2*rho*sin(chi)*dchi*dph)",
+   "F2v": "-4*LL**4*sqrt(l2)*l12**2/gs*v2"
+  },
+  "frame": "string",
+  "metric": "r**2/LL**2*(-dt**2+dx1**2+dx2**2+dx3**2)+LL**2/r**2*dr**2+LL**2*l12*(dth**2+sin(th)**2*dph**2)+LL**2/Q*(l12**2*(cos(chi)*drho-rho*sin(chi)*dchi)**2+l2*l12*(sin(chi)*drho+rho*cos(chi)*dchi)**2+l2*l12*rho**2*sin(chi)**2*(dxi+cos(th)*dph)**2+0)",
+  "dilaton": "-1/2*log(LL**6*Q/gs**2)",
+  "H": "d(B2)",
+  "F2": "(1)*F2v",
+  "F4": "(1)*B2*F2v",
+  "expect": "fail"
  }
 ]

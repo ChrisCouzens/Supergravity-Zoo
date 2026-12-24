@@ -134,6 +134,16 @@ dimensions:
         status: 'From the abstracts of [AFPT15] and [AFPRT15]; equations not yet transcribed.'
         references: [AFPT15, AFPRT15]
         solutions:
+          - id: ads5-natd-kw
+            name: 'Non-Abelian T-dual of AdS$_5\times T^{1,1}$ (Klebanov-Witten)'
+            supercharges: 8
+            fields:
+              - 'ds^2=ds^2(AdS_5)+L^2\lambda_1^2ds^2(S^2)+\frac{L^2}{Q}\big[\lambda_1^4(\cos\chi d\rho-\rho\sin\chi d\chi)^2+\lambda^2\lambda_1^2(\sin\chi d\rho+\rho\cos\chi d\chi)^2+\lambda^2\lambda_1^2\rho^2\sin^2\chi(d\xi+\cos\theta_1d\phi_1)^2+\rho^2d\rho^2\big]'
+              - 'e^{-2\Phi}=\frac{L^6Q}{g_s^2},\ Q=\lambda^2\lambda_1^4+\rho^2P,\ P=\lambda^2\cos^2\chi+\lambda_1^2\sin^2\chi,\ F_2=-\frac{4L^4\lambda\lambda_1^4}{g_s}\mathrm{vol}(S^2),\ F_4=B_2\wedge F_2,\ \lambda^2=\tfrac19,\ \lambda_1^2=\tfrac16'
+            check: iia/ads/ads5-natd-kw.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level as printed ($\alpha^\prime=1$)'
+            notes: 'NATD on one SU(2) of $T^{1,1}$; $\mathcal N=1$ in 4d. Completed in [ILMN17] as a Bah-Bobev linear quiver from M5-branes.'
+            references: [ILMN17]
           - id: ads5-wcp2-s1
             name: 'AdS$_5\times\mathbb{WCP}^2_{[k_1,k_2,k_3]}\times S^1$ (Conti-Macpherson)'
             supercharges: 'generic weights: 0; 8 for $k_3=k_1+k_2$ (or permutations)'

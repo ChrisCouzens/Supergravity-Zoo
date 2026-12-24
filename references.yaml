@@ -1988,3 +1988,13 @@ FLP20b:
   arxiv: "2007.16167"
   inspire: 1809731
   texkey: "Faedo:2020nol"
+ILMN17:
+  authors: [G. Itsios, Y. Lozano, J. Montero, C. Nunez]
+  title: The AdS5 non-Abelian T-dual of Klebanov-Witten as a N=1 linear quiver from M5-branes
+  journal: JHEP
+  volume: "09"
+  year: 2017
+  page: "038"
+  arxiv: "1705.09661"
+  inspire: 1601537
+  texkey: "Itsios:2017cew"
