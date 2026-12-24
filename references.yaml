@@ -1724,3 +1724,13 @@ Suh24:
   arxiv: "2411.09737"
   inspire: 2849137
   texkey: "Suh:2024fru"
+CLV03:
+  authors: [S. Cucu, H. Lu, J. F. Vazquez-Poritz]
+  title: A Supersymmetric and smooth compactification of M theory to AdS(5)
+  journal: Phys. Lett. B
+  volume: "568"
+  year: 2003
+  page: "261"
+  arxiv: "hep-th/0303211"
+  inspire: 615737
+  texkey: "Cucu:2003bm"

@@ -213,6 +213,16 @@ dimensions:
             checked: '11d field equations pass at the $10^{-90}$ level for $z$ sampled in $(0,1)$ and $(-1,0)$, with the formulas exactly as published ($A_{\rm flat}=0$)'
             notes: 'Four supercharges in 4d ($\mathcal N=1$), i.e. 8 in total; $z=\frac{p-q}{p+q}$ with $p+q=2g-2$. $z=\pm1$ gives MN $\mathcal N=2$ and $z=0$ MN $\mathcal N=1$.'
             references: [BBBW12]
+          - id: ads5-clv-s2
+            name: 'AdS$_5\times S^2$ with an $S^4$ bundle over $S^2$ (Cucu–Lü–Vázquez-Poritz)'
+            supercharges: 8
+            fields:
+              - 'ds^2_7=L^2ds^2(\mathrm{AdS}_5)+\tfrac{e^{2v}}{\lambda^2}ds^2(S^2),\quad F^i=\tfrac{m_i}{\lambda^2}\mathrm{vol}(S^2),\quad \lambda^2=(m_1+m_2)g,\quad m_1m_2<0'
+              - 'e^{\sqrt2\phi_1}=\frac{m_2-m_1\pm\sqrt{m_1^2+m_2^2-m_1m_2}}{m_2},\ e^{-\sqrt{5/2}\phi_2}=\tfrac43\cosh\tfrac{\phi_1}{\sqrt2},\ e^{-2v}=-\frac{g\,e^{-3\phi_2/\sqrt{10}}}{m_1e^{-\phi_1/\sqrt2}+m_2e^{\phi_1/\sqrt2}},\ L=\tfrac2ge^{4\phi_2/\sqrt{10}}'
+            check: m11/ads/ads5-clv-s2.json
+            checked: '11d field equations pass at the $10^{-91}$ level for $(m_1,m_2)=(-\tfrac12,2)$ and $(3,-1)$, $g=1$, lower branch, uplifted on $S^4$'
+            notes: 'The $S^2$ ($|z|>1$) counterpart of the BBBW solutions; the internal space is an $S^4$ bundle over $S^2$, trivial or twisted according to the parity of the monopole charges.'
+            references: [CLV03]
           - id: ads5-m5-spindle
             name: 'M5-branes on a spindle (Ferrero–Gauntlett–Martelli–Sparks)'
             supercharges: 8
