@@ -1912,7 +1912,7 @@ Suh19:
   inspire: 1693535
   texkey: "Suh:2018tul"
 DP19b:
-  authors: [G. Dibitetto and N. Petri]
+  authors: [G. Dibitetto, N. Petri]
   title: AdS2 solutions and their massive IIA origin
   journal: JHEP
   volume: "05"
@@ -1922,7 +1922,7 @@ DP19b:
   inspire: 1705701
   texkey: "Dibitetto:2018gtk"
 CKKLS22:
-  authors: [C. Couzens, H. Kim, N. Kim, Y. Lee and M. Suh]
+  authors: [C. Couzens, H. Kim, N. Kim, Y. Lee, M. Suh]
   title: D4-branes wrapped on four-dimensional orbifolds through consistent truncation
   journal: JHEP
   volume: "02"
@@ -1942,7 +1942,7 @@ Suh19b:
   inspire: 1696531
   texkey: "Suh:2018szn"
 NK26:
-  authors: [P. Nuchino and P. Karndumri]
+  authors: [P. Nuchino, P. Karndumri]
   title: D4-branes wrapped on topological disks from matter-coupled F(4) gauged supergravity
   year: 2026
   arxiv: "2608.12850"
