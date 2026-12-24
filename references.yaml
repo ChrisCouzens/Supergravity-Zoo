@@ -1774,3 +1774,73 @@ LNRS21:
   arxiv: "2011.13932"
   inspire: 1834012
   texkey: "Lozano:2020sae"
+DGKT05:
+  authors: [O. DeWolfe, A. Giryavets, S. Kachru, W. Taylor]
+  title: Type IIA moduli stabilization
+  year: 2005
+  arxiv: "hep-th/0505160"
+  inspire: 682869
+  texkey: "DeWolfe:2005uu"
+Jun20:
+  authors: [D. Junghans]
+  title: O-plane Backreaction and Scale Separation in Type IIA Flux Vacua
+  year: 2020
+  arxiv: "2003.06274"
+  inspire: 1785435
+  texkey: "Junghans:2020acz"
+MPQT20:
+  authors: [F. Marchesano, E. Palti, J. Quirant, A. Tomasiello]
+  title: On supersymmetric AdS4 orientifold vacua
+  year: 2020
+  arxiv: "2003.13578"
+  inspire: 1788705
+  texkey: "Marchesano:2020qvg"
+FTV20:
+  authors: [F. Farakos, G. Tringas, T. Van Riet]
+  title: No-scale and scale-separated flux vacua from IIA on G2 orientifolds
+  year: 2020
+  arxiv: "2005.05246"
+  inspire: 1795135
+  texkey: "Farakos:2020phe"
+CJVVW21:
+  authors: [N. Cribiori, D. Junghans, V. Van Hemelryck, T. Van Riet, T. Wrase]
+  title: Scale-separated AdS4 vacua of IIA orientifolds and M-theory
+  year: 2021
+  arxiv: "2107.00019"
+  inspire: 1874249
+  texkey: "Cribiori:2021djm"
+EFT22:
+  authors: [M. Emelin, F. Farakos, G. Tringas]
+  title: O6-plane backreaction on scale-separated Type IIA AdS3 vacua
+  year: 2022
+  arxiv: "2202.13431"
+  inspire: 2039595
+  texkey: "Emelin:2022cac"
+VH22:
+  authors: [V. Van Hemelryck]
+  title: Scale-Separated AdS3 Vacua from G2-Orientifolds Using Bispinors
+  year: 2022
+  arxiv: "2207.14311"
+  inspire: 2128116
+  texkey: "VanHemelryck:2022ynr"
+FT25:
+  authors: [F. Farakos, G. Tringas]
+  title: Integer dual dimensions in scale-separated AdS3 from massive IIA
+  year: 2025
+  arxiv: "2502.08215"
+  inspire: 2879280
+  texkey: "Farakos:2025bwf"
+Tri26:
+  authors: [G. Tringas]
+  title: T-dualities and scale-separated AdS3 in massless IIA on (X6 x S1)/Z2
+  year: 2026
+  arxiv: "2603.26615"
+  inspire: 3136196
+  texkey: "Tringas:2026ncg"
+AGRS26:
+  authors: [A. Arboleya, A. Guarino, C. Roldan-Dominguez, G. Sudano]
+  title: On the branes behind scale-separated AdS3 flux vacua in massless IIA and their M-theory uplift
+  year: 2026
+  arxiv: "2612.22035"
+  inspire: 3242825
+  texkey: "Arboleya:2026zyn"

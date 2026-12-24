@@ -198,6 +198,11 @@ dimensions:
         summary: 'Necessary and sufficient conditions in SU(3)-structure language: constant dilaton and fluxes fixed by the geometry of a special class of half-flat internal manifolds [LT04]; the nearly Kähler case, with the cosmological constant tied to the mass [BC04]; coset examples, many deformations of nearly Kähler spaces [KLT08]. In general, supersymmetry is equivalent to a generalised $\mathrm{ISpin}(7)$ structure [Tom11]. The AdS$_7$ solutions also give AdS$_4$ ones by a universal map [AFPRT15].'
         status: 'From the abstracts of [LT04], [BC04], [KLT08], [Tom11] and [AFPRT15].'
         references: [LT04, BC04, KLT08, Tom11, AFPRT15]
+      - susy: 4
+        name: 'Scale-separated vacua with smeared O6-planes'
+        summary: 'Flux vacua on $T^6$-type orientifolds (DGKT) with parametric scale separation [DGKT05]; they solve the equations only with smeared O6 sources. Localised backreaction is studied perturbatively [Jun20, MPQT20], and the M-theory lift of the massless cases in [CJVVW21].'
+        status: 'Listed, not checked: the smeared solutions are not solutions of supergravity without sources.'
+        references: [DGKT05, Jun20, MPQT20, CJVVW21]
     examples:
       - {name: 'AdS$_4\times\mathbb{CP}^3$ (ABJM)', references: [ABJM08]}
       - {name: 'Romans-mass deformations of ABJM', references: [GT09]}
@@ -286,6 +291,11 @@ dimensions:
         summary: 'Geometric conditions for $(1,1)$ in ten dimensions, with the SU(3)-structure case classified [MT21]. $(0,2)$ solutions of massive IIA as a massive generalisation of GK geometry [CMP22].'
         status: 'From the abstracts of [MT21] and [CMP22].'
         references: [MT21, CMP22]
+      - susy: 2
+        name: 'Scale-separated vacua on $G_2$ orientifolds'
+        summary: 'AdS$_3$ flux vacua of (massive) IIA on $G_2$ orbifolds with smeared O2/O6-planes and parametric scale separation [FTV20, VH22, FT25]; O6 backreaction [EFT22]; massless versions and their M-theory uplift [Tri26, AGRS26].'
+        status: 'Listed, not checked: the smeared solutions are not solutions of supergravity without sources.'
+        references: [FTV20, VH22, FT25, EFT22, Tri26, AGRS26]
     examples:
       - {name: '$F(4)$ and $G(3)$ solutions', references: [DLPPT18]}
       - {name: 'Massive IIA $(0,4)$ quiver duals', references: [LMNR19b]}
