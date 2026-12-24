@@ -162,6 +162,16 @@ dimensions:
         summary: 'The unique (up to local isometry) solution with more than 16 supercharges [HLP17]; the reduction of AdS$_4\times S^7/\mathbb Z_k$ and the ''t Hooft limit of ABJM [ABJM08].'
         status: 'From the abstracts of [HLP17] and [ABJM08].'
         references: [HLP17, ABJM08]
+        solutions:
+          - id: ads4-abjm
+            name: 'AdS$_4\times\mathbb{CP}^3$ (ABJM)'
+            supercharges: 24
+            fields:
+              - 'ds^2_{\rm str}=\tfrac{R^3}{4k}\big(ds^2(\mathrm{AdS}_4)+4ds^2(\mathbb{CP}^3)\big),\quad e^{2\phi}=\tfrac{R^3}{k^3},\quad F_4=\tfrac38R^3\mathrm{vol}(\mathrm{AdS}_4),\quad F_2=kJ'
+            check: iia/ads/ads4-abjm.json
+            checked: 'all IIA equations pass at the $10^{-89}$ level ($k,R$ sampled) as published; $\mathbb{CP}^3$ Fubini–Study with $\mathrm{Ric}=8g$'
+            notes: 'Reduction of AdS$_4\times S^7/\mathbb Z_k$ along the Hopf fibre; valid for $N\ll k^5$.'
+            references: [ABJM08]
       - susy: 8
         name: '3d $\mathcal N=2$: Passias–Prins–Tomasiello'
         summary: 'The start of a classification of $\mathcal N=2$ solutions of massive IIA with SU(2) structure. Assuming the internal space is complex, the problem reduces to a Riccati ODE, solved analytically, giving many new families, including ones with localised O8-planes and conical Calabi–Yau singularities [PPT18]. Adding Romans mass to ABJM gives solutions with various amounts of supersymmetry [GT09].'
