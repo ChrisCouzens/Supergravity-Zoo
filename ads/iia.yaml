@@ -199,6 +199,16 @@ dimensions:
         status: 'From the abstracts of [LT04], [BC04], [KLT08], [Tom11] and [AFPRT15].'
         references: [LT04, BC04, KLT08, Tom11, AFPRT15]
         solutions:
+          - id: ads4-nk-s6-g2
+            name: 'AdS$_4\times S^6$ with $G_2$ symmetry on the nearly-Kähler $S^6$ (Behrndt–Cvetič)'
+            supercharges: 4
+            fields:
+              - 'ds^2_E=L^2\big(ds^2(\mathrm{AdS}_4)+\tfrac{12}5ds^2(S^6)\big),\ e^\phi=e^{\phi_0},\ F_0=\tfrac5{4L}e^{-5\phi_0/4},\ F_2=-\sqrt{\tfrac35}Le^{-3\phi_0/4}\mathcal J'
+              - 'F_4=L^3e^{-\phi_0/4}\big(\tfrac{3\sqrt{15}}4\mathrm{vol}(\mathrm{AdS}_4)+\tfrac{54}{25}\mathcal J\wedge\mathcal J\big),\ H=-\tfrac{12\sqrt3}{5\sqrt5}L^2e^{\phi_0/2}\mathrm{Re}\,\Upomega'
+            check: iia/ads/ads4-nk-s6-g2.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level ($L,\phi_0$ sampled), Einstein frame, with $(\mathcal J,\Upomega)$ built from the Sasaki–Einstein structure of the foliating $S^5$ as in [Var16] (E.13)'
+            notes: '$S^6$ may be replaced by any nearly-Kähler manifold [BC04]; the independent $S^3\times S^3$ realisation in [KLT08] is not yet checked.'
+            references: [BC04, Var16]
           - id: ads4-iso7-su3-n1
             name: 'AdS$_4\times S^6$: the $\mathcal N=1$ SU(3)-invariant solution from dyonic ISO(7) (Varela)'
             supercharges: 4
