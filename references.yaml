@@ -1978,3 +1978,13 @@ Suh22c:
   arxiv: "2207.00034"
   inspire: 2104686
   texkey: "Suh:2022olh"
+FLP20b:
+  authors: [F. Faedo, Y. Lozano, N. Petri]
+  title: Searching for surface defect CFTs within AdS3
+  journal: JHEP
+  volume: "11"
+  year: 2020
+  page: "052"
+  arxiv: "2007.16167"
+  inspire: 1809731
+  texkey: "Faedo:2020nol"
