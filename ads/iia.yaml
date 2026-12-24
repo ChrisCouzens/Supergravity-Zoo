@@ -371,6 +371,17 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-90}$ level, with the AFRT ODEs integrated numerically, after two corrections to the printed uplift (eq. brane\_sol): $F_4$ is twice the printed second term and half the printed first term ($\tfrac{2\sqrt2}{g}$ in place of $\tfrac{4\sqrt2}{g}$, $x$ in place of $x/2$), and the printed prefactors require $g^3=8\sqrt2$'
             notes: 'Janus-type flow, asymptotically locally AdS$_7$ as $r\to1$; D2-D4 singularity as $r\to0$.'
             references: [DP17]
+          - id: ads3-flp-d2d4-ns5d6kk
+            name: 'AdS$_3\times S^3/\mathbb Z_k\times S^2$ over two intervals from D2-D4 branes ending on NS5-D6-KK (Faedo-Lozano-Petri)'
+            supercharges: 4
+            fields:
+              - 'ds^2=4\sqrt2kQ_{D4}H_{D6}^{-1/2}\big[ds^2(AdS_3)+ds^2(S^3/\mathbb Z_k)\big]+\sqrt2H_{D6}^{-1/2}H_{NS5}dz^2+\tfrac{1}{\sqrt2}H_{D6}^{1/2}H_{NS5}(d\rho^2+\rho^2ds^2(S^2)),\ e^\Phi=2^{3/4}H_{D6}^{-3/4}H_{NS5}^{1/2}'
+              - 'F_2=\tfrac{Q_{D6}}2\mathrm{vol}(S^2),\ H=-\partial_\rho H_{NS5}\rho^2dz\wedge\mathrm{vol}(S^2)+\tfrac12H_{D6}\partial_zH_{NS5}\rho^2d\rho\wedge\mathrm{vol}(S^2),\ F_4=8kQ_{D4}(\mathrm{vol}(AdS_3)+\mathrm{vol}(S^3/\mathbb Z_k))\wedge dz'
+              - '\nabla^2_{\mathbb R^3_\rho}H_{NS5}+\tfrac12H_{D6}\partial_z^2H_{NS5}=0,\ H_{D6}=Q_{D6}/\rho'
+            check: iia/ads/ads3-flp-d2d4-ns5d6kk.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level as printed, for a sample $z$-dependent solution of the PDE'
+            notes: 'Massless; $\mathcal N=(0,4)$. Related in [FLP20] to a domain wall asymptoting to AdS$_7/\mathbb Z_k$ (surface defects in 6d (1,0) theories).'
+            references: [FLP20]
           - id: ads3-d4d8-surface-defect
             name: 'AdS$_3\times S^2\times S^3\times I_r\times I_\xi$: surface defect in the D4–D8 system (Dibitetto–Petri)'
             supercharges: 8

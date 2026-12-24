@@ -3332,5 +3332,126 @@
   "expect": "fail",
   "source": "Dibitetto:2017klx (1707.06154) eqs. (7dSOL) and (brane_sol) with the AFRT ODEs (eq:oder); g=2^{7/6} and corrected F4 = -e^{2A-Phi0}(2 sqrt2/g X^4 sqrt(1-x^2) dy ^ *7F4 + x e^A F4)",
   "notes": "X^4 *7F4 is replaced by -(g/sqrt2) B3 using the self-duality condition. The prefactors sqrt2/g and 8sqrt2/g^3 match the unit-radius AFRT normalisation of the ODEs only for g^3=8 sqrt2."
+ },
+ {
+  "name": "Control: D2-D4 AdS3 with H_NS5 violating the PDE (no factor 1/2)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "name": "rho",
+    "range": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "kk": [
+    1,
+    2
+   ],
+   "Q4": [
+    0.5,
+    1
+   ],
+   "Q6": [
+    0.5,
+    1
+   ],
+   "h0": [
+    3,
+    4
+   ],
+   "h1": [
+    0.1,
+    0.3
+   ],
+   "q5": [
+    0.5,
+    1
+   ],
+   "cc": [
+    0.1,
+    0.3
+   ]
+  },
+  "definitions": {
+   "H6": "Q6/rho",
+   "H5": "h0+h1*z+q5/rho+cc*(z**2-Q6*rho)",
+   "vT": "sin(p1)*dp1*dp2",
+   "vA": "u**(-3)*dt*dx1*du",
+   "vS3": "sin(th)/8*dth*dph*dps"
+  },
+  "frame": "string",
+  "metric": "4*sqrt(2)*kk*Q4*H6**(-1/2)*((-dt**2+dx1**2+du**2)/u**2+(dth**2+sin(th)**2*dph**2+(dps+cos(th)*dph)**2)/4)+sqrt(2)*H6**(-1/2)*H5*dz**2+1/sqrt(2)*H6**(1/2)*H5*(drho**2+rho**2*(dp1**2+sin(p1)**2*dp2**2))",
+  "dilaton": "log(2**(3/4)*H6**(-3/4)*H5**(1/2))",
+  "F2": "Q6/2*vT",
+  "H": "(1)*(-diff(H5,rho)*rho**2*dz*vT+1/2*H6*diff(H5,z)*rho**2*drho*vT)",
+  "F4": "8*kk*Q4*((1)*vA*dz+(1)*vS3*dz)",
+  "expect": "fail",
+  "source": "Faedo:2020nol (2007.16167) eqs. (brane_metric_D2D4KKNS5D6_nh), (10d-motherbranesEOM_nh); sample H_NS5 = h0 + h1 z + q5/rho + c(z^2 - Q_D6 rho/2), which solves the PDE",
+  "notes": "Locally S3/Z_k is the unit S3 in Hopf coordinates; vol(S3) oriented as sin(th)/8 dth dph dpsi."
  }
 ]
