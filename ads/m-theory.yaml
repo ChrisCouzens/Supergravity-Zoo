@@ -599,6 +599,27 @@ dimensions:
         status: 'From the abstract of [LNRS20].'
         references: [LNRS20]
         solutions:
+          - id: ads3-m5-spindle-spindle
+            name: 'AdS$_3\times\Sigma_1\ltimes\Sigma_2$: M5-branes on a spindle fibred over a spindle (Cheung–Fry–Gauntlett–Sparks)'
+            supercharges: 2
+            fields:
+              - 'ds^2_7=(yP)^{1/5}\tfrac{4x}9\Big[ds^2(\mathrm{AdS}_3)+\tfrac9{4f}dx^2+\tfrac f{16x^3}d\psi^2+\tfrac9{16x}\tfrac yQdy^2+\tfrac9{4x}\tfrac QP\big(d\phi-\tfrac13(1-\tfrac ax)d\psi\big)^2\Big],\ f=4x^3-9x^2+6ax-a^2'
+              - 'A^{12}=\big(\tfrac{q_1}{h_1}-1\big)\big(d\phi-\tfrac13(1-\tfrac ax)d\psi\big),\ A^{34}=(1\leftrightarrow2),\ S^5=-\tfrac{8ay}{27}\mathrm{vol}(\mathrm{AdS}_3)+\tfrac{ayQ}{3x^2h_1h_2}dx\wedge d\psi\wedge d\phi'
+              - 'h_i=y^2+q_i,\ P=h_1h_2,\ Q=-y^3+\tfrac14P,\ e^{2\lambda_i}=(yP)^{2/5}/h_i;\quad \text{uplift on }S^4\text{ with the }U(1)^2\text{ formula of [CFGS22] app. A}'
+            check: m11/ads/ads3-m5-spindle-spindle.json
+            checked: '11d field equations pass at the $10^{-90}$ level at the quantised point $(m_-,m_+)=(3,1)$, $(n_-,n_+)=(3,1)$, $p_1=-1$, with the uplift formula as printed (scripts/uplift7d_u1sq.py)'
+            notes: 'Base spindle in the anti-twist class, fibre spindle in the twist class; obtained by uplifting the $D=5$ minimal AdS$_3\times$spindle solution through a consistent truncation on the fibre spindle.'
+            references: [CFGS22]
+          - id: ads3-m5-riemann-spindle
+            name: 'AdS$_3\times\Sigma_g\ltimes\Sigma_2$: M5-branes on a spindle fibred over a Riemann surface (Cheung–Fry–Gauntlett–Sparks)'
+            supercharges: 2
+            fields:
+              - 'ds^2_7=\tfrac49(yP)^{1/5}\Big[ds^2(\mathrm{AdS}_3)+\tfrac34ds^2(\Sigma_g)+\tfrac{9y}{16Q}dy^2+\tfrac{9Q}{4P}\big(d\phi-\tfrac23\omega\big)^2\Big],\ d\omega=-\mathrm{vol}(\Sigma_g),\ R(\Sigma_g)=-2'
+              - 'A^{12}=\big(\tfrac{q_1}{h_1}-1\big)\big(d\phi-\tfrac23\omega\big),\ A^{34}=(1\leftrightarrow2),\ S^5=\tfrac{8y}{27}\mathrm{vol}(\mathrm{AdS}_3)-\tfrac{2yQ}{3h_1h_2}d\phi\wedge\mathrm{vol}(\Sigma_g)'
+            check: m11/ads/ads3-m5-riemann-spindle.json
+            checked: '11d field equations pass at the $10^{-90}$ level at $(n_-,n_+)=(3,1)$, $p_1=-1$, with the uplift formula as printed'
+            notes: 'The fibration is well defined when $t$ in (5.4) of [CFGS22] is an integer.'
+            references: [CFGS22]
           - id: ads3-s2-cy3
             name: 'AdS$_3\times S^2\times\mathrm{CY}_3$'
             supercharges: 8

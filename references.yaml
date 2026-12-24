@@ -1707,3 +1707,13 @@ CKKL22:
   arxiv: "2204.13537"
   inspire: 2074204
   texkey: "Couzens:2022yjl"
+CFGS22:
+  authors: [K. C. M. Cheung, J. H. T. Fry, J. P. Gauntlett, J. Sparks]
+  title: M5-branes wrapped on four-dimensional orbifolds
+  journal: JHEP
+  volume: "08"
+  year: 2022
+  page: "082"
+  arxiv: "2204.02990"
+  inspire: 2064350
+  texkey: "Cheung:2022ilc"
