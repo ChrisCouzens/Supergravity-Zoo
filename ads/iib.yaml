@@ -73,6 +73,26 @@ dimensions:
         source: '[DGKU16], in the form of [DGU17a]. Global solutions: [DGU17a, DGU17b].'
         form_checked: true
         solutions:
+          - id: ads6-atd-bo
+            name: 'Abelian T-dual of the Brandhuber-Oz AdS$_6$ solution'
+            supercharges: 16
+            fields:
+              - 'ds^2=\frac{L^2W^2}{4}\big[9ds^2(AdS_6)+\sin^2\theta ds^2(S^2)\big]+\frac{4}{L^2W^2\sin^2\theta}\big(d\psi^2+\tfrac14L^4W^4\sin^2\theta d\theta^2\big),\ W=(m\cos\theta)^{-1/6}'
+              - 'e^{-\Phi}=\frac{3L^2}{4W^4}\sin\theta,\ B_2=\cos\xi\,d\psi\wedge d\phi,\ F_1=-m\,d\psi,\ F_3=\frac{5L^4}{8W^2}\sin^3\theta\,d\theta\wedge\mathrm{vol}(S^2)'
+            check: iib/ads/ads6-atd-bo.json
+            checked: 'all IIB equations (string frame) pass at the $10^{-90}$ level as printed'
+            notes: 'T-dual along the Hopf fibre of the $S^3\subset S^4$; D7/O7 and NS5 singularities.'
+            references: [LMM19]
+          - id: ads6-natd-bo
+            name: 'Non-Abelian T-dual of the Brandhuber-Oz AdS$_6$ solution'
+            supercharges: 16
+            fields:
+              - 'ds^2=\frac{L^2W^2}{4}\big[9ds^2(AdS_6)+\frac{r^2}{\Delta}\sin^2\theta ds^2(S^2)\big]+\frac{4}{L^2W^2\sin^2\theta}\big(dr^2+\tfrac14L^4W^4\sin^2\theta d\theta^2\big),\ \Delta=r^2+\big(\tfrac{LW\sin\theta}{2}\big)^4'
+              - 'e^{-\Phi}=\frac{3L^2}{4W^4}\sin\theta\sqrt\Delta,\ B_2=\frac{r^3}{\Delta}\mathrm{vol}(S^2),\ F_1=\frac{5L^4}{8W^2}\sin^3\theta d\theta+m\,r\,dr,\ F_3=\frac{L^4r^2\sin^3\theta}{16\cos\theta W^2\Delta}(10r\cos\theta d\theta+\sin\theta dr)\wedge\mathrm{vol}(S^2)'
+            check: iib/ads/ads6-natd-bo.json
+            checked: 'all IIB equations (string frame) pass at the $10^{-90}$ level after two sign corrections relative to [LMM19] eq. (AdS6\_sol\_NATD): the $m\,r\,dr$ term of $F_1$ and the $d\theta$ term of $F_3$ have the opposite sign to what is printed'
+            notes: 'NATD on the SU(2) of the $S^3\subset S^4$ (first found by Lozano, O Colgain, Rodriguez-Gomez, Sfetsos); completed in [LMM19] as a DGU solution on the upper half-plane.'
+            references: [LMM19]
           - id: ads6-dgku-local
             name: 'Local solution with polynomial $\mathcal A_\pm$'
             supercharges: 16

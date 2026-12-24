@@ -2018,3 +2018,13 @@ BDF21:
   arxiv: "2104.03970"
   inspire: 1857555
   texkey: "Balaguer:2021wjf"
+LMM19:
+  authors: [Y. Lozano, N. T. Macpherson, J. Montero]
+  title: AdS6 T-duals and type IIB AdS6 x S2 geometries with 7-branes
+  journal: JHEP
+  volume: "01"
+  year: 2019
+  page: "116"
+  arxiv: "1810.08093"
+  inspire: 1699229
+  texkey: "Lozano:2018pcp"
