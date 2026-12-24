@@ -2038,3 +2038,10 @@ BPT17:
   arxiv: "1704.07389"
   inspire: 1594924
   texkey: "Bah:2017wxp"
+Gre26:
+  authors: [C. M. Gregory]
+  title: Beyond the polynomial ansatz: regular AdS3 x M8 solutions of M-theory
+  year: 2026
+  arxiv: "2610.20853"
+  inspire: 3215513
+  texkey: "Gregory:2026tli"

@@ -630,6 +630,16 @@ dimensions:
             checked: '11d field equations pass at the $10^{-90}$ level at $(n_-,n_+)=(3,1)$, $p_1=-1$, with the uplift formula as printed'
             notes: 'The fibration is well defined when $t$ in (5.4) of [CFGS22] is an integer.'
             references: [CFGS22]
+          - id: ads3-gmmw20-reference
+            name: 'Regular AdS$_3\times M_8$ with $\mathcal N=(2,0)$: GMMW $S^2$ fibration over $S^2\times T^2\times T^2$ (Gregory reference solution)'
+            supercharges: 4
+            fields:
+              - 'ds^2=\omega^2\big[ds^2(AdS_3)+\sum_ih_ids^2(C_i)+f_3dr^2+f_4D\psi^2\big],\ h_i=-\frac{D}{4Q_i},\ f_3=-\frac{D}{16H},\ f_4=-\frac{HD}{P},\ \omega^6=\frac{4P}{D^2},\ D=2H^{\prime\prime}+R'
+              - '-H^{\prime2}+H(2H^{\prime\prime}+R)+\tfrac14P=0;\ \text{reference: }k=(1,0,0),\ Q_1=\tfrac18,\ Q_2=1+r,\ Q_3=2-r,\ H=\tfrac14r(1-r),\ r\in[0,1]'
+            check: m11/ads/ads3-gmmw20-reference.json
+            checked: '11d field equations pass at the $10^{-91}$ level as printed for the exact reference solution'
+            notes: 'Cohomogeneity-one GMMW ansatz; the $\psi$ circle closes smoothly at $r=0,1$. [Gre26] constructs regular non-polynomial deformations perturbatively around this solution.'
+            references: [Gre26]
           - id: ads3-m5-disc-disc
             name: 'AdS$_3\times$disc$\times$disc from M5-branes (Suh)'
             supercharges: 2
