@@ -455,6 +455,16 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-85}$ level, using the uplift of U$(1)^2$ $F(4)$ supergravity with the two-form $B$ of app. B of [CKKLS22] (scripts/uplift6d_f4.py)'
             notes: 'Static AdS$_2\times$spindle of 4d minimal gauged supergravity uplifted on a spindle via the consistent truncation of [CKKLS22]; the spindle $\mathbb{\Sigma}_2$ is fibred over $\mathbb{\Sigma}_1$ (orbifold Hirzebruch surface).'
             references: [CKKLS22]
+          - id: ads2-d4-riemann-spindle
+            name: 'AdS$_2\times\Sigma_{\mathfrak g}\ltimes\mathbb{\Sigma}_2$ from D4-branes, uplifted to massive IIA'
+            supercharges: 2
+            fields:
+              - 'ds^2_6=(y^2h_1h_2)^{1/4}\Big[\tfrac14ds^2(AdS_2)+\tfrac12ds^2(\Sigma_{\mathfrak g})+\frac{y^2}{F}dy^2+\frac{F}{h_1h_2}\big(dz-\tfrac{1}{2m}\omega\big)^2\Big],\ d\omega=-\mathrm{vol}(\Sigma_{\mathfrak g})'
+              - 'A_i=-\frac{y^3}{h_i}\big(dz-\tfrac{1}{2m}\omega\big),\ B=-\frac{1}{2m}y\,\mathrm{vol}(AdS_2),\ X_i=(y^2h_1h_2)^{3/8}h_i^{-1},\ F=m^2h_1h_2-y^4,\ h_i=y^3+q_i,\ 3m=2g'
+            check: iia/ads/ads2-d4-riemann-spindle.json
+            checked: 'all IIA equations pass at the $10^{-85}$ level as printed (scripts/uplift6d_f4.py with $B$)'
+            notes: 'Near-horizon AdS$_2\times\Sigma_{\mathfrak g}$ ($\mathfrak g>1$) of 4d minimal gauged supergravity uplifted on a spindle via the truncation of [CKKLS22].'
+            references: [CKKLS22]
           - id: ads2-d2-spindle
             name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
             supercharges: 2
