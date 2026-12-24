@@ -223,6 +223,16 @@ dimensions:
             checked: '11d field equations pass at the $10^{-120}$ level with $q_1,q_2$ sampled, with $\star_{11}G_4$ as in [FGMS21] (the checker takes the 7-form via G_dual); the relative sign of the $\star_7dX_a$ term is that of [GMMW06]-corrected uplift formulas'
             notes: 'Supersymmetry not realised by a topological twist; dual to 4d $\mathcal N=1$ SCFTs from M5-branes on $\mathbb{WCP}^1_{[n_-,n_+]}$.'
             references: [FGMS21]
+          - id: ads5-m5-disc
+            name: 'M5-branes on a disc (Bah–Bonetti–Minasian–Nardoni), in the parametrisation of Couzens–Kim–Kim–Lee'
+            supercharges: 16
+            fields:
+              - 'ds^2_7=(wP)^{1/5}\Big[4ds^2(\mathrm{AdS}_5)+\frac{w\,dw^2}{f}+\frac{f}{P}dz^2\Big],\ A_1=-\frac{s_1}{h_1}dz,\ A_2=0,\ X_i=\frac{(wP)^{2/5}}{h_i},\ h_1=w^2-s_1,\ h_2=w^2,\ P=h_1h_2,\ f=P-w^3'
+              - '-\tfrac14<s_1<0,\quad w\in[0,w_-],\ w_\pm=\tfrac12\big(1\pm\sqrt{1+4s_1}\big);\quad \text{uplift on }S^4'
+            check: m11/ads/ads5-m5-disc.json
+            checked: '11d field equations pass at the $10^{-90}$ level; the solution is the FGMS spindle solution with $q_2=0$ (map $w=y/4$, $s_1=-q_1/16$), sampled in the disc range'
+            notes: 'Same local solution as the M5 spindle, different global completion: an $\mathbb R^2/\mathbb Z_l$ point at $w=w_-$ and a singular boundary at $w=0$ (an irregular puncture). $\mathcal N=2$ (16 supercharges in total, counting superconformal ones). Dual to Argyres–Douglas theories; [CKKL22] adds a general regular puncture.'
+            references: [CKKL22]
           - id: gmsw-ke-s2xs2
             name: 'GMSW: $S^2$ bundle over KE$_4=S^2\times S^2$'
             supercharges: 8

@@ -1697,3 +1697,13 @@ DGP11:
   arxiv: "1112.4195"
   inspire: 1082096
   texkey: "Donos:2011pn"
+CKKL22:
+  authors: [C. Couzens, H. Kim, N. Kim, Y. Lee]
+  title: Holographic duals of M5-branes on an irregularly punctured sphere
+  journal: JHEP
+  volume: "07"
+  year: 2022
+  page: "102"
+  arxiv: "2204.13537"
+  inspire: 2074204
+  texkey: "Couzens:2022yjl"
