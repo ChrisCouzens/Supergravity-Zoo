@@ -1,0 +1,128 @@
+[
+ {
+  "name": "AdS2 x spindle x H3 from M5-branes: rotating 4d Einstein-Maxwell spindle uplifted via Pernici-Sezgin AdS4 x H3 (SLAG-3)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "w",
+    "range": [
+     -0.04,
+     0.04
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "rho",
+    "range": [
+     0.3,
+     2.6
+    ]
+   },
+   {
+    "name": "phi",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "jj": [
+    0.2,
+    0.3
+   ],
+   "qq": [
+    0.02,
+    0.06
+   ]
+  },
+  "definitions": {
+   "PP": "((w-qq)**2+jj**2/4)**2",
+   "ff": "PP-(1-jj**2)*w**2",
+   "hh": "-sqrt(1-jj**2)*(4*(w-qq)*(w+qq)-jj**2)/(4*(w-qq)**2+jj**2)",
+   "m1": "sin(th)*cos(ps)",
+   "m2": "sin(th)*sin(ps)",
+   "m3": "cos(th)",
+   "e1": "sqrt(2)*dx1/u",
+   "e2": "sqrt(2)*dx2/u",
+   "e3": "sqrt(2)*du/u",
+   "D1": "((cos(th)*cos(ps)*dth-sin(th)*sin(ps)*dps)+(1)*(-dx1/u)*m3)",
+   "D2": "((cos(th)*sin(ps)*dth+sin(th)*cos(ps)*dps)+(1)*(-dx2/u)*m3)",
+   "D3": "((-sin(th)*dth)+(1)*(dx1/u*m1+dx2/u*m2))",
+   "e3l": "2/(8+rho**2)",
+   "el": "e3l**(1/3)",
+   "K": "el**(-1/2)*sqrt(1-e3l*rho**2)",
+   "S": "(1-e3l*rho**2)",
+   "J3": "el**(-1)/8*(m1*(S*D2*D3-e2*e3/2)+m2*(S*D3*D1-e3*e1/2)+m3*(S*D1*D2-e1*e2/2))*2",
+   "what": "el**(-1/2)*(m1*e1+m2*e2+m3*e3)/sqrt(2)",
+   "X": "-1/8*d(sqrt(S)*el**(-1)*what)",
+   "Y": "-1/2*K*J3",
+   "AA": "hh*(dz+jj*r*dt)",
+   "F": "(jj*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))/(jj**2 + 4*(-qq + w)**2))*dt*dr+(8*jj*r*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) + jj*r*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)*dt*dw+(-8*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) - sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)*dw*dz",
+   "sF": "(-(4*jj*(8*jj*r*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) + jj*r*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)/(jj**2*r + 4*qq**2*r - 8*qq*r*w + 4*r*w**2) + (8*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) + sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)*(-4*jj**6 - 32*jj**4*qq**2 + 64*jj**4*qq*w - 96*jj**4*w**2 + 4*jj**4 - 64*jj**2*qq**4 + 256*jj**2*qq**3*w - 384*jj**2*qq**2*w**2 + 32*jj**2*qq**2 + 256*jj**2*qq*w**3 - 64*jj**2*qq*w - 64*jj**2*w**4 + 96*jj**2*w**2 + 64*qq**4 - 256*qq**3*w + 384*qq**2*w**2 - 256*qq*w**3 + 64*w**4)/(jj**6 + 12*jj**4*qq**2 - 24*jj**4*qq*w + 28*jj**4*w**2 + 48*jj**2*qq**4 - 192*jj**2*qq**3*w + 352*jj**2*qq**2*w**2 - 320*jj**2*qq*w**3 + 112*jj**2*w**4 - 16*jj**2*w**2 + 64*qq**6 - 384*qq**5*w + 960*qq**4*w**2 - 1280*qq**3*w**3 + 960*qq**2*w**4 - 64*qq**2*w**2 - 384*qq*w**5 + 128*qq*w**3 + 64*w**6 - 64*w**4))*sqrt(jj**4/16 + jj**2*qq**2/2 - jj**2*qq*w + jj**2*w**2/2 + qq**4 - 4*qq**3*w + 6*qq**2*w**2 - 4*qq*w**3 + w**4)*(jj**4 + 8*jj**2*qq**2 - 16*jj**2*qq*w + 24*jj**2*w**2 + 16*qq**4 - 64*qq**3*w + 96*qq**2*w**2 - 64*qq*w**3 + 16*w**4 - 16*w**2)/(2*(4*jj**2 + 16*qq**2 - 32*qq*w + 16*w**2)) + (4*jj*(-8*jj*r*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) - jj*r*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)*(jj**4 + 8*jj**2*qq**2 - 16*jj**2*qq*w + 24*jj**2*w**2 + 16*qq**4 - 64*qq**3*w + 96*qq**2*w**2 - 64*qq*w**3 + 16*w**4 - 16*w**2)/((4*jj**2 + 16*qq**2 - 32*qq*w + 16*w**2)*(jj**2*r + 4*qq**2*r - 8*qq*r*w + 4*r*w**2)) + (-8*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) - sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)*(jj**4 + 8*jj**2*qq**2 - 16*jj**2*qq*w + 24*jj**2*w**2 + 16*qq**4 - 64*qq**3*w + 96*qq**2*w**2 - 64*qq*w**3 + 16*w**4 - 16*w**2)*(-4*jj**6 - 32*jj**4*qq**2 + 64*jj**4*qq*w - 96*jj**4*w**2 + 4*jj**4 - 64*jj**2*qq**4 + 256*jj**2*qq**3*w - 384*jj**2*qq**2*w**2 + 32*jj**2*qq**2 + 256*jj**2*qq*w**3 - 64*jj**2*qq*w - 64*jj**2*w**4 + 96*jj**2*w**2 + 64*qq**4 - 256*qq**3*w + 384*qq**2*w**2 - 256*qq*w**3 + 64*w**4)/((4*jj**2 + 16*qq**2 - 32*qq*w + 16*w**2)*(jj**6 + 12*jj**4*qq**2 - 24*jj**4*qq*w + 28*jj**4*w**2 + 48*jj**2*qq**4 - 192*jj**2*qq**3*w + 352*jj**2*qq**2*w**2 - 320*jj**2*qq*w**3 + 112*jj**2*w**4 - 16*jj**2*w**2 + 64*qq**6 - 384*qq**5*w + 960*qq**4*w**2 - 1280*qq**3*w**3 + 960*qq**2*w**4 - 64*qq**2*w**2 - 384*qq*w**5 + 128*qq*w**3 + 64*w**6 - 64*w**4)))*sqrt(jj**4/16 + jj**2*qq**2/2 - jj**2*qq*w + jj**2*w**2/2 + qq**4 - 4*qq**3*w + 6*qq**2*w**2 - 4*qq*w**3 + w**4)/2)*dt*dr+(16*jj**2*r**2*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*sqrt(jj**4/16 + jj**2*qq**2/2 - jj**2*qq*w + jj**2*w**2/2 + qq**4 - 4*qq**3*w + 6*qq**2*w**2 - 4*qq*w**3 + w**4)/((jj**2 + 4*(-qq + w)**2)*(jj**2 + 4*qq**2 - 8*qq*w + 4*w**2)*(jj**2*r + 4*qq**2*r - 8*qq*r*w + 4*r*w**2)))*dt*dw+(-(4*jj*(8*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) + sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)/(jj**2*r + 4*qq**2*r - 8*qq*r*w + 4*r*w**2) - 4*(8*jj*r*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) + jj*r*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)/(jj**2*r**2 + 4*qq**2*r**2 - 8*qq*r**2*w + 4*r**2*w**2))*sqrt(jj**4/16 + jj**2*qq**2/2 - jj**2*qq*w + jj**2*w**2/2 + qq**4 - 4*qq**3*w + 6*qq**2*w**2 - 4*qq*w**3 + w**4)*(jj**4 + 8*jj**2*qq**2 - 16*jj**2*qq*w + 24*jj**2*w**2 + 16*qq**4 - 64*qq**3*w + 96*qq**2*w**2 - 64*qq*w**3 + 16*w**4 - 16*w**2)/(2*(4*jj**2 + 16*qq**2 - 32*qq*w + 16*w**2)) + (4*jj*(-8*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) - sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)*(jj**4 + 8*jj**2*qq**2 - 16*jj**2*qq*w + 24*jj**2*w**2 + 16*qq**4 - 64*qq**3*w + 96*qq**2*w**2 - 64*qq*w**3 + 16*w**4 - 16*w**2)/((4*jj**2 + 16*qq**2 - 32*qq*w + 16*w**2)*(jj**2*r + 4*qq**2*r - 8*qq*r*w + 4*r*w**2)) - 4*(-8*jj*r*w*sqrt(1 - jj**2)/(jj**2 + 4*(-qq + w)**2) - jj*r*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*(8*qq - 8*w)/(jj**2 + 4*(-qq + w)**2)**2)*(jj**4 + 8*jj**2*qq**2 - 16*jj**2*qq*w + 24*jj**2*w**2 + 16*qq**4 - 64*qq**3*w + 96*qq**2*w**2 - 64*qq*w**3 + 16*w**4 - 16*w**2)/((4*jj**2 + 16*qq**2 - 32*qq*w + 16*w**2)*(jj**2*r**2 + 4*qq**2*r**2 - 8*qq*r**2*w + 4*r**2*w**2)))*sqrt(jj**4/16 + jj**2*qq**2/2 - jj**2*qq*w + jj**2*w**2/2 + qq**4 - 4*qq**3*w + 6*qq**2*w**2 - 4*qq*w**3 + w**4)/2)*dr*dz+(-16*jj*r**2*sqrt(1 - jj**2)*(-jj**2 + (-4*qq + 4*w)*(qq + w))*sqrt(jj**4/16 + jj**2*qq**2/2 - jj**2*qq*w + jj**2*w**2/2 + qq**4 - 4*qq**3*w + 6*qq**2*w**2 - 4*qq*w**3 + w**4)/((jj**2 + 4*(-qq + w)**2)*(jj**2 + 4*qq**2 - 8*qq*w + 4*w**2)*(jj**2*r**2 + 4*qq**2*r**2 - 8*qq*r**2*w + 4*r**2*w**2)))*dw*dz",
+   "Dphi": "(dphi+(1)*AA)",
+   "ePh": "2**(1/10)",
+   "Dl": "(ePh**(-4)*(8+rho**2)/8)**(-5/6)",
+   "cc": "sqrt(1-rho**2/8)"
+  },
+  "metric": "Dl**(-2/5)*ePh**8*((sqrt(PP)*(-r**2*dt**2+dr**2/r**2+dw**2/ff+ff/PP*(dz+jj*r*dt)**2))+(dx1**2+dx2**2+du**2)/u**2)+Dl**(4/5)*(ePh**4*(cc**2*(D1**2+D2**2+D3**2)+rho**2/(64*cc**2)*drho**2)+ePh**(-6)*(drho**2+rho**2*Dphi**2)/8)",
+  "G": "2*Dphi*d(K*J3)+4*F*Y+4*sF*X",
+  "expect": "pass",
+  "source": "Couzens:2022yiv, sec. 4; metric rebuilt from the S4 uplift (agrees with the printed metric)",
+  "notes": "H3 in upper half space with R_mn=-g. The printed G is 4 times too small (fixed by the vacuum). X is not printed for this solution: X = -(1/8) d[sqrt(1-e^{3l}rho^2) e^{-l} what], what = e^{-l/2} mu.e/sqrt2, fixed by the 11d Maxwell equation. A enters as dphi + A."
+ }
+]

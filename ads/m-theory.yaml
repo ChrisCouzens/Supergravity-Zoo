@@ -685,6 +685,18 @@ dimensions:
             checked: '11d field equations pass at the $10^{-119}$ level with $b,\mathcal C$ sampled ($g=\tfrac14$, $y>y_1$), with the uplift formula of [Suh21b] as printed (one relative orientation sign of the $\star_4$ terms)'
             notes: 'Disc with an $\mathbb R^2/\mathbb Z_l$ orbifold point; the $D=4$ singularity at $y\to\infty$ is resolved in 11d.'
             references: [Suh21b]
+          - id: ads2-m5-spindle-h3
+            name: 'AdS$_2\ltimes$spindle$\times\mathbb H^3$ from M5-branes (Couzens–Stemerdink)'
+            supercharges: 2
+            fields:
+              - 'ds^2_4=\sqrt{P}\big[-r^2dt^2+\tfrac{dr^2}{r^2}+\tfrac{dw^2}{f}+\tfrac{f}{P}(dz+jr\,dt)^2\big],\ A=h(w)(dz+jr\,dt)\ \text{(as for the D2 spindle)}'
+              - 'ds^2_{11}=\Delta^{-2/5}e^{8\Phi}\big(ds^2_4+\tfrac12ds^2(\mathbb H^3)\big)+\Delta^{4/5}\big[e^{4\Phi}DY^aDY^a+e^{-6\Phi}DY^{\hat a}DY^{\hat a}\big],\ e^{10\Phi}=2,\ D\phi=d\phi+A'
+              - 'G=2\,D\phi\wedge d\big[e^{-\lambda/2}\sqrt{1-e^{3\lambda}\rho^2}J_3\big]+4F\wedge Y+4\star_4F\wedge X,\ e^{3\lambda}=\tfrac2{8+\rho^2}'
+              - 'Y=-\tfrac12e^{-\lambda/2}\sqrt{1-e^{3\lambda}\rho^2}J_3,\quad X=-\tfrac18d\big[\sqrt{1-e^{3\lambda}\rho^2}\,e^{-3\lambda/2}\mu^ae^a_{\mathbb H^3}/\sqrt2\big]'
+            check: m11/ads/ads2-m5-spindle-h3.json
+            checked: '11d equations pass at the $10^{-89}$ level with $j,q$ sampled. The printed $G$ of the AdS$_4\times\mathbb H^3$ seed is 4 times too small; $X$ is not printed for this case and was fixed by the 11d Maxwell equation.'
+            notes: 'Pernici–Sezgin AdS$_4\times\mathbb H^3$ (M5 on SLAG-3) with the 4d Einstein–Maxwell spindle via the Einstein–Maxwell truncation; anti-twist.'
+            references: [CS22]
           - id: ads2-q111-betti
             name: 'AdS$_2\times\Sigma\times Q^{1,1,1}$ with Betti multiplets'
             supercharges: 4
