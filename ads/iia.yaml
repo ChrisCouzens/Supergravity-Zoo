@@ -217,6 +217,24 @@ dimensions:
         summary: 'AdS$_2$ solutions from reducing AdS$_3\times S^3/\mathbb Z_k\times CY_2$ and their massive extensions [LNRS20]; IIA and massive IIA horizons [GGKP14, GGKP14b].'
         status: 'From the abstracts of [LNRS20], [GGKP14] and [GGKP14b].'
         references: [LNRS20, GGKP14, GGKP14b]
+      - susy: 2
+        name: 'D2-branes on a spindle'
+        summary: 'The rotating, anti-twisted AdS$_2\times$spindle solution of 4d minimal gauged supergravity uplifted on a topological $S^6$ to massive IIA, via the ISO(7) consistent truncation [CS22].'
+        status: 'Checked; see the solution record.'
+        references: [CS22]
+        solutions:
+          - id: ads2-d2-spindle
+            name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
+            supercharges: 2
+            fields:
+              - 'ds^2_4=\sqrt{P}\big[-r^2dt^2+\tfrac{dr^2}{r^2}+\tfrac{dw^2}{f}+\tfrac{f}{P}(dz+jr\,dt)^2\big],\quad A=h(w)(dz+jr\,dt)'
+              - 'P=\big[(w-q)^2+\tfrac{j^2}4\big]^2,\quad f=P-(1-j^2)w^2,\quad h=-\sqrt{1-j^2}\,\frac{4(w-q)(w+q)-j^2}{4(w-q)^2+j^2}'
+              - 'ds^2_{10}=L^2(2+\cos^2\alpha)^{1/8}\sqrt{1+\cos^2\alpha}\big[\tfrac13ds^2_4+\tfrac12d\alpha^2+\tfrac{3\sin^2\alpha}{4+2\cos^2\alpha}\hat\eta^2+\tfrac{\sin^2\alpha}{1+\cos^2\alpha}ds^2(\mathrm{KE}_4)\big],\ \hat\eta=d\psi+\sigma+\tfrac13A'
+              - '\text{dilaton, }H_3,F_0,F_2,F_4\text{ as in [CS22] sec. 3}'
+            check: iia/ads/ads2-d2-spindle.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level (Einstein frame, KE$_4=S^2\times S^2$, $L=1$, $j,q,m$ sampled). This solution has $H\wedge\star F_4\neq0$ and fixed the sign $S_2=-1$ in zoo/iia.py.'
+            notes: 'Anti-twist; $w\in[w_-,w_+]$ between the middle roots of $f$, with the spindle data fixing $q$ in terms of $n_\pm$ and $j$.'
+            references: [CS22]
     examples:
       - {name: 'Reductions of the M-string solutions', references: [LNRS20]}
     references: [LNRS20, GGKP14, GGKP14b, BGP15, LMP24, MP25]

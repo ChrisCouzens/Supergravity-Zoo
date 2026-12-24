@@ -18,7 +18,9 @@ Equations checked (F_MF_N = F_{M P..}F_N^{P..}, F^2 = F_{M..}F^{M..}):
     Bianchi   dm = 0, dH = 0, dF2 = m H, dF4 = H ^ F2
 
 The m-term and F4^F4 term in the H equation are fixed by integrability with the Bianchi identities.
-S2 = +1 follows from varying C1 in the action with F4 = dC3 - H^C1. S1 multiplies the two terms with one
+S2 = -1 is fixed numerically by the D2-brane spindle uplift (iia/ads/ads2-d2-spindle.json), the first
+calibration solution with H^*F4 != 0; a naive reading of the action had suggested +1 (the relative sign
+depends on the orientation/Hodge-star convention of zoo/iib.py). S1 multiplies the two terms with one
 Hodge star fewer than the rest, so its sign is equivalent to the orientation sigma (both are tried); we
 take S1 = +1. S3 = +1 is fixed by scripts/calibrate_iia.py on the (0,4) black string chain, whose 11d lift
 passes the 11d checker; the D8-brane calibrates the Romans-mass terms. The Hodge star is that of zoo/iib.py; sigma = +-1 is tried as there.
@@ -29,7 +31,7 @@ import sympy as sp
 from zoo import iib
 from zoo.iib import N, TOL, DPS, DPS_NUMERIC, Form, Geo, add, scale, wedge, residual, ext_d, _draw, load_json
 
-S1, S2, S3 = 1, 1, 1      # fixed by calibration
+S1, S2, S3 = 1, -1, 1     # fixed by calibration
 KEYS = ('F2', 'H', 'F4')
 
 
