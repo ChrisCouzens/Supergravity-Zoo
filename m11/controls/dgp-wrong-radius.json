@@ -1,0 +1,126 @@
+[
+ {
+  "name": "Control: DGP AdS2xR2 with AdS2 radius 1% off",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "xi",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "vp",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p3",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p4",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "X1": [
+    0.55,
+    0.75
+   ],
+   "X2": [
+    0.5,
+    1.1
+   ]
+  },
+  "definitions": {
+   "PP": "1/(X1*X2)",
+   "S": "X1+X2",
+   "aa": "X1**2+X2**2",
+   "ss": "S+sqrt(2*S**2-2*aa+4*PP)",
+   "X3": "(ss+sqrt(ss**2-4*PP))/2",
+   "X4": "(ss-sqrt(ss**2-4*PP))/2",
+   "St": "X1+X2+X3+X4",
+   "LL": "1.01*sqrt(2)/St",
+   "q1": "X1*(-2*X1+St)/2",
+   "q2": "X2*(-2*X2+St)/2",
+   "q3": "X3*(-2*X3+St)/2",
+   "q4": "X4*(-2*X4+St)/2",
+   "m4": "sin(xi)",
+   "m1": "cos(xi)*sin(vp)",
+   "m2": "cos(xi)*cos(vp)*sin(ps)",
+   "m3": "cos(xi)*cos(vp)*cos(ps)",
+   "Dl": "X1*m1**2+X2*m2**2+X3*m3**2+X4*m4**2",
+   "D1": "dp1+q1*x1*dx2",
+   "D2": "dp2+q2*x1*dx2",
+   "D3": "dp3+q3*x1*dx2",
+   "D4": "dp4+q4*x1*dx2",
+   "vA": "LL**2*cosh(r)*dt*dr",
+   "vol4": "vA*dx1*dx2",
+   "sF": "(1)*vA/2",
+   "G4": "sqrt(2)*(X1*(X1*m1**2-Dl)+X2*(X2*m2**2-Dl)+X3*(X3*m3**2-Dl)+X4*(X4*m4**2-Dl))*vol4+2*sqrt(2)*(d(m1**2)*D1*q1/X1**2+d(m2**2)*D2*q2/X2**2+d(m3**2)*D3*q3/X3**2+d(m4**2)*D4*q4/X4**2)*sF"
+  },
+  "metric": "Dl**(2/3)*(LL**2*(-cosh(r)**2*dt**2+dr**2)+dx1**2+dx2**2)+2*Dl**(-1/3)*(((-sin(xi)*sin(vp)*dxi+cos(xi)*cos(vp)*dvp)**2+m1**2*D1**2)/X1+((-sin(xi)*cos(vp)*sin(ps)*dxi-cos(xi)*sin(vp)*sin(ps)*dvp+cos(xi)*cos(vp)*cos(ps)*dps)**2+m2**2*D2**2)/X2+((-sin(xi)*cos(vp)*cos(ps)*dxi-cos(xi)*sin(vp)*cos(ps)*dvp-cos(xi)*cos(vp)*sin(ps)*dps)**2+m3**2*D3**2)/X3+((cos(xi)*dxi)**2+m4**2*D4**2)/X4)",
+  "G": "G4",
+  "expect": "fail",
+  "source": "Donos:2011pn (1112.4195), sec. 5.2, eqs. (expqs), (susyconq); uplift of Cvetic:1999xp with g^2=1/2, F_CLP = 2 sqrt2 F",
+  "notes": "X1,X2 free; X3,X4 solve prod X=1 and 2 sum X^2=(sum X)^2 (one branch). q_i = X_i(-2X_i+sum X)/2, L=sqrt2/sum X."
+ }
+]

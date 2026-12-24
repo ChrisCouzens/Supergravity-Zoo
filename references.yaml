@@ -1687,3 +1687,13 @@ CS22:
   arxiv: "2207.06449"
   inspire: 2112467
   texkey: "Couzens:2022yiv"
+DGP11:
+  authors: [A. Donos, J. P. Gauntlett, C. Pantelidou]
+  title: Magnetic and Electric AdS Solutions in String- and M-Theory
+  journal: Class. Quant. Grav.
+  volume: "29"
+  year: 2012
+  page: "194006"
+  arxiv: "1112.4195"
+  inspire: 1082096
+  texkey: "Donos:2011pn"

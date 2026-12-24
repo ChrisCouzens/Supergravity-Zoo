@@ -696,6 +696,16 @@ dimensions:
             checked: '11d field equations pass at the $10^{-119}$ level with $b,\mathcal C$ sampled ($g=\tfrac14$, $y>y_1$), with the uplift formula of [Suh21b] as printed (one relative orientation sign of the $\star_4$ terms)'
             notes: 'Disc with an $\mathbb R^2/\mathbb Z_l$ orbifold point; the $D=4$ singularity at $y\to\infty$ is resolved in 11d.'
             references: [Suh21b]
+          - id: ads2-dgp-r2
+            name: 'Magnetic AdS$_2\times\mathbb R^2$ from M2-branes (Donos–Gauntlett–Pantelidou)'
+            supercharges: 4
+            fields:
+              - 'ds^2_4=L^2ds^2(\mathrm{AdS}_2)+dx_1^2+dx_2^2,\quad F^i=\tfrac12q^i\,dx_1\wedge dx_2,\quad X_i=\bar X_i\ \text{constant},\ \prod_i\bar X_i=1'
+              - '2\sum_i\bar X_i^2=\Big(\sum_i\bar X_i\Big)^2,\quad 2q_i=\bar X_i\Big(-2\bar X_i+\sum_j\bar X_j\Big),\quad L^{-1}=\tfrac1{\sqrt2}\sum_i\bar X_i;\quad \text{uplift on }S^7\text{ [CLP99-type]}'
+            check: m11/ads/ads2-dgp-r2.json
+            checked: '11d field equations pass at the $10^{-88}$ level on the two-parameter supersymmetric locus (one branch, $\bar X_1,\bar X_2$ sampled), with the dictionary $g^2=\tfrac12$, $F_{\rm CLP}=2\sqrt2F$ given in [DGP11]'
+            notes: 'Two Poincaré supercharges enhanced to four at the fixed point; $\mathbb R^2$ can be quotiented to $T^2$. Contains the SU(3)$\times$U(1)$^2$-invariant point $\bar X^4=-1+2/\sqrt3$. IR end of a domain wall from AdS$_4$.'
+            references: [DGP11]
           - id: ads2-m5-spindle-h3
             name: 'AdS$_2\ltimes$spindle$\times\mathbb H^3$ from M5-branes (Couzens–Stemerdink)'
             supercharges: 2
