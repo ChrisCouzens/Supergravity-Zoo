@@ -347,6 +347,16 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-91}$ level (CY$_2=T^4$, $H_2=0$, constants sampled) as published'
             notes: 'Double analytic continuation of the small $(0,4)$ AdS$_3$ class I.'
             references: [LNRS21]
+          - id: ads2-weakg2-branch1
+            name: 'AdS$_2\times M_7\times I$ with $M_7$ weak $G_2$, branch 1 (Macpherson–Passias), on $M_7=S^7$'
+            supercharges: 16
+            fields:
+              - '\frac{ds^2_{\rm str}}{L^2}=\frac{\sqrt{h^{\prime\prime}h^3}}{8\Lambda}ds^2(\mathrm{AdS}_2)+\tfrac18\sqrt{\tfrac{h^{\prime\prime}}h}dr^2+\sqrt{\tfrac h{h^{\prime\prime}}}ds^2(M_7),\ \Lambda=2hh^{\prime\prime}-h^{\prime2},\ e^{-\Phi}=\frac{\sqrt\Lambda}{c_0L^3}\Big(\frac{h^{\prime\prime}}h\Big)^{3/4}'
+              - 'B=-\tfrac{L^2}{8\sqrt2}\Big(r-\ell+\tfrac{hh^\prime}\Lambda\Big)\mathrm{vol}(\mathrm{AdS}_2),\ F_0=\tfrac4{c_0L^4}h^{\prime\prime\prime},\ F_2-BF_0=\tfrac1{2\sqrt2c_0L^2}\big((r-\ell)h^{\prime\prime\prime}-h^{\prime\prime}\big)\mathrm{vol}(\mathrm{AdS}_2),\ h^{\prime\prime\prime\prime}=0'
+            check: iia/ads/ads2-weakg2-branch1.json
+            checked: 'all IIA equations pass at the $10^{-91}$ level for a generic cubic $h$ on $M_7=S^7$ (16 supercharges there), as published'
+            notes: 'Same local family as the D0–F1–D8 solutions in another parametrisation. Branch 2, with $F_4=d(h^\prime\Phi_3)$, needs an explicit weak $G_2$ three-form and is not yet checked.'
+            references: [MP26, DP18]
           - id: ads2-d2-spindle
             name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
             supercharges: 2

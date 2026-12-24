@@ -1844,3 +1844,10 @@ AGRS26:
   arxiv: "2612.22035"
   inspire: 3242825
   texkey: "Arboleya:2026zyn"
+MP26:
+  authors: [N. T. Macpherson, A. Passias]
+  title: AdS2 from Type IIA on weak G2 manifolds
+  year: 2026
+  arxiv: "2610.27093"
+  inspire: 3216800
+  texkey: "Macpherson:2026ueu"

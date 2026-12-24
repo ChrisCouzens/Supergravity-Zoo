@@ -1467,5 +1467,127 @@
   "F4": "(-d(up*uu/(2*h4))+2*h8*dr)*vS-b4*dy1*dy2*dy3*dy4",
   "expect": "fail",
   "source": "Lozano:2020sae (2011.13932) eqs. (2.1), (2.2) with H2=0, h4=h4(rho); CY2=T4"
+ },
+ {
+  "name": "Control: weak G2 branch 1 with F0 coefficient 4 -> 4.4",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.3,
+     0.8
+    ]
+   },
+   {
+    "name": "q1",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q2",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q3",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q4",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q5",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q6",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "q7",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "a0": [
+    0.9,
+    1.1
+   ],
+   "a1": [
+    0.1,
+    0.2
+   ],
+   "a2": [
+    0.9,
+    1.1
+   ],
+   "a3": [
+    0.05,
+    0.1
+   ],
+   "ll": [
+    0,
+    0.2
+   ],
+   "c0": [
+    0.8,
+    1.2
+   ],
+   "LL": [
+    0.8,
+    1.2
+   ]
+  },
+  "definitions": {
+   "hh": "a0+a1*r+a2*r**2+a3*r**3",
+   "h1": "diff(hh,r)",
+   "h2": "diff(hh,r,2)",
+   "h3": "diff(hh,r,3)",
+   "La": "2*hh*h2-h1**2",
+   "vA": "cosh(x)*dt*dx",
+   "B": "-LL**2/(8*sqrt(2))*(r-ll+hh*h1/La)*vA"
+  },
+  "frame": "string",
+  "metric": "LL**2*(sqrt(h2*hh**3)/(8*La)*(-cosh(x)**2*dt**2+dx**2)+1/8*sqrt(h2/hh)*dr**2+sqrt(hh/h2)*(dq1**2+sin(q1)**2*(dq2**2+sin(q2)**2*(dq3**2+sin(q3)**2*(dq4**2+sin(q4)**2*(dq5**2+sin(q5)**2*(dq6**2+sin(q6)**2*dq7**2)))))))",
+  "dilaton": "-log(sqrt(La)/(c0*LL**3)*(h2/hh)**(3/4))",
+  "F0": "4.4/(c0*LL**4)*h3",
+  "H": "d(B)",
+  "F2": "1/(2*sqrt(2)*c0*LL**2)*((r-ll)*h3-h2)*vA+4/(c0*LL**4)*h3*B",
+  "expect": "fail",
+  "source": "Macpherson:2026ueu (2610.27093) eqs. (2.2)-(2.3), M7 = unit S7"
  }
 ]
