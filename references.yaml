@@ -1958,3 +1958,13 @@ CM26:
   arxiv: "2511.19624"
   inspire: 3086361
   texkey: "Conti:2025rfd"
+DP17:
+  authors: [G. Dibitetto, N. Petri]
+  title: 6d surface defects from massive type IIA
+  journal: JHEP
+  volume: "01"
+  year: 2018
+  page: "039"
+  arxiv: "1707.06154"
+  inspire: 1610649
+  texkey: "Dibitetto:2017klx"

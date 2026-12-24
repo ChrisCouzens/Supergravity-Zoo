@@ -361,6 +361,16 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-90}$ level for $h=A\rho+B-\tfrac{A^2}6|z|^2$ (localised in $z$), for $h=\sqrt{a+b\rho}$, and for the massless $(4,4)$ case, as published'
             notes: 'The general solution of the Imamura-type PDE is not known in closed form; the $T^3$ case with $F_0\neq0$ lives in Type I$^\prime$.'
             references: [LMPR22b]
+          - id: ads3-d2d4-surface-defect-7d
+            name: 'AdS$_3\times S^3$ surface defect in 6d $(1,0)$ theories from minimal 7d supergravity (Dibitetto-Petri), uplifted to massive IIA'
+            supercharges: 8
+            fields:
+              - 'ds^2_7=e^{2U}(ds^2(AdS_3)+ds^2(S^3))+e^{2V}dr^2,\ e^{2U}=\frac{2^{-1/4}}{\sqrt g}\sqrt{\frac{r}{1-r^5}},\ e^{2V}=\frac{25}{2g^2}\frac{r^6}{(1-r^5)^2},\ X=r,\ B_3=k(\mathrm{vol}(AdS_3)+\mathrm{vol}(S^3)),\ k=-\frac{2^{1/4}}{g^{3/2}}\sqrt{\frac{r^5}{1-r^5}}'
+              - 'F_4^{(10)}=-e^{2A-\Phi_0}\big(\tfrac{2\sqrt2}{g}X^4\sqrt{1-x^2}\,dy\wedge\star_7\mathcal F_4+x\,e^A\mathcal F_4\big),\ g^3=8\sqrt2,\ (A,x,\Phi_0)(y)\ \text{AFRT}'
+            check: iia/ads/ads3-d2d4-surface-defect-7d.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level, with the AFRT ODEs integrated numerically, after two corrections to the printed uplift (eq. brane\_sol): $F_4$ is twice the printed second term and half the printed first term ($\tfrac{2\sqrt2}{g}$ in place of $\tfrac{4\sqrt2}{g}$, $x$ in place of $x/2$), and the printed prefactors require $g^3=8\sqrt2$'
+            notes: 'Janus-type flow, asymptotically locally AdS$_7$ as $r\to1$; D2-D4 singularity as $r\to0$.'
+            references: [DP17]
           - id: ads3-d4d8-surface-defect
             name: 'AdS$_3\times S^2\times S^3\times I_r\times I_\xi$: surface defect in the D4–D8 system (Dibitetto–Petri)'
             supercharges: 8

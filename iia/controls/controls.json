@@ -3197,5 +3197,140 @@
   "H": "(1)*(-3)*LL**3*sqrt(D)/ll*sin(al)**3*sin(th)/(4*sqrt(D))*dth*dph*dal",
   "F2": "(1)*2*k1*k2*ll/D**(3/2)*sin(th)/(4*sqrt(D))*dth*dph",
   "expect": "fail"
+ },
+ {
+  "name": "Control: 7d surface defect with F4 as printed",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "a1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a3",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.3,
+     0.8
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0,
+     0.3
+    ]
+   },
+   {
+    "name": "b1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "b2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "mm": [
+    0.5,
+    1
+   ],
+   "A0": [
+    0,
+    0.3
+   ],
+   "x0": [
+    -0.3,
+    0.3
+   ],
+   "P00": [
+    -0.3,
+    0
+   ]
+  },
+  "odes": [
+   {
+    "variable": "y",
+    "equations": {
+     "P0": "1/4*exp(-A)/sqrt(1-xx**2)*(12*xx+(2*xx**2-5)*mm*exp(A+P0))",
+     "xx": "-1/2*exp(-A)*sqrt(1-xx**2)*(4+xx*mm*exp(A+P0))",
+     "A": "1/4*exp(-A)/sqrt(1-xx**2)*(4*xx-mm*exp(A+P0))"
+    },
+    "initial": {
+     "at": 0,
+     "values": {
+      "P0": "P00",
+      "xx": "x0",
+      "A": "A0"
+     }
+    }
+   }
+  ],
+  "definitions": {
+   "gg": "2**(7/6)",
+   "X": "r",
+   "e2U": "2**(-1/4)/sqrt(gg)*sqrt(r/(1-r**5))",
+   "e2V": "25/(2*gg**2)*r**6/(1-r**5)**2",
+   "k": "(1)*(-2**(1/4)/gg**(3/2))*sqrt(r**5/(1-r**5))",
+   "vol12": "u**(-3)*dt*dx1*du",
+   "vol3": "sin(a1)**2*sin(a2)*da1*da2*da3",
+   "vol2": "sin(b1)*db1*db2",
+   "psi": "cos(b1)/2*db2",
+   "w": "X**5*(1-xx**2)+xx**2",
+   "F7": "d(k*(vol12+vol3))",
+   "XsF": "-(gg/sqrt(2))*k*(vol12+vol3)"
+  },
+  "frame": "string",
+  "metric": "sqrt(2)/gg*X**(-1/2)*exp(2*A)*(e2U*((-dt**2+dx1**2+du**2)/u**2+da1**2+sin(a1)**2*(da2**2+sin(a2)**2*da3**2))+e2V*dr**2)+X**(5/2)*(dy**2+(1-xx**2)/(16*w)*exp(2*A)*(db1**2+sin(b1)**2*db2**2))",
+  "dilaton": "1/2*log(8*sqrt(2)/gg**3*X**(5/2)/w)+P0",
+  "F0": "mm",
+  "H": "d(1/(sqrt(2)*gg**3)*exp(2*A)*xx*sqrt(1-xx**2)/w*vol2-4*sqrt(2)/gg**3*exp(A)*dy*psi)",
+  "F2": "exp(A-P0)*sqrt(1-xx**2)*(-1/4+mm/(sqrt(2)*gg**3*w)*exp(A+P0)*xx)*vol2",
+  "F4": "-exp(2*A-P0)*(4*sqrt(2)/gg*sqrt(1-xx**2)*dy*XsF+xx/2*exp(A)*F7)",
+  "expect": "fail",
+  "source": "Dibitetto:2017klx (1707.06154) eqs. (7dSOL) and (brane_sol) with the AFRT ODEs (eq:oder); g=2^{7/6} and corrected F4 = -e^{2A-Phi0}(2 sqrt2/g X^4 sqrt(1-x^2) dy ^ *7F4 + x e^A F4)",
+  "notes": "X^4 *7F4 is replaced by -(g/sqrt2) B3 using the self-duality condition. The prefactors sqrt2/g and 8sqrt2/g^3 match the unit-radius AFRT normalisation of the ODEs only for g^3=8 sqrt2."
  }
 ]
