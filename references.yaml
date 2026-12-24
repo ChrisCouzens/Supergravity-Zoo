@@ -1764,3 +1764,13 @@ LMPR22b:
   arxiv: "2206.13541"
   inspire: 2102681
   texkey: "Lozano:2022ouq"
+LNRS21:
+  authors: [Y. Lozano, C. Nunez, A. Ramirez, S. Speziali]
+  title: AdS2 duals to ADHM quivers with Wilson lines
+  journal: JHEP
+  volume: "03"
+  year: 2021
+  page: "145"
+  arxiv: "2011.13932"
+  inspire: 1834012
+  texkey: "Lozano:2020sae"

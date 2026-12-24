@@ -326,6 +326,17 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-88}$ level ($m,g_s,c_i$ sampled). The closed form $G(\zeta)$ printed in [DP18] (and its ODE, whose denominator should be $2\zeta(G+4\zeta)$) does not solve the equations; the $\alpha$ parametrisation of the same paper does'
             notes: '$\mathfrak{osp}(8|2)$; double analytic continuation of the AdS$_7$ solutions.'
             references: [DP18]
+          - id: ads2-lnrs-adhm
+            name: 'AdS$_2\times S^3\times\mathrm{CY}_2\times I$: ADHM quivers with Wilson lines (Lozano–Núñez–Ramírez–Speziali)'
+            supercharges: 8
+            fields:
+              - 'ds^2_{\rm str}=\frac u{\sqrt{h_4h_8}}\Big(\frac{h_4h_8}{4h_4h_8-u^{\prime2}}ds^2(\mathrm{AdS}_2)+ds^2(S^3)\Big)+\sqrt{\tfrac{h_4}{h_8}}ds^2(\mathrm{CY}_2)+\frac{\sqrt{h_4h_8}}ud\rho^2,\ e^{-\Phi}=\frac{h_8^{3/4}\sqrt{4h_4h_8-u^{\prime2}}}{2h_4^{1/4}\sqrt u}'
+              - 'H=-\tfrac12d\Big(\rho+\frac{uu^\prime}{4h_4h_8-u^{\prime2}}\Big)\wedge\mathrm{vol}(\mathrm{AdS}_2),\ F_0=h_8^\prime,\ F_2=-\tfrac12\Big(h_8+\frac{h_8^\prime u^\prime u}{4h_8h_4-u^{\prime2}}\Big)\mathrm{vol}(\mathrm{AdS}_2)'
+              - 'F_4=\Big(-d\big(\tfrac{u^\prime u}{2h_4}\big)+2h_8d\rho\Big)\wedge\mathrm{vol}(S^3)-\partial_\rho h_4\mathrm{vol}(\mathrm{CY}_2),\quad h_4,h_8,u\ \text{linear}'
+            check: iia/ads/ads2-lnrs-adhm.json
+            checked: 'all IIA equations pass at the $10^{-91}$ level (CY$_2=T^4$, $H_2=0$, constants sampled) as published'
+            notes: 'Double analytic continuation of the small $(0,4)$ AdS$_3$ class I.'
+            references: [LNRS21]
           - id: ads2-d2-spindle
             name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
             supercharges: 2
