@@ -209,6 +209,17 @@ dimensions:
         summary: 'The start of a classification of $\mathcal N=2$ solutions of massive IIA with SU(2) structure. Assuming the internal space is complex, the problem reduces to a Riccati ODE, solved analytically, giving many new families, including ones with localised O8-planes and conical Calabi–Yau singularities [PPT18]. Adding Romans mass to ABJM gives solutions with various amounts of supersymmetry [GT09].'
         status: 'From the abstracts of [PPT18] and [GT09].'
         references: [PPT18, GT09]
+        solutions:
+          - id: ads4-gjv-n2
+            name: 'AdS$_4\times S^6$ with $\mathcal N=2$ and SU(3)$\times$U(1) symmetry (Guarino–Jafferis–Varela)'
+            supercharges: 8
+            fields:
+              - 'ds^2_E=L^2(3+\cos2\alpha)^{1/2}(5+\cos2\alpha)^{1/8}\Big[ds^2(\mathrm{AdS}_4)+\tfrac32d\alpha^2+\tfrac{6\sin^2\alpha}{3+\cos2\alpha}ds^2(\mathbb{CP}^2)+\tfrac{9\sin^2\alpha}{5+\cos2\alpha}\boldsymbol\eta^2\Big]'
+              - 'e^\phi=e^{\phi_0}\tfrac{(5+\cos2\alpha)^{3/4}}{3+\cos2\alpha},\ F_0=\tfrac1{\sqrt3L}e^{-5\phi_0/4},\ H=24\sqrt2L^2e^{\phi_0/2}\tfrac{\sin^3\alpha}{(3+\cos2\alpha)^2}\boldsymbol J\wedge d\alpha;\ F_2,F_4\ \text{as in [GJV15]}'
+            check: iia/ads/ads4-gjv-n2.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level ($L,\phi_0$ sampled), Einstein frame, as published'
+            notes: 'Dual to $\mathcal N=2$ SU($N$)$_k$ Chern–Simons-matter theory; $\mathbb{CP}^2$ may be replaced by any KE$_4^+$. Also the AdS$_4$ vacuum of the D2-brane spindle uplift.'
+            references: [GJV15]
       - susy: 4
         name: '3d $\mathcal N=1$: SU(3) structure'
         summary: 'Necessary and sufficient conditions in SU(3)-structure language: constant dilaton and fluxes fixed by the geometry of a special class of half-flat internal manifolds [LT04]; the nearly Kähler case, with the cosmological constant tied to the mass [BC04]; coset examples, many deformations of nearly Kähler spaces [KLT08]. In general, supersymmetry is equivalent to a generalised $\mathrm{ISpin}(7)$ structure [Tom11]. The AdS$_7$ solutions also give AdS$_4$ ones by a universal map [AFPRT15].'

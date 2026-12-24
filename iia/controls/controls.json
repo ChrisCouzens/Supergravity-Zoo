@@ -2019,5 +2019,108 @@
   "F2": "LL*exp(-3*ph0/4)*(sqrt(2)*(5+3*c2)*c**3/(4*P)*((1)*m0*D1*D2+(1)*m1*D2*D0+(1)*m2*D0*D1+(-1)*m0*D2*D1+(-1)*m2*D1*D0+(-1)*m1*D0*D2)+2*sqrt(2)*s**2*c/(3+c2)*(D0*r0+D1*r1+D2*r2)-4*sqrt(2)*s**3/(3+c2)**2*dal*(m0*r0+m1*r1+m2*r2)+3*s**4*c/(sqrt(2)*(3+c2)**2)*((1)*m0*r1*r2+(1)*m1*r2*r0+(1)*m2*r0*r1+(-1)*m0*r2*r1+(-1)*m2*r1*r0+(-1)*m1*r0*r2))",
   "expect": "fail",
   "source": "DeLuca:2018buk (1805.04823) eq. (SO4SolN=3), Einstein frame; rho^i = -(Euler left-invariant forms) to satisfy d rho = -1/2 eps rho rho"
+ },
+ {
+  "name": "Control: N=2 GJV with eta^2 coefficient 9 -> 8",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "al",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "b",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p3",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "ph0": [
+    -0.2,
+    0.2
+   ]
+  },
+  "definitions": {
+   "c2": "cos(2*al)",
+   "sa": "sin(al)",
+   "ca": "cos(al)",
+   "eta": "(1)*((cos(a)**2)*dp1+(sin(a)**2*cos(b)**2)*dp2+(sin(a)**2*sin(b)**2)*dp3)",
+   "J": "(1)*((-sin(2*a)/2)*da*dp1+(sin(a)*cos(a)*cos(b)**2)*da*dp2+(sin(a)*sin(b)**2*cos(a))*da*dp3+(-sin(a)**2*sin(b)*cos(b))*db*dp2+(sin(a)**2*sin(b)*cos(b))*db*dp3)",
+   "vCP2": "J*J/2",
+   "e0": "exp(ph0)"
+  },
+  "frame": "einstein",
+  "metric": "LL**2*(3+c2)**(1/2)*(5+c2)**(1/8)*((-dt**2+dx**2+dy**2+du**2)/u**2+3/2*dal**2+6*sa**2/(3+c2)*((da**2 + db**2*sin(a)**2 - dp1**2*sin(a)**2 + dp1**2 - dp2**2*sin(a)**2*sin(b)**2 + dp2**2*sin(a)**2 + dp3**2*sin(a)**2*sin(b)**2)-(dp1**2*cos(a)**4 + 2*dp1*dp2*sin(a)**2*cos(a)**2*cos(b)**2 + 2*dp1*dp3*sin(a)**2*sin(b)**2*cos(a)**2 + dp2**2*sin(a)**4*cos(b)**4 + 2*dp2*dp3*sin(a)**4*sin(b)**2*cos(b)**2 + dp3**2*sin(a)**4*sin(b)**4))+8*sa**2/(5+c2)*(dp1**2*cos(a)**4 + 2*dp1*dp2*sin(a)**2*cos(a)**2*cos(b)**2 + 2*dp1*dp3*sin(a)**2*sin(b)**2*cos(a)**2 + dp2**2*sin(a)**4*cos(b)**4 + 2*dp2*dp3*sin(a)**4*sin(b)**2*cos(b)**2 + dp3**2*sin(a)**4*sin(b)**4))",
+  "dilaton": "ph0+log((5+c2)**(3/4)/(3+c2))",
+  "F0": "1/(sqrt(3)*LL)*exp(-5*ph0/4)",
+  "H": "LL**2*e0**(1/2)*24*sqrt(2)*sa**3/(3+c2)**2*J*dal",
+  "F4": "LL**3*e0**(-1/4)*(6*dt*dx*dy*du/u**4+12*sqrt(3)*(7+3*c2)/(3+c2)**2*sa**4*vCP2+18*sqrt(3)*(9+c2)*sa**3*ca/((3+c2)*(5+c2))*J*dal*eta)",
+  "F2": "LL*e0**(-3/4)*(-4*sqrt(6)*sa**2*ca/((3+c2)*(5+c2))*J-3*sqrt(6)*(3-c2)/(5+c2)**2*sa*dal*eta)",
+  "expect": "fail",
+  "source": "Guarino:2015jca (1504.08009) eq. (SU3U1lIIASolutionRescaled), Einstein frame"
  }
 ]

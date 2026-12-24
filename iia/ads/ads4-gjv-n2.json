@@ -1,0 +1,105 @@
+[
+ {
+  "name": "AdS4 x S6: N=2 SU(3)xU(1) solution of massive IIA (Guarino-Jafferis-Varela)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "al",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "b",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p3",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "ph0": [
+    -0.2,
+    0.2
+   ]
+  },
+  "definitions": {
+   "c2": "cos(2*al)",
+   "sa": "sin(al)",
+   "ca": "cos(al)",
+   "eta": "(1)*((cos(a)**2)*dp1+(sin(a)**2*cos(b)**2)*dp2+(sin(a)**2*sin(b)**2)*dp3)",
+   "J": "(1)*((-sin(2*a)/2)*da*dp1+(sin(a)*cos(a)*cos(b)**2)*da*dp2+(sin(a)*sin(b)**2*cos(a))*da*dp3+(-sin(a)**2*sin(b)*cos(b))*db*dp2+(sin(a)**2*sin(b)*cos(b))*db*dp3)",
+   "vCP2": "J*J/2",
+   "e0": "exp(ph0)"
+  },
+  "frame": "einstein",
+  "metric": "LL**2*(3+c2)**(1/2)*(5+c2)**(1/8)*((-dt**2+dx**2+dy**2+du**2)/u**2+3/2*dal**2+6*sa**2/(3+c2)*((da**2 + db**2*sin(a)**2 - dp1**2*sin(a)**2 + dp1**2 - dp2**2*sin(a)**2*sin(b)**2 + dp2**2*sin(a)**2 + dp3**2*sin(a)**2*sin(b)**2)-(dp1**2*cos(a)**4 + 2*dp1*dp2*sin(a)**2*cos(a)**2*cos(b)**2 + 2*dp1*dp3*sin(a)**2*sin(b)**2*cos(a)**2 + dp2**2*sin(a)**4*cos(b)**4 + 2*dp2*dp3*sin(a)**4*sin(b)**2*cos(b)**2 + dp3**2*sin(a)**4*sin(b)**4))+9*sa**2/(5+c2)*(dp1**2*cos(a)**4 + 2*dp1*dp2*sin(a)**2*cos(a)**2*cos(b)**2 + 2*dp1*dp3*sin(a)**2*sin(b)**2*cos(a)**2 + dp2**2*sin(a)**4*cos(b)**4 + 2*dp2*dp3*sin(a)**4*sin(b)**2*cos(b)**2 + dp3**2*sin(a)**4*sin(b)**4))",
+  "dilaton": "ph0+log((5+c2)**(3/4)/(3+c2))",
+  "F0": "1/(sqrt(3)*LL)*exp(-5*ph0/4)",
+  "H": "LL**2*e0**(1/2)*24*sqrt(2)*sa**3/(3+c2)**2*J*dal",
+  "F4": "LL**3*e0**(-1/4)*(6*dt*dx*dy*du/u**4+12*sqrt(3)*(7+3*c2)/(3+c2)**2*sa**4*vCP2+18*sqrt(3)*(9+c2)*sa**3*ca/((3+c2)*(5+c2))*J*dal*eta)",
+  "F2": "LL*e0**(-3/4)*(-4*sqrt(6)*sa**2*ca/((3+c2)*(5+c2))*J-3*sqrt(6)*(3-c2)/(5+c2)**2*sa*dal*eta)",
+  "expect": "pass",
+  "source": "Guarino:2015jca (1504.08009) eq. (SU3U1lIIASolutionRescaled), Einstein frame"
+ }
+]
