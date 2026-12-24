@@ -760,6 +760,17 @@ dimensions:
             checked: '11d equations pass at the $10^{-89}$ level with $j,q$ sampled. The printed $G$ of the AdS$_4\times\mathbb H^3$ seed is 4 times too small; $X$ is not printed for this case and was fixed by the 11d Maxwell equation.'
             notes: 'Pernici–Sezgin AdS$_4\times\mathbb H^3$ (M5 on SLAG-3) with the 4d Einstein–Maxwell spindle via the Einstein–Maxwell truncation; anti-twist.'
             references: [CS22]
+          - id: ads2-dgk-ke4-t2
+            name: 'Donos–Gauntlett–Kim: AdS$_2$ with magnetic flux, $Y_9$ fibred over $KE_4^+\times T^2$'
+            supercharges: 2
+            fields:
+              - 'ds^2=e^{2A}\big[ds^2(\mathrm{AdS}_2)+(dz+P)^2+e^{-3A}ds^2_8\big],\ e^{-3A}=\tfrac12R_8,\ ds^2_8=\tfrac{dx^2}{4x^3U}+\tfrac UxD\phi^2+\tfrac1xds^2(KE_4^+)+du\,d\bar u'
+              - 'D\phi=d\phi+V,\ dV=2J_{KE},\ P=fD\phi,\ f=3(1-U)+xU^\prime,\ U=1+a_1x\big(1+\tfrac{a_2}{2a_1}x\big)^2+\tfrac{q^2}{4a_1}x^3'
+              - 'G=\mathrm{vol}(\mathrm{AdS}_2)\wedge\big(-J+d[e^{3A}(dz+P)]\big)+d[qx^2D\phi]\wedge\big(-\tfrac1{2x^2}dx\wedge D\phi+\tfrac1xJ_{KE}-\tfrac i2du\wedge d\bar u\big)'
+            check: m11/ads/ads2-dgk-ke4-t2.json
+            checked: '11d field equations pass at the $10^{-89}$ level ($a_1,a_2,q$ sampled; KE$_4=S^2\times S^2$) in the coordinates of [DGK08] app. D; the rescaled form of [DGK08] §5 did not pass as transcribed'
+            notes: 'The base is an $S^2$ bundle over $KE_4^+\times T^2$; reinterpreted as a spindle in 2409.04536.'
+            references: [DGK08]
           - id: ads2-q111-betti
             name: 'AdS$_2\times\Sigma\times Q^{1,1,1}$ with Betti multiplets'
             supercharges: 4

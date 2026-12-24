@@ -1,0 +1,117 @@
+[
+ {
+  "name": "AdS2 x Y9 of Donos-Gauntlett-Kim with magnetic flux: Y9 fibred over KE4+ x T2 (KE4 = S2 x S2), appendix form",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     0.1,
+     0.3
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "t1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "t2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "u1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u2",
+    "range": [
+     -1,
+     1
+    ]
+   }
+  ],
+  "parameters": {
+   "a1": [
+    -1.1,
+    -0.9
+   ],
+   "a2": [
+    0.9,
+    1.1
+   ],
+   "qq": [
+    0.3,
+    0.6
+   ]
+  },
+  "definitions": {
+   "U": "1+a1*x*(1+a2/(2*a1)*x)**2+qq**2/(4*a1)*x**3",
+   "Up": "diff(U,x)",
+   "ff": "3*(1-U)+x*diff(U,x)",
+   "R8": "8*x*ff-4*x**2*diff(ff,x)",
+   "e3A": "2/R8",
+   "JKE": "(sin(t1)*dt1*dp1+sin(t2)*dt2*dp2)/6",
+   "Dph": "(dph-(cos(t1)*dp1+cos(t2)*dp2)/3)",
+   "J8": "-1/(2*x**2)*dx*Dph+JKE/x+du1*du2",
+   "P": "ff*Dph",
+   "F2": "(1)*(-J8+d(e3A*(dz+P)))",
+   "F4": "(1)*d(qq*x**2*Dph)*(-1/(2*x**2)*dx*Dph+JKE/x-du1*du2)",
+   "vA": "cosh(r)*dt*dr"
+  },
+  "metric": "e3A**(2/3)*((-cosh(r)**2*dt**2+dr**2)+(dz+ff*(dph-(cos(t1)*dp1+cos(t2)*dp2)/3))**2+(1/e3A)*(dx**2/(4*x**3*U)+U/x*(dph-(cos(t1)*dp1+cos(t2)*dp2)/3)**2+(dt1**2+sin(t1)**2*dp1**2+dt2**2+sin(t2)**2*dp2**2)/(6*x)+du1**2+du2**2))",
+  "G": "vA*F2+F4",
+  "expect": "pass",
+  "source": "Donos:2008ug (0807.4375) app. D: Kaehler 8-metric, U(x)=1+a1 x(1+a2 x/(2a1))^2+q^2 x^3/(4a1), assembled with eqs. (pop)-(pop4)",
+  "notes": "Passes in the appendix coordinates. The rescaled form of sec. 5 (also used in 2409.04536) did not pass as transcribed here, even with the g(y) typo fix of 2409.04536."
+ }
+]
