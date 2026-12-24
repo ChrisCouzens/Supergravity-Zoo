@@ -2093,3 +2093,13 @@ FGPMS21:
   arxiv: "2012.08530"
   inspire: 1836855
   texkey: "Ferrero:2020twa"
+CMSH21:
+  authors: [C. Couzens, E. Marcus, K. Stemerdink, D. van de Heisteeg]
+  title: "The near-horizon geometry of supersymmetric rotating AdS4 black holes in M-theory"
+  journal: JHEP
+  volume: "05"
+  year: 2021
+  page: "194"
+  arxiv: "2011.07071"
+  inspire: 1830433
+  texkey: "Couzens:2020jgx"

@@ -1,0 +1,95 @@
+[
+ {
+  "name": "Near-horizon of the supersymmetric rotating Kerr-Newman-AdS4 black hole uplifted on SE7",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "rho",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     1.2
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "al",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "b1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "b2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {},
+  "definitions": {
+   "eta0": "(cos(al)**2*(dps1+cos(b1)*dp1)+sin(al)**2*(dps2+cos(b2)*dp2))/2",
+   "J": "d(eta0)/2",
+   "sF": "(1)*(((384*(sin(th)**2 + 8)*(sin(th)**2 - 20 + 28/sin(th)**2)*sin(th)*cos(th)/(7*(cos(th)**2 + 3)**3*(-sin(th)**4 - 4*sin(th)**2 + 32)) + 288*(sin(th)**2 + 8)*sin(th)*cos(th)/(7*(cos(th)**2 + 3)**4))*(cos(th)**2 + 3)*Abs(sin(th))/56)*dt*drho+(12*rho*(cos(th)**2 - 3)*Abs(sin(th))/(7*(cos(th)**2 + 3)**2))*dt*dth+(-4*sqrt(3)*(cos(th)**2 - 3)*Abs(sin(th))/(cos(th)**2 + 3)**2)*dth*dph)",
+   "v4": "((cos(th)**2 + 3)*Abs(sin(th))/56)*dt*drho*dth*dph"
+  },
+  "metric": "((3*rho**2*(1 - cos(th)**2/9)*sin(th)**2/(196*(cos(th)**2/9 + 1/3)) + rho**2*(-cos(th)**2/28 - 3/28))*dt*dt+(sqrt(3)*rho*(1 - cos(th)**2/9)*sin(th)**2/(14*(cos(th)**2/9 + 1/3)))*dt*dph+(9*(cos(th)**2/9 + 1/3)/(28*rho**2))*drho*drho+((cos(th)**2/9 + 1/3)/(1 - cos(th)**2/9))*dth*dth+((1 - cos(th)**2/9)*sin(th)**2/(4*(cos(th)**2/9 + 1/3)))*dph*dph)/4+dal**2+cos(al)**2/4*((dps1+cos(b1)*dp1+((2*sqrt(3)*rho*(1/3 - cos(th)**2/9)/(7*(cos(th)**2/9 + 1/3)))*dt+(sin(th)**2/(3*(cos(th)**2/9 + 1/3)))*dph)/2)**2+db1**2+sin(b1)**2*dp1**2)+sin(al)**2/4*((dps2+cos(b2)*dp2+((2*sqrt(3)*rho*(1/3 - cos(th)**2/9)/(7*(cos(th)**2/9 + 1/3)))*dt+(sin(th)**2/(3*(cos(th)**2/9 + 1/3)))*dph)/2)**2+db2**2+sin(b2)**2*dp2**2)",
+  "G": "3/8*v4+(1)*(-1/4)*sF*J",
+  "expect": "pass",
+  "source": "Couzens:2020jgx (2011.07071) eqs. (NearHorizonMetricKlemm) and the near-horizon gauge field, sample b=1/3; uplift ds11 = (1/4)ds4 + ds(KE6) + (eta + A/4)^2, G = (3/8)vol4 - (1/4)*4F ^ J (the printed (UpliftFormula) omits the 1/4 in front of ds4 for this unit-radius normalisation)"
+ }
+]
