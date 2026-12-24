@@ -3776,5 +3776,114 @@
   "F2": "(1)*F2v",
   "F4": "(1)*B2*F2v",
   "expect": "fail"
+ },
+ {
+  "name": "Control: BPT AdS5 with the RR fluxes reversed",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -0.4,
+     0.4
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -0.4,
+     0.4
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0.8,
+     1.2
+    ]
+   },
+   {
+    "name": "k",
+    "range": [
+     0.3,
+     0.8
+    ]
+   },
+   {
+    "name": "psi",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "z0": [
+    1.8,
+    2.2
+   ],
+   "z1": [
+    0.4,
+    0.6
+   ],
+   "F0": [
+    0.5,
+    1
+   ]
+  },
+  "definitions": {
+   "P": "(z-z0)*(-(z**2+z0*z+z0**2)-3*z1**2)",
+   "Pp": "diff(P,z)",
+   "Ppp": "diff(P,z,2)",
+   "eta": "dpsi-2*(x1*dx2-x2*dx1)/(1-x1**2-x2**2)",
+   "vS": "4/(1-x1**2-x2**2)**2*dx1*dx2",
+   "e4W": "z/k*(3*P-z*Pp*(1-k**3))/(-Pp)",
+   "B": "-2/3*z**2*Pp/(3*P-z*Pp)*dk*eta-k/9*(Pp-z*Ppp)/z*vS",
+   "C1": "2/3*F0*k*z**2*Pp*(1-k**3)/(3*P-z*Pp*(1-k**3))*eta",
+   "C3": "2/9*F0*k**2*((Pp-z*Ppp)/(3*P-z*Pp*(1-k**3))*P+z*Ppp/6)*eta*vS",
+   "F2v": "d(C1)+F0*B"
+  },
+  "frame": "string",
+  "metric": "sqrt(e4W)*((-dt**2+dy1**2+dy2**2+dy3**2+du**2)/u**2-Pp/(9*z**2)*(4/(1-x1**2-x2**2)**2*(dx1**2+dx2**2)+3*z/P*dz**2+9*z**3/(3*P-z*Pp)*(k/(1-k**3)*dk**2+4/3*(1-k**3)*P/(3*P-z*Pp*(1-k**3))*(dpsi-2*(x1*dx2-x2*dx1)/(1-x1**2-x2**2))**2)))",
+  "dilaton": "1/4*log(1/F0**4/(z**3*k**5)*(3*P-z*Pp*(1-k**3))**3/(-Pp*(3*P-z*Pp)**2))",
+  "F0": "F0",
+  "H": "d(B)",
+  "F2": "(-1)*F2v",
+  "F4": "(-1)*(d(C3)+B*F2v-1/2*F0*B*B)",
+  "expect": "fail"
  }
 ]

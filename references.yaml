@@ -2028,3 +2028,13 @@ LMM19:
   arxiv: "1810.08093"
   inspire: 1699229
   texkey: "Lozano:2018pcp"
+BPT17:
+  authors: [I. Bah, A. Passias, A. Tomasiello]
+  title: AdS5 compactifications with punctures in massive IIA supergravity
+  journal: JHEP
+  volume: "11"
+  year: 2017
+  page: "050"
+  arxiv: "1704.07389"
+  inspire: 1594924
+  texkey: "Bah:2017wxp"

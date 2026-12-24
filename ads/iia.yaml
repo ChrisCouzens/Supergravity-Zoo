@@ -134,6 +134,16 @@ dimensions:
         status: 'From the abstracts of [AFPT15] and [AFPRT15]; equations not yet transcribed.'
         references: [AFPT15, AFPRT15]
         solutions:
+          - id: ads5-bpt-punctures
+            name: 'AdS$_5\times\Sigma_g$ with punctures (O8/D8, D6, D4) in massive IIA (Bah-Passias-Tomasiello)'
+            supercharges: 8
+            fields:
+              - 'ds^2=e^{2W}\big[ds^2(AdS_5)-\frac{p^\prime}{9z^2}ds^2_5\big],\ ds^2_5=ds^2(\Sigma_g)+\frac{3z\,dz^2}{p}+\frac{9z^3}{3p-zp^\prime}\Big[\frac{k\,dk^2}{1-k^3}+\frac43\frac{(1-k^3)p}{3p-zp^\prime(1-k^3)}\eta_\psi^2\Big]'
+              - 'p=(z-z_0)[\kappa(z^2+z_0z+z_0^2)-3\ell z_1^2],\ e^{4W}=\frac zk\frac{3p-zp^\prime(1-k^3)}{-p^\prime},\ e^{4\phi}=\frac{1}{F_0^4z^3k^5}\frac{[3p-zp^\prime(1-k^3)]^3}{-p^\prime(3p-zp^\prime)^2}'
+            check: iia/ads/ads5-bpt-punctures.json
+            checked: 'all IIA equations pass at the $10^{-89}$ level as printed, with the potentials $B$, $C_1$, $C_3$ of [BPT17] (sample $\kappa=-1$, $\ell=1$)'
+            notes: 'Compactification of the AFRT 6d (1,0) theories on $\Sigma_g$ with D4-brane punctures uniformly distributed on $\Sigma_g$.'
+            references: [BPT17]
           - id: ads5-natd-kw
             name: 'Non-Abelian T-dual of AdS$_5\times T^{1,1}$ (Klebanov-Witten)'
             supercharges: 8
