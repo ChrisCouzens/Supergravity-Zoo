@@ -1941,3 +1941,10 @@ Suh19b:
   arxiv: "1810.00675"
   inspire: 1696531
   texkey: "Suh:2018szn"
+NK26:
+  authors: [P. Nuchino and P. Karndumri]
+  title: D4-branes wrapped on topological disks from matter-coupled F(4) gauged supergravity
+  year: 2026
+  arxiv: "2608.12850"
+  inspire: 3190862
+  texkey: "Nuchino:2026txc"

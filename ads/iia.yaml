@@ -163,6 +163,16 @@ dimensions:
         status: 'From the abstracts of [HLP17] and [ABJM08].'
         references: [HLP17, ABJM08]
         solutions:
+          - id: ads4-d4-disc-matter
+            name: 'AdS$_4\times$ disc from D4-branes in matter-coupled $F(4)$ (Nuchino-Karndumri), uplifted to massive IIA'
+            supercharges: 4
+            fields:
+              - 'ds^2_6=\frac{B\,r^{1/12}}{4m^2(G^2r-1)^{1/3}}\Big[ds^2(AdS_4)+\frac{r^{-4/3}dr^2}{36W(G^2r-1)^{5/3}}+\frac{4\mathcal C^2W}{B}d\theta^2\Big],\ W=B-r^{2/3}(G^2r-1)^{1/3}'
+              - '\sigma=\tfrac18\ln r,\ e^{\varphi_2}=\sqrt{G^2r-1}+G\sqrt r,\ A^3_\theta=\frac{2}{3Gm}[\mathcal C(3G^2r-2)-q],\ A^6_\theta=\frac{2\mathcal C}{m}\sqrt{r(G^2r-1)}+c,\ G=\frac{g_1}{3m}=1'
+            check: iia/ads/ads4-d4-disc-matter.json
+            checked: 'all IIA equations pass at the $10^{-88}$ level as printed, with $G=1$ (needed for the uplift) and the dictionary $A_{1,2}=\tfrac12(A^3\pm A^6)$, $X_{1,2}=e^{\sigma\pm\varphi_2}$ to the U$(1)^2$ theory of [CKKLS22]'
+            notes: 'Regular for $1/G^2<r<r_1$ with $W(r_1)=0$. The SO(2)$_{\rm diag}$ solutions of the same paper are numerical and are not included.'
+            references: [NK26]
           - id: ads4-abjm
             name: 'AdS$_4\times\mathbb{CP}^3$ (ABJM)'
             supercharges: 24
