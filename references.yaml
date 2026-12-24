@@ -1881,3 +1881,13 @@ LPR21b:
   arxiv: "2107.12277"
   inspire: 1892574
   texkey: "Lozano:2021fkk"
+DLMTV18:
+  authors: [G. B. De Luca, G. Lo Monaco, N. T. Macpherson, A. Tomasiello, O. Varela]
+  title: The geometry of N=3 AdS4 in massive IIA
+  journal: JHEP
+  volume: "08"
+  year: 2018
+  page: "133"
+  arxiv: "1805.04823"
+  inspire: 1673008
+  texkey: "DeLuca:2018buk"

@@ -1,0 +1,112 @@
+[
+ {
+  "name": "AdS4 x S6: N=3 SO(4)-invariant solution of massive IIA (De Luca-Lo Monaco-Macpherson-Tomasiello-Varela)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "al",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "b",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "ph0": [
+    -0.2,
+    0.2
+   ]
+  },
+  "definitions": {
+   "c": "cos(al)",
+   "s": "sin(al)",
+   "c2": "cos(2*al)",
+   "P": "(3*c**4+3*c**2+2)",
+   "m0": "sin(a)*cos(b)",
+   "m1": "sin(a)*sin(b)",
+   "m2": "cos(a)",
+   "r0": "(1)*(-(-sin(ps)*dth+cos(ps)*sin(th)*dph))",
+   "r1": "(1)*(-(cos(ps)*dth+sin(ps)*sin(th)*dph))",
+   "r2": "(1)*(-(dps+cos(th)*dph))",
+   "fA": "s**2/(3+c2)",
+   "D0": "(d(m0)+fA*((1)*r1*m2+(-1)*r2*m1))",
+   "D1": "(d(m1)+fA*((1)*r2*m0+(-1)*r0*m2))",
+   "D2": "(d(m2)+fA*((1)*r0*m1+(-1)*r1*m0))"
+  },
+  "frame": "einstein",
+  "metric": "LL**2*(3+c2)**(1/8)*P**(1/4)*((-dt**2+dx**2+dy**2+du**2)/u**2+2*(3+c2)*c**2/P*(((cos(a)*cos(b)*da-sin(a)*sin(b)*db)+fA*((1)*(1)*(-(cos(ps)*dth+sin(ps)*sin(th)*dph))*m2+(-1)*(1)*(-(dps+cos(th)*dph))*m1))**2+((cos(a)*sin(b)*da+sin(a)*cos(b)*db)+fA*((1)*(1)*(-(dps+cos(th)*dph))*m0+(-1)*(1)*(-(-sin(ps)*dth+cos(ps)*sin(th)*dph))*m2))**2+((-sin(a)*da)+fA*((1)*(1)*(-(-sin(ps)*dth+cos(ps)*sin(th)*dph))*m1+(-1)*(1)*(-(cos(ps)*dth+sin(ps)*sin(th)*dph))*m0))**2)+2*dal**2+8*s**2/(3+c2)*1/4*((1)*(-(-sin(ps)*dth+cos(ps)*sin(th)*dph))**2+(1)*(-(cos(ps)*dth+sin(ps)*sin(th)*dph))**2+(1)*(-(dps+cos(th)*dph))**2))",
+  "dilaton": "ph0+log((3+c2)**(3/4)/P**(1/2))",
+  "F0": "sqrt(3)/(2*sqrt(2))/LL*exp(-5*ph0/4)",
+  "F4": "LL**3*exp(-ph0/4)*(3*sqrt(2)*dt*dx*dy*du/u**4-4*sqrt(6)*(2*c**4+3*c**2+3)*s*c**3/((3+c2)*P)*dal*((1)*D0*D1*r2+(1)*D1*D2*r0+(1)*D2*D0*r1+(-1)*D0*D2*r1+(-1)*D2*D1*r0+(-1)*D1*D0*r2)+sqrt(6)*(5+3*c2)*s**2*c**2/(2*P)*(D0*D0*r0*r0+D0*D1*r0*r1+D0*D2*r0*r2+D1*D0*r1*r0+D1*D1*r1*r1+D1*D2*r1*r2+D2*D0*r2*r0+D2*D1*r2*r1+D2*D2*r2*r2)-4*sqrt(6)*s**5*c/(3+c2)**2*dal*(m0*D0*r0*r0+m0*D1*r0*r1+m0*D2*r0*r2+m1*D0*r1*r0+m1*D1*r1*r1+m1*D2*r1*r2+m2*D0*r2*r0+m2*D1*r2*r1+m2*D2*r2*r2)-2*sqrt(2)*(5+3*c2)*s**3*c/(sqrt(3)*(3+c2)**3)*dal*((1)*r0*r1*r2+(1)*r1*r2*r0+(1)*r2*r0*r1+(-1)*r0*r2*r1+(-1)*r2*r1*r0+(-1)*r1*r0*r2))",
+  "H": "LL**2*exp(ph0/2)*(-2*sqrt(3)*(3*c**6+8*c**4+11*c**2+2)/P**2*s*c**2*dal*((1)*m0*D1*D2+(1)*m1*D2*D0+(1)*m2*D0*D1+(-1)*m0*D2*D1+(-1)*m2*D1*D0+(-1)*m1*D0*D2)+8*sqrt(3)*(c**4+c**2+2)*s*c**2/((3+c2)*P)*dal*(D0*r0+D1*r1+D2*r2)+sqrt(3)*(3+c2)*s**2*c/(2*P)*((1)*D0*r1*r2+(1)*D1*r2*r0+(1)*D2*r0*r1+(-1)*D0*r2*r1+(-1)*D2*r1*r0+(-1)*D1*r0*r2)-2*sqrt(3)*s**5/(3+c2)**2*dal*((1)*m0*r1*r2+(1)*m1*r2*r0+(1)*m2*r0*r1+(-1)*m0*r2*r1+(-1)*m2*r1*r0+(-1)*m1*r0*r2))",
+  "F2": "LL*exp(-3*ph0/4)*(sqrt(2)*(5+3*c2)*c**3/(4*P)*((1)*m0*D1*D2+(1)*m1*D2*D0+(1)*m2*D0*D1+(-1)*m0*D2*D1+(-1)*m2*D1*D0+(-1)*m1*D0*D2)+2*sqrt(2)*s**2*c/(3+c2)*(D0*r0+D1*r1+D2*r2)-4*sqrt(2)*s**3/(3+c2)**2*dal*(m0*r0+m1*r1+m2*r2)+3*s**4*c/(sqrt(2)*(3+c2)**2)*((1)*m0*r1*r2+(1)*m1*r2*r0+(1)*m2*r0*r1+(-1)*m0*r2*r1+(-1)*m2*r1*r0+(-1)*m1*r0*r2))",
+  "expect": "pass",
+  "source": "DeLuca:2018buk (1805.04823) eq. (SO4SolN=3), Einstein frame; rho^i = -(Euler left-invariant forms) to satisfy d rho = -1/2 eps rho rho"
+ }
+]
