@@ -1,0 +1,124 @@
+{
+ "name": "AdS2 x disc, M2-branes on a topological disk [Suh21b]: D=4 U(1)^4 solution uplifted on S7 (g=1/4)",
+ "coordinates": [
+  {
+   "name": "t",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "r",
+   "range": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "y",
+   "range": [
+    12,
+    15
+   ]
+  },
+  {
+   "name": "z",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "xi",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "vp",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "ps",
+   "range": [
+    0.2,
+    1.3
+   ]
+  },
+  {
+   "name": "p1",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p2",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p3",
+   "range": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "p4",
+   "range": [
+    0,
+    6
+   ]
+  }
+ ],
+ "parameters": {
+  "gg": [
+   0.25,
+   0.25
+  ],
+  "b": [
+   -0.105,
+   -0.095
+  ],
+  "CC": [
+   0.8,
+   1.2
+  ]
+ },
+ "definitions": {
+  "h": "16*gg**2*b**2-y**(-6)*(1-y**2)**2",
+  "f": "8*b**2*y**3/(1-y**2)**2",
+  "g1": "32*b**2/(h*y*(1-y**2)**2)",
+  "g2": "72*CC**2*y**3*h/(1-y**2)**2",
+  "X1": "y**(-1/2)",
+  "X2": "y**(-1/2)",
+  "X3": "y**(-1/2)",
+  "X4": "y**(3/2)",
+  "Az": "CC*(3/y**2-1)",
+  "m4": "sin(xi)",
+  "m1": "cos(xi)*sin(vp)",
+  "m2": "cos(xi)*cos(vp)*sin(ps)",
+  "m3": "cos(xi)*cos(vp)*cos(ps)",
+  "Dl": "X1*m1**2+X2*m2**2+X3*m3**2+X4*m4**2",
+  "D1": "dp1+2*gg*Az*dz",
+  "D2": "dp2+2*gg*Az*dz",
+  "D3": "dp3+2*gg*Az*dz",
+  "D4": "dp4",
+  "vA": "cosh(r)*dt*dr",
+  "vol4": "f*sqrt(g1*g2)*vA*dy*dz",
+  "sdy": "f*sqrt(g2/g1)*vA*dz",
+  "sdydz": "f/sqrt(g1*g2)*vA",
+  "G4": "sqrt(2)*gg*(X1*(X1*m1**2-Dl)+X2*(X2*m2**2-Dl)+X3*(X3*m3**2-Dl)+X4*(X4*m4**2-Dl))*vol4+(1)/(sqrt(2)*gg)*(d(m1**2)/X1*diff(X1,y)+d(m2**2)/X2*diff(X2,y)+d(m3**2)/X3*diff(X3,y)+d(m4**2)/X4*diff(X4,y))*sdy-(-1)*2*sqrt(2)/gg**2*(d(m1**2)*D1*diff(Az,y)/X1**2+d(m2**2)*D2*diff(Az,y)/X2**2+d(m3**2)*D3*diff(Az,y)/X3**2)*sdydz"
+ },
+ "metric": "Dl**(2/3)*(f*(-cosh(r)**2*dt**2+dr**2)+g1*dy**2+g2*dz**2)+2/gg**2*Dl**(-1/3)*(((-sin(xi)*sin(vp)*dxi+cos(xi)*cos(vp)*dvp)**2+m1**2*D1**2)/X1+((-sin(xi)*cos(vp)*sin(ps)*dxi-cos(xi)*sin(vp)*sin(ps)*dvp+cos(xi)*cos(vp)*cos(ps)*dps)**2+m2**2*D2**2)/X2+((-sin(xi)*cos(vp)*cos(ps)*dxi-cos(xi)*sin(vp)*cos(ps)*dvp-cos(xi)*cos(vp)*sin(ps)*dps)**2+m3**2*D3**2)/X3+((cos(xi)*dxi)**2+m4**2*D4**2)/X4)",
+ "G": "G4",
+ "expect": "pass"
+}

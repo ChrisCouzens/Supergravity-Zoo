@@ -675,6 +675,16 @@ dimensions:
             checked: '11d field equations pass at the $10^{-120}$ level with all four $q_I$ sampled, using the printed 11d metric of [CSvdH21, §4.1] and $G_4$ from the standard $U(1)^4$ uplift on $S^7$ ($g=\tfrac12$)'
             notes: 'Locally the solutions of [GKW06]; globally a spindle (smooth in 11d) or a topological disc with smeared M2-branes on the boundary [CSvdH21]. In GK form with Kähler $ds^2_8$ and $J_8$ as printed there.'
             references: [CSvdH21, GKW06]
+          - id: ads2-m2-disc
+            name: 'M2-branes on a topological disk (Suh)'
+            supercharges: 4
+            fields:
+              - 'ds^2_4=\frac{8b^2y^3}{(1-y^2)^2}\Big[ds^2(\mathrm{AdS}_2)+\frac{4\,dy^2}{h\,y^4}+\frac{9\mathcal C^2h}{b^2}dz^2\Big],\quad h=16g^2b^2-y^{-6}(1-y^2)^2'
+              - 'A_{1,2,3}=\mathcal C(3y^{-2}-1)dz,\ A_4=0,\quad X_{1,2,3}=y^{-1/2},\ X_4=y^{3/2};\quad \text{uplift on }S^7\text{ [Suh21b, §3.2]}'
+            check: m11/ads/ads2-m2-disc.json
+            checked: '11d field equations pass at the $10^{-119}$ level with $b,\mathcal C$ sampled ($g=\tfrac14$, $y>y_1$), with the uplift formula of [Suh21b] as printed (one relative orientation sign of the $\star_4$ terms)'
+            notes: 'Disc with an $\mathbb R^2/\mathbb Z_l$ orbifold point; the $D=4$ singularity at $y\to\infty$ is resolved in 11d.'
+            references: [Suh21b]
           - id: ads2-q111-betti
             name: 'AdS$_2\times\Sigma\times Q^{1,1,1}$ with Betti multiplets'
             supercharges: 4

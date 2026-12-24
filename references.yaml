@@ -1670,3 +1670,13 @@ CSvdH21:
   arxiv: "2110.00571"
   inspire: 1938096
   texkey: "Couzens:2021rlk"
+Suh21b:
+  authors: [M. Suh]
+  title: M2-branes wrapped on a topological disk
+  journal: JHEP
+  volume: "09"
+  year: 2022
+  page: "048"
+  arxiv: "2109.13278"
+  inspire: 1932880
+  texkey: "Suh:2021hef"
