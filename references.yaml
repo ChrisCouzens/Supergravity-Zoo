@@ -1948,3 +1948,13 @@ NK26:
   arxiv: "2608.12850"
   inspire: 3190862
   texkey: "Nuchino:2026txc"
+CM26:
+  authors: [A. Conti, N. T. Macpherson]
+  title: Supersymmetric WCP^n, AdS near horizons and orbifolds
+  journal: JHEP
+  volume: "05"
+  year: 2026
+  page: "213"
+  arxiv: "2511.19624"
+  inspire: 3086361
+  texkey: "Conti:2025rfd"

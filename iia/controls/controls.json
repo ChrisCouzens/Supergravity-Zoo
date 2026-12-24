@@ -2894,5 +2894,308 @@
   "frame": "string",
   "F4_dual": "gg*U*vol6+(-1)/gg**2*(X1**(-2)*m1*sF1*d(m1)*s1+X2**(-2)*m2*sF2*d(m2)*s2)+(-1)/gg*(m0/X0*sdX0*d(m0)+m1/X1*sdX1*d(m1)+m2/X2*sdX2*d(m2))",
   "expect": "fail"
+ },
+ {
+  "name": "Control: AdS4 x WCP3 with F4 on the radius-1/2 AdS4",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "mu",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "th1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "th2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "psi",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "ll": [
+    0.8,
+    1.5
+   ]
+  },
+  "definitions": {
+   "D1": "(2**2*cos(th1/2)**2+1**2*sin(th1/2)**2)",
+   "D2": "(3**2*cos(th2/2)**2+2**2*sin(th2/2)**2)",
+   "a1": "(1/2+1*sin(th1/2)**2/(2*D1))",
+   "a2": "(1/3+2*sin(th2/2)**2/(3*D2))",
+   "Xi": "D1*sin(mu)**2+D2*cos(mu)**2",
+   "Bt": "ll/Xi*(D1*sin(mu)**2*(dpsi+a1*dph1)+D2*cos(mu)**2*a2*dph2)"
+  },
+  "frame": "string",
+  "metric": "LL**3*sqrt(Xi)/ll*((-dt**2+dx1**2+dx2**2+du**2)/(4*u**2)+dmu**2+sin(mu)**2/4*(dth1**2+sin(th1)**2/D1*dph1**2)+cos(mu)**2/4*(dth2**2+sin(th2)**2/D2*dph2**2)+D1*D2/Xi*sin(mu)**2*cos(mu)**2*(dpsi+a1*dph1-a2*dph2)**2)",
+  "dilaton": "log(LL**(3/2)*Xi**(3/4)/ll**(3/2))",
+  "F2": "d(Bt)",
+  "F4": "(1)*3/8*LL**3*(1/16)*u**(-4)*dt*dx1*dx2*du",
+  "expect": "fail"
+ },
+ {
+  "name": "Control: AdS5 x WCP2 x S1 with F4 doubled",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "mu",
+    "range": [
+     0.2,
+     1.3
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "psi",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "be",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "ll": [
+    0.8,
+    1.5
+   ],
+   "P0": [
+    -0.3,
+    0.3
+   ]
+  },
+  "definitions": {
+   "D": "(2**2*cos(th/2)**2+1**2*sin(th/2)**2)",
+   "Xi": "(D*sin(mu)**2+3**2*cos(mu)**2)",
+   "aA": "(3*(1/2+1*sin(th/2)**2/(2*D)))",
+   "BB": "(ll/3*D/Xi*sin(mu)**2*(dpsi+aA*dph)-ll/3*dpsi)"
+  },
+  "frame": "string",
+  "metric": "LL**2*((-dt**2+dx1**2+dx2**2+dx3**2+du**2)/u**2+dmu**2+sin(mu)**2/4*(dth**2+sin(th)**2/D*dph**2)+D*sin(mu)**2*cos(mu)**2/Xi*(dpsi+aA*dph)**2)+ll**2/(LL**2*Xi)*dbe**2",
+  "dilaton": "P0+log(ll/(LL*sqrt(Xi)))",
+  "H": "d(-BB*dbe)",
+  "F4": "(1)*2*exp(-P0)*LL**4/ll*sin(mu)**3*cos(mu)*sin(th)*dmu*dth*dph*dpsi",
+  "expect": "fail",
+  "source": "Conti:2025rfd (2511.19624) eq. (AdS5IIA) with the WCP2 of eq. (defB5); sample weights (k1,k2,k3)=(2,1,3), m1=1"
+ },
+ {
+  "name": "Control: AdS7 x WCP1 with the prefactor as printed",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x4",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x5",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "al",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "ll": [
+    0.8,
+    1.5
+   ],
+   "k1": [
+    1.5,
+    2.5
+   ],
+   "k2": [
+    0.6,
+    1.2
+   ]
+  },
+  "definitions": {
+   "D": "(k1**2*cos(th/2)**2+k2**2*sin(th/2)**2)"
+  },
+  "frame": "string",
+  "metric": "LL**(3/2)*sin(al)*sqrt(D)/sqrt(ll)*(4*(-dt**2+dx1**2+dx2**2+dx3**2+dx4**2+dx5**2+du**2)/u**2+dal**2+sin(al)**2/4*(dth**2+sin(th)**2/D*dph**2))",
+  "dilaton": "-log(ll**(3/2)/(LL**(3/2)*sin(al)**(3/2)*D**(3/4)))",
+  "H": "(1)*(-3)*LL**3*sqrt(D)/ll*sin(al)**3*sin(th)/(4*sqrt(D))*dth*dph*dal",
+  "F2": "(1)*2*k1*k2*ll/D**(3/2)*sin(th)/(4*sqrt(D))*dth*dph",
+  "expect": "fail"
  }
 ]

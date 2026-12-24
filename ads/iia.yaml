@@ -63,6 +63,16 @@ dimensions:
         source: '[CT15] eqs. (2.6)–(2.8), (2.10), (2.11).'
         references: [AFRT13, CT15, AFPRT15]
         solutions:
+          - id: ads7-wcp1
+            name: 'AdS$_7\times\mathbb{WCP}^1$ with D6-branes on a spindle (Conti-Macpherson)'
+            supercharges: '0 for generic weights; 16 for $k_1=k_2=1$'
+            fields:
+              - 'ds^2=\frac{L^3\sin\alpha\sqrt\Delta}{l}\big(4ds^2(AdS_7)+d\alpha^2+\sin^2\alpha\,ds^2(\mathbb{WCP}^1)\big),\ e^{-\Phi}=\frac{l^{3/2}}{L^{3/2}\sin^{3/2}\alpha\,\Delta^{3/4}}'
+              - 'H=-3L^3\frac{\sqrt\Delta}{l}\sin^3\alpha\,\mathrm{vol}(\mathbb{WCP}^1)\wedge d\alpha,\ F_2=\frac{2k_1k_2l}{\Delta^{3/2}}\mathrm{vol}(\mathbb{WCP}^1)'
+            check: iia/ads/ads7-wcp1.json
+            checked: 'all IIA equations pass at the $10^{-88}$ level after correcting the string-frame prefactor to $L^3\sin\alpha\sqrt\Delta/l$ (printed $L^{3/2}\sin\alpha\sqrt\Delta/\sqrt l$, which is right only for $L=l$)'
+            notes: 'Reduction of AdS$_7\times S^4/\mathbb Z_l$ on the fibre of $\mathbb B^3$.'
+            references: [CM26]
           - id: ads7-afprt
             name: 'AdS$_7\times M_3$ in the $\alpha(z)$ form (Cremonesi–Tomasiello)'
             supercharges: 16
@@ -124,6 +134,15 @@ dimensions:
         status: 'From the abstracts of [AFPT15] and [AFPRT15]; equations not yet transcribed.'
         references: [AFPT15, AFPRT15]
         solutions:
+          - id: ads5-wcp2-s1
+            name: 'AdS$_5\times\mathbb{WCP}^2_{[k_1,k_2,k_3]}\times S^1$ (Conti-Macpherson)'
+            supercharges: 'generic weights: 0; 8 for $k_3=k_1+k_2$ (or permutations)'
+            fields:
+              - 'ds^2=L^2\big(ds^2(AdS_5)+ds^2(\mathbb{WCP}^2)\big)+\frac{l^2}{L^2\Xi}d\beta^2,\ e^\Phi=e^{\Phi_0}\frac{l}{L\sqrt\Xi},\ B_2=-\mathcal B\wedge d\beta,\ F_4=4e^{-\Phi_0}\frac{L^4}{l}\sqrt\Xi\,\mathrm{vol}(\mathbb{WCP}^2)'
+            check: iia/ads/ads5-wcp2-s1.json
+            checked: 'all IIA equations pass at the $10^{-88}$ level as printed, at weights $(2,1,3)$'
+            notes: 'T-dual of AdS$_5\times S^5/\mathbb Z_l$ along a weighted Hopf fibre; lifts to the AdS$_5\times\mathbb{WCP}^2_{[1,1,2]}\times T^2$ of Gauntlett et al. for $(1,1,2)$.'
+            references: [CM26]
           - id: ads5-afpt-simplest
             name: 'AdS$_5\times\Sigma_g\times M_3$ in massive IIA: the simplest massive solution (Apruzzi–Fazzi–Passias–Tomasiello)'
             supercharges: 8
@@ -163,6 +182,15 @@ dimensions:
         status: 'From the abstracts of [HLP17] and [ABJM08].'
         references: [HLP17, ABJM08]
         solutions:
+          - id: ads4-wcp3
+            name: 'AdS$_4\times\mathbb{WCP}^3_{[k_1,k_2,k_3,k_4]}$ (Conti-Macpherson)'
+            supercharges: 'generic weights: 0 (local solution); 4 or 8 for tuned weights'
+            fields:
+              - '\frac{ds^2}{L^3}=\frac{\sqrt{\tilde\Xi}}{l}\Big(\tfrac14ds^2(AdS_4)+ds^2(\mathbb{WCP}^3)\Big),\ e^\Phi=\frac{L^{3/2}\tilde\Xi^{3/4}}{l^{3/2}},\ F_2=d\tilde{\mathcal B},\ F_4=\tfrac38L^3\mathrm{vol}(AdS_4)'
+            check: iia/ads/ads4-wcp3.json
+            checked: 'all IIA equations pass at the $10^{-91}$ level as printed, with vol(AdS$_4$) of unit radius, at weights $(2,1,3,2)$'
+            notes: 'Reduction of AdS$_4\times S^7/\mathbb Z_l$ on a weighted Hopf fibre; $\mathcal N=2$ for $k_1+k_3=k_2+k_4$ (or the other two pairings), $\mathcal N=4$ for $(k_3,k_4)=(k_1,k_2)$. Deforms ABJM AdS$_4\times\mathbb{CP}^3$.'
+            references: [CM26]
           - id: ads4-d4-disc-matter
             name: 'AdS$_4\times$ disc from D4-branes in matter-coupled $F(4)$ (Nuchino-Karndumri), uplifted to massive IIA'
             supercharges: 4
