@@ -221,6 +221,17 @@ dimensions:
         status: 'From the abstracts of [LMNR19], [LMNR19b] and [MR22].'
         references: [LMNR19, LMNR19b, MR22, CLPV21]
         solutions:
+          - id: ads3-lmnr-class1
+            name: 'Small $(0,4)$ class I: AdS$_3\times S^2\times\mathrm{CY}_2\times I$ with $h_4,h_8,u$ (Lozano–Macpherson–Núñez–Ramírez)'
+            supercharges: 8
+            fields:
+              - 'ds^2_{\rm str}=\frac u{\sqrt{h_4h_8}}\Big(ds^2(\mathrm{AdS}_3)+\frac{h_8h_4}{4h_8h_4+u^{\prime2}}ds^2(S^2)\Big)+\sqrt{\tfrac{h_4}{h_8}}ds^2(\mathrm{CY}_2)+\frac{\sqrt{h_4h_8}}ud\rho^2,\ e^{-\Phi}=\frac{h_8^{3/4}\sqrt{4h_8h_4+u^{\prime2}}}{2h_4^{1/4}\sqrt u}'
+              - 'H=\tfrac12d\Big(-\rho+\frac{uu^\prime}{4h_4h_8+u^{\prime2}}\Big)\wedge\mathrm{vol}(S^2),\ F_0=h_8^\prime,\ F_2=-\tfrac12\Big(h_8-\frac{h_8^\prime uu^\prime}{4h_8h_4+u^{\prime2}}\Big)\mathrm{vol}(S^2)'
+              - 'F_4=\Big(\partial_\rho\big(\tfrac{uu^\prime}{2h_4}\big)+2h_8\Big)d\rho\wedge\mathrm{vol}(\mathrm{AdS}_3)-\partial_\rho h_4\,\mathrm{vol}(\mathrm{CY}_2),\quad h_4^{\prime\prime}=h_8^{\prime\prime}=u^{\prime\prime}=0'
+            check: iia/ads/ads3-lmnr-class1.json
+            checked: 'all IIA equations pass at the $10^{-91}$ level (CY$_2=T^4$, $H_2=0$, the six constants sampled, $u^\prime\neq0$) as published'
+            notes: 'Piecewise-linear profiles with D4/D8 sources at the kinks give the global solutions dual to $(0,4)$ quivers [LMNR19b]. The CY$_2$-dependent $h_4$ with $H_2\neq0$ is checked via 11d in the black string chain entry.'
+            references: [LMNR19, LMNR19b]
           - id: ads3-clpv-black-string-chain
             name: 'Black string chains: AdS$_3\times S^2\times\mathrm{CY}_2\times I$ with fractional D4-branes (Couzens–Lozano–Petri–Vandoren)'
             supercharges: 8

@@ -1,0 +1,121 @@
+[
+ {
+  "name": "AdS3 x S2 x CY2 x I, small (0,4) class I of Lozano-Macpherson-Nunez-Ramirez with h4(rho), h8, u linear (CY2=T4, H2=0)",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     1.5
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "y1",
+    "range": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "y2",
+    "range": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "y3",
+    "range": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "y4",
+    "range": [
+     0,
+     1
+    ]
+   }
+  ],
+  "parameters": {
+   "a4": [
+    0.8,
+    1.2
+   ],
+   "b4": [
+    0.3,
+    0.6
+   ],
+   "a8": [
+    0.8,
+    1.2
+   ],
+   "b8": [
+    0.2,
+    0.5
+   ],
+   "au": [
+    0.5,
+    1.0
+   ],
+   "bu": [
+    0.3,
+    0.7
+   ]
+  },
+  "definitions": {
+   "h4": "a4+b4*r",
+   "h8": "a8+b8*r",
+   "uu": "au+bu*r",
+   "up": "bu",
+   "Q": "4*h8*h4+up**2",
+   "S2": "sin(th)*dth*dph",
+   "vA": "dt*dX*dz/z**3"
+  },
+  "frame": "string",
+  "metric": "uu/sqrt(h4*h8)*((-dt**2+dX**2+dz**2)/z**2+h8*h4/Q*(dth**2+sin(th)**2*dph**2))+sqrt(h4/h8)*(dy1**2+dy2**2+dy3**2+dy4**2)+sqrt(h4*h8)/uu*dr**2",
+  "dilaton": "-log(h8**(3/4)/(2*h4**(1/4)*sqrt(uu))*sqrt(Q))",
+  "F0": "b8",
+  "H": "1/2*d((-r+uu*up/Q)*S2)",
+  "F2": "-1/2*(h8-b8*up*uu/Q)*S2",
+  "F4": "(diff(uu*up/(2*h4),r)+2*h8)*dr*vA-b4*dy1*dy2*dy3*dy4",
+  "expect": "pass",
+  "source": "Lozano:2019emq (1908.09851) class I / Lozano:2019jza (1909.10510) eqs. (2.1)-(2.3) with H2=0"
+ }
+]
