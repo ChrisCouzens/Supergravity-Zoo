@@ -1968,3 +1968,13 @@ DP17:
   arxiv: "1707.06154"
   inspire: 1610649
   texkey: "Dibitetto:2017klx"
+Suh22c:
+  authors: [M. Suh]
+  title: M5-branes and D4-branes wrapped on a direct product of spindle and Riemann surface
+  journal: JHEP
+  volume: "02"
+  year: 2024
+  page: "205"
+  arxiv: "2207.00034"
+  inspire: 2104686
+  texkey: "Suh:2022olh"
