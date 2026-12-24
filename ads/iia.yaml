@@ -215,6 +215,17 @@ dimensions:
         summary: 'Two locally unique solutions realising the exceptional superalgebras $F(4)$ and $G(3)$, with a six-sphere fibred over an interval ending on an O8-plane [DLPPT18]. $(3,0)$ and $(1,0)$ solutions with $S^3\times S^3$ fibred over an interval, with necessary and sufficient ODE conditions [LM19].'
         status: 'From the abstracts of [DLPPT18] and [LM19]. The counts are the numbers of odd generators: 16 for $F(4)$, 14 for $G(3)$, 6 for $(3,0)$.'
         references: [DLPPT18, LM19]
+        solutions:
+          - id: ads3-f4-d2-o8
+            name: 'AdS$_3\times S^6\times I$ with $F(4)$: near-horizon of D2-branes near an O8 (Dibitetto–Lo Monaco–Passias–Petri–Tomasiello)'
+            supercharges: 16
+            fields:
+              - 'ds^2_{\rm str}=\tfrac49\big(\tfrac qp\big)^{1/3}\sin^{-1/3}\alpha\cos^{-5/3}\alpha\Big[ds^2(\mathrm{AdS}_3)+d\alpha^2+\tfrac94\cos^2\alpha\,ds^2(S^6)\Big]'
+              - 'e^\phi=q^{-1/6}p^{-5/6}\cot^{5/6}\alpha,\quad F_0=p,\quad F_6=\star F_4=5q\,\mathrm{vol}(S^6)'
+            check: iia/ads/ads3-f4-d2-o8.json
+            checked: 'all IIA equations pass at the $10^{-120}$ level ($p,q$ sampled) as published'
+            notes: 'The $F(4)$ solution has SO(7) R-symmetry; the $G(3)$ and $G_2$-flavoured solutions of [DLPPT18] are numerical.'
+            references: [DLPPT18]
       - susy: 8
         name: 'Small $(0,4)$'
         summary: 'Two classes of AdS$_3\times S^2$ solutions of massive IIA with small $(0,4)$ [LMNR19], an infinite family with proposed dual quivers [LMNR19b], and an SU(2)-structure class [MR22].'
