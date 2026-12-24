@@ -123,6 +123,18 @@ dimensions:
         summary: 'Supersymmetry reduces to PDEs, with the internal metric fibred over a surface. Under a simplifying assumption, infinitely many analytic solutions, including a new regular class, related to the AdS$_7$ solutions by a universal map [AFPT15, AFPRT15].'
         status: 'From the abstracts of [AFPT15] and [AFPRT15]; equations not yet transcribed.'
         references: [AFPT15, AFPRT15]
+        solutions:
+          - id: ads5-afpt-simplest
+            name: 'AdS$_5\times\Sigma_g\times M_3$ in massive IIA: the simplest massive solution (Apruzzi–Fazzi–Passias–Tomasiello)'
+            supercharges: 8
+            fields:
+              - 'ds^2=e^{2A}\big(ds^2(\mathrm{AdS}_5)+ds^2(\Sigma_g)\big)+\tfrac{e^{6A}}\beta dy^2+\tfrac19e^{2A}(1-a_1^2)\big(d\theta^2+\sin^2\theta D\psi^2\big),\ \beta=\tfrac8{F_0}(y-y_0)(y+2y_0)^2'
+              - 'e^{4A}=-\tfrac{\beta^\prime}{12y},\ e^\phi=\tfrac{\sqrt3e^{5A}}{\sqrt{3\beta-y\beta^\prime}},\ 1-a_1^2=\tfrac{3\beta}{3\beta-y\beta^\prime},\ a_1=-2ye^{-3A+\phi},\ d(D\psi)=-3\mathrm{vol}(\Sigma_g)'
+              - 'F_2=q_5\big[-(\mathrm{vol}_{S^2}+3\cos\theta\,\mathrm{vol}_{\Sigma_g})+\tfrac13F_0a_1e^{A+\phi}\mathrm{vol}_{S^2}\big],\ F_4=\tfrac13\mathrm{vol}_{\Sigma_g}\wedge\big[\tfrac{2y\beta}{3\beta-y\beta^\prime}\cos\theta\,\mathrm{vol}_{S^2}+\sin^2\theta D\psi\wedge dy\big],\ H=dF_2/F_0'
+            check: iia/ads/ads5-afpt-simplest.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level ($F_0,y_0$ sampled) as published, with $\Sigma_g$ of curvature $-3$ and $D\psi=d\psi-dx/z$'
+            notes: 'The image under the universal map $\psi_5$ of the AdS$_7$ solution with one D6 stack; general $\beta$ solves $(q_5^2)^\prime=\tfrac29F_0$.'
+            references: [AFPT15]
       - susy: 16
         name: '4d $\mathcal N=2$'
         summary: 'No classification in massive IIA. With $F_0=0$ and a circle isometry, these are reductions of the Lin–Lunin–Maldacena class [LLM04].'

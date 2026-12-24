@@ -1,0 +1,112 @@
+[
+ {
+  "name": "AdS5 x Sigma_g x M3 in massive IIA (Apruzzi-Fazzi-Passias-Tomasiello), simplest massive solution beta=8/F0 (y-y0)(y+2y0)^2",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x3",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.3,
+     1.5
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "F0p": [
+    0.8,
+    1.2
+   ],
+   "y0": [
+    -1.1,
+    -0.9
+   ]
+  },
+  "definitions": {
+   "be": "8/F0p*(y-y0)*(y+2*y0)**2",
+   "bep": "diff(be,y)",
+   "e4A": "-bep/(12*y)",
+   "eA": "e4A**(1/4)",
+   "eph": "sqrt(3)*eA**5/sqrt(3*be-y*bep)",
+   "a1": "-2*y*eA**(-3)*eph",
+   "om": "3*be/(3*be-y*bep)",
+   "Dps": "(dps+(-1)*dx/z)",
+   "vS": "dx*dz/(3*z**2)",
+   "vS2": "sin(th)*dth*Dps",
+   "q5": "-4*y*sqrt(be)/bep",
+   "F2": "q5*(-(vS2+3*cos(th)*vS)+F0p/3*a1*eA*eph*vS2)",
+   "F4": "(1)*1/3*vS*(2*y*be/(3*be-y*bep)*cos(th)*vS2+sin(th)**2*Dps*dy)"
+  },
+  "frame": "string",
+  "metric": "eA**2*((-dt**2+dx1**2+dx2**2+dx3**2+du**2)/u**2+(dx**2+dz**2)/(3*z**2))+eA**6/be*dy**2+eA**2*om/9*(dth**2+sin(th)**2*(dps+(-1)*dx/z)**2)",
+  "dilaton": "log(eph)",
+  "F0": "F0p",
+  "F2": "F2",
+  "H": "d(F2)/F0p",
+  "F4": "F4",
+  "expect": "pass",
+  "source": "Apruzzi:2015zna (1502.06620) eqs. (metsol), (Aphisol), (F2sol), (F4sol), (Bb), (nice); Sigma_g of curvature -3, D psi = d psi - dx/z",
+  "notes": "y in (0,-2y0) with y0<0, F0>0; a D6 stack at y=-2y0 and a regular point at y=y0. The connection is fixed by d rho=-3 vol(Sigma)."
+ }
+]
