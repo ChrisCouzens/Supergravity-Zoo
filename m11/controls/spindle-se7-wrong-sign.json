@@ -1,0 +1,101 @@
+[
+ {
+  "name": "Control: AdS2 x spindle x SE7 with the *F^J term reversed",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     0.35,
+     0.45
+    ]
+   },
+   {
+    "name": "pss",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "al",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "b1",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "b2",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps2",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "aa": [
+    0.3,
+    0.5
+   ]
+  },
+  "definitions": {
+   "q": "x**4-(2*x-aa)**2",
+   "Ac": "(1)*(1-aa/x)",
+   "eta0": "(cos(al)**2*(dps1+cos(b1)*dp1)+sin(al)**2*(dps2+cos(b2)*dp2))/2",
+   "J": "d(eta0)/2",
+   "sF": "(1)*aa/(2*r**2)*dt*dr",
+   "v4": "x**2/(8*r**2)*dt*dr*dx*dpss"
+  },
+  "metric": "(x**2/4*(-dt**2+dr**2)/r**2+x**2/q*dx**2+q/(4*x**2)*dpss**2)/4+dal**2+cos(al)**2/4*((dps1+cos(b1)*dp1+Ac/2*dpss)**2+db1**2+sin(b1)**2*dp1**2)+sin(al)**2/4*((dps2+cos(b2)*dp2+Ac/2*dpss)**2+db2**2+sin(b2)**2*dp2**2)",
+  "G": "3/8*v4+(-1)*(-1/4)*sF*J",
+  "expect": "fail"
+ }
+]

@@ -757,6 +757,15 @@ dimensions:
             checked: 'field equations pass for both orientations, with $\mathrm{SE}_7=Q^{1,1,1}$; radii, twist and flux fixed by fitting the structure of the minimal gauged supergravity uplift to the field equations. The twist and the $J$ term must have the same sign'
             notes: 'Near horizon of the 1/4-BPS magnetic black hole of 4d minimal gauged supergravity (M2-branes on $H^2/\Gamma$ with the universal twist), uplifted on any Sasaki–Einstein seven-manifold. A GK geometry: $Y_9$ is a U(1) bundle over $H^2\times\mathrm{KE}_6$. Unit-radius AdS$_2$ and $H^2$.'
             references: [GK07, CGMS18]
+          - id: ads2-spindle-se7-minimal
+            name: 'AdS$_2\times$spindle$\times$SE$_7$ from minimal 4d gauged supergravity (anti-twist)'
+            supercharges: 2
+            fields:
+              - 'ds^2_{11}=\tfrac14ds^2_4+ds^2(KE_6)+(\eta+\tfrac14A)^2,\ G=\tfrac38\mathrm{vol}_4-\tfrac14\star_4F\wedge J,\ ds^2_4=\tfrac{x^2}{4}ds^2(AdS_2)+\tfrac{x^2}{q}dx^2+\tfrac{q}{4x^2}d\psi^2,\ A=(1-\tfrac ax)d\psi,\ q=x^4-(2x-a)^2'
+            check: m11/ads/ads2-spindle-se7-minimal.json
+            checked: '11d field equations pass at the $10^{-93}$ level (SE$_7=S^7$ locally, $a$ sampled)'
+            notes: 'Near-horizon of accelerating, non-rotating AdS$_4$ black holes with spindle horizons; [HS23] realises it in the Q$^{1,1,1}$ truncation.'
+            references: [FGPMS21, HS23]
           - id: ads2-m2-multicharge-spindle
             name: 'M2-branes on multi-charged spindles and discs (Couzens–Stemerdink–van de Heisteeg)'
             supercharges: 4

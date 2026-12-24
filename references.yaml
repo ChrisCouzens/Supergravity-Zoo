@@ -2073,3 +2073,23 @@ BBBW11:
   arxiv: "1112.5487"
   inspire: 1082863
   texkey: "Bah:2011vv"
+HS23:
+  authors: [K. Hristov, M. Suh]
+  title: "Spindle black holes in AdS4 x SE7"
+  journal: JHEP
+  volume: "10"
+  year: 2023
+  page: "141"
+  arxiv: "2307.10378"
+  inspire: 2678770
+  texkey: "Hristov:2023rel"
+FGPMS21:
+  authors: [P. Ferrero, J. P. Gauntlett, J. M. Perez Ipina, D. Martelli, J. Sparks]
+  title: "Accelerating black holes and spinning spindles"
+  journal: Phys.Rev.D
+  volume: "104"
+  year: 2021
+  page: "046007"
+  arxiv: "2012.08530"
+  inspire: 1836855
+  texkey: "Ferrero:2020twa"
