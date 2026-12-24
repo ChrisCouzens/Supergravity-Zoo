@@ -1717,3 +1717,10 @@ CFGS22:
   arxiv: "2204.02990"
   inspire: 2064350
   texkey: "Cheung:2022ilc"
+Suh24:
+  authors: [M. Suh]
+  title: M5-branes and D4-branes wrapped on disk x disk and spindle x disk
+  year: 2024
+  arxiv: "2411.09737"
+  inspire: 2849137
+  texkey: "Suh:2024fru"
