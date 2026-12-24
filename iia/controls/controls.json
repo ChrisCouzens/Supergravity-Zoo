@@ -1589,5 +1589,113 @@
   "F2": "1/(2*sqrt(2)*c0*LL**2)*((r-ll)*h3-h2)*vA+4/(c0*LL**4)*h3*B",
   "expect": "fail",
   "source": "Macpherson:2026ueu (2610.27093) eqs. (2.2)-(2.3), M7 = unit S7"
+ },
+ {
+  "name": "Control: SU(3) N=1 AdS4 with the metric read in string frame",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "al",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "a",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "b",
+    "range": [
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "name": "p1",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p2",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "p3",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "LL": [
+    0.8,
+    1.2
+   ],
+   "ph0": [
+    -0.2,
+    0.2
+   ]
+  },
+  "definitions": {
+   "c2": "cos(2*al)",
+   "sa": "sin(al)",
+   "ca": "cos(al)",
+   "eta": "(1)*((cos(a)**2)*dp1+(sin(a)**2*cos(b)**2)*dp2+(sin(a)**2*sin(b)**2)*dp3)",
+   "J": "(1)*((-sin(2*a)/2)*da*dp1+(sin(a)*cos(a)*cos(b)**2)*da*dp2+(sin(a)*sin(b)**2*cos(a))*da*dp3+(-sin(a)**2*sin(b)*cos(b))*db*dp2+(sin(a)**2*sin(b)*cos(b))*db*dp3)",
+   "ReO": "(sin(a)*cos(p1 + p2 + p3))*da*db+((-cos(a - 2*b) + cos(a + 2*b))*sin(p1 + p2 + p3)/4)*da*dp3+(sin(a)**2*sin(b)**2*sin(p1 + p2 + p3)*cos(a))*db*dp3+((cos(a - 2*b) - cos(a + 2*b))*sin(p1 + p2 + p3)/4)*da*dp2+(sin(a)**2*sin(p1 + p2 + p3)*cos(a)*cos(b)**2)*db*dp2+(-sin(a)**2*sin(b)*cos(a)*cos(b)*cos(p1 + p2 + p3))*dp2*dp3+(-sin(a)*sin(2*a)*sin(p1 + p2 + p3)/2)*db*dp1+(sin(a)**2*sin(b)*cos(a)*cos(b)*cos(p1 + p2 + p3))*dp1*dp3+(-sin(a)**2*sin(b)*cos(a)*cos(b)*cos(p1 + p2 + p3))*dp1*dp2",
+   "ImO": "(1)*((sin(a)*sin(p1 + p2 + p3))*da*db+((cos(a - 2*b) - cos(a + 2*b))*cos(p1 + p2 + p3)/4)*da*dp3+(-sin(a)**2*sin(b)**2*cos(a)*cos(p1 + p2 + p3))*db*dp3+((-cos(a - 2*b) + cos(a + 2*b))*cos(p1 + p2 + p3)/4)*da*dp2+(-sin(a)**2*cos(a)*cos(b)**2*cos(p1 + p2 + p3))*db*dp2+(-sin(a)**2*sin(b)*sin(p1 + p2 + p3)*cos(a)*cos(b))*dp2*dp3+(sin(a)*sin(2*a)*cos(p1 + p2 + p3)/2)*db*dp1+(sin(a)**2*sin(b)*sin(p1 + p2 + p3)*cos(a)*cos(b))*dp1*dp3+(-sin(a)**2*sin(b)*sin(p1 + p2 + p3)*cos(a)*cos(b))*dp1*dp2)",
+   "vA": "LL**4*W**2*dt*dx*dy*du/u**4",
+   "W": "(3+c2)**(1/2)*(2+c2)**(1/8)",
+   "vCP2": "J*J/2",
+   "e0": "exp(ph0)"
+  },
+  "frame": "string",
+  "metric": "LL**2*W*((-dt**2+dx**2+dy**2+du**2)/u**2+6/5*dal**2+24*sa**2/(5*(3+c2))*((da**2 + db**2*sin(a)**2 - dp1**2*sin(a)**2 + dp1**2 - dp2**2*sin(a)**2*sin(b)**2 + dp2**2*sin(a)**2 + dp3**2*sin(a)**2*sin(b)**2)-(dp1**2*cos(a)**4 + 2*dp1*dp2*sin(a)**2*cos(a)**2*cos(b)**2 + 2*dp1*dp3*sin(a)**2*sin(b)**2*cos(a)**2 + dp2**2*sin(a)**4*cos(b)**4 + 2*dp2*dp3*sin(a)**4*sin(b)**2*cos(b)**2 + dp3**2*sin(a)**4*sin(b)**4))+18*sa**2/(5*(2+c2))*(dp1**2*cos(a)**4 + 2*dp1*dp2*sin(a)**2*cos(a)**2*cos(b)**2 + 2*dp1*dp3*sin(a)**2*sin(b)**2*cos(a)**2 + dp2**2*sin(a)**4*cos(b)**4 + 2*dp2*dp3*sin(a)**4*sin(b)**2*cos(b)**2 + dp3**2*sin(a)**4*sin(b)**4))",
+  "dilaton": "ph0+log((2+c2)**(3/4)/(3+c2))",
+  "F0": "5/(sqrt(2)*sqrt(3))/LL*exp(-5*ph0/4)",
+  "F4": "LL**3*e0**(-1/4)*(3*sqrt(5)/sqrt(2)*dt*dx*dy*du/u**4-96*sqrt(6)/25*(4+3*c2)/(3+c2)**2*sa**4*vCP2-72*sqrt(6)/25*(6+c2)/((2+c2)*(3+c2))*sa**3*ca*J*dal*eta+648*sqrt(2)/25*sa**4/((2+c2)*(3+c2))*ImO*dal*eta)",
+  "H": "LL**2*e0**(1/2)*(-96/(5*sqrt(5))*sa**3/(3+c2)**2*J*dal-24*sqrt(3)/(5*sqrt(5))*(11+c2)/(3+c2)**2*sa**2*ca*ImO*dal-72*sqrt(3)/(5*sqrt(5))*sa**3/(3+c2)*ReO*eta)",
+  "F2": "LL*e0**(-3/4)*(-4*sqrt(6)/sqrt(5)*sa**2*ca/((2+c2)*(3+c2))*J-3*sqrt(6)/sqrt(5)*sa*c2/(2+c2)**2*dal*eta-12*sqrt(2)/sqrt(5)*sa**3/(3+c2)*ImO)",
+  "expect": "fail",
+  "source": "Varela:2015uca (1509.07117) eq. (SU3IIASolutionRescaled); Einstein-frame metric; S5 Sasaki-Einstein structure built from C3",
+  "notes": "The metric is in Einstein frame. F0 = 5/(sqrt6 L) e^{-5 phi0/4}; L, phi0 sampled."
  }
 ]

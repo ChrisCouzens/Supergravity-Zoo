@@ -1851,3 +1851,23 @@ MP26:
   arxiv: "2610.27093"
   inspire: 3216800
   texkey: "Macpherson:2026ueu"
+Var16:
+  authors: [O. Varela]
+  title: AdS4 solutions of massive IIA from dyonic ISO(7) supergravity
+  journal: JHEP
+  volume: "03"
+  year: 2016
+  page: "071"
+  arxiv: "1509.07117"
+  inspire: 1394660
+  texkey: "Varela:2015uca"
+GJV15:
+  authors: [A. Guarino, D. L. Jafferis, O. Varela]
+  title: String Theory Origin of Dyonic N=8 Supergravity and Its Chern-Simons Duals
+  journal: Phys. Rev. Lett.
+  volume: "115"
+  year: 2015
+  page: "091601"
+  arxiv: "1504.08009"
+  inspire: 1365581
+  texkey: "Guarino:2015jca"

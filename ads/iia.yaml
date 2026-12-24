@@ -198,6 +198,17 @@ dimensions:
         summary: 'Necessary and sufficient conditions in SU(3)-structure language: constant dilaton and fluxes fixed by the geometry of a special class of half-flat internal manifolds [LT04]; the nearly Kähler case, with the cosmological constant tied to the mass [BC04]; coset examples, many deformations of nearly Kähler spaces [KLT08]. In general, supersymmetry is equivalent to a generalised $\mathrm{ISpin}(7)$ structure [Tom11]. The AdS$_7$ solutions also give AdS$_4$ ones by a universal map [AFPRT15].'
         status: 'From the abstracts of [LT04], [BC04], [KLT08], [Tom11] and [AFPRT15].'
         references: [LT04, BC04, KLT08, Tom11, AFPRT15]
+        solutions:
+          - id: ads4-iso7-su3-n1
+            name: 'AdS$_4\times S^6$: the $\mathcal N=1$ SU(3)-invariant solution from dyonic ISO(7) (Varela)'
+            supercharges: 4
+            fields:
+              - 'ds^2_E=L^2(3+\cos2\alpha)^{1/2}(2+\cos2\alpha)^{1/8}\Big[ds^2(\mathrm{AdS}_4)+\tfrac65d\alpha^2+\tfrac{24\sin^2\alpha}{5(3+\cos2\alpha)}ds^2(\mathbb{CP}^2)+\tfrac{18\sin^2\alpha}{5(2+\cos2\alpha)}\boldsymbol\eta^2\Big]'
+              - 'e^\phi=e^{\phi_0}\frac{(2+\cos2\alpha)^{3/4}}{3+\cos2\alpha},\quad F_0=\tfrac5{\sqrt6}L^{-1}e^{-5\phi_0/4};\quad F_2,H,F_4\ \text{as in [Var16] (4.3)}'
+            check: iia/ads/ads4-iso7-su3-n1.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level ($L,\phi_0$ sampled) with the metric read in Einstein frame; the $S^5$ Sasaki–Einstein structure is constructed explicitly from $\mathbb C^3$'
+            notes: 'SU(3)$\times$SU(3) structure; $S^5$ may be replaced by any Sasaki–Einstein manifold.'
+            references: [Var16, GJV15]
       - susy: 4
         name: 'Scale-separated vacua with smeared O6-planes'
         summary: 'Flux vacua on $T^6$-type orientifolds (DGKT) with parametric scale separation [DGKT05]; they solve the equations only with smeared O6 sources. Localised backreaction is studied perturbatively [Jun20, MPQT20], and the M-theory lift of the massless cases in [CJVVW21].'
