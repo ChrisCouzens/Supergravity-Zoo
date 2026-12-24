@@ -1921,3 +1921,13 @@ DP19b:
   arxiv: "1811.11572"
   inspire: 1705701
   texkey: "Dibitetto:2018gtk"
+CKKLS22:
+  authors: [C. Couzens, H. Kim, N. Kim, Y. Lee and M. Suh]
+  title: D4-branes wrapped on four-dimensional orbifolds through consistent truncation
+  journal: JHEP
+  volume: "02"
+  year: 2023
+  page: "025"
+  arxiv: "2210.15695"
+  inspire: 2173016
+  texkey: "Couzens:2022lvg"
