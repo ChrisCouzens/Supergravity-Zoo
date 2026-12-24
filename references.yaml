@@ -1931,3 +1931,13 @@ CKKLS22:
   arxiv: "2210.15695"
   inspire: 2173016
   texkey: "Couzens:2022lvg"
+Suh19b:
+  authors: [M. Suh]
+  title: Supersymmetric AdS6 black holes from matter coupled F(4) gauged supergravity
+  journal: JHEP
+  volume: "02"
+  year: 2019
+  page: "108"
+  arxiv: "1810.00675"
+  inspire: 1696531
+  texkey: "Suh:2018szn"

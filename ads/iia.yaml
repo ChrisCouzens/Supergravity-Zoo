@@ -465,6 +465,16 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-85}$ level as printed (scripts/uplift6d_f4.py with $B$)'
             notes: 'Near-horizon AdS$_2\times\Sigma_{\mathfrak g}$ ($\mathfrak g>1$) of 4d minimal gauged supergravity uplifted on a spindle via the truncation of [CKKLS22].'
             references: [CKKLS22]
+          - id: ads2-d4-h2h2-matter
+            name: 'AdS$_2\times\Sigma_{\mathfrak g_1}\times\Sigma_{\mathfrak g_2}$ horizon with flavour charges in matter-coupled $F(4)$, uplifted to massive IIA'
+            supercharges: 2
+            fields:
+              - 'ds^2_6=e^{2F}(-dt^2+dr^2)+e^{2G_1}ds^2(H^2)+e^{2G_2}ds^2(H^2),\ e^F=\frac{e^{-\sigma}}{2g_1\cosh\varphi_2}\frac1r,\ e^{2G_i}=\frac{\lambda}{2m}e^{2\sigma}(a_i\cosh\varphi_2-b_i\sinh\varphi_2)'
+              - 'e^{4\sigma}=\frac m2\frac{3(a_1a_2-b_1b_2)+(a_1a_2+b_1b_2)\cosh2\varphi_2-(a_1b_2+a_2b_1)\sinh2\varphi_2}{g_1\cosh\varphi_2(a_1\cosh\varphi_2-b_1\sinh\varphi_2)(a_2\cosh\varphi_2-b_2\sinh\varphi_2)},\ e^{2\varphi_2}\text{ as in [Suh19b] (ads2sol)},\ a_i=\frac{1}{2\lambda g_1}'
+            check: iia/ads/ads2-d4-h2h2-matter.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level at a sample point $(b_1,b_2)=(1/10,1/20)$, after correcting $e^{4\sigma}$ (the printed numerator has $2(a_1a_2-b_1b_2)$; the BPS equations need $3(a_1a_2-b_1b_2)$). Map to the U$(1)^2$ theory of [CKKLS22]: $g=g_1$, $m\to2m$, $A_{1,2}=\tfrac12(A^3\pm A^6)$, $X_{1,2}=e^{\sigma\pm\varphi_2}$, $B\to-B$.'
+            notes: 'First found in Hosseini-Hristov-Passias-Zaffaroni; reduces to [Suh19] at $b_i=0$. Two free flavour charges $(b_1,b_2)$; the check samples one point. The AdS$_2\times$Cayley$_4$ solutions of the same paper are in the SU(2)-invariant truncation and are not checked.'
+            references: [Suh19b]
           - id: ads2-d2-spindle
             name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
             supercharges: 2
