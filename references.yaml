@@ -1911,3 +1911,13 @@ Suh19:
   arxiv: "1809.03517"
   inspire: 1693535
   texkey: "Suh:2018tul"
+DP19b:
+  authors: [G. Dibitetto and N. Petri]
+  title: AdS2 solutions and their massive IIA origin
+  journal: JHEP
+  volume: "05"
+  year: 2019
+  page: "107"
+  arxiv: "1811.11572"
+  inspire: 1705701
+  texkey: "Dibitetto:2018gtk"
