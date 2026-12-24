@@ -1901,3 +1901,13 @@ DPe19:
   arxiv: "1807.07768"
   inspire: 1683349
   texkey: "Dibitetto:2018iar"
+Suh19:
+  authors: [M. Suh]
+  title: Supersymmetric AdS6 black holes from F(4) gauged supergravity
+  journal: JHEP
+  volume: "01"
+  year: 2019
+  page: "035"
+  arxiv: "1809.03517"
+  inspire: 1693535
+  texkey: "Suh:2018tul"
