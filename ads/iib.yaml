@@ -434,6 +434,17 @@ dimensions:
             checked: 'type IIB field equations (with axion and dilaton) pass at the $10^{-120}$ level for $\mathcal M_4=S^2\times S^2$, $\tau=ik_0+cw$, $ds^2(\Sigma)=\tau_2h(v)|dw|^2$ with $(\log h)^{\prime\prime}=6\tau_2h$ integrated numerically; $k_0,c$ and the initial data sampled. The general (0,2) conditions with varying $\tau$ [CMS18, §2.5] are thereby checked in a non-trivial case.'
             notes: 'With $\tau$ constant this is the universal twist of the GK solutions above with $\Sigma=H^2$; here the curve carries a varying axio-dilaton, i.e. a duality twist [CMS18].'
             references: [CMS18]
+          - id: ads3-dgk-s2-t2
+            name: 'Donos–Gauntlett–Kim: AdS$_3$ with $Y_7$ fibred over $S^2\times T^2$, with and without three-form flux'
+            supercharges: 4
+            fields:
+              - 'ds^2=\tfrac\beta{\sqrt y}\Big[ds^2(\mathrm{AdS}_3)+\tfrac{K}{4\beta^2}Dz^2+\tfrac U{4K}D\psi^2+\tfrac{dy^2}{4\beta^2y^2U}+\tfrac1{\beta^2}ds^2(S^2)+\tfrac y{\beta^2}ds^2(T^2)\Big],\ K=\beta^2-1+2y-Q^2y^2,\ U=1-\tfrac{(1-y)^2}{\beta^2}-Q^2y^2'
+              - 'D\psi=d\psi+2V,\ dV=2J_{S^2},\ \mathcal R_{S^2}=4J_{S^2},\ Dz=dz-gD\psi,\ g=\tfrac{y(1-Q^2y)}K'
+              - 'F_5=(1+\star)\mathrm{vol}(\mathrm{AdS}_3)\wedge\Big[\tfrac{\beta^2(1-Q^2y)}{2yK}dy\wedge D\psi+\tfrac{\beta^2}{2y^2}dy\wedge Dz+2J_{S^2}+2\mathrm{vol}(T^2)\Big],\ G=\tfrac Q\beta d\bar u\wedge\big[\tfrac{1-g}2dy\wedge D\psi-\tfrac12dy\wedge Dz+2yJ_{S^2}\big]'
+            check: iib/ads/ads3-dgk-s2-t2.json
+            checked: 'IIB equations pass at the $10^{-90}$ level for $\beta,Q$ sampled and for $Q=0$, with $F_3=\mathrm{Re}\,G$, $H=\mathrm{Im}\,G$ and the $S^2$ of radius $\tfrac12$'
+            notes: 'For $Q=0$ globally $Y_7=S^3\times S^2\times T^2$ [DGK08]; 2409.04536 reinterprets the base as a spindle; that rewriting calls the $S^2$ unit, but $\mathcal R=4J$ needs radius $\tfrac12$.'
+            references: [DGK08]
           - id: ads3-dgs-s3s3s1
             name: 'RR three-form solutions on $S^3\times S^3\times S^1$ (Donos–Gauntlett–Sparks)'
             supercharges: 4

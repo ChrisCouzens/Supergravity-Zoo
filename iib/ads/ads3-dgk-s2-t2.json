@@ -1,0 +1,214 @@
+[
+ {
+  "name": "AdS3 x S3 x S2 x T2 family of Donos-Gauntlett-Kim with three-form flux (Q>0): Y7 = S2|x(Sigma |x S1) x T2",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.5,
+     1.2
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "u1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u2",
+    "range": [
+     -1,
+     1
+    ]
+   }
+  ],
+  "parameters": {
+   "bb": [
+    0.6,
+    0.8
+   ],
+   "QQ": [
+    0.3,
+    0.6
+   ]
+  },
+  "definitions": {
+   "K": "bb**2-1+2*y-QQ**2*y**2",
+   "U": "1-(1-y)**2/bb**2-QQ**2*y**2",
+   "gg": "y*(1-QQ**2*y)/K",
+   "J": "sin(th)*dth*dph/4",
+   "Dps": "(dps-cos(th)*dph)",
+   "Dz": "(dz-gg*Dps)",
+   "vA": "dt*dX*dr/r**3",
+   "w2": "bb**2*(1-QQ**2*y)/(2*y*K)*dy*Dps+bb**2/(2*y**2)*dy*Dz+2*J+2*du1*du2",
+   "brk": "((1-gg)/2*dy*Dps-1/2*dy*Dz+2*y*J)",
+   "ReG": "QQ/bb*du1*brk",
+   "ImG": "-QQ/bb*du2*brk"
+  },
+  "metric": "bb/sqrt(y)*((-dt**2+dX**2+dr**2)/r**2+K/(4*bb**2)*(dz-gg*(dps-cos(th)*dph))**2+U/(4*K)*(dps-cos(th)*dph)**2+dy**2/(4*bb**2*y**2*U)+(dth**2+sin(th)**2*dph**2)/(4*bb**2)+y/bb**2*(du1**2+du2**2))",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "(1)*ImG",
+  "F3": "(1)*ReG",
+  "F5_electric": "vA*w2",
+  "expect": "pass",
+  "source": "Donos:2008ug (0807.4375) sec. 4, eqs. (mettues) ff., with G = F3 + i H read as F3=Re G, H=Im G; L=1",
+  "notes": "S2 normalised with Ricci form 4J (radius 1/2); ds2(T2)=du dubar. Q=0 is the G=0 case. Reinterpreted as a spindle fibration in Suh:2024xxx (2409.04536), whose 'unit two-sphere' should read radius 1/2."
+ },
+ {
+  "name": "DGK Q=0",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "y",
+    "range": [
+     0.5,
+     1.2
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.3,
+     2.8
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "u1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "u2",
+    "range": [
+     -1,
+     1
+    ]
+   }
+  ],
+  "parameters": {
+   "bb": [
+    0.6,
+    0.8
+   ],
+   "QQ": [
+    0,
+    0
+   ]
+  },
+  "definitions": {
+   "K": "bb**2-1+2*y-QQ**2*y**2",
+   "U": "1-(1-y)**2/bb**2-QQ**2*y**2",
+   "gg": "y*(1-QQ**2*y)/K",
+   "J": "sin(th)*dth*dph/4",
+   "Dps": "(dps-cos(th)*dph)",
+   "Dz": "(dz-gg*Dps)",
+   "vA": "dt*dX*dr/r**3",
+   "w2": "bb**2*(1-QQ**2*y)/(2*y*K)*dy*Dps+bb**2/(2*y**2)*dy*Dz+2*J+2*du1*du2",
+   "brk": "((1-gg)/2*dy*Dps-1/2*dy*Dz+2*y*J)",
+   "ReG": "QQ/bb*du1*brk",
+   "ImG": "-QQ/bb*du2*brk"
+  },
+  "metric": "bb/sqrt(y)*((-dt**2+dX**2+dr**2)/r**2+K/(4*bb**2)*(dz-gg*(dps-cos(th)*dph))**2+U/(4*K)*(dps-cos(th)*dph)**2+dy**2/(4*bb**2*y**2*U)+(dth**2+sin(th)**2*dph**2)/(4*bb**2)+y/bb**2*(du1**2+du2**2))",
+  "dilaton": "0",
+  "C0": "0",
+  "H": "(1)*ImG",
+  "F3": "(1)*ReG",
+  "F5_electric": "vA*w2",
+  "expect": "pass"
+ }
+]
