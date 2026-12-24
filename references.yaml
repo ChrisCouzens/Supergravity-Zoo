@@ -1871,3 +1871,13 @@ GJV15:
   arxiv: "1504.08009"
   inspire: 1365581
   texkey: "Guarino:2015jca"
+LPR21b:
+  authors: [Y. Lozano, N. Petri, C. Risco]
+  title: New AdS2 supergravity duals of 4d SCFTs with defects
+  journal: JHEP
+  volume: "10"
+  year: 2021
+  page: "217"
+  arxiv: "2107.12277"
+  inspire: 1892574
+  texkey: "Lozano:2021fkk"

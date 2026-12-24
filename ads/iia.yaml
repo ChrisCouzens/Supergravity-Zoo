@@ -378,6 +378,16 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-91}$ level for a generic cubic $h$ on $M_7=S^7$ (16 supercharges there), as published'
             notes: 'Same local family as the D0–F1–D8 solutions in another parametrisation. Branch 2, with $F_4=d(h^\prime\Phi_3)$, needs an explicit weak $G_2$ three-form and is not yet checked.'
             references: [MP26, DP18]
+          - id: ads2-lpr-d4ns5-defect
+            name: 'AdS$_2\times S^2\times\tilde S^2\times\mathbb R^2\times S^1\times I$: line defects in D4–NS5 (Lozano–Petri–Risco)'
+            supercharges: 4
+            fields:
+              - 'ds^2_{\rm str}=q_2^{3/2}q_1^{1/2}H_4^{-1/2}\big(ds^2(\mathrm{AdS}_2)+ds^2(S^2)\big)+\sqrt{\tfrac{q_2}{q_1}}H_4^{1/2}(dy^2+dz^2)+\sqrt{\tfrac{q_1}{q_2}}\tfrac{H_5}{\sqrt{H_4}}d\psi^2+\sqrt{\tfrac{q_2}{q_1}}H_5H_4^{1/2}\big(dr^2+r^2ds^2(\tilde S^2)\big)'
+              - 'e^\Phi=q_2^{3/4}q_1^{-3/4}H_5^{1/2}H_4^{-1/4},\ H,F_4\ \text{as in [LPR21b] (2.9)},\ \nabla^2_{\mathbb R^3}H_4+H_5\nabla^2_{yz}H_4=0,\ \nabla^2_{\mathbb R^3}H_5=0'
+            check: iia/ads/ads2-lpr-d4ns5-defect.json
+            checked: 'all IIA equations pass at the $10^{-91}$ level for the semi-localised $H_5=q_5/r$, $H_4=1+q_4/(y^2+z^2+4q_5r)^2$, as published'
+            notes: 'Asymptotes locally to the T-dual of AdS$_5\times S^5/\mathbb Z_n$; the extension with D6-branes is in §5 of [LPR21b].'
+            references: [LPR21b]
           - id: ads2-d2-spindle
             name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
             supercharges: 2
