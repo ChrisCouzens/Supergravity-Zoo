@@ -544,6 +544,16 @@ dimensions:
             checked: 'all IIA equations pass at the $10^{-90}$ level at a sample point $(b_1,b_2)=(1/10,1/20)$, after correcting $e^{4\sigma}$ (the printed numerator has $2(a_1a_2-b_1b_2)$; the BPS equations need $3(a_1a_2-b_1b_2)$). Map to the U$(1)^2$ theory of [CKKLS22]: $g=g_1$, $m\to2m$, $A_{1,2}=\tfrac12(A^3\pm A^6)$, $X_{1,2}=e^{\sigma\pm\varphi_2}$, $B\to-B$.'
             notes: 'First found in Hosseini-Hristov-Passias-Zaffaroni; reduces to [Suh19] at $b_i=0$. Two free flavour charges $(b_1,b_2)$; the check samples one point. The AdS$_2\times$Cayley$_4$ solutions of the same paper are in the SU(2)-invariant truncation and are not checked.'
             references: [Suh19b]
+          - id: ads2-d4-disk-disk
+            name: 'AdS$_2\times$disk$\times$disk from D4-branes (Suh), uplifted to massive IIA'
+            supercharges: 2
+            fields:
+              - 'ds^2_6=\frac{y^2}{X^2X_1^{2/5}}\Big[f^{1/2}\big(\tfrac14ds^2(AdS_2)+\tfrac1pdx^2+\tfrac{p}{4f}d\psi^2\big)+\frac{y^2X^2}{F}dy^2+\frac{m^2FX^6}{F+y^4X^4}dz^2\Big],\ f=(x+s_1)^3x,\ p=f-4x^2,\ X=\frac{f^{1/4}}{x+s_1}'
+              - 'X_1=\Big[\frac{m^2y^6}{F+y^4X^4}\Big]^{5/8}=X_2^{-5/3},\ A_1=-\frac{m^2y^6X^4}{F+y^4X^4}dz,\ A_2=\frac{1}{m}\frac{x}{x+s_1}d\psi,\ B=-\frac{s_1}{m}y\,\mathrm{vol}(AdS_2),\ F=m^2y^3(y^3+q_1)-y^4'
+            check: iia/ads/ads2-d4-disk-disk.json
+            checked: 'all IIA equations pass at the $10^{-90}$ level with $B=-\frac{s_1}{m}y\,\mathrm{vol}(AdS_2)$; the printed $B=-\frac{s_1}{4m}y\,\mathrm{vol}(AdS_2)$ fails (the $s_1\to0$ limit passes either way)'
+            notes: 'Found by trial and error in [Suh24]; uplifted with the B-extended U(1)$^2$ formula of [CKKLS22].'
+            references: [Suh24]
           - id: ads2-d2-spindle
             name: 'AdS$_2\ltimes$spindle from D2-branes in massive IIA (Couzens–Stemerdink)'
             supercharges: 2
