@@ -316,7 +316,7 @@ dimensions:
         references: [MR22, CMP21, FLP20, CLPV21, CLMSW17]
         solutions:
           - id: ads3-d3d3pd7
-            name: 'AdS$_3\times S^3\times T^2\times\Sigma$ from D3-D3$^\prime$-D7 (Balaguer-Dibitetto-Fern\'andez-Melgarejo)'
+            name: 'AdS$_3\times S^3\times T^2\times\Sigma$ from D3-D3$^\prime$-D7 (Balaguer-Dibitetto-Fernandez-Melgarejo)'
             supercharges: 4
             fields:
               - 'ds^2=\ell^2H^{-1/2}\big(ds^2(AdS_3)+Q_{D3}^{-1}H\,ds^2(\Sigma)+Q_{D3^\prime}^{-1}ds^2(T^2)+ds^2(S^3)\big),\ e^\Phi=H^{-1},\ \nabla^2_\Sigma H=0'
