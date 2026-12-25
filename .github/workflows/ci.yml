@@ -14,9 +14,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  checks:
+    # The heavy field-equation checks, split into shards that run in parallel.
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: iib, shards: 2, shard: 0}
+          - {name: iib, shards: 2, shard: 1}
+          - {name: iib-numeric, shards: 1, shard: 0}
+          - {name: iia, shards: 2, shard: 0}
+          - {name: iia, shards: 2, shard: 1}
+          - {name: m11, shards: 4, shard: 0}
+          - {name: m11, shards: 4, shard: 1}
+          - {name: m11, shards: 4, shard: 2}
+          - {name: m11, shards: 4, shard: 3}
+    name: check ${{ matrix.name }} (${{ matrix.shard }}/${{ matrix.shards }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run checker on this shard
+        run: |
+          mkdir -p results
+          case "${{ matrix.name }}" in
+            iib)         files=$(ls iib/examples/*.json iib/controls/*.json iib/ads/*.json); cmd="python scripts/check_iib.py" ;;
+            iib-numeric) files=$(ls iib/examples/*.json iib/controls/*.json); cmd="python scripts/check_iib.py --derivatives numeric" ;;
+            iia)         files=$(ls iia/examples/*.json iia/controls/*.json iia/ads/*.json 2>/dev/null); cmd="python scripts/check_iia.py" ;;
+            m11)         files=$(ls m11/examples/*.json m11/controls/*.json m11/ads/*.json m11/general/*.json); cmd="python scripts/check_m11.py" ;;
+          esac
+          mine=$(echo "$files" | awk -v n=${{ matrix.shards }} -v k=${{ matrix.shard }} '(NR-1)%n==k')
+          $cmd $mine --out results/${{ matrix.name }}-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.name }}-${{ matrix.shard }}
+          path: results/${{ matrix.name }}-${{ matrix.shard }}.json
+
+  verify:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,14 +74,6 @@ jobs:
         run: python scripts/controls.py
       - name: Check equations of motion for every solution
         run: python scripts/verify.py
-      - name: Check type IIB example solutions and controls
-        run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json iib/ads/*.json --out results/iib-verification.json
-      - name: Check them again with the curvature by finite differences (cross-check of the two methods)
-        run: python scripts/check_iib.py iib/examples/*.json iib/controls/*.json --derivatives numeric
-      - name: Check type IIA examples, controls and catalogue
-        run: python scripts/check_iia.py iia/examples/*.json iia/controls/*.json $(ls iia/ads/*.json 2>/dev/null) --out results/iia-verification.json
-      - name: Check the 11d solutions (calibration examples, controls, AdS catalogue)
-        run: python scripts/check_m11.py m11/examples/*.json m11/controls/*.json m11/ads/*.json m11/general/*.json --out results/m11-verification.json
       - name: Calibrate the 11d Killing spinor counter
         run: python scripts/calibrate_killing11.py
       - name: Build site
@@ -47,10 +81,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: verification
-          path: |
-            results/verification.json
-            results/iib-verification.json
-            results/m11-verification.json
+          path: results/verification.json
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
