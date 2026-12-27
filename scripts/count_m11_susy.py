@@ -11,6 +11,7 @@ results/m11-susy.json.
 """
 import json, pathlib, re, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from ads_verification import provenance
 import yaml
 from zoo.killing11 import count_json
 from zoo import m11
@@ -30,7 +31,7 @@ for s in sols:
     k = max(ks.values())
     listed = re.match(r'\s*(\d+)', str(s['supercharges']))
     listed = int(listed.group(1)) if listed else None
-    res[s['id']] = {'kernel': k, 'by_sigma': {str(a): b for a, b in ks.items()}, 'listed': s['supercharges']}
+    res[s['id']] = {**provenance(ROOT / s['check'], 'zoo/killing11.py'), 'method': 'curvature_kernel', 'kernel': k, 'by_sigma': {str(a): b for a, b in ks.items()}, 'listed': s['supercharges']}
     flag = '' if listed == k else '   <-- differs from listed'
     print(f"{s['id']:<28} counted {k:>2}  listed {s['supercharges']}{flag}  ({time.time()-t:.0f} s)", flush=True)
     json.dump(res, open(out_path, 'w'), indent=1)

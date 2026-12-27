@@ -22,7 +22,7 @@
 <section class="hero"><div class="w two">
  <div>
   <h1>Supersymmetric solutions of supergravity</h1>
-  <p>A catalogue of known solutions and of the classifications that organise them. Each solution is listed with its fields, supersymmetry and references, and has been checked by computer against the field equations.</p>
+  <p>A catalogue of known solutions and of the classifications that organise them. Each solution is listed with its fields, supersymmetry and references, with the available computer checks recorded on each entry.</p>
  </div>
  <div>
   <table class="atlas"><caption class="akey" style="text-align:left;margin:0 4px 8px;display:table-caption">Supersymmetric AdS solutions, by theory and dimension</caption><colgroup><col></colgroup><thead id="atlasHead"></thead><tbody id="atlasBody"></tbody></table>
@@ -38,6 +38,7 @@
   <select id="fN" aria-label="Supersymmetry"><option value="">Any supersymmetry</option><option value="1">All supercharges</option><option value="2">Half</option><option value="4">A quarter</option><option value="8">An eighth or less</option></select>
  </form>
  <p class="count" id="count" role="status"></p>
+ <p class="small">Looking for a paper? <a id="literatureLink" href="literature.html">Search the literature collection</a> by title, author, arXiv number or subject.</p>
  <div class="hits" id="hits" hidden></div>
 </div></section>
 
@@ -49,10 +50,10 @@
 
 <section class="sec wash" id="verification"><div class="w">
  <h2>How solutions are checked</h2>
- <p class="lead">Every solution listed on this site, in all theories, has been tested by computer in the form in which it is written here.</p>
+ <p class="lead">Each entry distinguishes the published solution from the numerical checks recorded for it. An AdS entry receives a field-equation badge only when a successful result matches its current input and checker.</p>
  <div class="cols">
   <div><h3>Field equations</h3><p>All field equations and Bianchi identities are evaluated to high precision at random points and for random values of the parameters. A solution is marked as verified only if every component vanishes to numerical precision. The same test rejects solutions that have been altered deliberately.</p></div>
-  <div><h3>Supersymmetry</h3><p>In five and eleven dimensions the number of Killing spinors is computed from the curvature of the supercovariant derivative, using only the metric and the flux. In type II, the numbers of supercharges are taken from the literature.</p></div>
+  <div><h3>Supersymmetry</h3><p>Five-dimensional entries record the results of the Killing-spinor checker. In eleven dimensions, the curvature-kernel calculation supplies a local upper bound, which is displayed separately from the supersymmetry stated in the literature. A matching bound does not establish global Killing spinors. In type II, the numbers of supercharges are taken from the literature.</p></div>
   <div><h3>What is not checked</h3><p>The checks are local and numerical, not proofs. Global properties, such as regularity and the absence of closed timelike curves, are stated on each entry where they have been examined. Relations between solutions and the conditions quoted from papers are taken from the literature.</p></div>
  </div>
 </div></section>
@@ -113,6 +114,7 @@ function find() {
 q.value = new URLSearchParams(location.search).get('q') || '';
 q.addEventListener('input', find); fTh.addEventListener('change', find); fN.addEventListener('change', find); find();
 
+document.getElementById('literatureLink').textContent = `Search ${DATA.literature_count} papers`;
 document.getElementById('bib').textContent = DATA.cite;
 document.getElementById('bibBtn').innerHTML = ZOO.copy('Copy BibTeX', DATA.cite);
 document.getElementById('built').textContent = 'Last updated ' + new Date(DATA.build.date + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';

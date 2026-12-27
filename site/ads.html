@@ -90,6 +90,15 @@ const cite = s => inl(s).replace(/\[([A-Za-z0-9]+(?:, ?[A-Za-z0-9]+)*)\]/g, (m, 
   const keys = ks.split(/, ?/); if (!keys.every(k => REFS[k])) return m;
   return '[' + keys.map(k => `<a href="#ref-${k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">${k}</a>`).join(', ') + ']';
 });
+function verificationHTML(x) {
+  const v = x.verification || {}, e = v.field_equations || {}, s = v.supersymmetry || {};
+  const label = {pass: 'Field equations: passed local numerical checks', fail: 'Field equations: recorded check failed',
+    unconfirmed: 'Field equations: earlier result does not match the current input or checker', not_run: 'Field equations: no current check result'};
+  const run = (e.runs || []).at(-1);
+  const date = run && run.recorded_at ? ` Last checked ${esc(run.recorded_at.slice(0, 10))}.` : '';
+  const spinor = s.status === 'recorded' ? `Local Killing-spinor upper bound: ${esc(s.local_upper_bound)}; ${s.matches_listed ? 'matches' : 'differs from'} the listed supersymmetry. Global conditions are not checked.` : 'Supersymmetry: taken from the cited literature; no current spinor result recorded.';
+  return `<p class="${e.status === 'pass' ? 'ok' : 'small'}">${label[e.status] || label.not_run}.${date}</p><p class="small">${spinor}</p>`;
+}
 const refList = ks => `<ul class="refs">${ks.map(k => `<li>[${esc(k)}] ${refHTML(k)}${ZOO.links(REFS[k])}</li>`).join('')}</ul>`;
 /* supersymmetry mark: coloured by the fraction of the 32 supercharges preserved */
 const nMark = v => { const n = /^\d+$/.test(String(v)) ? +v : 0; return `<span class="nq ${n === 32 ? 's1' : n === 16 ? 's2' : n === 8 ? 's4' : n && n <= 4 ? 's8' : ''}">${/^\d/.test(String(v)) ? 'N = ' : ''}${inl(v)}</span>`; };
@@ -166,7 +175,7 @@ function drawDim() {
   /* under an entry, references go straight to INSPIRE; citations in the text go to the list on this page */
   const refLinks = ks => (ks || []).map(k => `<a href="${REFS[k] && REFS[k].inspire ? ZOO.record(REFS[k]) : '#ref-' + k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">${k}</a>`).join(', ');
   document.getElementById('cases').innerHTML = d.cases.map(c => `<article class="case"><header><h3>${inl(c.name)}</h3>${nMark(c.susy)}
-      ${c.form_checked ? '<p class="ok" style="color:var(--link)">General form verified</p>' : ''}${(c.references || []).length ? `<p>${refLinks(c.references)}</p>` : ''}</header>
+      ${c.form_checked ? '<p class="ok" style="color:var(--link)">General form: numerical checks passed on sampled representatives</p>' : ''}${(c.references || []).length ? `<p>${refLinks(c.references)}</p>` : ''}</header>
       <div><p>${cite(c.summary)}</p>
       ${c.form ? '<h4>General form</h4>' + eqs(c.form) : ''}${c.conditions ? '<h4>Conditions</h4>' + eqs(c.conditions) : ''}
       ${c.notes ? `<p style="margin-top:14px">${cite(c.notes)}</p>` : ''}
@@ -174,7 +183,7 @@ function drawDim() {
       ${c.source ? `<p class="src">${c.source[0] === '[' || c.source.startsWith('Metric') ? 'Source: ' : ''}${cite(c.source)}</p>` : ''}
       ${(c.solutions || []).length ? `<div class="sols"><h4>Known solutions</h4>${c.solutions.map(x => `<details class="sol" id="sol-${esc(x.id)}"><summary><b>${inl(x.name)}</b>${nMark(x.supercharges)}</summary><div class="body">${eqs(x.fields)}
         ${x.notes ? `<p>${cite(x.notes)}</p>` : ''}${x.correction ? `<p class="differs">${cite(x.correction)}</p>` : ''}
-        ${x.verified ? `<p class="ok">Verified: field equations${x.susy_verified ? ' and supersymmetry' : ''}</p>` : ''}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}${ZOO.tools({name: x.name, fields: x.fields, keys: x.references, refs: REFS, json: `data/${A.page.file}/${x.id}.json`, repo: DATA.build.repo, page: DATA.build.site + A.page.file + '.html', hash: 'sol-' + x.id})}</div></details>`).join('')}</div>` : ''}</div></article>`).join('');
+        ${verificationHTML(x)}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}${ZOO.tools({name: x.name, fields: x.fields, keys: x.references, refs: REFS, json: `data/${A.page.file}/${x.id}.json`, repo: DATA.build.repo, page: DATA.build.site + A.page.file + '.html', hash: 'sol-' + x.id})}</div></details>`).join('')}</div>` : ''}</div></article>`).join('');
   drawConds(d);
   const ex = d.examples || [];
   document.getElementById('after').innerHTML = `${ex.length ? `<div><h4>Examples in the literature</h4><ul>${ex.map(e => `<li>${inl(e.name)} <span class="small">${refLinks(e.references)}</span></li>`).join('')}</ul></div>` : ''}

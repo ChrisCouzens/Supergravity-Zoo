@@ -17,7 +17,7 @@ HOW = {
              'where the solution was tested. Entries under "explicit" with several items are separate cases of the solution.',
     'iib': ' The metric is in Einstein frame unless "frame" says otherwise. F3 is the gauge-invariant combination dC2 - C0 H. '
            'If "F5_electric" is given, F5 is that form plus its Hodge dual.',
-    'iia': ' The explicit expressions are those of the lift to eleven dimensions.',
+    'iia': ' The explicit expressions use ten-dimensional IIA fields; the frame is stated per case.',
 }
 CONVENTIONS = {
     'iib': {'summary': 'Einstein frame, signature (-,+,...,+), with the action of Polchinski, String Theory vol. 2, eq. (12.1.26).'},
@@ -54,7 +54,7 @@ def solution_5d(r, refs, theories, results):
     out = {'id': r['id'], 'name': r['name'], 'also_known_as': r.get('aka', ''), 'theory': r['theory'], 'type': r['type'],
            'supercharges': r['supercharges']['preserved'], 'of': r['supercharges']['of'],
            'verified': {'field_equations': res.get('status') == 'pass',
-                        'supersymmetry': res.get('supercharges_found') == r['supercharges']['preserved']},
+                        'supersymmetry': res.get('status') == 'pass' and res.get('supercharges_found') == r['supercharges']['preserved']},
            'classification': r.get('classification'), 'isometry': r['isometry'], 'parameters': r['parameters'],
            'orientation': r['orientation'], 'fields_latex': r['fields'], 'notes': r.get('notes', ''),
            'relations': r.get('relations', []), 'conventions': conventions(r['theory'], theories)}
@@ -62,29 +62,33 @@ def solution_5d(r, refs, theories, results):
         out.update(how_to_read=HOW['5d'], explicit=ex)
     return {**out, 'references': references(r['references'], refs), 'licence': LICENCE}
 
-KEEP = ('coordinates', 'parameters', 'definitions', 'odes', 'frame', 'metric', 'dilaton', 'C0', 'F1', 'H', 'F3', 'F5', 'F5_electric', 'G', 'orientation')
+KEEP = ('coordinates', 'parameters', 'definitions', 'odes', 'frame', 'metric', 'dilaton', 'C0', 'F0', 'F1', 'F2', 'H', 'F3', 'F4', 'F6', 'F8', 'F10', 'F5', 'F5_electric', 'G', 'orientation')
 
-def solution_ads(x, d, case, theory, refs, theories):
+def solution_ads(x, d, case, theory, refs, theories, evidence):
     """x: a solution as stored in ads/<theory>.yaml, with its check file."""
     out = {'id': x['id'], 'name': x['name'], 'theory': theory, 'ads_dimension': d['n'], 'class': case['name'],
            'supercharges': x['supercharges'], 'of': 32, 'fields_latex': x['fields'], 'notes': x.get('notes', ''),
            'conventions': conventions(theory, theories)}
+    verification = evidence.solution(x)
+    out['verification'] = verification
+    out['verified'] = {'field_equations': verification['field_equations']['status'] == 'pass', 'supersymmetry': False}
     if x.get('correction'):
         out['correction'] = x['correction']
     if x.get('check'):
         spec = json.loads((ROOT / x['check']).read_text(encoding='utf-8'))
         specs = spec if isinstance(spec, list) else spec.get('solutions', [spec])
         ex = [{k: s[k] for k in KEEP if k in s} for s in specs]
-        out.update(verified={'field_equations': True}, how_to_read=HOW['forms'] + HOW.get(theory, ''), explicit=ex)
-        if theory == 'iia':
+        out.update(how_to_read=HOW['forms'] + HOW.get(theory, ''), explicit=ex)
+        if theory == 'iia' and x['check'].startswith('m11/'):
             out['conventions_of_explicit'] = conventions('11d', theories)
+            out['how_to_read'] = HOW['forms'] + ' These expressions describe the eleven-dimensional lift.'
     return {**out, 'references': references(x.get('references'), refs), 'licence': LICENCE}
 
-def write_all(out, recs, ads_all, refs, theories, results):
+def write_all(out, recs, ads_all, refs, theories, results, evidence):
     """Write data/<page>/<id>.json, data/<page>.json for each page and data/supergravity-zoo.json."""
     groups = {'5d-minimal': [solution_5d(r, refs, theories, results) for r in recs]}
     for ads in ads_all.values():
-        groups[ads['page']['file']] = [solution_ads(x, d, c, ads['theory'], refs, theories)
+        groups[ads['page']['file']] = [solution_ads(x, d, c, ads['theory'], refs, theories, evidence)
                                        for d in ads['dimensions'] for c in d.get('cases', []) for x in c.get('solutions', [])]
     dump = lambda p, o: (p.parent.mkdir(parents=True, exist_ok=True), p.write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf-8'))
     for name, sols in groups.items():

@@ -1,0 +1,33 @@
+{
+ "AdS2 x S3 x CY3": {
+  "file": "m11/ads/ads2-s3-cy3.json",
+  "source_sha256": "94c80e67db53723f9d4b1831aa5032c3c625133b7b6d3935fb25ba1ca10e82a9",
+  "checker_file": "zoo/m11.py",
+  "checker_sha256": "0d6bb36ced6706af8e6169f8394c5cad18d83922f644b13c2d060430633b42df",
+  "recorded_at": "2026-12-27T18:53:13.291418+00:00",
+  "expect": "pass",
+  "passes_with_sigma": [
+   1,
+   -1
+  ],
+  "as_expected": true,
+  "curvature": "exact",
+  "ode_systems": 0,
+  "residuals": {
+   "1": {
+    "Einstein": 2.9044439361369887e-121,
+    "Maxwell": 2.4545467326488633e-91,
+    "Bianchi dG": 0.0
+   },
+   "-1": {
+    "Einstein": 2.9044439361369887e-121,
+    "Maxwell": 2.4545467326488633e-91,
+    "Bianchi dG": 0.0
+   }
+  },
+  "tolerance": 1e-30,
+  "nparam": 1,
+  "npts": 1,
+  "seed": 7
+ }
+}

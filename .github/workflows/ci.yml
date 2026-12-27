@@ -68,6 +68,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Validate records
         run: python scripts/validate.py
+      - name: Test verification evidence and literature catalogue
+        run: python -m unittest discover -s tests
       - name: Check AdS classification conditions
         run: python scripts/check_conditions.py
       - name: Negative controls (the checker must reject broken solutions)
@@ -76,6 +78,12 @@ jobs:
         run: python scripts/verify.py
       - name: Calibrate the 11d Killing spinor counter
         run: python scripts/calibrate_killing11.py
+      - name: Download AdS verification results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: results
+          merge-multiple: true
       - name: Build site
         run: python scripts/build.py --repo "${{ github.server_url }}/${{ github.repository }}"
       - uses: actions/upload-artifact@v4

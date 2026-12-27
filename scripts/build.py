@@ -1,6 +1,6 @@
 """Build the static site into _site/ from the data files.
 
-Only what a reader of the site needs is published. The working record (check files, residuals, dates,
+Only what a reader of the site needs is published. The working record (check files, residuals,
 status notes, transcription notes) stays in the repository; public_* below decides what is dropped.
 
     python scripts/build.py [--results results/verification.json] [--repo URL]
@@ -8,6 +8,8 @@ status notes, transcription notes) stays in the repository; public_* below decid
 import argparse, copy, datetime, json, os, re, shutil
 from common import ROOT, load_yaml, load_records, load_classifications, load_ads, item_checks
 import export
+from ads_verification import Evidence
+from literature import build_catalogue
 
 FIVE = '5d-minimal.html'
 FIVE_TEXT = ('Black holes, black rings, strings, waves and vacua of the ungauged and gauged theories, '
@@ -18,7 +20,10 @@ def load_references():
     refs = load_yaml(ROOT / 'references.yaml')
     bib = {m.group(1): e.strip() for e in re.split(r'\n(?=@)', (ROOT / 'references.bib').read_text(encoding='utf-8'))
            if (m := re.match(r'@\w+\{([^,]+),', e))}
+    paper_ids = {p['arxiv'] for p in json.loads((ROOT / 'literature' / 'catalogue.json').read_text())['papers']}
     for r in refs.values():
+        if r.get('arxiv') in paper_ids:
+            r['literature_url'] = 'literature.html#paper-' + r['arxiv'].replace('/', '_')
         if r.get('texkey') in bib:
             r['bibtex'] = bib[r['texkey']]
     return refs
@@ -75,18 +80,21 @@ def public_classifications(classes, results):
                     item.pop(k, None)
     return classes
 
-def public_ads(ads):
+def public_ads(ads, evidence):
     ads = copy.deepcopy(ads)
     ads.pop('status', None)
     for d in ads.get('dimensions', []):
         for c in d.get('cases', []):
             c.pop('status', None)
+            # Historical prose flags are not verification evidence.
+            c['form_verification'] = evidence.field_equations(c.pop('form_check', None))
+            c['form_checked'] = c['form_verification']['status'] == 'pass'
             for x in c.get('solutions', []):
-                x['verified'] = bool(x.pop('check', None))
-                x.pop('checked', None)
-                # True only when the count itself (not a local count before a quotient) equals the listed number.
-                m = re.match(r'(\d+)\b', str(x.pop('susy_counted', '')))
-                x['susy_verified'] = bool(m) and m.group(1) == str(x['supercharges'])
+                x['verification'] = evidence.solution(x)
+                x['verified'] = x['verification']['field_equations']['status'] == 'pass'
+                x['susy_verified'] = False
+                for key in ('check', 'checked', 'susy_counted'):
+                    x.pop(key, None)
     return ads
 
 def public_conditions(c):
@@ -122,6 +130,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', default=str(ROOT / 'results' / 'verification.json'))
     ap.add_argument('--repo', default=os.environ.get('ZOO_REPO_URL', 'https://github.com/ChrisCouzens/Supergravity-Zoo'))
+    ap.add_argument('--ads-results', action='append', help='AdS checker result JSON; repeat for shards (default: results/*.json)')
     ap.add_argument('--out', default=str(ROOT / '_site'))
     a = ap.parse_args()
     recs = load_records()
@@ -130,6 +139,7 @@ def main():
     except FileNotFoundError:
         print('No verification results found; entries will show as not yet run.')
         results = {}
+    evidence = Evidence(a.ads_results if a.ads_results is not None else (ROOT / 'results').glob('*.json'))
     refs = load_references()
     classes = public_classifications(load_classifications(), results)
     owner, name = a.repo.rstrip('/').split('/')[-2:]
@@ -150,7 +160,7 @@ def main():
     pref = ['m-theory', 'iib', 'iia']
     ads_order = sorted(ads_all, key=lambda t: (pref.index(t) if t in pref else len(pref), t))
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-    pages = [('index.html', 'Home'), (FIVE, '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order] + [('guide.html', 'Guide')]
+    pages = [('index.html', 'Home'), (FIVE, '5d minimal')] + [(ads_all[t]['page']['file'] + '.html', ads_all[t]['page']['tab']) for t in ads_order] + [('literature.html', 'Literature'), ('guide.html', 'Guide')]
     def tabs(current):
         links = ''.join(f'<a href="{f}"' + (' aria-current="page"' if f == current else '') + f'>{l}</a>' for f, l in pages)
         return f'<nav class="ptabs" aria-label="Theories">{links}</nav>'
@@ -167,14 +177,24 @@ def main():
     html = (ROOT / 'site' / 'guide.html').read_text(encoding='utf-8').replace('__TABS__', tabs('guide.html')).replace('__DATA__', json.dumps(build))
     (out / 'guide.html').write_text(html, encoding='utf-8')
     print(f'Built {out / FIVE} with {len(recs)} solutions, {len(data["results"])} verification results.')
-    n = export.write_all(out, data['solutions'], ads_all, refs, load_yaml(ROOT / 'theories.yaml'), results)
+    n = export.write_all(out, data['solutions'], ads_all, refs, load_yaml(ROOT / 'theories.yaml'), results, evidence)
     print(f'Built {out / "data"}: {sum(n.values())} solution files.')
+    # INSPIRE metadata is committed; no local source files or network are needed to build.
+    literature = build_catalogue(ads_all, data['solutions'], refs)
+    (out / 'api' / 'literature.json').write_text(json.dumps(literature, ensure_ascii=False, indent=1), encoding='utf-8')
+    literature_page = {**literature, 'build': build}
+    html = (ROOT / 'site' / 'literature.html').read_text(encoding='utf-8').replace('__TABS__', tabs('literature.html')).replace('__DATA__', json.dumps(literature_page, ensure_ascii=False).replace('</', '<\\/'))
+    (out / 'literature.html').write_text(html, encoding='utf-8')
+    shutil.copyfile(ROOT / 'site' / 'literature.js', out / 'literature.js')
+    (out / 'data' / 'literature.bib').write_text('\n\n'.join(p['bibtex'] for p in literature['papers']) + '\n', encoding='utf-8')
+    print(f'Built literature.html with {len(literature["papers"])} papers.')
     # Home page: the overview grid and one entry per page.
     rows = atlas(ads_all, ads_order)
     home = {
         'atlas': rows,
         'index': search_index(data['solutions'], ads_all, ads_order, refs),
         'cite': citation(build['site']),
+        'literature_count': len(literature['papers']),
         'five': {'file': FIVE, 'count': len(recs)},
         'sections': [{'file': FIVE, 'title': 'Five-dimensional minimal supergravity', 'text': FIVE_TEXT, 'count': len(recs)}]
                   + [{'file': r['file'], 'title': ads_all[t]['page']['title'], 'text': ads_all[t]['page']['blurb'],
@@ -209,7 +229,7 @@ def main():
                         have.add(c['reference'])
         return mine
     for th in ads_order:
-        ads = public_ads(ads_all[th])
+        ads = public_ads(ads_all[th], evidence)
         cond = conditions_for(th)
         theory = {k: v for k, v in theories.get(ads.get('theory', th), {}).items() if not k.endswith('_status')}
         page = {

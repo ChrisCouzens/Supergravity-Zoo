@@ -4,7 +4,7 @@ window.ZOO = (() => {
   const store = [];                                   // texts behind the copy buttons
   const REC = 'https://inspirehep.net/literature/', API = 'https://inspirehep.net/api/literature/';
   /* links from a reference to its INSPIRE record and INSPIRE's BibTeX for it */
-  const links = r => r && r.inspire ? ` <span class="il"><a href="${REC}${esc(r.inspire)}">INSPIRE</a> <a href="${API}${esc(r.inspire)}?format=bibtex">BibTeX</a></span>` : '';
+  const links = r => r && r.inspire ? ` <span class="il"><a href="${REC}${esc(r.inspire)}">INSPIRE</a> <a href="${API}${esc(r.inspire)}?format=bibtex">BibTeX</a>${r.literature_url ? ` <a href="${esc(r.literature_url)}">Literature</a>` : ''}</span>` : '';
   const record = r => REC + r.inspire;
   const bibtex = (keys, refs) => [...new Set(keys || [])].map(k => refs[k] && refs[k].bibtex).filter(Boolean).join('\n\n');
   const plain = s => String(s ?? '').replace(/\$/g, '').replace(/\\mathcal\s*/g, '').replace(/\\mathbb\s*/g, '').replace(/\\mathrm\s*/g, '').replace(/\\times/g, ' x ').replace(/\\[a-zA-Z]+|\\[,;!]/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();

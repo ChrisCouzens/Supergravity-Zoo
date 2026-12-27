@@ -182,3 +182,68 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: add a folder under `solutions/
 Please cite the original papers for any solution you use (listed in each record), and the
 Supergravity Zoo itself. A Zenodo DOI will be added for tagged releases. Code: MIT
 (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE.md`).
+
+## AdS verification evidence
+
+AdS page badges and downloaded solution JSON use the same evidence reader,
+`scripts/ads_verification.py`. A field-equation badge requires a successful result
+for **every case** in the entry's check file, in an allowed orientation. Negative
+controls do not count as verified solutions. The result must include the SHA-256
+of the current JSON input and checker module, residuals below its recorded
+tolerance, and positive sampling counts. Historical prose flags and results
+without this provenance do not award badges. Changing an input or checker
+invalidates its old badge until the check is rerun.
+
+The three `scripts/check_{m11,iia,iib}.py` commands write this provenance with
+`--out`. For example:
+
+```bash
+python scripts/check_m11.py m11/ads/ads2-s3-cy3.json --out results/m11-ads.json
+python scripts/build.py
+```
+
+The build reads result JSON files in `results/` by default. Use repeated
+`--ads-results path.json` options to select reports explicitly. Where reports
+conflict, the latest recorded result for an input and named case takes precedence;
+a newer failure cannot be replaced by an older success. CI downloads all checker
+shards before building the site.
+
+The eleven-dimensional curvature-kernel calculation is a **local upper bound** on
+Killing spinors, not a proof of global supersymmetry. Current records from
+`python scripts/count_m11_susy.py <solution-id>` are shown as such. Published
+supersymmetry counts remain distinct. A general-form check can be attached with
+`form_check: path/to/check.json`; a historical `form_checked: true` flag alone
+cannot award a badge.
+
+## Literature catalogue
+
+`literature/catalogue.json` is the committed, offline snapshot of the numbered
+papers in the local `Tex_Refs` collection. `scripts/sync_literature.py` imports
+metadata and BibTeX from INSPIRE, deduplicates papers by arXiv number, and retains
+the theory labels from their folders:
+
+```bash
+python scripts/sync_literature.py
+python scripts/build.py
+```
+
+The sync command fetches missing metadata; `--refresh` refetches all records.
+`--offline` uses the existing snapshot, cached INSPIRE data and repository
+references. New papers without metadata make the sync fail without overwriting
+the snapshot. `--import-cache DIRECTORY` can import previously downloaded
+INSPIRE API JSON and BibTeX. Commit the refreshed snapshot when adding papers.
+
+The build publishes `literature.html`, `api/literature.json` and
+`data/literature.bib`. It needs neither the local TeX files nor network access.
+The TeX sources themselves are not copied into the site. Search covers titles,
+authors, arXiv numbers, abstracts and collection notes, with theory, dimension,
+coverage and sorting controls. AdS dimensions are mentions in titles, abstracts
+or collection notes, so they can include asymptotic factors.
+
+Coverage is regenerated from the current catalogue: **linked solution entries**
+means explicit solution references, **cited** means a broader catalogue citation,
+and **not yet linked** means neither has been recorded. Inclusion is not a
+verification claim. The catalogue links back to the original papers and offers
+INSPIRE BibTeX copying and downloads.
+
+Run the focused regression checks with `python -m unittest discover -s tests`.

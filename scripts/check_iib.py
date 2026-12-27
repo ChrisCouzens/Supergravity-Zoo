@@ -13,6 +13,7 @@ unexpected.
 """
 import argparse, json, pathlib, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from ads_verification import provenance
 import mpmath as mp
 from zoo.iib import load_json, load_solution, check_solution, passes, TOL
 
@@ -60,7 +61,7 @@ def main():
             if not good:
                 unexpected.append(sol['name'])
             report[sol['name']] = {
-                'file': str(path), 'expect': sol['expect'], 'passes_with_sigma': ok, 'as_expected': good,
+                **provenance(path, 'zoo/iib.py'), 'expect': sol['expect'], 'passes_with_sigma': ok, 'as_expected': good,
                 'curvature': mode, 'ode_systems': len(sol['odes']),
                 'residuals': {str(s): {k: float(r / max(1, z)) for k, (r, z) in worst[s].items()} for s in (1, -1)},
                 'tolerance': float(TOL), 'nparam': a.nparam, 'npts': a.npts, 'seed': a.seed}

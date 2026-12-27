@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literature | Supergravity Zoo</title>
+<meta name="description" content="Search papers on supersymmetric AdS solutions in M-theory and type IIA and IIB, with INSPIRE citations and links to the solution catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="brand" href="index.html">Supergravity Zoo</a>
+__TABS__
+<a class="repo" href="#">GitHub</a></div></header>
+<main id="main">
+<section class="hero"><div class="w">
+<h1>Literature</h1>
+<p>Find the papers behind supersymmetric AdS solutions, from classification results to explicit families.</p>
+</div></section>
+<section class="sec" aria-labelledby="papersHeading"><div class="w">
+<h2 id="papersHeading">Search the collection</h2>
+<p class="lead">Papers from the Zoo’s TeX reference collection, with metadata and BibTeX from INSPIRE. Theory labels follow the collection folders. The AdS filter lists dimensions mentioned in titles, abstracts or collection notes, including asymptotic geometries.</p>
+<form class="bar" role="search" id="literatureSearch">
+<label class="sr" for="paperQuery">Title, author, arXiv number or subject</label>
+<input type="search" id="paperQuery" placeholder="Title, author, arXiv number or subject" autocomplete="off">
+<select id="paperTheory" aria-label="Theory"><option value="">All theories</option><option>M-theory</option><option>IIA</option><option>IIB</option></select>
+<select id="paperDimension" aria-label="AdS dimension mentioned"><option value="">Any AdS dimension</option><option value="2">AdS₂ mentioned</option><option value="3">AdS₃ mentioned</option><option value="4">AdS₄ mentioned</option><option value="5">AdS₅ mentioned</option><option value="6">AdS₆ mentioned</option><option value="7">AdS₇ mentioned</option></select>
+<select id="paperCoverage" aria-label="Links to the catalogue"><option value="">Any catalogue coverage</option><option value="solutions">Linked solution entries</option><option value="cited">Cited, no solution entry linked</option><option value="unlinked">Not yet linked</option></select>
+<select id="paperSort" aria-label="Sort papers"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select>
+<button type="button" class="dl" id="resetPapers">Reset</button>
+</form>
+<p class="count" id="paperCount" role="status" aria-live="polite"></p>
+<p class="small">“Not yet linked” means no citation or solution link has been recorded in the catalogue. It does not establish whether the paper contains a new family. Inclusion here does not imply independent verification of its results.</p>
+<div id="papers"></div>
+<nav class="paper-pagination" aria-label="Literature result pages">
+<button type="button" class="dl" id="previousPapers">Previous</button>
+<span id="paperPage" class="small"></span>
+<button type="button" class="dl" id="nextPapers">Next</button>
+</nav>
+<noscript><p>The interactive search needs JavaScript. You can download the complete catalogue below.</p></noscript>
+</div></section>
+<section class="sec wash"><div class="w">
+<h2>Use and cite this collection</h2>
+<p class="lead">Cite the original papers for their solutions and results. Each paper links to arXiv and INSPIRE and has a Copy BibTeX button. Solution links point to entries that explicitly cite the paper; broader catalogue citations are listed separately.</p>
+<div class="tools"><a class="dl" href="api/literature.json" download>Download catalogue (JSON)</a><a class="dl" href="data/literature.bib" download>Download all citations (BibTeX)</a></div>
+<p class="small" id="literatureUpdated"></p>
+</div></section>
+</main>
+<footer class="foot"><div class="w"><p>Please cite the original papers and the Supergravity Zoo. Bibliographic metadata are from INSPIRE-HEP.</p><p>To suggest a paper or correct an entry, visit the project on <a class="repo" href="#">GitHub</a>.</p></div></footer>
+<script id="literatureData" type="application/json">__DATA__</script>
+<script src="common.js"></script>
+<script src="literature.js"></script>
+</body>
+</html>
