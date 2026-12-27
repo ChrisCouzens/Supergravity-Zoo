@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve expensive verification and deployment runs on main; replace superseded PR runs.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
@@ -33,8 +34,8 @@ jobs:
           - {name: m11, shards: 4, shard: 3}
     name: check ${{ matrix.name }} (${{ matrix.shard }}/${{ matrix.shards }})
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -50,7 +51,7 @@ jobs:
           esac
           mine=$(echo "$files" | awk -v n=${{ matrix.shards }} -v k=${{ matrix.shard }} '(NR-1)%n==k')
           $cmd $mine --out results/${{ matrix.name }}-${{ matrix.shard }}.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: results-${{ matrix.name }}-${{ matrix.shard }}
           path: results/${{ matrix.name }}-${{ matrix.shard }}.json
@@ -60,8 +61,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -79,19 +80,19 @@ jobs:
       - name: Calibrate the 11d Killing spinor counter
         run: python scripts/calibrate_killing11.py
       - name: Download AdS verification results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: results-*
           path: results
           merge-multiple: true
       - name: Build site
         run: python scripts/build.py --repo "${{ github.server_url }}/${{ github.repository }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: verification
           path: results/verification.json
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -107,4 +108,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
