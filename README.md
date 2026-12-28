@@ -2,8 +2,7 @@
 
 A catalogue of supersymmetric solutions of supergravity theories. Every solution is stored
 twice: as data (`record.yaml`: fields in LaTeX, symmetries, parameters, references, links to
-related solutions) and as code (`solution.py`: the metric and gauge potential in SymPy). On every
-change, CI checks each solution against the equations of motion and rebuilds the website.
+related solutions) and as code (`solution.py`: the metric and gauge potential in SymPy). CI checks changed physics against the equations of motion, reuses matching successful results, and rebuilds the website.
 
 It currently covers 5d minimal supergravity, ungauged and gauged: 33 solutions, including
 BMPV (also in Taub-NUT), single and concentric black rings (also in Taub-NUT), the black lens,
@@ -49,7 +48,7 @@ site/guide.html              the guide: how to read an entry, glossary, worked e
 site/home.html               the home page template (overview grid, how solutions are checked)
 site/template.html           the page template for 5d minimal (_site/5d-minimal.html)
 site/ads.html                the page template for the AdS-by-dimension tabs
-.github/workflows/ci.yml     validate → controls → verify → build → deploy to GitHub Pages
+.github/workflows/ci.yml     plan → affected physics checks → validate/build → deploy to GitHub Pages
 ```
 
 ## Running locally
@@ -205,8 +204,7 @@ python scripts/build.py
 The build reads result JSON files in `results/` by default. Use repeated
 `--ads-results path.json` options to select reports explicitly. Where reports
 conflict, the latest recorded result for an input and named case takes precedence;
-a newer failure cannot be replaced by an older success. CI downloads all checker
-shards before building the site.
+a newer failure cannot be replaced by an older success. CI combines matching cached shards with newly checked shards before building the site.
 
 The eleven-dimensional curvature-kernel calculation is a **local upper bound** on
 Killing spinors, not a proof of global supersymmetry. Current records from
@@ -247,3 +245,50 @@ verification claim. The catalogue links back to the original papers and offers
 INSPIRE BibTeX copying and downloads.
 
 Run the focused regression checks with `python -m unittest discover -s tests`.
+
+## Fast website updates and selective physics checks
+
+The workflow has separate planning, physics, website-build and deployment jobs.
+Every push still runs record validation, the focused regression suite and the
+classification-condition sanity checks. It then builds and deploys the site
+using current verification evidence.
+
+`scripts/ci_physics.py` fingerprints each physics shard. Its fingerprint covers
+its selected executable inputs, checker drivers, local Python import dependencies,
+`requirements.txt`, shared conventions, and the declared Python/runner image.
+The eleven-dimensional checker's dynamic dependency on the IIB engine is included
+explicitly. Stable filename buckets prevent a new solution from reshuffling the
+other shards. No Git diff or commit message is needed to decide whether a result
+is reusable.
+
+| Changed files | Heavy work |
+| --- | --- |
+| Website templates, literature snapshot, references or documentation | None when matching evidence is cached |
+| One AdS JSON input | Its theory's affected shard; relevant calibration/numeric checks if they use that input |
+| A theory-specific checker | Shards depending on that checker |
+| Shared numerical engine, conventions or declared dependencies | All affected consumers |
+| Five-dimensional solution code, records or classification checks | Five-dimensional verification and negative controls |
+
+Only successful results are cached. Each cached shard has a receipt containing
+its complete input fingerprint and hashes of its reports. Missing, changed,
+corrupt or incomplete evidence causes that shard to run again. A failed worker blocks the build and deployment, and the rerun batch’s old success receipts are invalidated in the saved snapshot so a later website-only push cannot hide that failure (including after a rerun of an older workflow attempt). The site build validates every receipt again;
+it does not fall back to the tracked historical reports. Only main-branch runs
+save shared caches, and physics evidence is saved before rendering the website
+so a rendering failure does not discard successful calculations.
+
+The first run, or an evicted cache, needs to populate the missing results once.
+Subsequent routine updates use the fast path. A weekly Monday 04:00 UTC run forces
+the full physics suite; **Run workflow → full_verification** does the same on
+demand. A normal manual run can reuse matching evidence. Cached results remain
+numerical evidence for their recorded inputs, not mathematical proofs.
+
+For local inspection, without running any physics:
+
+```bash
+python scripts/ci_physics.py describe
+python scripts/ci_physics.py plan
+```
+
+The planner writes `work/physics-plan.json` and reports which checks are missing
+from `work/physics-cache`. CI's validated JSON reports are also available in the
+run's `verification` artifact.

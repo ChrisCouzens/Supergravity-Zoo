@@ -5,100 +5,177 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full_verification:
+        description: Rerun every physics check, even when matching results are cached
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 4 * * 1'
 
 permissions:
   contents: read
 
 concurrency:
   group: pages-${{ github.ref }}
-  # Preserve expensive verification and deployment runs on main; replace superseded PR runs.
+  # Keep main deployments; only superseded pull requests cancel an earlier run.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  plan:
+    name: Plan relevant physics checks
+    runs-on: ubuntu-latest
+    outputs:
+      has_checks: ${{ steps.plan.outputs.has_checks }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      fingerprint: ${{ steps.inputs.outputs.fingerprint }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fingerprint physics inputs and dependencies
+        id: inputs
+        run: python scripts/ci_physics.py describe
+      - name: Restore previous verification evidence
+        uses: actions/cache/restore@v5
+        with:
+          path: work/physics-cache
+          key: physics-v1-${{ runner.os }}-py312-${{ steps.inputs.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            physics-v1-${{ runner.os }}-py312-${{ steps.inputs.outputs.fingerprint }}-
+            physics-v1-${{ runner.os }}-py312-
+      - name: Select missing or changed checks
+        id: plan
+        env:
+          FORCE_FULL: ${{ github.event_name == 'schedule' || inputs.full_verification == true }}
+        run: |
+          args=()
+          if [ "$FORCE_FULL" = "true" ]; then args+=(--force); fi
+          python scripts/ci_physics.py plan "${args[@]}"
+      - name: Pass reusable evidence to the site build
+        uses: actions/upload-artifact@v6
+        with:
+          name: physics-base
+          overwrite: true
+          path: work/physics-cache/
+          if-no-files-found: error
+          retention-days: 14
+
   checks:
-    # The heavy field-equation checks, split into shards that run in parallel.
+    needs: plan
+    if: needs.plan.outputs.has_checks == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - {name: iib, shards: 2, shard: 0}
-          - {name: iib, shards: 2, shard: 1}
-          - {name: iib-numeric, shards: 1, shard: 0}
-          - {name: iia, shards: 2, shard: 0}
-          - {name: iia, shards: 2, shard: 1}
-          - {name: m11, shards: 4, shard: 0}
-          - {name: m11, shards: 4, shard: 1}
-          - {name: m11, shards: 4, shard: 2}
-          - {name: m11, shards: 4, shard: 3}
-    name: check ${{ matrix.name }} (${{ matrix.shard }}/${{ matrix.shards }})
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: check ${{ matrix.id }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Run checker on this shard
-        run: |
-          mkdir -p results
-          case "${{ matrix.name }}" in
-            iib)         files=$(ls iib/examples/*.json iib/controls/*.json iib/ads/*.json); cmd="python scripts/check_iib.py" ;;
-            iib-numeric) files=$(ls iib/examples/*.json iib/controls/*.json); cmd="python scripts/check_iib.py --derivatives numeric" ;;
-            iia)         files=$(ls iia/examples/*.json iia/controls/*.json iia/ads/*.json 2>/dev/null); cmd="python scripts/check_iia.py" ;;
-            m11)         files=$(ls m11/examples/*.json m11/controls/*.json m11/ads/*.json m11/general/*.json); cmd="python scripts/check_m11.py" ;;
-          esac
-          mine=$(echo "$files" | awk -v n=${{ matrix.shards }} -v k=${{ matrix.shard }} '(NR-1)%n==k')
-          $cmd $mine --out results/${{ matrix.name }}-${{ matrix.shard }}.json
-      - uses: actions/upload-artifact@v6
+      - name: Run affected physics shard
+        env:
+          CHECK_ID: ${{ matrix.id }}
+          CHECK_KEY: ${{ matrix.key }}
+        run: python scripts/ci_physics.py run --id "$CHECK_ID" --key "$CHECK_KEY"
+      - name: Upload successful evidence and receipt
+        uses: actions/upload-artifact@v6
         with:
-          name: results-${{ matrix.name }}-${{ matrix.shard }}
-          path: results/${{ matrix.name }}-${{ matrix.shard }}.json
+          name: physics-result-${{ matrix.id }}
+          overwrite: true
+          path: work/physics-cache/
+          if-no-files-found: error
+          retention-days: 14
 
-  verify:
-    needs: checks
+  build:
+    name: Validate and build website
+    needs: [plan, checks]
+    # Even a failed physics run must invalidate its previous cached successes.
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Restore reusable evidence from the planner
+        uses: actions/download-artifact@v7
+        with:
+          name: physics-base
+          path: work/physics-cache
+      - name: Overlay newly checked evidence
+        if: needs.plan.outputs.has_checks == 'true'
+        continue-on-error: ${{ needs.checks.result != 'success' }}
+        uses: actions/download-artifact@v7
+        with:
+          pattern: physics-result-*
+          path: work/physics-cache
+          merge-multiple: true
+      - name: Invalidate the rerun batch after a physics failure
+        if: needs.plan.outputs.has_checks == 'true' && needs.checks.result != 'success'
+        env:
+          PLANNED_MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: python scripts/ci_physics.py invalidate --matrix "$PLANNED_MATRIX"
+      - name: Remember invalidated shards after a physics failure
+        if: >-
+          github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+          needs.plan.outputs.has_checks == 'true' && needs.checks.result != 'success'
+        uses: actions/cache/save@v5
+        with:
+          path: work/physics-cache
+          key: physics-v1-${{ runner.os }}-py312-${{ needs.plan.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Require successful physics checks
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+        run: |
+          case "$CHECKS_RESULT" in
+            success|skipped) ;;
+            *) echo "Physics checks did not succeed; deployment is blocked."; exit 1 ;;
+          esac
       - name: Validate records
         run: python scripts/validate.py
-      - name: Test verification evidence and literature catalogue
+      - name: Test verification evidence, literature and CI planning
         run: python -m unittest discover -s tests
       - name: Check AdS classification conditions
         run: python scripts/check_conditions.py
-      - name: Negative controls (the checker must reject broken solutions)
-        run: python scripts/controls.py
-      - name: Check equations of motion for every solution
-        run: python scripts/verify.py
-      - name: Calibrate the 11d Killing spinor counter
-        run: python scripts/calibrate_killing11.py
-      - name: Download AdS verification results
-        uses: actions/download-artifact@v7
+      - name: Validate receipts and stage matching reports
+        run: python scripts/ci_physics.py assemble
+      - name: Cache successful verification evidence
+        if: >-
+          github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+          needs.plan.outputs.has_checks == 'true'
+        uses: actions/cache/save@v5
         with:
-          pattern: results-*
-          path: results
-          merge-multiple: true
-      - name: Build site
-        run: python scripts/build.py --repo "${{ github.server_url }}/${{ github.repository }}"
-      - uses: actions/upload-artifact@v6
+          path: work/physics-cache
+          key: physics-v1-${{ runner.os }}-py312-${{ needs.plan.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Build from matching verification reports
+        env:
+          ZOO_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: python scripts/ci_physics.py build
+      - name: Archive build evidence
+        uses: actions/upload-artifact@v6
         with:
           name: verification
-          path: results/verification.json
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+          overwrite: true
+          path: work/ci-results/
+          if-no-files-found: error
+          retention-days: 14
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
