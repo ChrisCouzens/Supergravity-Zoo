@@ -40,7 +40,10 @@ def enrich_ads(ads_all, refs, directory=None):
             if dim_id not in dimensions:
                 raise ValueError(f'{path}: unknown dimension {dim_id}')
             dim = dimensions[dim_id]
-            for key in ('summary', 'classification', 'non_existence'):
+            excluded = item['classification']['kind'] == 'non_existence'
+            if excluded != (dim['status'] == 'none'):
+                raise ValueError(f'{path}: {dim_id}: non-existence metadata must match the dimension status')
+            for key in ('summary', 'status_text', 'classification', 'non_existence'):
                 if key in item:
                     dim[key] = copy.deepcopy(item[key])
             matched = set()

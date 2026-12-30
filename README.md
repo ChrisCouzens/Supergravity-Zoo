@@ -248,8 +248,9 @@ Run the focused regression checks with `python -m unittest discover -s tests`.
 
 ## Global geometry and classification assumptions
 
-`ads/metadata/m-theory.yaml` annotates every listed M-theory AdS5 and AdS3
-solution. The overlay is validated against `schema/ads-metadata.schema.json`
+`ads/metadata/m-theory.yaml` annotates all 55 listed M-theory solutions across
+AdS7, AdS5, AdS4, AdS3 and AdS2, plus the excluded AdS6 and higher-dimensional
+sectors. The overlay is validated against `schema/ads-metadata.schema.json`
 and merged during validation and site building, leaving executable physics
 inputs and their verification fingerprints unchanged.
 
@@ -267,7 +268,22 @@ Dimension and case classifications state their kind, assumptions, global
 scope and limitations. Non-existence results retain their compactness,
 smoothness and boundary hypotheses. Each claim group cites reference keys
 and locations in the original papers; bibliography records use INSPIRE data.
-The mixed AdS3 examples collection has no shared supersymmetry count.
+The mixed AdS3 and AdS2 examples collections have no shared supersymmetry count.
+The electric GK equations apply to the electric static subclass, rather than
+the magnetic and rotating examples collected alongside it. AdS4's theorem for
+more than 16 supercharges retains both its smooth compact hypothesis and its
+alternative isometry-algebra hypothesis.
+
+Excluded sectors use `kind: non_existence`, explicit theorem assumptions and
+empty solution mappings; they cannot gain placeholder solution records. Empty
+case lists are supported for an excluded sector with no cases. The higher-
+dimensional exclusion identifies the catalogue's integrated Einstein-equation
+argument and cites the field equation, rather than attributing it to a paper's
+supersymmetry-counting theorem. Scoped exclusion labels are used in the overview.
+`source_content.status: branch_dependent` distinguishes the smooth spindle and
+smeared-M2 disc completions of the same local family. Smooth free lens-space
+quotients, fixed-point orbifolds and singular interval completions have separate
+regularity records.
 
 The site renders these annotations separately from numerical evidence and
 includes them in `api/m-theory-ads.json` and the solution JSON downloads under

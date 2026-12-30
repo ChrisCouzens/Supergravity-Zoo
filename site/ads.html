@@ -95,7 +95,7 @@ const metaList = items => `<ul>${(items || []).map(s => `<li>${cite(s)}</li>`).j
 function classificationHTML(c) {
   if (!c) return '';
   const kinds = {local_classification: 'Local classification', partial_classification: 'Partial classification',
-    explicit_families: 'Explicit families', necessary_sufficient_conditions: 'Necessary and sufficient local conditions'};
+    explicit_families: 'Explicit families', necessary_sufficient_conditions: 'Necessary and sufficient local conditions', non_existence: 'Scoped non-existence result'};
   return `<details class="metadata classification"><summary>${esc(kinds[c.kind])}: scope and assumptions</summary>
     <div class="metadata-body"><p>${cite(c.statement)}</p><h5>Assumptions</h5>${metaList(c.assumptions)}
     <h5>Global scope</h5><p>${cite(c.global_scope)}</p><h5>Limitations</h5>${metaList(c.limitations)}${metaEvidence(c.evidence)}</div></details>`;
@@ -108,7 +108,7 @@ function globalHTML(g) {
   if (!g) return '';
   const labels = {known_family: 'Known global family', conditional: 'Conditional', local_only: 'Local only', not_recorded: 'Not recorded',
     compact: 'Compact', non_compact: 'Non-compact', smooth: 'Smooth', orbifold: 'Orbifold', singular: 'Singular',
-    none: 'None', localised: 'Localised', smeared: 'Smeared', mixed: 'Mixed', imposed: 'Imposed', not_imposed: 'Not imposed'};
+    none: 'None', localised: 'Localised', smeared: 'Smeared', mixed: 'Mixed', branch_dependent: 'Branch dependent', imposed: 'Imposed', not_imposed: 'Not imposed'};
   const rows = [['completion', 'Completion'], ['compactness', 'Compactness'], ['topology', 'Topology'], ['regularity', 'Regularity'],
     ['source_content', 'Sources'], ['flux_quantisation', 'Flux quantisation']];
   return `<section class="metadata global-properties"><h4>Global geometry and completion</h4>
@@ -196,7 +196,7 @@ document.getElementById('ansatz').innerHTML = eqs(A.ansatz);
 document.getElementById('ansatzNote').innerHTML = cite(A.ansatz_notes);
 /* AdS label for screen readers: 'AdS$_7$' to 'AdS 7' */
 const plain = l => esc(l.replace(/\$/g, '').replace(/\\mathrm\{AdS\}|AdS/, 'AdS ').replace(/\\geq?\s*/g, ' at least ').replace(/[_{}]/g, '').replace(/\\[a-z]+/g, '').replace(/\s+/g, ' ').trim());
-const stChip = d => `<span class="st ${esc(d.status)}">${d.status === 'none' ? 'No solutions exist' : esc(d.status_text)}</span>`;
+const stChip = d => `<span class="st ${esc(d.status)}">${d.status === 'none' && !d.classification ? 'No solutions exist' : esc(d.status_text)}</span>`;
 document.getElementById('ovBody').innerHTML = DIMS.map(d => `<tr data-id="${d.id}"><th scope="row" aria-label="${plain(d.label)}"><a href="#${d.id}" aria-label="${plain(d.label)}">${inl(d.label)}</a></th><td>${inl(d.allowed)}</td><td>${esc(d.realised)}</td><td class="alg">${inl(d.superalgebras || '—')}</td><td>${stChip(d)}</td><td>${solCount(d.id) || '—'}</td></tr>`).join('');
 const go = id => { location.hash = id; };
 document.getElementById('ovBody').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) { e.preventDefault(); go(r.dataset.id); } });

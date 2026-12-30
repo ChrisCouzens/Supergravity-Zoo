@@ -1,6 +1,234 @@
 schema: 1
 theory: 11d
 dimensions:
+  ads-high:
+    summary: For AdS dimensions eight to eleven, AdS invariance and the internal dimension force the four-form
+      to vanish. The external Einstein equation then gives a strictly negative Laplacian for a positive power
+      of the warp factor. Its integral cannot vanish on a smooth compact internal space without boundary. This
+      is a catalogue derivation from the eleven-dimensional field equation [CJS78]; the counting results of
+      [GuP14] are stated for dimensions up to seven.
+    status_text: 'Excluded: smooth compact'
+    classification:
+      kind: non_existence
+      statement: There are no smooth compact warped AdS backgrounds in these dimensions under the stated hypotheses,
+        even without imposing supersymmetry.
+      assumptions:
+      - Classical eleven-dimensional supergravity with a finite-radius AdS factor of dimension between eight
+        and eleven and a Riemannian internal space.
+      - Full AdS invariance of the metric and four-form; a smooth, positive, globally defined warp factor.
+      - A compact internal manifold without boundary and no singular source or boundary terms.
+      global_scope: An integrated Einstein-equation obstruction for smooth compact internal manifolds; there
+        are no solution records in this section.
+      limitations:
+      - The argument uses compactness and absence of boundary or source terms; it is not an independent non-compact
+        classification.
+      - For an eleven-dimensional AdS factor there are no internal derivatives and the zero-flux Einstein equation
+        already contradicts the AdS curvature.
+      evidence:
+      - reference: CJS78
+        location: Eleven-dimensional Einstein equation; the integrated application is a catalogue derivation,
+          not a classification theorem attributed to this paper
+    non_existence:
+    - statement: There are no smooth compact warped AdS backgrounds in these dimensions under the stated hypotheses,
+        even without imposing supersymmetry.
+      assumptions:
+      - Classical eleven-dimensional supergravity with a finite-radius AdS factor of dimension between eight
+        and eleven and a Riemannian internal space.
+      - Full AdS invariance of the metric and four-form; a smooth, positive, globally defined warp factor.
+      - A compact internal manifold without boundary and no singular source or boundary terms.
+      limitations:
+      - The integration argument does not establish a theorem for arbitrary singular or non-compact completions.
+      evidence:
+      - reference: CJS78
+        location: Eleven-dimensional Einstein equation; the integrated application is a catalogue derivation,
+          not a classification theorem attributed to this paper
+    cases: []
+    solutions: {}
+  ads7:
+    status_text: Local form classified
+    summary: The standard supersymmetric AdS7 Freund–Rubin geometry is locally AdS7 times the round four-sphere.
+      Supersymmetry-preserving discrete quotients supply global variants [AFRT13, AFHS98]. The cyclic quotient
+      below is an example, not a classification of all finite quotient groups; global spin lifts, fixed loci
+      and flux periods must be specified separately.
+    classification:
+      kind: local_classification
+      statement: The local supersymmetric AdS7 geometry is the round-sphere Freund–Rubin background; global
+        identifications determine the retained supersymmetry.
+      assumptions:
+      - Eleven-dimensional supergravity with full AdS7 invariance and internal four-form flux.
+      - The Killing-spinor and cone construction applies on the regular part of the internal four-space.
+      global_scope: Compact sphere quotients are allowed when the quotient preserves the fields and suitable
+        spinors; fixed-point quotients are orbifolds.
+      limitations:
+      - Local maximal supersymmetry does not determine the supersymmetry of a quotient.
+      - The listed cyclic example does not exhaust the possible finite groups or their spin lifts.
+      evidence:
+      - reference: AFRT13
+        location: 'Discussion at the start of the IIA analysis: the massless lift, Freund–Rubin geometry and
+          sphere quotients'
+      - reference: AFHS98
+        location: Cone holonomy and discrete quotients
+      - reference: FOP02
+        location: Local classification of maximally supersymmetric eleven-dimensional backgrounds
+    cases:
+    - match_reference: FOP02
+      classification:
+        kind: local_classification
+        statement: The maximally supersymmetric AdS7 solution is locally the round-sphere Freund–Rubin background.
+        assumptions:
+        - Thirty-two local Killing spinors and AdS7 symmetry.
+        global_scope: The simply connected smooth sphere is the listed global completion; other identifications
+          require a separate spinor analysis.
+        limitations:
+        - A local-isometry classification does not specify quotient or quantised charge data.
+        evidence:
+        - reference: FOP02
+          location: Maximally supersymmetric eleven-dimensional solutions
+    - match_reference: AFRT13
+      summary: The cyclic group rotates the two complex directions in $S^4\subset\mathbb C^2\oplus\mathbb R$
+        in a supersymmetry-preserving way. Its two fixed poles have $A_{k-1}$ singularities. This is one family
+        of sphere quotients, rather than an assertion that every finite supersymmetric quotient is cyclic [AFRT13,
+        AFHS98].
+      classification:
+        kind: explicit_families
+        statement: The listed cyclic sphere quotient preserves half of the covering-space spinors for the standard
+          non-trivial action.
+        assumptions:
+        - An integer $k>1$ and the supersymmetry-preserving lift of the cyclic action to the spin bundle.
+        global_scope: The compact internal quotient has fixed points and is not a smooth free quotient.
+        limitations:
+        - For the trivial group the background is the maximally supersymmetric covering space.
+        - The local numerical representative cannot test the quotient projection on global spinors.
+        evidence:
+        - reference: AFRT13
+          location: 'Discussion at the start of the IIA analysis: the massless lift, Freund–Rubin geometry
+            and sphere quotients'
+        - reference: AFHS98
+          location: Cone holonomy and discrete quotients
+        - reference: FOP02
+          location: Local classification of maximally supersymmetric eleven-dimensional backgrounds
+    solutions:
+      ads7xs4:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The round four-sphere gives a smooth compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The internal space is the complete round four-sphere.
+        topology:
+          description: $S^4$.
+        regularity:
+          status: smooth
+          description: Both poles close smoothly with the standard angular identifications.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The radius in the local check is continuous; the integer M5 flux through the complete
+            four-sphere is not imposed by the numerical sample.
+        boundary_conditions:
+        - Include both poles and use the standard sphere periods; take the usual universal covering of the
+          Lorentzian AdS factor.
+        parameter_restrictions:
+        - The sphere radius is positive; the global magnetic charge obeys $L^3=\pi N\ell_p^3$ in the entry
+          normalisation, with orientation fixing the sign convention for $N$.
+        evidence:
+        - reference: FOP02
+          location: AdS7 times S4 Freund–Rubin solution
+        - reference: AFHS98
+          location: M5 near-horizon geometry and flux-supported sphere
+      ads7xs4-zk:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: A compact supersymmetric orbifold completion exists for the cyclic action and its spin
+            lift.
+        compactness:
+          status: compact
+          description: A finite quotient of the four-sphere is compact.
+        topology:
+          description: $S^4/\mathbb Z_k$, with two fixed poles.
+        regularity:
+          status: orbifold
+          description: The poles have local $\mathbb C^2/\mathbb Z_k$ singularities for $k>1$.
+        source_content:
+          status: not_recorded
+          description: The ADE fixed loci are retained; this record does not replace them by resolved geometry
+            or an explicit delta-function source model.
+        flux_quantisation:
+          status: not_imposed
+          description: Neither the quotient order nor the magnetic charge is enforced by a check on a locally
+            round-sphere patch; global flux periods must be imposed on the orbifold completion.
+        boundary_conditions:
+        - Specify the cyclic action, angular period and lift to spinors, and include both orbifold poles.
+        parameter_restrictions:
+        - $k$ is a positive integer; the half-maximal entry refers to $k>1$.
+        - Quantise the magnetic flux on the quotient using the quotient volume and the chosen orientation;
+          the covering-space local check does not impose the quotient charge.
+        evidence:
+        - reference: AFRT13
+          location: 'Discussion at the start of the IIA analysis: the massless lift, Freund–Rubin geometry
+            and sphere quotients'
+        - reference: AFHS98
+          location: Cone holonomy and discrete quotients
+        - reference: FOP02
+          location: Local classification of maximally supersymmetric eleven-dimensional backgrounds
+  ads6:
+    status_text: 'Excluded: smooth compact'
+    summary: There are no smooth supersymmetric warped AdS6 backgrounds of eleven-dimensional supergravity
+      with connected compact internal space without boundary [GuP17]. This does not exclude the non-compact
+      AdS6 slicing of AdS7 times S4. The proof does not assume that the Killing spinors factorise.
+    classification:
+      kind: non_existence
+      statement: The smooth compact supersymmetric AdS6 sector is excluded under the stated global hypotheses.
+      assumptions:
+      - Smooth eleven-dimensional supergravity fields and a regular AdS6 warp factor.
+      - A connected internal five-manifold that is compact and has no boundary.
+      - Supersymmetry and the AdS6-invariant ansatz; factorisation of the Killing spinors is not assumed.
+      global_scope: A non-existence theorem for smooth closed internal spaces, not an exclusion of every local
+        AdS6 slicing.
+      limitations:
+      - Dropping compactness permits the AdS7 times S4 slicing described in the paper.
+      - Singular sources, boundaries and orbifold completions are outside the smooth-manifold hypotheses.
+      evidence:
+      - reference: GuP17
+        location: §2, especially the eleven-dimensional non-existence theorem and discussion of non-compact
+          AdS7 slicing
+    non_existence:
+    - statement: No smooth supersymmetric warped AdS6 background satisfies all of these hypotheses.
+      assumptions:
+      - Smooth eleven-dimensional supergravity fields and a regular AdS6 warp factor.
+      - A connected internal five-manifold that is compact and has no boundary.
+      - Supersymmetry and the AdS6-invariant ansatz; factorisation of the Killing spinors is not assumed.
+      limitations:
+      - The higher-dimensional AdS slicing has a non-compact internal direction and is not a counterexample.
+      evidence:
+      - reference: GuP17
+        location: §2, especially the eleven-dimensional non-existence theorem and discussion of non-compact
+          AdS7 slicing
+    cases:
+    - match_reference: GuP17
+      summary: The eleven-dimensional Killing-spinor and field equations, together with smoothness and compactness
+        without boundary, give the non-existence result [GuP17]. The principal-orbit and surface-times-sphere
+        discussion in that paper concerns its IIB analysis and is not the eleven-dimensional proof.
+      classification:
+        kind: non_existence
+        statement: The candidate supersymmetric sector is excluded by the eleven-dimensional argument.
+        assumptions:
+        - Smooth eleven-dimensional supergravity fields and a regular AdS6 warp factor.
+        - A connected internal five-manifold that is compact and has no boundary.
+        - Supersymmetry and the AdS6-invariant ansatz; factorisation of the Killing spinors is not assumed.
+        global_scope: No solution representatives are listed in this excluded sector.
+        limitations:
+        - Do not transfer the separate IIB orbit-topology argument to eleven dimensions.
+        evidence:
+        - reference: GuP17
+          location: §2, especially the eleven-dimensional non-existence theorem and discussion of non-compact
+            AdS7 slicing
+    solutions: {}
   ads5:
     summary: The 8- and 16-supercharge sectors have local geometric classifications. Their global completions
       require separate regularity, topology and flux conditions [GMSW04, LLM04, GM09]. High-supersymmetry exclusions
@@ -485,6 +713,553 @@ dimensions:
         evidence:
         - reference: GMSW04
           location: '§§3–5: local versus global geometry, compact families and non-compact branches'
+  ads4:
+    summary: The smooth compact sector with more than 16 supercharges is locally AdS4 times S7; the same local
+      conclusion holds under the alternative isometry-algebra assumption stated below [HLP17]. Freund–Rubin
+      backgrounds are characterised by real Killing spinors and cone holonomy [AFHS98]. Local flux classifications
+      and wrapped-M5 constructions cover lower-supersymmetry sectors without enumerating all global completions
+      [GMPS12, LS04, GMMW06].
+    classification:
+      kind: partial_classification
+      statement: The high-supersymmetry and Freund–Rubin sectors are constrained, while the full flux problem
+        and its global completions remain only partly classified.
+      assumptions:
+      - AdS4-invariant eleven-dimensional metric and four-form flux.
+      - The high-supersymmetry theorem assumes smooth compact internal space without boundary, or the alternative
+        split of the AdS and internal isometry algebras.
+      global_scope: Cone holonomy determines the local Freund–Rubin supersymmetry; complete metrics, quotients,
+        spin structures and charges remain global data.
+      limitations:
+      - Internal-flux structure equations are not a list of all compact solutions.
+      - Non-compact higher-dimensional AdS slicings must not be excluded by a theorem whose hypotheses they
+        fail.
+      evidence:
+      - reference: HLP17
+        location: 'Abstract and introduction: smooth compact internal space or a direct-sum isometry algebra;
+          eleven-dimensional classification'
+      - reference: AFHS98
+        location: Killing spinors, cone holonomy and discrete identifications
+      - reference: GMPS12
+        location: Local necessary and sufficient N=2 conditions
+      - reference: LS04
+        location: SU(3)-structure and singlet-flux solutions
+    cases:
+    - match_reference: HLP17
+      classification:
+        kind: local_classification
+        statement: More-than-sixteen-supercharge AdS4 backgrounds satisfying either stated hypothesis are locally
+          the maximally supersymmetric Freund–Rubin solution.
+        assumptions:
+        - Strictly more than 16 supercharges.
+        - Either smooth fields on a compact internal seven-manifold without boundary, or an isometry algebra
+          that splits as the direct sum of the AdS4 and internal isometry algebras.
+        global_scope: Finite quotients must preserve the required spinors and flux; a local classification
+          is not a classification of all quotient data.
+        limitations:
+        - The theorem does not impose the global quotient projection.
+        - A higher-dimensional AdS slicing need not satisfy the isometry-algebra split.
+        evidence:
+        - reference: HLP17
+          location: 'Abstract and introduction: smooth compact internal space or a direct-sum isometry algebra;
+            eleven-dimensional classification'
+    - match_reference: AFHS98
+      classification:
+        kind: local_classification
+        statement: Freund–Rubin supersymmetry is characterised by real Killing spinors on the internal Einstein
+          space, equivalently parallel spinors on its metric cone.
+        assumptions:
+        - Constant warp factor, purely external Freund–Rubin four-form and a Riemannian internal Einstein seven-space.
+        - The standard irreducible cone-holonomy list uses a complete simply connected internal space; discrete
+          identifications require separate treatment.
+        global_scope: Smooth complete examples include Sasaki–Einstein, 3-Sasakian and nearly parallel G2 metrics,
+          with the supersymmetric orientation.
+        limitations:
+        - Holonomy characterisation does not enumerate all Einstein metrics or quotient spin structures.
+        - Skew-whiffing generally destroys supersymmetry; the round-sphere exception must not be assumed for
+          other spaces.
+        evidence:
+        - reference: AFHS98
+          location: Cone holonomy, completeness, quotients and supersymmetry
+        - reference: DNP86
+          location: Freund–Rubin compactification and orientation
+    - match_reference: GMPS12
+      classification:
+        kind: necessary_sufficient_conditions
+        statement: The N=2 flux backgrounds satisfy necessary and sufficient local SU(2)-structure equations.
+        assumptions:
+        - Eight real AdS4 supercharges and the local spinor-structure hypotheses.
+        - The reduction to a non-linear ODE imposes an additional symmetry; it is not the general N=2 system.
+        global_scope: Regular endpoints and global topology must be checked separately; the non-zero M2-charge
+          sector admits the contact structure described in the paper.
+        limitations:
+        - Local structure equations do not by themselves quantise flux or establish smooth compactness.
+        - Wrapped-M5 examples include the zero Freund–Rubin-parameter limit and should not all be assigned
+          non-zero M2 charge.
+        evidence:
+        - reference: GMPS12
+          location: §§2–3; M5 limit and symmetry reduction
+        - reference: GMMW06
+          location: Wrapped-M5 AdS4 classes
+    - match_reference: LS04
+      classification:
+        kind: necessary_sufficient_conditions
+        statement: Local N=1 spinor-structure conditions and selected singlet-flux solutions are known, without
+          a complete global classification.
+        assumptions:
+        - Four real AdS4 supercharges; the SU(3)-structure description assumes the stated non-degenerate spinor
+          data.
+        - The Calabi–Yau and nearly Kähler examples additionally use the singlet-flux ansatz of Lukas–Saffin.
+        global_scope: The wrapped-associative example and the interval solutions have different completion
+          conditions.
+        limitations:
+        - The singular interval examples are not evidence for smooth compact Calabi–Yau or nearly Kähler circle
+          compactifications.
+        - The generalised-geometry formulation supplies conditions rather than an enumeration of global metrics.
+        evidence:
+        - reference: LS04
+          location: SU(3)-structure conditions, explicit interval solutions and conclusions
+        - reference: APW16
+          location: Exceptional generalised-geometry conditions
+        - reference: GMMW06
+          location: Associative three-cycle class
+    solutions:
+      ads4xs7:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The round seven-sphere gives the smooth compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The internal round seven-sphere is compact.
+        topology:
+          description: $S^7$.
+        regularity:
+          status: smooth
+          description: Standard sphere identifications give a smooth spin manifold.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local sample does not fix an integer electric M2 charge; the global Freund–Rubin
+            scale is fixed by the seven-cycle charge integral.
+        boundary_conditions:
+        - Use the standard sphere periods and the usual universal covering of the Lorentzian AdS factor.
+        parameter_restrictions:
+        - Choose the Freund–Rubin sign and orientation consistently with the Killing spinors; the positive
+          radius is fixed by the integer M2 charge in a quantum background.
+        evidence:
+        - reference: FR80
+          location: Freund–Rubin compactification
+        - reference: FOP02
+          location: Maximal AdS4 times S7 solution
+      abjm:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The standard Hopf quotient gives the ABJM compact completion.
+        compactness:
+          status: compact
+          description: A finite quotient of the seven-sphere is compact.
+        topology:
+          description: The lens space $S^7/\mathbb Z_k$ from the common phase of $\mathbb C^4$.
+        regularity:
+          status: smooth
+          description: The Hopf action is free on the seven-sphere for integer k; the cone fixed point is not
+            an internal singularity of the near-horizon lens space.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The level k and the electric M2 charge N are discrete global data; the continuous local-radius
+            sample does not impose the lens-space charge relation.
+        boundary_conditions:
+        - Impose the Hopf-fibre quotient and the spin lift that gives the standard ABJM supersymmetry.
+        parameter_restrictions:
+        - $k$ is a positive integer; the standard spin structure gives 24 supercharges for $k>2$ and 32 for
+          $k=1,2$.
+        - A local round-sphere spinor count does not implement the quotient; for even k, specify the spin structure
+          rather than inferring it from the metric.
+        evidence:
+        - reference: ABJM08
+          location: M-theory dual and Hopf quotient
+        - reference: AFHS98
+          location: Discrete identifications and preserved spinors
+      q111:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The standard complete Sasaki–Einstein example gives a compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The named complete homogeneous internal seven-manifold is compact.
+        topology:
+          description: A principal circle bundle over $S^2\times S^2\times S^2$, with the standard $Q^{1,1,1}$
+            periods.
+        regularity:
+          status: smooth
+          description: The standard global bundle identifications give a smooth internal manifold.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the integral circle connection and the standard smooth Q111 circle period.
+        parameter_restrictions:
+        - Choose the supersymmetric Freund–Rubin orientation; a local Einstein-metric check does not establish
+          a global Killing spinor.
+        - The overall radius is continuous in the local representative; a quantised member fixes it through
+          the electric seven-cycle charge.
+        evidence:
+        - reference: DNP86
+          location: Homogeneous seven-dimensional Freund–Rubin compactifications
+        - reference: AFHS98
+          location: Cone holonomy, orientation and Killing-spinor counting
+      m111:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The standard complete Sasaki–Einstein example gives a compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The named complete homogeneous internal seven-manifold is compact.
+        topology:
+          description: A principal circle bundle over $\mathbb{CP}^2\times S^2$ with the standard $M^{1,1,1}$
+            Chern data.
+        regularity:
+          status: smooth
+          description: The standard global bundle identifications give a smooth internal manifold.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the standard M111 circle period and integral transition functions over both base factors.
+        parameter_restrictions:
+        - Choose the supersymmetric Freund–Rubin orientation; a local Einstein-metric check does not establish
+          a global Killing spinor.
+        - The overall radius is continuous in the local representative; a quantised member fixes it through
+          the electric seven-cycle charge.
+        evidence:
+        - reference: DNP86
+          location: Homogeneous seven-dimensional Freund–Rubin compactifications
+        - reference: AFHS98
+          location: Cone holonomy, orientation and Killing-spinor counting
+      squashed-s7:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The standard complete nearly parallel G2 example gives a compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The named complete homogeneous internal seven-manifold is compact.
+        topology:
+          description: The smooth $S^3$ bundle over $S^4$ with total space $S^7$ and its squashed Einstein
+            metric.
+        regularity:
+          status: smooth
+          description: The standard global bundle identifications give a smooth internal manifold.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the standard smooth S3-bundle identifications over the complete four-sphere.
+        parameter_restrictions:
+        - The left-squashed orientation preserves the listed four supercharges; the right-squashed orientation
+          has none.
+        - The overall radius is continuous in the local representative; a quantised member fixes it through
+          the electric seven-cycle charge.
+        evidence:
+        - reference: DNP86
+          location: Homogeneous seven-dimensional Freund–Rubin compactifications
+        - reference: AFHS98
+          location: Cone holonomy, orientation and Killing-spinor counting
+      v52:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The standard complete Sasaki–Einstein example gives a compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The named complete homogeneous internal seven-manifold is compact.
+        topology:
+          description: The Stiefel manifold $V_{5,2}=SO(5)/SO(3)$, equivalently the link of the quadric cone
+            in $\mathbb C^5$.
+        regularity:
+          status: smooth
+          description: The standard global bundle identifications give a smooth internal manifold.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the complete Stiefel link and the circle period of the homogeneous Sasaki–Einstein metric.
+        parameter_restrictions:
+        - Choose the supersymmetric Freund–Rubin orientation; a local Einstein-metric check does not establish
+          a global Killing spinor.
+        - The overall radius is continuous in the local representative; a quantised member fixes it through
+          the electric seven-cycle charge.
+        evidence:
+        - reference: DNP86
+          location: Homogeneous seven-dimensional Freund–Rubin compactifications
+        - reference: AFHS98
+          location: Cone holonomy, orientation and Killing-spinor counting
+      n010:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The standard complete 3-Sasakian example gives a compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The named complete homogeneous internal seven-manifold is compact.
+        topology:
+          description: The standard $SO(3)$ bundle over $\mathbb{CP}^2$ giving $N^{0,1,0}$.
+        regularity:
+          status: smooth
+          description: The standard global bundle identifications give a smooth internal manifold.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the SO(3) fibre identification; replacing it by an arbitrary local SU(2) coordinate range does
+          not specify the same global bundle.
+        parameter_restrictions:
+        - Choose the supersymmetric Freund–Rubin orientation; a local Einstein-metric check does not establish
+          a global Killing spinor.
+        - The overall radius is continuous in the local representative; a quantised member fixes it through
+          the electric seven-cycle charge.
+        evidence:
+        - reference: DNP86
+          location: Homogeneous seven-dimensional Freund–Rubin compactifications
+        - reference: AFHS98
+          location: Cone holonomy, orientation and Killing-spinor counting
+      n010-squashed:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The standard complete nearly parallel G2 example gives a compact Freund–Rubin completion.
+        compactness:
+          status: compact
+          description: The named complete homogeneous internal seven-manifold is compact.
+        topology:
+          description: The same $N^{0,1,0}$ bundle as the 3-Sasakian solution, with its second, squashed Einstein
+            metric.
+        regularity:
+          status: smooth
+          description: The standard global bundle identifications give a smooth internal manifold.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Keep the standard SO(3)-bundle patching when squashing the fibre metric.
+        parameter_restrictions:
+        - The squashed metric preserves four supercharges for its supersymmetric orientation; do not transfer
+          the 12-supercharge count of the 3-Sasakian metric.
+        - The overall radius is continuous in the local representative; a quantised member fixes it through
+          the electric seven-cycle charge.
+        evidence:
+        - reference: DNP86
+          location: Homogeneous seven-dimensional Freund–Rubin compactifications
+        - reference: AFHS98
+          location: Cone holonomy, orientation and Killing-spinor counting
+      cpw:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The Corrado–Pilch–Warner deformation gives a compact warped-sphere completion.
+        compactness:
+          status: compact
+          description: Warping and stretching do not change the compact underlying seven-sphere.
+        topology:
+          description: $S^7$ with a warped, stretched metric and internal four-form flux.
+        regularity:
+          status: smooth
+          description: The full coordinate ranges of the CPW solution close smoothly.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the complete sphere coordinate range, the standard degenerations and compatible fibre periods.
+        parameter_restrictions:
+        - Use the CPW supersymmetric deformation and orientation; the local flux normalisation correction in
+          this entry is independent of the global completion.
+        evidence:
+        - reference: CPW02
+          location: Eleven-dimensional uplift of the supersymmetric fixed point
+        - reference: GMPS12
+          location: CPW solution and global regularity
+      m5-slag-h3:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The wrapped-special Lagrangian M5 construction has compact quotients when the twisted
+            bundle and spin data are well defined.
+        compactness:
+          status: conditional
+          description: The displayed $H^3$ chart is non-compact; compactness requires a smooth compact hyperbolic
+            quotient.
+        topology:
+          description: An $S^4$ bundle over a compact hyperbolic three-manifold $H^3/\Gamma$, with the cycle-dependent
+            twist.
+        regularity:
+          status: conditional
+          description: Smoothness requires a torsion-free quotient, the standard fibre closure and a globally
+            compatible twist and spin structure.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose a torsion-free cocompact hyperbolic group and patch the fibre using the twisted spin connection.
+        parameter_restrictions:
+        - The chosen quotient must preserve the twisted Killing-spinor construction; a metric quotient alone
+          does not establish the global supersymmetry.
+        - Quantise the M5 flux on the fibre and any other independent cycles of the completed bundle.
+        evidence:
+        - reference: GKW00
+          location: Wrapped M5-branes on special Lagrangian three-cycles
+        - reference: GMMW06
+          location: AdS4 wrapped-three-cycle examples and global structure
+      m5-associative-h3:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The wrapped-associative M5 construction has compact quotients when the twisted bundle
+            and spin data are well defined.
+        compactness:
+          status: conditional
+          description: The displayed $H^3$ chart is non-compact; compactness requires a smooth compact hyperbolic
+            quotient.
+        topology:
+          description: An $S^4$ bundle over a compact hyperbolic three-manifold $H^3/\Gamma$, with the cycle-dependent
+            twist.
+        regularity:
+          status: conditional
+          description: Smoothness requires a torsion-free quotient, the standard fibre closure and a globally
+            compatible twist and spin structure.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose a torsion-free cocompact hyperbolic group and patch the fibre using the twisted spin connection.
+        parameter_restrictions:
+        - The chosen quotient must preserve the twisted Killing-spinor construction; a metric quotient alone
+          does not establish the global supersymmetry.
+        - Quantise the M5 flux on the fibre and any other independent cycles of the completed bundle.
+        evidence:
+        - reference: AGK01
+          location: Wrapped M5-branes on associative three-cycles
+        - reference: GMMW06
+          location: AdS4 wrapped-three-cycle examples and global structure
+      lukas-saffin-cy:
+        record_scope: local_representative
+        completion:
+          status: local_only
+          description: The cited interval solution has singular endpoints; no smooth compact completion is
+            assigned to this representative.
+        compactness:
+          status: non_compact
+          description: The supplied open interval excludes its curvature-singular endpoint(s); finite coordinate
+            length is not a closed smooth compactification.
+        topology:
+          description: An open interval times a Calabi–Yau threefold, with varying warp factors.
+        regularity:
+          status: singular
+          description: The Calabi–Yau branch reaches a curvature singularity at a finite endpoint.
+        source_content:
+          status: not_recorded
+          description: No microscopic brane-source completion of these singular ends is supplied in this record.
+        flux_quantisation:
+          status: not_imposed
+          description: No complete global cycle and source data are assigned to this interval representative,
+            and the local check does not impose flux quantisation.
+        boundary_conditions:
+        - Retain the open solution interval on which the warp factors and metric are real and positive; the
+          coordinate is not a periodic circle.
+        parameter_restrictions:
+        - The Calabi–Yau member has $c=0$; choosing a compact Calabi–Yau does not repair the singular interval
+          end.
+        - The paper does not obtain a regular two-boundary heterotic embedding for these explicit solutions.
+        evidence:
+        - reference: LS04
+          location: Explicit Calabi–Yau and nearly Kähler solutions; boundary-condition analysis and conclusions
+      lukas-saffin-nk:
+        record_scope: local_representative
+        completion:
+          status: local_only
+          description: The cited interval solution has singular endpoints; no smooth compact completion is
+            assigned to this representative.
+        compactness:
+          status: non_compact
+          description: The supplied open interval excludes its curvature-singular endpoint(s); finite coordinate
+            length is not a closed smooth compactification.
+        topology:
+          description: An open interval times the nearly Kähler $S^3\times S^3$, with varying warp factors.
+        regularity:
+          status: singular
+          description: The numerically studied nearly Kähler branch reaches curvature singularities at both
+            interval endpoints.
+        source_content:
+          status: not_recorded
+          description: No microscopic brane-source completion of these singular ends is supplied in this record.
+        flux_quantisation:
+          status: not_imposed
+          description: No complete global cycle and source data are assigned to this interval representative,
+            and the local check does not impose flux quantisation.
+        boundary_conditions:
+        - Retain the open solution interval on which the warp factors and metric are real and positive; the
+          coordinate is not a periodic circle.
+        parameter_restrictions:
+        - The listed homogeneous nearly Kähler member has non-zero $c$; its local ODE data do not remove the
+          singular endpoints.
+        - The paper does not obtain a regular two-boundary heterotic embedding for these explicit solutions.
+        evidence:
+        - reference: LS04
+          location: Explicit Calabi–Yau and nearly Kähler solutions; boundary-condition analysis and conclusions
   ads3:
     summary: Known local classifications cover selected superalgebras and geometric structures. Global compactifications,
       defects and source-singular backgrounds are distinct problems. The N>16 non-existence theorem applies
@@ -1021,3 +1796,595 @@ dimensions:
           location: Co-associative four-cycle fixed points
         - reference: GMMW06
           location: Co-associative class and explicit AdS3 fixed point
+  ads2:
+    summary: Electric AdS2 backgrounds admit the GK Kähler description [KP06, GK07]; magnetic flux and rotating
+      horizons require broader ansätze [DGK08, HMPZ19, GuP13]. The even-supersymmetry and enhancement theorems
+      use smooth compact horizon sections without boundary. The smooth compact warped-AdS2 sector with more
+      than 16 supercharges is excluded under the review hypotheses [GGP18]; these statements do not classify
+      every singular or fibred near-horizon geometry.
+    classification:
+      kind: partial_classification
+      statement: Electric GK equations, magnetic extensions and general horizon conditions constrain distinct
+        sectors; there is no complete global enumeration of M-theory AdS2 solutions.
+      assumptions:
+      - Classical eleven-dimensional supergravity; distinguish a warped AdS2 product from an AdS2 base with
+        rotating internal fibres.
+      - Purely electric flux is an additional assumption for the GK master equation; it is not a condition
+        satisfied by every entry below.
+      global_scope: Compactness, endpoint identifications, magnetic periods, electric Page charges and spinors
+        must be supplied for each global near-horizon completion.
+      limitations:
+      - An sl(2,R) isometry of a rotating near-horizon geometry does not make it a static warped AdS2 product.
+      - The compact-horizon evenness theorem is not automatically a theorem for arbitrary non-compact or source-singular
+        examples.
+      evidence:
+      - reference: KP06
+        location: Electric AdS2 geometry and compactness assumptions
+      - reference: GK07
+        location: Kähler master equation and local geometry
+      - reference: HMPZ19
+        location: Minimal and enhanced supersymmetry with magnetic flux
+      - reference: GuP13
+        location: Compact-horizon index theorem and sl(2,R) enhancement
+    non_existence:
+    - statement: There are no smooth compact warped AdS2 backgrounds with strictly more than 16 supercharges
+        under the hypotheses used in the review.
+      assumptions:
+      - Smooth eleven-dimensional fields and a regular warped AdS2 ansatz.
+      - A compact internal nine-manifold without boundary.
+      - Strictly more than 16 supercharges.
+      limitations:
+      - This does not exclude solutions with 16 or fewer supercharges.
+      - Do not apply the warped-product theorem without checking its hypotheses for singular completions or
+        rotating AdS2 fibrations.
+      evidence:
+      - reference: GGP18
+        location: Section headed N>16 AdS backgrounds and its smooth compact hypotheses
+    cases:
+    - match_reference: KP06
+      display_name: Electric GK geometry and explicit black-hole near-horizon families
+      summary: The purely electric, static sector has a transverse Kähler description governed by the GK master
+        equation [KP06, GK07]. This collection also contains magnetic-flux and rotating horizons governed by
+        different equations [DGK08, HMPZ19]; their individual counts and completion conditions apply.
+      classification:
+        kind: explicit_families
+        statement: This collection combines the electric GK class with explicit magnetic and rotating near-horizon
+          constructions; it is not one four-supercharge classification.
+        assumptions:
+        - 'For the GK equations shown below: a warped AdS2 ansatz with purely electric four-form and the stated
+          spinor-structure assumptions.'
+        - Magnetic internal four-form flux and rotation require their own supersymmetry and field equations.
+        global_scope: The local R-symmetry direction in GK geometry need not define a globally regular circle
+          bundle until periods and transition functions are fixed.
+        limitations:
+        - The GK scalar equation alone does not impose integral charge, global spinor or endpoint conditions.
+        - Do not apply the displayed electric general form to the rotating Kerr–Newman or magnetic DGK representatives.
+        evidence:
+        - reference: KP06
+          location: Electric AdS2 geometry and compactness assumptions
+        - reference: GK07
+          location: Kähler master equation and local geometry
+        - reference: HMPZ19
+          location: Minimal and enhanced supersymmetry with magnetic flux
+        - reference: GuP13
+          location: Compact-horizon index theorem and sl(2,R) enhancement
+    - match_reference: MO06
+      classification:
+        kind: necessary_sufficient_conditions
+        statement: Local wrapped-M2 and horizon spinor equations are known, while global enhancement results
+          require smooth compact horizon sections.
+        assumptions:
+        - Use the calibrated-cycle hypotheses for the wrapped-M2 subclass.
+        - The horizon index and enhancement theorem uses smooth fields on a connected compact nine-dimensional
+          horizon section without boundary, and the field equations and Bianchi identity.
+        global_scope: Non-zero flux gives sl(2,R) enhancement; a static warped AdS2 product follows in the
+          two-dimensional-orbit case, not for every rotating horizon.
+        limitations:
+        - An even number of spinors and an sl(2,R) action do not enumerate all horizon metrics.
+        - The Calabi–Yau examples need a compact global Calabi–Yau and its charge data rather than only a flat
+          local chart.
+        evidence:
+        - reference: MO06
+          location: Wrapped-M2 AdS2 conditions
+        - reference: GuP11
+          location: Static M-horizon equations
+        - reference: GuP13
+          location: Introduction, horizon assumptions and two- versus three-dimensional sl(2,R) orbits
+    solutions:
+      ads2-h2-se7:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The universal magnetic black-hole near horizon has compact twisted uplifts for compatible
+            global bundle data.
+        compactness:
+          status: conditional
+          description: Take a compact quotient $H^2/\Gamma$ and a compact Sasaki–Einstein seven-space.
+        topology:
+          description: A twisted Sasaki–Einstein seven-space fibration over $\Sigma_g$; in the regular description
+            it is a circle bundle over $\Sigma_g\times KE_6$.
+        regularity:
+          status: conditional
+          description: The hyperbolic quotient and the combined Reeb/graviphoton bundle must be globally well
+            defined and admit the required spinors.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose a torsion-free cocompact hyperbolic quotient and the global periods of the internal Reeb direction.
+        - Impose the twist through integral transition functions, including any restrictions from the Fano
+          index of a regular Kähler–Einstein base.
+        parameter_restrictions:
+        - $g>1$; the phrase any Sasaki–Einstein space specifies a local consistent uplift and does not replace
+          the global bundle and charge conditions.
+        evidence:
+        - reference: GK07
+          location: AdS2 Kähler construction
+        - reference: CGMS18
+          location: Global GK geometry and flux conditions
+        - reference: FGPMS21
+          location: Global Sasaki–Einstein uplift and circle periods
+      ads2-spindle-se7-minimal:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: There are globally regular eleven-dimensional spindle uplifts after discrete period
+            and bundle conditions.
+        compactness:
+          status: conditional
+          description: Use a compact spindle and a compact regular Sasaki–Einstein input with admissible integer
+            fibration data.
+        topology:
+          description: A circle fibration combining the spindle azimuth with the Sasaki–Einstein fibre; equivalently
+            a lens-space fibration over $KE_6$ in the regular construction.
+        regularity:
+          status: conditional
+          description: The four-dimensional conical deficits can be removed by the eleven-dimensional fibre
+            identifications; smoothness requires the arithmetic conditions of the uplift.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Fix the spindle endpoint periods and the full angular lattice, including the internal Reeb period.
+        parameter_restrictions:
+        - Choose coprime spindle weights and the admissible Chern-number/period relations of the Sasaki–Einstein
+          uplift.
+        - A local S7 or Q111 calculation does not establish the conditions for every global SE7 input.
+        evidence:
+        - reference: FGPMS21
+          location: Global eleven-dimensional geometry, fibration and flux quantisation
+        - reference: HS23
+          location: Q111 truncation and spindle near horizons
+      ads2-kn-nh-se7:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The rotating supersymmetric Kerr–Newman near horizon admits compact Sasaki–Einstein
+            uplifts with compatible fibre data.
+        compactness:
+          status: conditional
+          description: The horizon two-sphere and compact internal Sasaki–Einstein factor give a compact spatial
+            horizon when the uplift is globally patched.
+        topology:
+          description: A Sasaki–Einstein fibration over a horizon $S^2$, with time-dependent rotational connection
+            over the AdS2 base.
+        regularity:
+          status: conditional
+          description: Choose the physical BPS branch, smooth polar periods and compatible gauge/Reeb patching;
+            the full near-horizon metric is a rotating fibration.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Include both horizon poles with the regular azimuthal period and patch the graviphoton connection
+          in the internal circle.
+        parameter_restrictions:
+        - For the standard dimensionless rotating black-hole branch use $0<b<1$; endpoints require a separate
+          limiting analysis.
+        - The local normalisation correction described in the entry does not certify a global horizon or an
+          asymptotically AdS4 extension.
+        evidence:
+        - reference: CMSH21
+          location: Rotating BPS black holes, near-horizon limit and eleven-dimensional uplift
+      ads2-m2-multicharge-spindle:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The same local family has smooth spindle completions and distinct source-singular topological-disc
+            completions.
+        compactness:
+          status: conditional
+          description: The spindle branch closes compactly with the discrete fibration data; the disc branch
+            includes a source end and needs its separate completion.
+        topology:
+          description: A deformed $S^7$ fibration over a spindle or topological disc, with different degenerations
+            in the two branches.
+        regularity:
+          status: conditional
+          description: The spindle uplift is smooth for the stated coprimality conditions; disc completions
+            retain smeared-M2 and possible monopole orbifold singularities.
+        source_content:
+          status: branch_dependent
+          description: The smooth spindle branch has no explicit internal source singularity; the disc branch
+            has flavour M2-branes smeared on an S5.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose the admissible adjacent roots and impose the angular degeneration lattice.
+        - For a smooth spindle, choose relatively prime endpoint weights and magnetic integers coprime to both
+          weights; treat disc endpoints separately.
+        parameter_restrictions:
+        - The four continuous local charge parameters do not automatically satisfy the global integer relations.
+        - In the disc analysis smooth degeneration of the S5 requires the three-charge equality used in the
+          cited truncation.
+        evidence:
+        - reference: CSvdH21
+          location: '§3: global eleven-dimensional spindle versus disc geometry and flux quantisation'
+        - reference: GKW06
+          location: Original local AdS2 family
+      ads2-m2-disc:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The disc has an eleven-dimensional completion with a smeared-M2 source corner and a
+            monopole orbifold locus.
+        compactness:
+          status: conditional
+          description: The coordinate range completes at degenerations and a brane-source end; it is not a
+            smooth closed internal manifold.
+        topology:
+          description: A deformed seven-sphere fibration over the topological disc, with an $S^1$ and $S^5$
+            degeneration structure.
+        regularity:
+          status: singular
+          description: The generic four-dimensional warp singularity is resolved on uplift, but a simultaneous-limit
+            smeared-M2 singularity and the monopole orbifold remain.
+        source_content:
+          status: smeared
+          description: The simultaneous large-y, vanishing-internal-angle limit describes M2-branes smeared
+            over internal directions.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the root branch $1<y_1<y<\infty$, fix the disc azimuthal period at $y_1$, and analyse the large-y
+          corner together with the internal polar degeneration.
+        parameter_restrictions:
+        - Impose the integer monopole/orbifold order and the separate flux conditions; resolving one four-dimensional
+          singularity does not prove a smooth eleven-dimensional solution.
+        evidence:
+        - reference: Suh21b
+          location: '§§3.3–3.5: uplift regions, smeared M2-branes and flux-quantisation addendum'
+        - reference: CSvdH21
+          location: Topological-disc corner limits and extra flux cycle
+      ads2-dgp-r2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The planar magnetic near horizon can be made spatially compact by a torus quotient and
+            integral gauge-bundle patching.
+        compactness:
+          status: conditional
+          description: The listed $\mathbb R^2$ is non-compact; a compact horizon uses $T^2$ and a compact
+            internal sphere fibration.
+        topology:
+          description: An $S^7$ fibration over $\mathbb R^2$ or a torus after quotient.
+        regularity:
+          status: conditional
+          description: The planar metric is regular locally; a smooth torus completion needs the magnetic connections
+            to patch into the internal angular directions.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose the torus lattice and patch all four magnetic gauge fields by allowed internal-circle transformations.
+        parameter_restrictions:
+        - Impose the positive scalar branch, the supersymmetric algebraic locus and the radii relation stated
+          in the entry.
+        - The torus area and magnetic fluxes must obey the global integrality conditions; continuous local
+          charges alone do not fix them.
+        evidence:
+        - reference: DGP11
+          location: Supersymmetric magnetic AdS2 times R2 solutions and S7 uplift
+      ads2-m5-spindle-h3:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The wrapped-M5 spindle uplift gives compact orbifold horizons after choosing a compact
+            hyperbolic quotient and the endpoint data.
+        compactness:
+          status: conditional
+          description: Compactness requires both a compact spindle and a smooth compact quotient $H^3/\Gamma$.
+        topology:
+          description: An $S^4$ fibration over the spindle times a compact hyperbolic three-manifold, with
+            a rotating connection over AdS2.
+        regularity:
+          status: orbifold
+          description: Unlike the M2 spindle uplift, the M5 uplift retains conical/monopole singularities.
+        source_content:
+          status: not_recorded
+          description: Orbifold loci are retained; the entry does not supply a resolved or explicit localised
+            source description.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Fix the spindle endpoint weights and angular lattice and a torsion-free cocompact hyperbolic quotient.
+        - Patch the S4 twist and the graviphoton circle consistently over both base factors.
+        parameter_restrictions:
+        - Use the admissible rotating spindle parameter range with a positive internal metric and the specified
+          anti-twist.
+        - The local four-form correction and the fitted truncation form in this entry are not a global regularity
+          or charge check.
+        evidence:
+        - reference: CS22
+          location: '§4: SLAG uplift and residual singularities; rotating spindle regularity'
+      ads2-dgk-ke4-t2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The paper constructs regular compact subfamilies after root, circle-bundle and Page-charge
+            restrictions; it does not give a complete global analysis of all continuous parameters.
+        compactness:
+          status: conditional
+          description: Choose a compact positive Kähler–Einstein four-base, a compact two-torus and the regular
+            root interval.
+        topology:
+          description: A circle bundle over an $S^2$ bundle over $KE_4^+\times T^2$.
+        regularity:
+          status: conditional
+          description: Smooth sphere endpoints and a globally defined circle fibration require the period and
+            parameter conditions of the construction.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose the appropriate pair of cubic roots, the smooth sphere azimuthal period and an integral circle
+          connection over every base two-cycle.
+        parameter_restrictions:
+        - Local real values of the three coefficients are not the discrete smooth compact locus.
+        - Magnetic flux periods and electric Page charges impose further conditions beyond endpoint regularity;
+          these must be treated separately from the electric GK equation.
+        evidence:
+        - reference: DGK08
+          location: '§5 and appendix D: KE4 times T2 construction, incomplete global analysis and Page-charge
+            restrictions'
+      ads2-q111-betti:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The Betti-charged near-horizon family admits compact globally patched members with the
+            appropriate base and bundle data.
+        compactness:
+          status: conditional
+          description: Use compact sphere factors and a compact horizon surface; a hyperbolic surface needs
+            a compact quotient.
+        topology:
+          description: A circle bundle over a product of the horizon Riemann surface and three two-spheres;
+            it is generally twisted rather than a direct product with $Q^{1,1,1}$.
+        regularity:
+          status: conditional
+          description: Choose positive metric factors and the integral circle bundle; smoothness and quantum
+            periods are additional to the algebraic field equations.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use complete base surfaces, the standard polar periods and integral Chern data for the common circle.
+        parameter_restrictions:
+        - Impose both the quadratic constraint displayed in the entry and $m_{12}+m_{13}+m_{14}=0$.
+        - Internal magnetic four-form flux requires its periods and electric Page charges, rather than only
+          the Maxwell charge, to satisfy the global conditions.
+        evidence:
+        - reference: HMPZ19
+          location: '§3: Betti solutions, constraints and charge discussion'
+        - reference: KK21
+          location: Magnetic/dyonic uplifts and Page-charge quantisation
+      ads2-q111-mesonic:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The paper describes a regular compact polynomial branch after positivity and endpoint
+            conditions; bundle and charge data must also be fixed.
+        compactness:
+          status: conditional
+          description: Take the bounded root interval of U, complete compact two-spheres and the globally patched
+            circle fibre.
+        topology:
+          description: A circle fibration over a mesonically twisted two-sphere fibration and two further two-spheres;
+            no direct-product $\Sigma\times Q^{1,1,1}$ topology is assumed.
+        regularity:
+          status: conditional
+          description: The polynomial branch has matched endpoint periods in the stated positive-metric regime;
+            local sample values do not enforce all global transition data.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose the two zeros of $U$ as endpoints and the common azimuthal period $4\pi/|U^\prime|$; patch
+          the mesonic and common-circle connections.
+        parameter_restrictions:
+        - For the displayed positive-warp branch, $f_2,f_3>0$, $c_1^2>4/(3f_2f_3)$ and a spherical horizon
+          base are the compact-branch conditions in the paper.
+        - The polynomial branch uses $c_2=0$ and is disconnected from the $n_1=0$ Betti branch; imposing the
+          local ODE does not quantise its circle or Page-charge data.
+        evidence:
+        - reference: HMPZ19
+          location: Subsection A new regular solution in a disconnected branch; endpoint and Page-charge analysis
+      ads2-h2-m111-kk:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The baryonic magnetic M111 black-hole horizon has compact twisted uplifts for compatible
+            hyperbolic quotient and bundle data.
+        compactness:
+          status: conditional
+          description: Replace $H^2$ by a smooth compact genus-g quotient and use the complete $M^{1,1,1}$
+            fibre.
+        topology:
+          description: A circle bundle over $\Sigma_g\times\mathbb{CP}^2\times S^2$, with the graviphoton twist.
+        regularity:
+          status: conditional
+          description: Positive radii, the standard M111 circle lattice and a globally consistent horizon twist
+            are required.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use a torsion-free compact hyperbolic quotient and patch the circle over all three base factors.
+        parameter_restrictions:
+        - Choose $v_1>0$ in the interval where every displayed radius and warp factor is positive; the denominators
+          require $v_1^2<3$ on this branch.
+        - The point $v_1=1$ is the universal twist. Impose the magnetic and electric charge relations separately
+          from the local continuous scalar value.
+        evidence:
+        - reference: KK21
+          location: '§4: magnetic M111 uplift and global flux/Page-charge discussion'
+      ads2-h2-s7-kim:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The wrapped-curve family can be completed on compact hyperbolic surfaces with integral
+            twisting and flux data.
+        compactness:
+          status: conditional
+          description: The hyperbolic patch needs a compact quotient $H^2/\Gamma$; the internal seven-sphere
+            fibres are compact.
+        topology:
+          description: An $S^7$ fibration over a compact hyperbolic Riemann surface, with four twisted angular
+            connections.
+        regularity:
+          status: conditional
+          description: Use a torsion-free quotient and globally defined angular bundles with the supersymmetric
+            twist.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Choose the compact hyperbolic surface and impose the integral periods of all four angular connections.
+        parameter_restrictions:
+        - The displayed interpolation branch has $1/4<z<1/3$; endpoint limits require their own analysis.
+        - The genus and integral twist degrees discretise the allowable local charge parameter; a continuously
+          sampled z is not automatically a global quantised member.
+        evidence:
+        - reference: Kim14
+          location: Wrapped-curve fixed points, twists and eleven-dimensional metric
+      ads2-s3-cy3:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: A smooth compact Calabi–Yau gives the static wrapped-M2 black-hole near-horizon completion.
+        compactness:
+          status: conditional
+          description: Choose a smooth compact Calabi–Yau threefold and the complete round three-sphere.
+        topology:
+          description: $S^3\times\mathrm{CY}_3$.
+        regularity:
+          status: smooth
+          description: The product is smooth when the chosen Calabi–Yau is smooth and its moduli and volume
+            are non-degenerate.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the standard three-sphere angular periods and a globally defined Calabi–Yau Kähler form and spin
+          structure.
+        parameter_restrictions:
+        - The positive radius and Kähler moduli must be compatible with integer wrapped-M2 charges; the flat
+          local Calabi–Yau chart does not encode the cycle periods.
+        evidence:
+        - reference: GuP13
+          location: Static near-horizon subclass and compact horizon hypotheses
+        - reference: GGHPR
+          location: Supersymmetric five-dimensional black-hole near horizons
+      nh-bmpv-cy3:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The under-rotating BMPV near horizon has a smooth compact spatial horizon after choosing
+            a compact Calabi–Yau.
+        compactness:
+          status: conditional
+          description: The compact spatial horizon is a squashed three-sphere times a compact Calabi–Yau; the
+            full spacetime is a rotating AdS2 fibration.
+        topology:
+          description: A squashed $S^3\times\mathrm{CY}_3$ spatial section, with a rotational connection over
+            the AdS2 base.
+        regularity:
+          status: conditional
+          description: The under-rotating bound avoids the degenerating or causality-violating horizon branch.
+        source_content:
+          status: none
+          description: No explicit internal brane-source singularities in the stated smooth near-horizon family;
+            this does not remove the parent brane interpretation.
+        flux_quantisation:
+          status: not_imposed
+          description: The local representative does not impose integral flux periods. Global members require
+            the magnetic periods and electric Page charges appropriate to the cited construction.
+        boundary_conditions:
+        - Use the standard smooth three-sphere identifications and a smooth compact Calabi–Yau with compatible
+          Kähler and spin data.
+        parameter_restrictions:
+        - In the displayed conventions require $\mu>0$ and $j^2<\mu^3$ for a regular non-degenerate horizon.
+        - $j=0$ gives the static product; saturation of the bound is a separate degenerate limit.
+        evidence:
+        - reference: BMPV
+          location: Rotating supersymmetric black hole and angular-momentum bound
+        - reference: GGHPR
+          location: Near-horizon BMPV and five-dimensional supersymmetry
+        - reference: GuP13
+          location: Rotating horizons and sl(2,R) symmetry
