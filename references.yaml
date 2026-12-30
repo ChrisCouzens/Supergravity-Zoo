@@ -2143,3 +2143,14 @@ CHM20:
   arxiv: "1912.07605"
   inspire: 1771359
   texkey: "Couzens:2019mkh"
+
+BC24:
+  authors: [P. Bomans, C. Couzens]
+  title: "On the class S origin of spindle solutions"
+  journal: JHEP
+  volume: "10"
+  year: 2024
+  page: "036"
+  arxiv: "2404.08083"
+  inspire: 2776917
+  texkey: "Bomans:2024mrf"

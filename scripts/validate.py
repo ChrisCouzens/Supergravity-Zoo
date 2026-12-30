@@ -3,6 +3,7 @@ import sys
 import jsonschema
 import re
 from common import ROOT, load_yaml, load_records, load_classifications, load_ads, item_checks
+from ads_metadata import enrich_ads
 
 def main():
     schema = load_yaml(ROOT / 'schema' / 'record.schema.json')
@@ -53,7 +54,12 @@ def main():
     def cited(text):  # [KEY] or [KEY1, KEY2] in prose; only tokens shaped like keys (e.g. GuP14)
         return [k for m in re.finditer(r'\[([A-Za-z0-9]+(?:, ?[A-Za-z0-9]+)*)\]', str(text or ''))
                 for k in re.split(r', ?', m.group(1)) if re.fullmatch(r'[A-Za-z]+[0-9]{2}[a-z]?', k)]
-    for th, ads in load_ads().items():
+    ads_all = load_ads()
+    try:
+        ads_all = enrich_ads(ads_all, refs)
+    except (ValueError, jsonschema.ValidationError) as exc:
+        errors.append(f'AdS metadata: {exc.message if isinstance(exc, jsonschema.ValidationError) else exc}')
+    for th, ads in ads_all.items():
         where = f'ads/{th}.yaml'
         if ads.get('theory') not in theories:
             errors.append(f'{where}: unknown theory "{ads.get("theory")}"')

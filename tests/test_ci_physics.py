@@ -50,6 +50,10 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(len(changed), 1)
         self.assertTrue(next(iter(changed)).startswith('iia-'))
 
+    def test_descriptive_global_metadata_does_not_change_physics_fingerprints(self):
+        self.assertEqual(self.changed('ads/metadata/m-theory.yaml'), set())
+        self.assertEqual(self.changed('scripts/ads_metadata.py'), set())
+
     def test_iia_checker_does_not_invalidate_other_theories(self):
         self.assertEqual(self.changed('zoo/iia.py'), {'iia-0', 'iia-1'})
 

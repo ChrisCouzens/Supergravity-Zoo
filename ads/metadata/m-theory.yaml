@@ -1,0 +1,1023 @@
+schema: 1
+theory: 11d
+dimensions:
+  ads5:
+    summary: The 8- and 16-supercharge sectors have local geometric classifications. Their global completions
+      require separate regularity, topology and flux conditions [GMSW04, LLM04, GM09]. High-supersymmetry exclusions
+      must retain their global assumptions.
+    classification:
+      kind: local_classification
+      statement: The supersymmetry conditions for the 8- and 16-supercharge AdS5 sectors are local classifications.
+        They do not enumerate all global completions.
+      assumptions:
+      - Eleven-dimensional supergravity with AdS5-invariant metric and four-form flux.
+      - The geometric classifications apply on suitable local spinor-structure patches; degenerations need
+        separate treatment.
+      global_scope: Regular compact, orbifold, source-singular and non-compact completions require additional
+        global data.
+      limitations:
+      - A local solution does not establish compactness, regularity, a globally defined spinor or quantised
+        flux.
+      - Higher-dimensional AdS slicing is possible when compactness is dropped; AdS7 times S4 provides an explicit
+        warning against an unconditional high-supersymmetry exclusion.
+      evidence:
+      - reference: GMSW04
+        location: Introduction and §2
+      - reference: LLM04
+        location: M-theory local classification
+      - reference: GM09
+        location: §3
+    non_existence:
+    - statement: There is no smooth eleven-dimensional AdS5 background preserving strictly 24 supercharges
+        under the hypotheses below.
+      assumptions:
+      - A connected internal six-manifold that is compact and has no boundary.
+      - Smooth supergravity fields and a regular warped AdS5 geometry.
+      limitations:
+      - This statement does not exclude non-compact slicings of higher-dimensional AdS backgrounds or source-singular/orbifold
+        completions.
+      evidence:
+      - reference: BGP16
+        location: Abstract and eleven-dimensional non-existence theorem
+    cases:
+    - match_reference: LLM04
+      classification:
+        kind: local_classification
+        statement: Local half-BPS AdS5 geometry is governed by the Toda system.
+        assumptions:
+        - Sixteen supersymmetries and the associated SU(2) and U(1) R-symmetry action.
+        - The electrostatic reformulation additionally assumes an axial U(1) isometry.
+        global_scope: Global solutions require allowed circle/sphere degenerations, punctures or sources, and
+          integral periods.
+        limitations:
+        - The Toda PDE is not by itself a global existence or regularity theorem.
+        - The polynomial harmonic potential listed here is only a local test representative.
+        evidence:
+        - reference: LLM04
+          location: M-theory Toda reduction
+        - reference: GM09
+          location: '§3: electrostatic reformulation and boundary conditions'
+    - match_reference: GMSW04
+      display_name: 'At least 4d $\mathcal N=1$: GMSW and enhanced members'
+      classification:
+        kind: local_classification
+        statement: The GMSW system characterises the at-least-eight-supercharge sector locally; particular
+          members can have enhanced supersymmetry.
+        assumptions:
+        - AdS5 warped over a six-dimensional Riemannian space, with internal four-form flux.
+        - The SU(2)-structure description is local and can degenerate at fibre endpoints.
+        global_scope: The smooth compact sphere-bundle constructions impose extra complex-geometry, topology
+          and endpoint assumptions.
+        limitations:
+        - The positive Kähler–Einstein and product-base families are explicit global subclasses, not an exhaustive
+          global classification.
+        - The enhanced disc member has 16 listed supercharges and is not a generic exactly-eight-supercharge
+          solution.
+        evidence:
+        - reference: GMSW04
+          location: '§§3–5: local versus global geometry, compact families and non-compact branches'
+    solutions:
+      maldacena-nunez-n2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: A smooth compact wrapped-M5 family exists after the hyperbolic quotient and fibre identifications.
+        compactness:
+          status: conditional
+          description: The displayed hyperbolic-plane patch is non-compact; a compact internal space uses a
+            compact smooth quotient $H^2/\Gamma$.
+        topology:
+          description: An $S^4$ bundle over a compact Riemann surface of genus greater than one.
+        regularity:
+          status: smooth
+          description: Smooth in the compact quotient with the standard fibre closure.
+        source_content:
+          status: none
+          description: No explicit brane-source singularities in the smooth near-horizon internal geometry.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Identify the hyperbolic plane by a torsion-free cocompact group.
+        - Close the sphere fibres and choose circle periods and spin structure compatible with the twist.
+        parameter_restrictions:
+        - The base surface has genus $g>1$; the continuous scale in the local representative is not a quantised
+          M5 charge.
+        evidence:
+        - reference: MN00
+          location: M5-branes on Riemann surfaces
+        - reference: GM09
+          location: '§3: Toda description and Maldacena–Núñez example'
+      llm-axisymmetric-example:
+        record_scope: local_representative
+        completion:
+          status: local_only
+          description: This polynomial harmonic potential is a local test representative, not a supplied global
+            Gaiotto–Maldacena background.
+        compactness:
+          status: not_recorded
+          description: No complete domain, compactification or global filling is specified.
+        topology:
+          description: Local circle and two-sphere fibrations in the Toda/electrostatic ansatz; no global topology
+            fixed.
+        regularity:
+          status: not_recorded
+          description: Regularity of a complete internal space has not been established for this chosen potential.
+        source_content:
+          status: not_recorded
+          description: No physical line-charge distribution or source completion is assigned to this local
+            test potential.
+        flux_quantisation:
+          status: not_imposed
+          description: No global four-cycles or quantised line-charge data are assigned to this illustrative
+            local potential.
+        boundary_conditions:
+        - A physical electrostatic solution needs an allowed axis domain, degeneration loci and line-charge
+          boundary data.
+        parameter_restrictions:
+        - Satisfying the local Laplace/Toda equation does not establish global regularity or flux quantisation.
+        evidence:
+        - reference: GM09
+          location: '§3: electrostatic boundary conditions'
+        - reference: LLM04
+          location: M-theory Toda construction
+      maldacena-nunez-n1:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The degenerate product-base branch has a smooth compact quotient.
+        compactness:
+          status: conditional
+          description: Compactness requires replacing $H^2$ by a compact smooth quotient.
+        topology:
+          description: An $S^4$ bundle over $H^2/\Gamma$.
+        regularity:
+          status: smooth
+          description: The degenerate limit closes smoothly with the distinct fibre period stated below.
+        source_content:
+          status: none
+          description: No explicit source singularities in the smooth compact near-horizon geometry.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Use the Maldacena–Núñez limiting branch and $\psi\sim\psi+4\pi$.
+        - Take a torsion-free cocompact hyperbolic quotient with compatible spin structure.
+        parameter_restrictions:
+        - The special limiting relation in the displayed fields is essential; generic $S^2\times H^2$ members
+          do not inherit this compact completion.
+        evidence:
+        - reference: MN00
+          location: Wrapped-fivebrane fixed points
+        - reference: GMSW04
+          location: 'Introduction and §5.4: compact quotients and the Maldacena–Núñez limit'
+      ads5-bbbw:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The wrapped-curve construction admits globally defined compact families for appropriate
+            line-bundle degrees.
+        compactness:
+          status: conditional
+          description: The displayed $H^2$ metric must be quotiented to the chosen compact genus-$g$ curve.
+        topology:
+          description: An $S^4$ fibration over $\mathcal C_g$, determined by two normal line bundles.
+        regularity:
+          status: conditional
+          description: Smoothness and global patching require the admissible wrapped-curve branch and bundle
+            data.
+        source_content:
+          status: none
+          description: The regular near-horizon family has flux rather than explicit internal delta-function
+            M5 sources.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Use a compact curve and globally defined circle connections on the two normal line bundles.
+        parameter_restrictions:
+        - The degrees $p,q$ are integers with $p+q=2g-2$.
+        - For the hyperbolic representative, $g>1$ and $z=(p-q)/(p+q)$; the freely sampled local $z$ does not
+          enforce these discrete data.
+        evidence:
+        - reference: BBBW12
+          location: Supergravity solutions and global line-bundle data
+        - reference: BBBW11
+          location: Wrapped-surface AdS5 construction
+      ads5-clv-s2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: Global compact sphere-bundle families are described after imposing the monopole data.
+        compactness:
+          status: compact
+          description: The global family has a compact $S^4$ fibre and $S^2$ base.
+        topology:
+          description: An $S^4$ bundle over $S^2$, with twisting fixed by the monopole data.
+        regularity:
+          status: conditional
+          description: The metric branch and monopole identifications must obey the regularity conditions of
+            the construction.
+        source_content:
+          status: none
+          description: No explicit brane-source singularity in the regular branch.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Use a complete two-sphere and integral monopole transition functions for the fibre circles.
+        parameter_restrictions:
+        - The spherical branch requires opposite-sign magnetic parameters and the positive-metric scalar branch.
+        - The freely chosen local magnetic parameters are not themselves an imposed set of global integer monopole
+          charges.
+        evidence:
+        - reference: CLV03
+          location: Smooth AdS5 compactification and monopole bundles
+      ads5-m5-spindle:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: There is a compact orbifold completion of the spindle family; it is not a smooth eleven-dimensional
+            compactification.
+        compactness:
+          status: compact
+          description: The spindle base and uplifted four-sphere fibre are compact in the allowed orbifold
+            completion.
+        topology:
+          description: An $S^4$ fibration over a weighted projective line.
+        regularity:
+          status: orbifold
+          description: Orbifold singularities remain after the eleven-dimensional uplift. The local fixed-point
+            geometry is analysed as $\mathbb C^3/\mathbb Z_n$.
+        source_content:
+          status: not_recorded
+          description: Orbifold fixed loci are retained; an independent resolved or localised brane-source
+            model is not imposed in this entry.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Take the radial coordinate between the admissible adjacent positive roots and fix the circle period
+          by both orbifold endpoints.
+        - Specify coprime positive spindle weights and consistent gauge-bundle identifications.
+        parameter_restrictions:
+        - The real parameters must lie in the spindle branch; in particular the two gauge parameters have opposite
+          signs.
+        - Magnetic fluxes, spindle weights and the fibre M5 charge obey the discrete relations in the cited
+          papers.
+        evidence:
+        - reference: FGMS21
+          location: '§§2–3: spindle regularity and eleven-dimensional uplift'
+        - reference: BC24
+          location: Analysis of the uplifted geometry and its orbifold fixed loci
+      ads5-m5-disc:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The disc is a distinct singular global completion of the local seven-dimensional family,
+            with enhanced supersymmetry.
+        compactness:
+          status: conditional
+          description: The allowed interval is bounded, but includes a brane-source end; a bounded coordinate
+            range does not make this a smooth closed internal manifold.
+        topology:
+          description: An $S^4$ fibration over a disc with a conical centre and an irregular-puncture/source
+            end.
+        regularity:
+          status: singular
+          description: The eleven-dimensional solution has the M5-source singularity associated with the disc
+            boundary and a monopole/orbifold locus.
+        source_content:
+          status: smeared
+          description: The disc-boundary singularity is interpreted as smeared M5-branes in the cited construction.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Use $0\le w\le w_-$ and fix the shrinking-circle period at the disc centre.
+        - Retain the source boundary at $w=0$ rather than treating it as a smooth polar cap.
+        parameter_restrictions:
+        - For the displayed parametrisation, $-1/4<s_1<0$.
+        - The orbifold order and flux data must satisfy the regularity/quantisation relations; a general regular
+          puncture requires the additional construction in §3.
+        evidence:
+        - reference: CKKL22
+          location: '§2.2: eleven-dimensional uplift and regularity; §§2.3–2.4: LLM and electrostatics'
+      gmsw-ke-s2xs2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: This positive Kähler–Einstein branch admits a smooth compact completion.
+        compactness:
+          status: compact
+          description: The completed base and two-sphere fibre are compact.
+        topology:
+          description: An $S^2$ bundle over $S^2\times S^2$, with the circle connection of the canonical bundle.
+        regularity:
+          status: smooth
+          description: The stated interval and circle period close both fibre poles smoothly.
+        source_content:
+          status: none
+          description: Smooth source-free supergravity bulk; no explicit brane-source loci.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Take the radial interval between the two appropriate real roots of the quartic and $\psi\sim\psi+2\pi$.
+        parameter_restrictions:
+        - In the normalisation used here, $0\le c<4$; both positivity and endpoint regularity are needed.
+        evidence:
+        - reference: GMSW04
+          location: '§3.2: global bundle structure; §4.1: positive Kähler–Einstein bases'
+      gmsw-ke-cp2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: This positive Kähler–Einstein branch admits a smooth compact completion.
+        compactness:
+          status: compact
+          description: The completed base and two-sphere fibre are compact.
+        topology:
+          description: An $S^2$ bundle over $\mathbb{CP}^2$, with the circle connection of the canonical bundle.
+        regularity:
+          status: smooth
+          description: The stated interval and circle period close both fibre poles smoothly.
+        source_content:
+          status: none
+          description: Smooth source-free supergravity bulk; no explicit brane-source loci.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Take the radial interval between the two appropriate real roots of the quartic and $\psi\sim\psi+2\pi$.
+        parameter_restrictions:
+        - In the normalisation used here, $0\le c<4$; both positivity and endpoint regularity are needed.
+        evidence:
+        - reference: GMSW04
+          location: '§3.2: global bundle structure; §4.1: positive Kähler–Einstein bases'
+      gmsw-s2xt2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: This branch admits smooth compact sphere-bundle completions.
+        compactness:
+          status: compact
+          description: Use a compact two-torus base and the closed fibre interval.
+        topology:
+          description: An $S^2$ bundle over $S^2\times T^2$.
+        regularity:
+          status: smooth
+          description: Smooth when the interval endpoints and the fibre period are chosen as in the global
+            analysis.
+        source_content:
+          status: none
+          description: No explicit brane-source singularities in the smooth compact branch.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Make the two flat base directions periodic and choose the smooth fibre-circle period.
+        - Use the interval between the two smallest roots of the cubic.
+        parameter_restrictions:
+        - In the stated normalisation, $c=1$ and $0<a<1$.
+        evidence:
+        - reference: GMSW04
+          location: '§5.1: sphere times torus base'
+      gmsw-s2xs2-product:
+        record_scope: local_representative
+        completion:
+          status: conditional
+          description: The local product-base family contains regular compact subfamilies, but generic coefficients
+            do not define one automatically.
+        compactness:
+          status: conditional
+          description: The base is compact; a compact regular total space also requires a valid closed radial
+            interval.
+        topology:
+          description: An $S^2$ bundle over $S^2\times S^2$ in the regular compact branch.
+        regularity:
+          status: conditional
+          description: Choose roots and parameters so both poles close with a common circle period and no interior
+            degeneration.
+        source_content:
+          status: none
+          description: The regular compact subfamilies have no explicit internal brane-source singularities.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Both radial endpoints must be smooth shrinking-circle loci with consistent bundle patching.
+        parameter_restrictions:
+        - The displayed three continuous coefficients must obey the positivity and common-period conditions
+          of §5.3; sampling them does not enforce a global completion.
+        evidence:
+        - reference: GMSW04
+          location: '§5.3: product of two positively curved Riemann surfaces'
+      gmsw-s2xh2-product:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The generic regular branch discussed here is non-compact; the compact Maldacena–Núñez
+            degeneration is listed separately.
+        compactness:
+          status: non_compact
+          description: Do not infer a compact supersymmetric member by simply quotienting the hyperbolic factor
+            of the generic branch.
+        topology:
+          description: A two-sphere fibration over $S^2\times H^2$ locally; the degenerate Maldacena–Núñez
+            topology is different.
+        regularity:
+          status: conditional
+          description: The regular non-compact branch requires the parameter and endpoint choices of the product-base
+            analysis.
+        source_content:
+          status: not_recorded
+          description: No additional brane-source completion is specified for generic sampled coefficients.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Use the regular non-compact domain of the cited family; the compact MN limit has a different fibre
+          closure.
+        parameter_restrictions:
+        - Keep the generic product branch distinct from the special MN parameter relation and its $4\pi$ fibre
+          period.
+        evidence:
+        - reference: GMSW04
+          location: '§§3–5: local versus global geometry, compact families and non-compact branches'
+      gmsw-flat-base:
+        record_scope: local_representative
+        completion:
+          status: local_only
+          description: No smooth compact completion is supplied for this flat-base representative.
+        compactness:
+          status: conditional
+          description: The local flat base may be replaced by an appropriate compact hyper-Kähler base, but
+            this alone does not remove singular radial ends.
+        topology:
+          description: Locally a circle/interval fibration over a hyper-Kähler four-manifold; no completed
+            smooth global topology fixed.
+        regularity:
+          status: singular
+          description: The branch does not provide a regular compact internal manifold.
+        source_content:
+          status: not_recorded
+          description: No independent source interpretation or resolution of the singular end is assigned here.
+        flux_quantisation:
+          status: not_imposed
+          description: Global cycles and a quantised completion are not specified for this local singular representative.
+        boundary_conditions:
+        - Restrict the radial coordinate to the region with positive metric coefficients.
+        - A circle period and global base choice must be specified separately from the local metric.
+        parameter_restrictions:
+        - The zero-curvature branch is not part of the regular compact positive-curvature classification.
+        evidence:
+        - reference: GMSW04
+          location: '§§3–5: local versus global geometry, compact families and non-compact branches'
+  ads3:
+    summary: Known local classifications cover selected superalgebras and geometric structures. Global compactifications,
+      defects and source-singular backgrounds are distinct problems. The N>16 non-existence theorem applies
+      to smooth compact internal manifolds without boundary [HLP18].
+    classification:
+      kind: partial_classification
+      statement: Several symmetry sectors and G-structure conditions are known, but there is no general global
+        classification of M-theory AdS3 backgrounds.
+      assumptions:
+      - Eleven-dimensional supergravity with AdS3-invariant fluxes.
+      - Each classification below has additional supersymmetry, symmetry or geometric-structure hypotheses.
+      global_scope: Known global families occupy restricted ansätze; compactness and smoothness must be assessed
+        separately for every completion.
+      limitations:
+      - A classification inside a particular superalgebra or cohomogeneity ansatz is not a classification of
+        every AdS3 solution.
+      - The high-supersymmetry no-go result below requires a smooth compact internal manifold without boundary.
+      evidence:
+      - reference: LLMac21
+        location: Local N=(8,0) classification
+      - reference: MS03
+        location: Local G-structure conditions
+      - reference: GMMW06
+        location: Wrapped-M5 classes
+      - reference: Ash23
+        location: Necessary and sufficient N=(2,0) conditions
+    non_existence:
+    - statement: There are no smooth warped AdS3 backgrounds with more than 16 supercharges and a compact internal
+        manifold without boundary.
+      assumptions:
+      - Smooth eleven-dimensional metric, warp factor and fluxes in the supergravity regime.
+      - A compact internal eight-manifold without boundary.
+      - Strictly more than 16 supercharges.
+      limitations:
+      - Non-compact defect geometries, singular source completions and orbifolds are not excluded by this smooth
+        compact-manifold statement.
+      - It does not prohibit compact solutions with 16 or fewer supercharges.
+      evidence:
+      - reference: HLP18
+        location: Abstract, introduction and non-existence theorem
+    cases:
+    - match_reference: LLMac21
+      classification:
+        kind: local_classification
+        statement: The local forms realising N=(8,0) are classified in the stated superconformal symmetry sectors.
+        assumptions:
+        - N=(8,0) supersymmetry and the compatible R-symmetry actions used in the reduction.
+        global_scope: This includes non-compact defect geometries, singular endpoints and higher-dimensional
+          AdS slicings.
+        limitations:
+        - Local classification does not require a smooth compact internal manifold.
+        - The two squashed-sphere entries have different endpoint regularity.
+        evidence:
+        - reference: LLMac21
+          location: §§2, 5–6
+    - match_reference: DEGK08
+      classification:
+        kind: local_classification
+        statement: The half-BPS D(2,1;gamma) direct-sum sector is solved locally by reduced data on a Riemann
+          surface.
+        assumptions:
+        - Sixteen supersymmetries with the specified superalgebra and AdS3 times S3 times S3 symmetry.
+        - The usual non-degenerate formulas and the constant-h product branch must be distinguished.
+        global_scope: The base surface, its boundary values, admissible singularities and flux periods determine
+          global members.
+        limitations:
+        - Arbitrary harmonic data do not give a regular completion.
+        - Global regularity imposes restrictions on allowable asymptotic regions; they cannot be chosen independently.
+        evidence:
+        - reference: DEGK08
+          location: Local solution
+        - reference: BDEK13
+          location: Reduction of the BPS Equations and Regularity; Gauge Potentials and Charges; The Function
+            h and Two Simple Corollaries; constant-h appendix
+    - match_reference: LNRS20
+      display_name: Explicit wrapped-M5 and M-string families
+      summary: A collection of explicit wrapped-M5, orbifold, regular GMMW and M-string families. Their supersymmetries
+        differ; use the count and global conditions stated for each entry.
+      classification:
+        kind: explicit_families
+        statement: This section collects constructions with different supersymmetries, not a classification
+          with a single small-(0,4) algebra.
+        assumptions:
+        - Each entry uses its own wrapped-cycle, fibration or brane ansatz.
+        global_scope: Each named family has separate endpoint, quotient and charge conditions.
+        limitations:
+        - Inclusion in this collection does not imply the same amount or type of supersymmetry.
+        - The GMMW reference solution and its non-polynomial deformations do not classify all AdS3 solutions.
+        evidence:
+        - reference: LNRS20
+          location: §3
+        - reference: CFGS22
+          location: §§3–4
+        - reference: Gre26
+          location: §§2–3
+        - reference: Suh24
+          location: §2
+    - match_reference: MS03
+      classification:
+        kind: necessary_sufficient_conditions
+        statement: G-structure equations characterise supersymmetric local geometries in the specified sectors,
+          without solving all global completions.
+        assumptions:
+        - The spinor/G-structure hypotheses of the individual classification paper.
+        - Wrapped calibrated cycles give restricted explicit subclasses.
+        global_scope: Compact quotients and bundle patching must be supplied for a global wrapped-cycle solution.
+        limitations:
+        - Necessary and sufficient local equations do not enumerate all smooth compact solutions.
+        - A local hyperbolic-base chart is not the same object as a chosen compact quotient.
+        evidence:
+        - reference: MS03
+          location: Local supersymmetry conditions
+        - reference: FMO07
+          location: Restricted structure groups and global geometric analysis
+        - reference: GMMW06
+          location: Wrapped-fivebrane subclasses
+    solutions:
+      u4-squashed-80:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: A non-compact defect-type completion is described in the local classification.
+        compactness:
+          status: non_compact
+          description: The interval has an asymptotic AdS4 region rather than a second compact cap.
+        topology:
+          description: A squashed seven-sphere fibred over a radial half-line; the Hopf circle collapses at
+            the finite end.
+        regularity:
+          status: smooth
+          description: The finite cap can be regular with the appropriate circle period; the other end is an
+            asymptotic region.
+        source_content:
+          status: none
+          description: No explicit brane-source singularity is needed at the regular cap.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Choose the circle identification that makes the finite-end degeneration regular.
+        - Retain the asymptotic AdS4 region as the radial coordinate tends to infinity.
+        parameter_restrictions:
+        - The finite-end regularity choice is part of the global construction, not a consequence of a random
+          interior check.
+        evidence:
+        - reference: LLMac21
+          location: '§6: AdS3 solutions with squashed seven-spheres'
+      spin7-80:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The family has a non-compact defect-type completion with a singular end.
+        compactness:
+          status: non_compact
+          description: One end is asymptotic to AdS4 times the seven-sphere.
+        topology:
+          description: A warped seven-sphere over an interval with a singular end and an asymptotic end.
+        regularity:
+          status: singular
+          description: The finite end is O2-plane-like; it is not a smooth cap.
+        source_content:
+          status: not_recorded
+          description: The O2-like asymptotic behaviour is recorded; a fully localised microscopic source completion
+            is not established by the local checker.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Use the interval bounded by the O2-like locus and the AdS4 asymptotic region.
+        parameter_restrictions:
+        - The singular end is outside the hypotheses of smooth compact internal-space no-go results.
+        evidence:
+        - reference: LLMac21
+          location: '§6: AdS3 solutions with squashed seven-spheres'
+      ads3-s3-s3-t2:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The constant-data product admits torus identifications as a global AdS3 background.
+        compactness:
+          status: conditional
+          description: Compactness requires periodic identification of both flat directions, rather than retaining
+            the Euclidean plane.
+        topology:
+          description: $S^3\times S^3\times T^2$ for the compact internal identification.
+        regularity:
+          status: smooth
+          description: The spheres and a nonsingular flat torus give a smooth source-free near-horizon product.
+        source_content:
+          status: none
+          description: There are no explicit bulk delta-function sources in the product geometry; its asymptotically
+            flat brane interpretation uses smearing before the near-horizon limit.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Specify the torus lattice, compatible periodic spin structure and global flux periods.
+        parameter_restrictions:
+        - The radii obey the local field-equation relation already shown in the entry.
+        - After compactifying the flux direction, the sphere-radius parameter is related to a ratio of quantised
+          M5 charges; a generic continuous sample is not a quantised member.
+        evidence:
+        - reference: BDEK13
+          location: Reduction of the BPS Equations and Regularity; Gauge Potentials and Charges; The Function
+            h and Two Simple Corollaries; constant-h appendix
+        - reference: DEGK08
+          location: Local half-BPS class
+      degk-example:
+        record_scope: local_representative
+        completion:
+          status: local_only
+          description: This harmonic-data example is a local representative, not a supplied globally regular
+            Janus or defect solution.
+        compactness:
+          status: not_recorded
+          description: No complete base surface with boundary data is selected for the numerical example.
+        topology:
+          description: Locally two three-spheres fibred over a Riemann surface; the topology depends on sphere
+            degenerations and allowed ends.
+        regularity:
+          status: not_recorded
+          description: Local field equations do not impose the boundary regularity inequalities, allowed singularities
+            or global gluing conditions.
+        source_content:
+          status: not_recorded
+          description: M5-brane singularities may be allowed in global members of the class, but are not specified
+            for this local example.
+        flux_quantisation:
+          status: not_imposed
+          description: No global cycles, magnetic periods or Page-charge quantisation conditions are imposed
+            on the sample harmonic data.
+        boundary_conditions:
+        - Choose a global base surface, harmonic data, boundary values and permissible caps/asymptotic or source
+          regions.
+        - For the non-degenerate system impose the sign-dependent positivity and sphere-collapse conditions.
+        parameter_restrictions:
+        - The constant-h product is a separate degenerate branch, not obtained by substituting into a singular
+          non-degenerate coordinate formula.
+        - AdS4-type and AdS7-type asymptotic regions cannot be freely mixed in one regular solution of the
+          stated class.
+        evidence:
+        - reference: DEGK08
+          location: Local BPS reduction
+        - reference: BDEK13
+          location: Reduction of the BPS Equations and Regularity; Gauge Potentials and Charges; The Function
+            h and Two Simple Corollaries; constant-h appendix
+      ads3-m5-spindle-spindle:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: A compact orbifold family is constructed with discrete fibration and flux conditions.
+        compactness:
+          status: conditional
+          description: The appropriate compact base, endpoint identifications and integral fibration data must
+            be chosen.
+        topology:
+          description: An $S^4$ fibration over a spindle fibred over a spindle.
+        regularity:
+          status: orbifold
+          description: The eleven-dimensional total space retains orbifold singularities; smoothness is not
+            claimed.
+        source_content:
+          status: not_recorded
+          description: The construction specifies orbifold geometry; no separate resolved source model is imposed
+            in this record.
+        flux_quantisation:
+          status: not_imposed
+          description: The paper fixes fibre flux and discusses further periods, but explicitly leaves a subtlety
+            in the precise orbifold four-cycle quantisation law. The local sample does not enforce complete
+            quantum flux data.
+        boundary_conditions:
+        - Both spindle endpoints require consistent angular periods and gauge patching.
+        - The fibration number must obey the integrality condition of the global uplift.
+        parameter_restrictions:
+        - Use the admissible twist and anti-twist branches, coprime positive spindle weights and the integer
+          fibration constraints.
+        evidence:
+        - reference: CFGS22
+          location: '§3: global fibration, eleven-dimensional uplift and flux discussion'
+      ads3-m5-riemann-spindle:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: A compact orbifold family is constructed with discrete fibration and flux conditions.
+        compactness:
+          status: conditional
+          description: The appropriate compact base, endpoint identifications and integral fibration data must
+            be chosen.
+        topology:
+          description: An $S^4$ fibration over a spindle fibred over a compact genus-$g$ Riemann surface.
+        regularity:
+          status: orbifold
+          description: The eleven-dimensional total space retains orbifold singularities; smoothness is not
+            claimed.
+        source_content:
+          status: not_recorded
+          description: The construction specifies orbifold geometry; no separate resolved source model is imposed
+            in this record.
+        flux_quantisation:
+          status: not_imposed
+          description: The paper fixes fibre flux and discusses further periods, but explicitly leaves a subtlety
+            in the precise orbifold four-cycle quantisation law. The local sample does not enforce complete
+            quantum flux data.
+        boundary_conditions:
+        - Both spindle endpoints require consistent angular periods and gauge patching.
+        - The fibration number must obey the integrality condition of the global uplift.
+        parameter_restrictions:
+        - Use coprime positive spindle weights and the quantised flux relations of the cited construction.
+        - For the Riemann-surface base also choose a compact quotient with $g>1$.
+        evidence:
+        - reference: CFGS22
+          location: '§4: global fibration, eleven-dimensional uplift and flux discussion'
+      ads3-gmmw20-reference:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The cited GMMW reference metric has smooth compact completions within the specified
+            cohomogeneity-one ansatz.
+        compactness:
+          status: conditional
+          description: Compactness uses compact base surfaces, torus periods and smooth closure at both radial
+            endpoints.
+        topology:
+          description: An $S^2$ bundle over $S^2\times T^2\times T^2$.
+        regularity:
+          status: smooth
+          description: The reference solution closes smoothly at both ordinary poles under the stated circle
+            identification.
+        source_content:
+          status: none
+          description: The regular compact reference solution has no explicit brane-source singularities.
+        flux_quantisation:
+          status: not_imposed
+          description: The paper analyses flux coordinates and shifted quantisation; no particular quantised
+            flux vector is imposed on this local reference record.
+        boundary_conditions:
+        - Close the circle smoothly at both endpoints with period $2\pi$.
+        - Specify both two-torus lattices and retain a positive internal metric throughout the interval.
+        parameter_restrictions:
+        - The existence and curvature-sign statements in the paper apply within its cohomogeneity-one, product-of-surfaces
+          ansatz, not to all M-theory AdS3 solutions.
+        evidence:
+        - reference: Gre26
+          location: '§2: endpoint geometry and magnetic fluxes; §3: existence within the GMMW ansatz'
+      ads3-m5-spindle-riemann-suh:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The direct-product spindle/curve construction has compact orbifold completions.
+        compactness:
+          status: conditional
+          description: Choose the compact curve quotient and the admissible compact spindle interval.
+        topology:
+          description: An $S^4$ fibration over the direct product of a spindle and a Riemann surface; this
+            differs from a spindle fibred over a surface.
+        regularity:
+          status: orbifold
+          description: Orbifold loci of the wrapped-spindle construction remain in the uplift.
+        source_content:
+          status: not_recorded
+          description: The local uplift does not specify a resolution or independent localised model for the
+            orbifold fixed loci.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Impose both spindle endpoint periods and choose a compact Riemann surface.
+        parameter_restrictions:
+        - Choose magnetic charges and spindle weights satisfying the global flux and branch conditions; independently
+          sampled local charges are not sufficient.
+        evidence:
+        - reference: Suh22c
+          location: '§2: M5 solutions and eleven-dimensional uplift'
+      ads3-m5-h2h2-gkw:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The twisted product admits the compact wrapped-cycle quotient construction.
+        compactness:
+          status: conditional
+          description: Both hyperbolic factors must be replaced by compact smooth quotients.
+        topology:
+          description: An $S^4$ fibration over a product of two compact hyperbolic Riemann surfaces.
+        regularity:
+          status: smooth
+          description: The twist gives a smooth sphere bundle for the compatible quotient and gauge-bundle
+            data.
+        source_content:
+          status: none
+          description: No explicit brane-source singularities in the regular compact near-horizon geometry.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Take compact torsion-free quotients of both hyperbolic planes and globally patch the twisting connections.
+        parameter_restrictions:
+        - Both curves have genus greater than one; the local coordinates in the record do not encode the quotient
+          identifications.
+        evidence:
+        - reference: GKW01
+          location: Product of two Kähler two-cycles and AdS3 fixed points
+      ads3-m5-disc-disc:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The paper supplies a singular disc-by-disc completion and its charge relations.
+        compactness:
+          status: conditional
+          description: The coordinate intervals are bounded, but their source boundaries do not define a smooth
+            closed internal manifold.
+        topology:
+          description: An uplifted $S^4$ fibration over disc times disc, with orbifold centres and source boundaries.
+        regularity:
+          status: singular
+          description: The vanishing-warp-factor end is a brane-source singularity; orbifold loci also occur.
+        source_content:
+          status: smeared
+          description: The uplifted metric identifies M5-branes localised in the radial/spherical directions
+            and smeared over internal angular directions.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Fix the period of each collapsing circle by its orbifold order.
+        - Keep the singular boundary conditions associated with the M5 sources.
+        parameter_restrictions:
+        - Choose the root intervals and integer data in the disc analysis.
+        - The local equation check uses the three-form normalisation correction stated in the record; global
+          data refer to the cited family, not an additional numerical global check.
+        evidence:
+        - reference: Suh24
+          location: '§§2.2–2.5: disc ranges, uplift, smeared M5 sources and flux quantisation'
+      ads3-s2-cy3:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The smooth product gives a compact internal background when a compact Calabi–Yau threefold
+            is selected.
+        compactness:
+          status: conditional
+          description: The numerical representative uses a local Calabi–Yau patch; compactness requires a compact
+            global CY3.
+        topology:
+          description: $S^2\times\mathrm{CY}_3$.
+        regularity:
+          status: smooth
+          description: Smooth for a smooth compact CY3 and the round two-sphere.
+        source_content:
+          status: none
+          description: No explicit M5 delta-function locus in the near-horizon product; the wrapped-brane charge
+            is carried by flux.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Specify the global Calabi–Yau metric, cycles and compatible supersymmetry structure.
+        parameter_restrictions:
+        - Flux through the two-sphere times each Calabi–Yau two-cycle must obey the M-theory period law; a
+          local flat patch contains no such integral-cycle data.
+        evidence:
+        - reference: GMMW06
+          location: Kähler four-cycle class and the AdS3 times S2 times CY3 solution
+      m-strings:
+        record_scope: local_representative
+        completion:
+          status: conditional
+          description: Piecewise-linear local segments need endpoint and matching data before they define a
+            complete M-string background.
+        compactness:
+          status: conditional
+          description: Choose compact CY2 and a globally completed interval; linearity of the local functions
+            alone does not fix compactness.
+        topology:
+          description: Locally $S^3/\mathbb Z_k\times\mathrm{CY}_2\times I$, with global interval degeneration
+            and gluing data.
+        regularity:
+          status: conditional
+          description: Endpoint singularities and possible source junctions depend on the piecewise-linear
+            completion; the tested interior patch does not settle them.
+        source_content:
+          status: not_recorded
+          description: The brane charges and source junctions must be assigned as in the global M-string construction;
+            a single linear segment does not specify their distribution.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Choose compact CY2, integer lens-space order and interval endpoint conditions.
+        - Match piecewise-linear segments with the required source jumps when present.
+        parameter_restrictions:
+        - Keep the warp factors positive in each interior segment and impose the charge/gluing relations at
+          interfaces.
+        evidence:
+        - reference: LNRS20
+          location: '§3: M-theory solutions, brane set-up and interval completions'
+      m5-coassociative-h4:
+        record_scope: local_representative
+        completion:
+          status: known_family
+          description: The wrapped-cycle construction admits compact hyperbolic-base quotients with the compatible
+            twist.
+        compactness:
+          status: conditional
+          description: The displayed $H^4$ chart is non-compact; compactness requires an admissible compact
+            quotient.
+        topology:
+          description: An $S^4$ bundle over a compact quotient of $H^4$, with connection from the self-dual
+            spin connection.
+        regularity:
+          status: conditional
+          description: Use a smooth oriented quotient and a globally well-defined twist/spinor bundle.
+        source_content:
+          status: none
+          description: No explicit source singularities in the regular near-horizon quotient.
+        flux_quantisation:
+          status: not_imposed
+          description: The local numerical representative does not impose quantised flux periods. A globally
+            quantised member requires the period conditions of the cited construction.
+        boundary_conditions:
+        - Choose a compact smooth hyperbolic quotient and compatible global twisting data.
+        parameter_restrictions:
+        - The quotient must preserve the twisted Killing-spinor construction; an arbitrary metric quotient
+          is not sufficient.
+        evidence:
+        - reference: GKW00
+          location: Co-associative four-cycle fixed points
+        - reference: GMMW06
+          location: Co-associative class and explicit AdS3 fixed point

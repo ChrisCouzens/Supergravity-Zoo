@@ -90,6 +90,33 @@ const cite = s => inl(s).replace(/\[([A-Za-z0-9]+(?:, ?[A-Za-z0-9]+)*)\]/g, (m, 
   const keys = ks.split(/, ?/); if (!keys.every(k => REFS[k])) return m;
   return '[' + keys.map(k => `<a href="#ref-${k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">${k}</a>`).join(', ') + ']';
 });
+const metaEvidence = list => `<p class="small">Sources: ${(list || []).map(e => `${cite('[' + e.reference + ']')} — ${esc(e.location)}`).join('; ')}.</p>`;
+const metaList = items => `<ul>${(items || []).map(s => `<li>${cite(s)}</li>`).join('')}</ul>`;
+function classificationHTML(c) {
+  if (!c) return '';
+  const kinds = {local_classification: 'Local classification', partial_classification: 'Partial classification',
+    explicit_families: 'Explicit families', necessary_sufficient_conditions: 'Necessary and sufficient local conditions'};
+  return `<details class="metadata classification"><summary>${esc(kinds[c.kind])}: scope and assumptions</summary>
+    <div class="metadata-body"><p>${cite(c.statement)}</p><h5>Assumptions</h5>${metaList(c.assumptions)}
+    <h5>Global scope</h5><p>${cite(c.global_scope)}</p><h5>Limitations</h5>${metaList(c.limitations)}${metaEvidence(c.evidence)}</div></details>`;
+}
+function noGoHTML(items) {
+  return (items || []).map(t => `<aside class="metadata theorem"><h4>Non-existence result and its assumptions</h4><p>${cite(t.statement)}</p>
+    ${metaList(t.assumptions)}<p class="small">${t.limitations.map(cite).join(' ')}</p>${metaEvidence(t.evidence)}</aside>`).join('');
+}
+function globalHTML(g) {
+  if (!g) return '';
+  const labels = {known_family: 'Known global family', conditional: 'Conditional', local_only: 'Local only', not_recorded: 'Not recorded',
+    compact: 'Compact', non_compact: 'Non-compact', smooth: 'Smooth', orbifold: 'Orbifold', singular: 'Singular',
+    none: 'None', localised: 'Localised', smeared: 'Smeared', mixed: 'Mixed', imposed: 'Imposed', not_imposed: 'Not imposed'};
+  const rows = [['completion', 'Completion'], ['compactness', 'Compactness'], ['topology', 'Topology'], ['regularity', 'Regularity'],
+    ['source_content', 'Sources'], ['flux_quantisation', 'Flux quantisation']];
+  return `<section class="metadata global-properties"><h4>Global geometry and completion</h4>
+    <p class="small">Literature properties of the named family under the conditions below. The displayed fields and numerical checks describe a local representative. “Not recorded” does not establish absence.</p>
+    <dl class="global-facts">${rows.map(([key, label]) => `<dt>${label}</dt><dd>${g[key].status ? `<strong>${esc(labels[g[key].status])}.</strong> ` : ''}${cite(g[key].description)}</dd>`).join('')}</dl>
+    <h5>Boundary and identification conditions</h5>${metaList(g.boundary_conditions)}
+    <h5>Parameter and charge restrictions</h5>${metaList(g.parameter_restrictions)}${metaEvidence(g.evidence)}</section>`;
+}
 function verificationHTML(x) {
   const v = x.verification || {}, e = v.field_equations || {}, s = v.supersymmetry || {};
   const label = {pass: 'Field equations: passed local numerical checks', fail: 'Field equations: recorded check failed',
@@ -110,6 +137,17 @@ const scan = s => { for (const m of String(s ?? '').matchAll(/\[([A-Za-z0-9]+(?:
 scan(A.counting.text); take(A.counting.references);
 for (const g of A.general) { scan(g.text); take(g.references); }
 for (const d of A.dimensions) { for (const g of d.gaps || []) scan(g.text); scan(d.summary); for (const c of d.cases) { scan(c.summary); scan(c.notes); scan(c.source); take(c.references); for (const x of c.solutions || []) { scan(x.notes); scan(x.correction); take(x.references); } } for (const e of d.examples || []) take(e.references); take(d.references); }
+function scanMetadata(value) {
+  if (Array.isArray(value)) value.forEach(scanMetadata);
+  else if (value && typeof value === 'object') {
+    if (value.reference) take([value.reference]);
+    Object.values(value).forEach(scanMetadata);
+  } else if (typeof value === 'string') scan(value);
+}
+for (const d of A.dimensions) {
+  scanMetadata(d.classification); scanMetadata(d.non_existence);
+  for (const c of d.cases) { scanMetadata(c.classification); for (const x of c.solutions || []) scanMetadata(x.global_properties); }
+}
 scan((A.theory_section || {}).lead); scan((A.theory_section || {}).fields);
 
 /* supersymmetry conditions transcribed from the classification papers (ads/conditions/<theory>/*.json) */
@@ -169,21 +207,21 @@ function drawDim() {
   const d = byId[cur];
   document.getElementById('dimTabs').innerHTML = ORDER.map(i => `<button data-id="${i}" aria-label="${plain(byId[i].label)}" aria-pressed="${i === cur}">${inl(byId[i].label)}</button>`).join('');
   document.getElementById('dimHead').innerHTML = `<h3>${inl(d.label)} ${stChip(d)}</h3>
-    <p>${cite(d.summary)}</p>
+    <p>${cite(d.summary)}</p>${classificationHTML(d.classification)}${noGoHTML(d.non_existence)}
     <dl class="kv" style="margin-top:20px">${d.allowed && d.allowed !== '—' ? `<dt>Supercharges allowed</dt><dd>${inl(d.allowed)}</dd><dt>Supercharges realised</dt><dd>${esc(d.realised)}</dd>` : ''}${d.superalgebras ? `<dt>Superalgebras</dt><dd>${inl(d.superalgebras)}</dd>` : ''}${d.dual ? `<dt>Holographic duals</dt><dd>${inl(d.dual)}</dd>` : ''}</dl>
     ${(d.gaps || []).length ? `<div class="gaps"><h4>Open problems</h4><ul>${d.gaps.map(g => `<li>${cite(g.text)}</li>`).join('')}</ul></div>` : ''}`;
   /* under an entry, references go straight to INSPIRE; citations in the text go to the list on this page */
   const refLinks = ks => (ks || []).map(k => `<a href="${REFS[k] && REFS[k].inspire ? ZOO.record(REFS[k]) : '#ref-' + k}" title="${esc(refHTML(k).replace(/<[^>]+>/g, ''))}">${k}</a>`).join(', ');
-  document.getElementById('cases').innerHTML = d.cases.map(c => `<article class="case"><header><h3>${inl(c.name)}</h3>${nMark(c.susy)}
+  document.getElementById('cases').innerHTML = d.cases.map(c => `<article class="case"><header><h3>${inl(c.display_name || c.name)}</h3>${c.classification?.kind === 'explicit_families' ? '<span class="nq">See individual counts</span>' : nMark(c.susy)}
       ${c.form_checked ? '<p class="ok" style="color:var(--link)">General form: numerical checks passed on sampled representatives</p>' : ''}${(c.references || []).length ? `<p>${refLinks(c.references)}</p>` : ''}</header>
-      <div><p>${cite(c.summary)}</p>
+      <div><p>${cite(c.summary)}</p>${classificationHTML(c.classification)}
       ${c.form ? '<h4>General form</h4>' + eqs(c.form) : ''}${c.conditions ? '<h4>Conditions</h4>' + eqs(c.conditions) : ''}
       ${c.notes ? `<p style="margin-top:14px">${cite(c.notes)}</p>` : ''}
       ${c.form ? `<div class="tools" style="margin-top:14px">${ZOO.copy('Copy LaTeX', ZOO.latex(c.name, (c.form || []).concat(c.conditions || []), c.references, REFS))}${ZOO.copy('Copy BibTeX', ZOO.bibtex(c.references, REFS))}</div>` : ''}
       ${c.source ? `<p class="src">${c.source[0] === '[' || c.source.startsWith('Metric') ? 'Source: ' : ''}${cite(c.source)}</p>` : ''}
       ${(c.solutions || []).length ? `<div class="sols"><h4>Known solutions</h4>${c.solutions.map(x => `<details class="sol" id="sol-${esc(x.id)}"><summary><b>${inl(x.name)}</b>${nMark(x.supercharges)}</summary><div class="body">${eqs(x.fields)}
         ${x.notes ? `<p>${cite(x.notes)}</p>` : ''}${x.correction ? `<p class="differs">${cite(x.correction)}</p>` : ''}
-        ${verificationHTML(x)}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}${ZOO.tools({name: x.name, fields: x.fields, keys: x.references, refs: REFS, json: `data/${A.page.file}/${x.id}.json`, repo: DATA.build.repo, page: DATA.build.site + A.page.file + '.html', hash: 'sol-' + x.id})}</div></details>`).join('')}</div>` : ''}</div></article>`).join('');
+        ${globalHTML(x.global_properties)}${verificationHTML(x)}${(x.references || []).length ? `<p class="src">References: ${refLinks(x.references)}</p>` : ''}${ZOO.tools({name: x.name, fields: x.fields, keys: x.references, refs: REFS, json: `data/${A.page.file}/${x.id}.json`, repo: DATA.build.repo, page: DATA.build.site + A.page.file + '.html', hash: 'sol-' + x.id})}</div></details>`).join('')}</div>` : ''}</div></article>`).join('');
   drawConds(d);
   const ex = d.examples || [];
   document.getElementById('after').innerHTML = `${ex.length ? `<div><h4>Examples in the literature</h4><ul>${ex.map(e => `<li>${inl(e.name)} <span class="small">${refLinks(e.references)}</span></li>`).join('')}</ul></div>` : ''}

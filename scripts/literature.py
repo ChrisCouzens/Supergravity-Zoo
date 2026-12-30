@@ -60,7 +60,7 @@ def build_catalogue(ads_all, recs, refs, snapshot=None):
             attach(referenced_keys(d, refs), 'catalogue_links', link)
             for case in d.get('cases', []):
                 for solution in case.get('solutions', []):
-                    attach(referenced_keys(solution.get('references', []), refs), 'solutions',
+                    attach(referenced_keys([solution.get('references', []), solution.get('global_properties')], refs), 'solutions',
                            {'name': solution['name'], 'url': file + '#sol-' + solution['id']})
     for p in papers:
         p['coverage'] = 'solutions' if p['solutions'] else 'cited' if p['catalogue_links'] else 'unlinked'

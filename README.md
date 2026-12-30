@@ -246,6 +246,36 @@ INSPIRE BibTeX copying and downloads.
 
 Run the focused regression checks with `python -m unittest discover -s tests`.
 
+## Global geometry and classification assumptions
+
+`ads/metadata/m-theory.yaml` annotates every listed M-theory AdS5 and AdS3
+solution. The overlay is validated against `schema/ads-metadata.schema.json`
+and merged during validation and site building, leaving executable physics
+inputs and their verification fingerprints unchanged.
+
+Each solution records completion, compactness, topology, regularity, explicit
+source content, flux quantisation, boundary/identification conditions and
+parameter restrictions. These are literature properties of the named family
+under the stated conditions. `record_scope: local_representative` means the
+displayed fields and numerical samples are local; family-level smoothness
+does not certify a sample's global completion. `not_recorded` means unknown
+in the record, and source status `none` refers to the near-horizon geometry,
+not the absence of branes in a parent construction. `not_imposed` means the
+local representative has not imposed integer or shifted flux periods.
+
+Dimension and case classifications state their kind, assumptions, global
+scope and limitations. Non-existence results retain their compactness,
+smoothness and boundary hypotheses. Each claim group cites reference keys
+and locations in the original papers; bibliography records use INSPIRE data.
+The mixed AdS3 examples collection has no shared supersymmetry count.
+
+The site renders these annotations separately from numerical evidence and
+includes them in `api/m-theory-ads.json` and the solution JSON downloads under
+`global_properties` and `classification_scope`. All cases and solutions in
+an annotated dimension must be covered; unknown references, unmatched IDs
+or invalid status values fail validation. Extend the same overlay format to
+other dimensions or theories as their assumptions are reviewed.
+
 ## Fast website updates and selective physics checks
 
 The workflow has separate planning, physics, website-build and deployment jobs.

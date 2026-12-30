@@ -268,3 +268,14 @@ dl.gloss dt{font-weight:600}dl.gloss dd{max-width:none}
 .paper-details-body h4{font-size:18px;margin:20px 0 8px}
 .paper-pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:30px}
 .dl:disabled{opacity:.45;cursor:default}
+
+/* Literature scope and global geometry, separate from numerical evidence. */
+.metadata{margin:20px 0;padding:18px 22px;border:1px solid var(--line);border-left:3px solid var(--link);background:var(--wash)}
+.metadata>summary{cursor:pointer;font:600 15px/1.5 var(--ui);color:var(--link)}
+.metadata-body{padding-top:12px}
+.metadata h4{margin:0 0 12px}.metadata h5{font:600 15px/1.5 var(--ui);margin:18px 0 8px}
+.metadata p{margin:8px 0}.metadata ul{padding-left:22px;margin:8px 0}.metadata li{margin:6px 0}
+.metadata .small{line-height:1.6}
+.global-facts{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 20px;margin:20px 0}
+.global-facts dt{font:600 14px/1.6 var(--ui)}.global-facts dd{margin:0;max-width:none}
+@media(max-width:640px){.metadata{padding:14px}.global-facts{grid-template-columns:minmax(0,1fr);gap:6px}.global-facts dd{margin-bottom:10px}}

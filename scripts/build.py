@@ -9,6 +9,7 @@ import argparse, copy, datetime, json, os, re, shutil
 from common import ROOT, load_yaml, load_records, load_classifications, load_ads, item_checks
 import export
 from ads_verification import Evidence
+from ads_metadata import enrich_ads
 from literature import build_catalogue
 
 FIVE = '5d-minimal.html'
@@ -55,8 +56,9 @@ def search_index(recs, ads_all, order, refs):
                     n = str(x['supercharges'])
                     frac = {32: 1, 16: 2, 8: 4}.get(int(n), 8 if int(n) <= 4 else 0) if n.isdigit() else 0
                     out.append({'id': x['id'], 'name': x['name'], 'aka': '', 'kind': 'AdS' + str(d['n']), 'theory': a['page']['tab'].replace('AdS in ', ''),
-                                'where': f"{a['page']['tab'].replace('AdS in ', '')}, {d['label']}, {c['name']}", 'url': f"{a['page']['file']}.html#sol-{x['id']}",
-                                'n': n, 'nText': n + ' of 32' if n.isdigit() else n, 'frac': frac, 'refs': cited(x.get('references'))})
+                                'where': f"{a['page']['tab'].replace('AdS in ', '')}, {d['label']}, {c.get('display_name', c['name'])}", 'url': f"{a['page']['file']}.html#sol-{x['id']}",
+                                'n': n, 'nText': n + ' of 32' if n.isdigit() else n, 'frac': frac,
+                                'refs': cited(x.get('references')) + ' ' + json.dumps(x.get('global_properties', {}), ensure_ascii=False)})
     return out
 
 def public_results(results, ids):
@@ -156,7 +158,7 @@ def main():
     order = (ROOT / 'solutions' / 'ORDER').read_text().split() if (ROOT / 'solutions' / 'ORDER').exists() else []
     data['solutions'].sort(key=lambda r: (order.index(r['id']) if r['id'] in order else len(order), r['id']))
     # Page tabs: the 5d page, then one tab per ads/<theory>.yaml (M-theory, IIB, IIA first).
-    ads_all = load_ads()
+    ads_all = enrich_ads(load_ads(), refs)
     pref = ['m-theory', 'iib', 'iia']
     ads_order = sorted(ads_all, key=lambda t: (pref.index(t) if t in pref else len(pref), t))
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')

@@ -5,6 +5,7 @@ expressions in SymPy syntax. The internal record (check notes, residuals, sampli
 """
 import importlib.util, json, random, sys
 from common import ROOT
+from literature import referenced_keys
 sys.path.insert(0, str(ROOT))
 
 LICENCE = 'CC BY 4.0. Please cite the original papers and the Supergravity Zoo.'
@@ -66,12 +67,16 @@ KEEP = ('coordinates', 'parameters', 'definitions', 'odes', 'frame', 'metric', '
 
 def solution_ads(x, d, case, theory, refs, theories, evidence):
     """x: a solution as stored in ads/<theory>.yaml, with its check file."""
-    out = {'id': x['id'], 'name': x['name'], 'theory': theory, 'ads_dimension': d['n'], 'class': case['name'],
+    out = {'id': x['id'], 'name': x['name'], 'theory': theory, 'ads_dimension': d['n'], 'class': case.get('display_name', case['name']),
            'supercharges': x['supercharges'], 'of': 32, 'fields_latex': x['fields'], 'notes': x.get('notes', ''),
            'conventions': conventions(theory, theories)}
     verification = evidence.solution(x)
     out['verification'] = verification
     out['verified'] = {'field_equations': verification['field_equations']['status'] == 'pass', 'supersymmetry': False}
+    if 'global_properties' in x:
+        out['global_properties'] = x['global_properties']
+        out['classification_scope'] = {'dimension': d['classification'], 'case': case['classification'],
+                                       'non_existence': d.get('non_existence', [])}
     if x.get('correction'):
         out['correction'] = x['correction']
     if x.get('check'):
@@ -82,7 +87,9 @@ def solution_ads(x, d, case, theory, refs, theories, evidence):
         if theory == 'iia' and x['check'].startswith('m11/'):
             out['conventions_of_explicit'] = conventions('11d', theories)
             out['how_to_read'] = HOW['forms'] + ' These expressions describe the eleven-dimensional lift.'
-    return {**out, 'references': references(x.get('references'), refs), 'licence': LICENCE}
+    keys = list(dict.fromkeys([*x.get('references', []), *sorted(referenced_keys(
+        [out.get('global_properties'), out.get('classification_scope')], refs))]))
+    return {**out, 'references': references(keys, refs), 'licence': LICENCE}
 
 def write_all(out, recs, ads_all, refs, theories, results, evidence):
     """Write data/<page>/<id>.json, data/<page>.json for each page and data/supergravity-zoo.json."""
