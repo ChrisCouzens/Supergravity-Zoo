@@ -24,7 +24,8 @@ def plain(text):
     text = html.unescape(re.sub(r'<[^>]+>', '', text or ''))
     text = re.sub(r'\\(?:mathcal|mathrm|mathbb|text|textrm|mathbf|mathfrak)\s*', '', text)
     for old, new in [(r'\times', ' × '), (r'\Sigma', 'Σ'), (r'\gamma', 'γ'),
-                     (r'\oplus', ' ⊕ '), (r'\ltimes', ' ⋉ '), (r'\prime', '′')]:
+                     (r'\oplus', ' ⊕ '), (r'\ltimes', ' ⋉ '), (r'\prime', '′'),
+                     (r'\leq', ' ≤ '), (r'\geq', ' ≥ ')]:
         text = text.replace(old, new)
     text = re.sub(r'\\[,;! ]', ' ', text)
     text = re.sub(r'\\[A-Za-z]+', '', text)
