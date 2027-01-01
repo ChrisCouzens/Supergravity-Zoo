@@ -1,0 +1,119 @@
+[
+ {
+  "name": "AdS4 x CP3 with D6-branes on AdS4 x RP3, N=3 (Crisafio)",
+  "notes": "",
+  "coordinates": [
+   {
+    "name": "t",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x1",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "x2",
+    "range": [
+     -1,
+     1
+    ]
+   },
+   {
+    "name": "r",
+    "range": [
+     0.5,
+     2
+    ]
+   },
+   {
+    "name": "X",
+    "range": [
+     0.2,
+     1
+    ]
+   },
+   {
+    "name": "Y",
+    "range": [
+     0.2,
+     1
+    ]
+   },
+   {
+    "name": "z",
+    "range": [
+     1.2,
+     2.4
+    ]
+   },
+   {
+    "name": "th",
+    "range": [
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "name": "ph",
+    "range": [
+     0,
+     6
+    ]
+   },
+   {
+    "name": "ps",
+    "range": [
+     0,
+     6
+    ]
+   }
+  ],
+  "parameters": {
+   "F00": [
+    0.3,
+    0.7
+   ],
+   "alp": [
+    -1.2,
+    -0.3
+   ]
+  },
+  "definitions": {
+   "c0": "1",
+   "bet": "-1-alp-F00**2/3",
+   "FF": "z**2+alp*z+bet+F00**2/(3*z**2)",
+   "u": "log(FF*4/(1+X**2+Y**2)**2)",
+   "h": "z**4/(c0**2*z**4+F00**2)",
+   "P": "z*diff(u,z)/2-1",
+   "e4A": "(1+P)/(z**2*P)",
+   "q2": "P/(1+P-c0**2*h)",
+   "m": "c0*h*exp(u/2)/z",
+   "v": "diff(exp(u/2),z)",
+   "s1": "cos(ps)*dth+sin(ps)*sin(th)*dph",
+   "s2": "-sin(ps)*dth+cos(ps)*sin(th)*dph",
+   "s3": "dps+cos(th)*dph",
+   "A3": "(diff(u,Y)*dX-diff(u,X)*dY)/2",
+   "S3": "s3+A3",
+   "B": "F00/c0*(dz*A3/z**4+h*q2/(z**3*P)*(c0*s1+v*dX)*(c0*s2+v*dY))",
+   "C1": "c0*z*(S3/(1+P)-s3)",
+   "Om": "2/h*dz*A3+diff(exp(u),z)*dX*dY",
+   "C3": "F00/z**2*(S3/(1+P)*(s1*s2-dz*A3/z)-s1*s2*s3/2)",
+   "G2": "F00*B+d(C1)-Om/(2*c0)"
+  },
+  "frame": "string",
+  "metric": "sqrt(e4A)*((-dt**2+dx1**2+dx2**2+dr**2)/r**2+S3**2/(1+P)+q2*((s1+m*dX)**2+(s2+m*dY)**2))+(1+P)/(sqrt(e4A)*z**4)*(dz**2+h*exp(u)*(dX**2+dY**2))",
+  "dilaton": "(3*log(e4A)/2-log(c0**2+F00**2*e4A/z**2))/2",
+  "F0": "F00",
+  "H": "d(B)",
+  "F2": "G2",
+  "F4": "(3*c0)*dt*dx1*dx2*dr/r**4+B*G2-F00/2*B*B+d(C3)",
+  "expect": "pass",
+  "source": "arXiv:2612.49071 eqs. (1.1)-(1.8), string frame"
+ }
+]
