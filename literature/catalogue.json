@@ -2047,7 +2047,7 @@
       "texkey": "Guarino:2020gfe",
       "arxiv": "2002.03692",
       "year": 2020,
-      "bibtex": "@article{Guarino:2020gfe,\n    author = \"Guarino, Adolfo and Sterckx, Colin and Trigiante, Mario\",\n    title = \"{N=2 supersymmetric S-folds}\",\n    eprint = \"2002.03692\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"04\",\n    pages = \"050\",\n    year = \"2020\"\n}",
+      "bibtex": "@article{Guarino:2020gfe,\n    author = \"Guarino, Adolfo and Sterckx, Colin and Trigiante, Mario\",\n    title = \"{$\\mathcal{N}=2$ supersymmetric S-folds}\",\n    eprint = \"2002.03692\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1007/JHEP04(2020)050\",\n    journal = \"JHEP\",\n    volume = \"04\",\n    pages = \"050\",\n    year = \"2020\"\n}",
       "sources": [
         "IIB/2002.03692.tex"
       ],
@@ -2266,7 +2266,7 @@
       "texkey": "Couzens:2020jgx",
       "arxiv": "2011.07071",
       "year": 2020,
-      "bibtex": "@article{Couzens:2020jgx,\n    author = \"Couzens, Christopher and Marcus, Eric and Stemerdink, Koen and van de Heisteeg, Damian\",\n    title = \"{The near-horizon geometry of supersymmetric rotating AdS4 black holes in M-theory}\",\n    eprint = \"2011.07071\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"05\",\n    pages = \"194\",\n    year = \"2021\"\n}",
+      "bibtex": "@article{Couzens:2020jgx,\n    author = \"Couzens, Christopher and Marcus, Eric and Stemerdink, Koen and van de Heisteeg, Damian\",\n    title = \"{The near-horizon geometry of supersymmetric rotating AdS$_{4}$ black holes in M-theory}\",\n    eprint = \"2011.07071\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1007/JHEP05(2021)194\",\n    journal = \"JHEP\",\n    volume = \"05\",\n    pages = \"194\",\n    year = \"2021\"\n}",
       "sources": [
         "M-theory/2011.07071.tex"
       ],
@@ -2293,7 +2293,7 @@
       "texkey": "Ferrero:2020laf",
       "arxiv": "2011.10579",
       "year": 2020,
-      "bibtex": "@article{Ferrero:2020laf,\n    author = \"Ferrero, Pietro and Gauntlett, Jerome P. and P\\'erez Ipi\\~na, Juan Manuel and Martelli, Dario and Sparks, James\",\n    title = \"{D3-Branes Wrapped on a Spindle}\",\n    eprint = \"2011.10579\",\n    archivePrefix = \"arXiv\",\n    journal = \"Phys. Rev. Lett.\",\n    volume = \"126\",\n    pages = \"111601\",\n    year = \"2021\"\n}",
+      "bibtex": "@article{Ferrero:2020laf,\n    author = \"Ferrero, Pietro and Gauntlett, Jerome P. and P{\\'e}rez Ipi{\\~n}a, Juan Manuel and Martelli, Dario and Sparks, James\",\n    title = \"{D3-Branes Wrapped on a Spindle}\",\n    eprint = \"2011.10579\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1103/PhysRevLett.126.111601\",\n    journal = \"Phys. Rev. Lett.\",\n    volume = \"126\",\n    number = \"11\",\n    pages = \"111601\",\n    year = \"2021\"\n}",
       "sources": [
         "IIB/2011.10579.tex"
       ],
@@ -2518,7 +2518,7 @@
       "texkey": "Boido:2021szx",
       "arxiv": "2104.13287",
       "year": 2021,
-      "bibtex": "@article{Boido:2021szx,\n    author = \"Boido, Andrea and P\\'erez Ipi\\~na, Juan Manuel and Sparks, James\",\n    title = \"{Twisted D3-brane and M5-brane compactifications from multi-charge spindles}\",\n    eprint = \"2104.13287\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"07\",\n    pages = \"222\",\n    year = \"2021\"\n}",
+      "bibtex": "@article{Boido:2021szx,\n    author = \"Boido, Andrea and Ipi{\\~n}a, Juan Manuel P{\\'e}rez and Sparks, James\",\n    title = \"{Twisted D3-brane and M5-brane compactifications from multi-charge spindles}\",\n    eprint = \"2104.13287\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1007/JHEP07(2021)222\",\n    journal = \"JHEP\",\n    volume = \"07\",\n    pages = \"222\",\n    year = \"2021\"\n}",
       "sources": [
         "IIB+M-theory/2104.13287.tex"
       ],
@@ -2594,7 +2594,7 @@
       "texkey": "Lozano:2021fkk",
       "arxiv": "2107.12277",
       "year": 2021,
-      "bibtex": "@article{Lozano:2021fkk,\n    author = \"Lozano, Yolanda and Petri, Nicol\\`o and Risco, Cristian\",\n    title = \"{New AdS$_2$ supergravity duals of 4d SCFTs with defects}\",\n    eprint = \"2107.12277\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"10\",\n    pages = \"217\",\n    year = \"2021\"\n}",
+      "bibtex": "@article{Lozano:2021fkk,\n    author = \"Lozano, Yolanda and Petri, Nicol{\\`o} and Risco, Cristian\",\n    title = \"{New AdS$_{2}$ supergravity duals of 4d SCFTs with defects}\",\n    eprint = \"2107.12277\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1007/JHEP10(2021)217\",\n    journal = \"JHEP\",\n    volume = \"10\",\n    pages = \"217\",\n    year = \"2021\"\n}",
       "sources": [
         "IIA+IIB/2107.12277.tex"
       ],
@@ -2643,7 +2643,7 @@
       "texkey": "Suh:2021ifj",
       "arxiv": "2108.01105",
       "year": 2021,
-      "bibtex": "@article{Suh:2021ifj,\n    author = \"Suh, Minwoo\",\n    title = \"{D3-branes and M5-branes wrapped on a topological disc}\",\n    eprint = \"2108.01105\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"03\",\n    pages = \"043\",\n    year = \"2022\"\n}",
+      "bibtex": "@article{Suh:2021ifj,\n    author = \"Suh, Minwoo\",\n    title = \"{D3-branes and M5-branes wrapped on a topological disc}\",\n    eprint = \"2108.01105\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1007/JHEP03(2022)043\",\n    journal = \"JHEP\",\n    volume = \"03\",\n    pages = \"043\",\n    year = \"2022\"\n}",
       "sources": [
         "IIB+M-theory/2108.01105.tex"
       ],
@@ -2759,7 +2759,7 @@
       "texkey": "Couzens:2021rlk",
       "arxiv": "2110.00571",
       "year": 2021,
-      "bibtex": "@article{Couzens:2021rlk,\n    author = \"Couzens, Christopher and Stemerdink, Koen and van de Heisteeg, Damian\",\n    title = \"{M2-branes on discs and multi-charged spindles}\",\n    eprint = \"2110.00571\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"04\",\n    pages = \"107\",\n    year = \"2022\"\n}",
+      "bibtex": "@article{Couzens:2021rlk,\n    author = \"Couzens, Christopher and Stemerdink, Koen and van de Heisteeg, Damian\",\n    title = \"{M2-branes on discs and multi-charged spindles}\",\n    eprint = \"2110.00571\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1007/JHEP04(2022)107\",\n    journal = \"JHEP\",\n    volume = \"04\",\n    pages = \"107\",\n    year = \"2022\"\n}",
       "sources": [
         "M-theory/2110.00571.tex"
       ],
@@ -2975,7 +2975,7 @@
       "texkey": "Couzens:2022yjl",
       "arxiv": "2204.13537",
       "year": 2022,
-      "bibtex": "@article{Couzens:2022yjl,\n    author = \"Couzens, Christopher and Kim, Hyojoong and Kim, Nakwoo and Lee, Yein\",\n    title = \"{Holographic duals of M5-branes on an irregularly punctured sphere}\",\n    eprint = \"2204.13537\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"07\",\n    pages = \"102\",\n    year = \"2022\"\n}",
+      "bibtex": "@article{Couzens:2022yjl,\n    author = \"Couzens, Christopher and Kim, Hyojoong and Kim, Nakwoo and Lee, Yein\",\n    title = \"{Holographic duals of M5-branes on an irregularly punctured sphere}\",\n    eprint = \"2204.13537\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    doi = \"10.1007/JHEP07(2022)102\",\n    journal = \"JHEP\",\n    volume = \"07\",\n    pages = \"102\",\n    year = \"2022\"\n}",
       "sources": [
         "M-theory/2204.13537.tex"
       ],
@@ -3045,7 +3045,7 @@
       "texkey": "Couzens:2022yiv",
       "arxiv": "2207.06449",
       "year": 2022,
-      "bibtex": "@article{Couzens:2022yiv,\n    author = \"Couzens, Christopher and Stemerdink, Koen\",\n    title = \"{Universal spindles: D2's on Σ and M5's on Σ×H³}\",\n    eprint = \"2207.06449\",\n    archivePrefix = \"arXiv\",\n    year = \"2022\"\n}",
+      "bibtex": "@article{Couzens:2022yiv,\n    author = \"Couzens, Christopher and Stemerdink, Koen\",\n    title = \"{Universal spindles: D2's on $\\Sigma$ and M5's on $\\Sigma\\times \\mathbb{H}^3$}\",\n    eprint = \"2207.06449\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    month = \"7\",\n    year = \"2022\"\n}",
       "sources": [
         "M-theory/2207.06449.tex"
       ],
@@ -3822,7 +3822,7 @@
       "texkey": "Gauntlett:2001jj",
       "arxiv": "hep-th/0109039",
       "year": 2001,
-      "bibtex": "@article{Gauntlett:2001jj,\n    author = \"Gauntlett, Jerome P. and Kim, Nakwoo and Waldram, Daniel\",\n    title = \"{M-fivebranes wrapped on supersymmetric cycles. II}\",\n    eprint = \"hep-th/0109039\",\n    archivePrefix = \"arXiv\",\n    journal = \"Phys.Rev.D\",\n    volume = \"65\",\n    pages = \"086003\",\n    year = \"2002\"\n}",
+      "bibtex": "@article{Gauntlett:2001jj,\n    author = \"Gauntlett, Jerome P. and Kim, Nakwoo\",\n    title = \"{M five-branes wrapped on supersymmetric cycles. 2.}\",\n    eprint = \"hep-th/0109039\",\n    archivePrefix = \"arXiv\",\n    reportNumber = \"QMUL-PH-01-08\",\n    doi = \"10.1103/PhysRevD.65.086003\",\n    journal = \"Phys. Rev. D\",\n    volume = \"65\",\n    pages = \"086003\",\n    year = \"2002\"\n}",
       "sources": [
         "M-theory/hep-th_0109039.tex"
       ],
@@ -4003,7 +4003,7 @@
       "texkey": "Frolov:2005dj",
       "arxiv": "hep-th/0503201",
       "year": 2005,
-      "bibtex": "@article{Frolov:2005dj,\n    author = \"Frolov, Sergey\",\n    title = \"{Lax pair for strings in Lunin-Maldacena background}\",\n    eprint = \"hep-th/0503201\",\n    archivePrefix = \"arXiv\",\n    journal = \"JHEP\",\n    volume = \"05\",\n    pages = \"069\",\n    year = \"2005\"\n}",
+      "bibtex": "@article{Frolov:2005dj,\n    author = \"Frolov, Sergey\",\n    title = \"{Lax pair for strings in Lunin-Maldacena background}\",\n    eprint = \"hep-th/0503201\",\n    archivePrefix = \"arXiv\",\n    doi = \"10.1088/1126-6708/2005/05/069\",\n    journal = \"JHEP\",\n    volume = \"05\",\n    pages = \"069\",\n    year = \"2005\"\n}",
       "sources": [
         "IIB/hep-th_0503201.tex"
       ],
