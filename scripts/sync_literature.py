@@ -155,7 +155,9 @@ def main():
                 row = {k: previous.get(k) for k in ('title', 'authors', 'abstract', 'inspire', 'texkey')}
             else:
                 raise ValueError('No INSPIRE metadata available offline')
-            bib = imported_bib.get(arxiv) or bibs.get(row.get('texkey')) or bibs.get(ref.get('texkey')) or previous.get('bibtex')
+            # references.bib can hold abridged entries, so it is the last resort; --refresh always asks INSPIRE.
+            bib = None if a.refresh else (imported_bib.get(arxiv) or previous.get('bibtex')
+                                          or bibs.get(row.get('texkey')) or bibs.get(ref.get('texkey')))
             if not bib and not a.offline:
                 time.sleep(0.4)
                 bib = get(API + arxiv + '?format=bibtex').strip()
