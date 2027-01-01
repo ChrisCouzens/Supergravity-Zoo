@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-27",
+  "updated": "2027-01-01",
   "metadata_source": "INSPIRE-HEP",
   "papers": [
     {
@@ -3744,6 +3744,28 @@
       "collection_note": "Arboleya–Guarino–Roldán-Domínguez–Sudano, brane origin of scale-separated massless IIA AdS3 and M-theory uplifts",
       "dimensions_mentioned": [
         3
+      ]
+    },
+    {
+      "title": "A Toda for massive IIA",
+      "authors": [
+        "Crisafio, Matteo Kevin"
+      ],
+      "abstract": "We classify all solutions of massive IIA supergravity on AdS4 × M6 that preserve at least N=3 supersymmetry. In particular, we show that the metric and the fluxes can be written in terms of a single function that obeys a deformation of the SU()-Toda equation. Among the separable solutions of this PDE we find a family where M6 has the topology of CP3 and that interpolates between ABJM and an N=3 massive IIA solution on AdS4 × S6/Z2. Its free energy, at large N, matches that of N=3 Chern-Simons-matter theories U(N)k1 × U(N)k2 whose levels sum to the Romans mass, and we conjecture this family to be their gravity dual; we argue that adding D6-branes wrapping AdS4 × RP3 at one end of the CP3 corresponds to adding flavours in the dual field theory. Among non-separable solutions of the PDE, we find that the axisymmetric ones are governed by a deformation of the Joyce equation. Interestingly, we discover that the Page charges only depend on data along the symmetry axis, and that the free energy of these families agrees with that of N=3 Chern-Simons-matter necklaces U(N)k1 × × U(N)kn whose Chern-Simons levels sum to the Romans mass; when the Romans mass is non-zero and n 3, we provide numerical evidence that these solutions exist.",
+      "inspire": 3249613,
+      "texkey": "Crisafio:2026ffw",
+      "arxiv": "2612.49071",
+      "year": 2026,
+      "bibtex": "@article{Crisafio:2026ffw,\n    author = \"Crisafio, Matteo Kevin\",\n    title = \"{A Toda for massive IIA}\",\n    eprint = \"2612.49071\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"hep-th\",\n    month = \"12\",\n    year = \"2026\"\n}",
+      "sources": [
+        "IIA/2612.49071.tex"
+      ],
+      "theories": [
+        "IIA"
+      ],
+      "collection_note": "Crisafio, massive Toda classification of N=3 AdS4 in massive IIA",
+      "dimensions_mentioned": [
+        4
       ]
     },
     {

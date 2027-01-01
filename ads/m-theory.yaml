@@ -326,7 +326,7 @@ dimensions:
     realised: 'up to 32'
     superalgebras: '$N=4k$: $\mathfrak{osp}(k|4)$, dual to 3d $\mathcal N=k$ SCFTs'
     dual: '3d $\mathcal N=k$ SCFTs (M2-branes; M5-branes on three-manifolds)'
-    summary: 'Above 16 supercharges everything is locally AdS$_4\times S^7$ [HLP17]. The Freund–Rubin solutions, with flux only along AdS$_4$, are classified by the holonomy of the cone over the internal space [AFHS98]. With internal flux, the conditions are known for $\mathcal N=1$ and $\mathcal N=2$, but neither is reduced to a single equation in general.'
+    summary: 'Above 16 supercharges everything is locally AdS$_4\times S^7$ [HLP17]. The Freund–Rubin solutions, with flux only along AdS$_4$, are classified by the holonomy of the cone over the internal space [AFHS98], and every solution with $\mathcal N\geq3$ is of this type with a tri-Sasakian internal space, unless it enhances locally to AdS$_5$ [Con26]. With internal flux, the conditions are known for $\mathcal N=1$ and $\mathcal N=2$, but neither is reduced to a single equation in general.'
     cases:
       - susy: '20–32'
         name: '$N>16$: locally AdS$_4\times S^7$'
@@ -361,6 +361,17 @@ dimensions:
             notes: 'Each $S^3$ is written as a Hopf fibration with fibre angle $\psi_i$; the $\mathbb Z_k$ is the overall phase of $\mathbb C^4$. Dual to U$(N)_k\times$U$(N)_{-k}$ Chern–Simons-matter theory.'
             references: [ABJM08]
         references: [HLP17, FOP02, ABJM08]
+      - susy: '12, 16'
+        name: '3d $\mathcal N\geq3$: tri-Sasakian'
+        summary: 'Every solution with at least $\mathcal N=3$, internal flux allowed, is Freund–Rubin with a tri-Sasakian $M_7$, apart from those that enhance locally to AdS$_5$ [Con26]. Exactly $\mathcal N=3$ is a generic tri-Sasakian $M_7$, such as $N^{0,1,0}$ (listed under Freund–Rubin below). $\mathcal N=4$ needs a fourth Killing spinor, which leaves only quotients $S^7/\Gamma$ [Con26, AFHS98].'
+        form:
+          - 'ds^2_{11}=L^2\Big[ds^2(\mathrm{AdS}_4)+4\big(ds^2(M_{\mathrm{QK}})+\hat E_i\hat E_i\big)\Big],\qquad G=3L^3\,\mathrm{vol}(\mathrm{AdS}_4)'
+        conditions:
+          - 'd\hat E_i=2\hat\jmath_i+\epsilon_{ijk}\hat E_j\wedge\hat E_k,\qquad d\hat\jmath_i=-2\epsilon_{ijk}\hat\jmath_j\wedge\hat E_k'
+        notes: 'Unit-radius AdS$_4$. $\hat E_i$ ($i=1,2,3$) span the SU(2) or SO(3) orbits of the R-symmetry, and $\hat\jmath_i$ are the local SU(2)-structure forms on the four-dimensional quaternionic-Kähler base $M_{\mathrm{QK}}$. The coefficient of $\epsilon_{ijk}\hat E_j\wedge\hat E_k$ is $1$, not the $\tfrac12$ printed in [Con26] (5.14) and (5.17): $d^2=0$ and the round $S^7$ both require it. The reduction to IIA of the members with a further U(1) is the $F_0=0$ limit of the class of [Cri26]. Solutions with 16 supercharges on AdS$_3\times S^3\times S^3\times\Sigma$ that are asymptotic to AdS$_4\times S^7$ are interfaces, not AdS$_4$ solutions.'
+        source: '[Con26] eqs. (5.16)–(5.17) and §5.2; the $\mathcal N=4$ statement is from its §6.'
+        status: 'From [Con26] v1 (preprint). Coefficient in dE corrected here: d^2 = 0 fixes it, and on the unit S7 dE_1(e_2, e_3) = 2. The uniqueness proof is not machine-checked; the N=4 statement is a short argument in the conclusions of [Con26], resting on the known list of manifolds with four Killing spinors.'
+        references: [Con26, DNP86]
       - susy: '4k'
         name: 'Freund–Rubin: AdS$_4\times Y_7$'
         summary: 'With $F_4=0$ and constant warp factor, $Y_7$ is Einstein and Killing spinors on $Y_7$ are parallel spinors on the cone over it. So the amount of supersymmetry is set by the cone holonomy: weak $G_2$ ($\mathrm{Spin}(7)$ cone) gives $\mathcal N=1$, Sasaki–Einstein ($SU(4)$) $\mathcal N=2$, 3-Sasakian ($Sp(2)$) $\mathcal N=3$, and higher $\mathcal N$ only quotients of the round $S^7$ [AFHS98, DNP86].'
@@ -526,8 +537,6 @@ dimensions:
     gaps:
       - kind: open
         text: "With 4 supercharges (3d $\\mathcal N=1$) the conditions are known in several forms [LS04, Gri18, Con26], but there is no general solution of them."
-      - kind: open
-        text: "With 16 supercharges (3d $\\mathcal N=4$, $OSp(4|4)$) no classification was found. The half-BPS M-theory classifications [DEGK08, BDEK13] have an AdS$_3$ factor; their solutions asymptotic to AdS$_4\\times S^7$ are interfaces, not AdS$_4$ solutions."
   - id: ads3
     n: 3
     label: 'AdS$_3$'

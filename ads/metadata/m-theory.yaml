@@ -715,18 +715,21 @@ dimensions:
           location: '§§3–5: local versus global geometry, compact families and non-compact branches'
   ads4:
     summary: The smooth compact sector with more than 16 supercharges is locally AdS4 times S7; the same local
-      conclusion holds under the alternative isometry-algebra assumption stated below [HLP17]. Freund–Rubin
+      conclusion holds under the alternative isometry-algebra assumption stated below [HLP17]. Every solution
+      with at least N=3 is Freund–Rubin with a tri-Sasakian internal space, unless it enhances locally to AdS5
+      [Con26]. Freund–Rubin
       backgrounds are characterised by real Killing spinors and cone holonomy [AFHS98]. Local flux classifications
       and wrapped-M5 constructions cover lower-supersymmetry sectors without enumerating all global completions
       [GMPS12, LS04, GMMW06].
     classification:
       kind: partial_classification
-      statement: The high-supersymmetry and Freund–Rubin sectors are constrained, while the full flux problem
-        and its global completions remain only partly classified.
+      statement: The sectors with at least N=3 and the Freund–Rubin sector are classified locally, while the flux
+        problem for N=1 and N=2 and the global completions remain only partly classified.
       assumptions:
       - AdS4-invariant eleven-dimensional metric and four-form flux.
       - The high-supersymmetry theorem assumes smooth compact internal space without boundary, or the alternative
         split of the AdS and internal isometry algebras.
+      - The theorem for at least N=3 sets aside solutions that enhance locally to AdS5.
       global_scope: Cone holonomy determines the local Freund–Rubin supersymmetry; complete metrics, quotients,
         spin structures and charges remain global data.
       limitations:
@@ -737,6 +740,8 @@ dimensions:
       - reference: HLP17
         location: 'Abstract and introduction: smooth compact internal space or a direct-sum isometry algebra;
           eleven-dimensional classification'
+      - reference: Con26
+        location: '§5: at least N=3 implies a tri-Sasakian internal space'
       - reference: AFHS98
         location: Killing spinors, cone holonomy and discrete identifications
       - reference: GMPS12
@@ -762,6 +767,25 @@ dimensions:
         - reference: HLP17
           location: 'Abstract and introduction: smooth compact internal space or a direct-sum isometry algebra;
             eleven-dimensional classification'
+    - match_reference: Con26
+      classification:
+        kind: local_classification
+        statement: AdS4 solutions with at least N=3 are Freund–Rubin with a tri-Sasakian internal seven-manifold.
+        assumptions:
+        - At least twelve real supercharges and the most general AdS4-invariant metric and four-form flux.
+        - Spinor bilinears that would enhance the background locally to AdS5 are set to zero.
+        - Field equations and Bianchi identities hold away from localised sources.
+        global_scope: The structure equations are local; completeness, quotients and the flux quantum number are
+          separate data. Smooth compact examples include N(0,1,0) and the round seven-sphere.
+        limitations:
+        - AdS4 slicings of AdS5 or of higher-dimensional AdS solutions can preserve as much supersymmetry and are
+          not covered.
+        - For exactly N=4 the restriction to quotients of the seven-sphere is a short argument from the known list
+          of manifolds with four Killing spinors, and the possible quotients are not enumerated.
+        evidence:
+        - reference: Con26
+          location: '§3, eq. (3.4): the AdS5 enhancement; §§5.1–5.2: tri-Sasakian class and uniqueness; §6: the
+            N=4 case'
     - match_reference: AFHS98
       classification:
         kind: local_classification

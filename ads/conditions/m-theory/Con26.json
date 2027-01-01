@@ -128,14 +128,14 @@
     {
      "eq": "(5.17)",
      "latex": "d\\hat{E}_{i}=2\\hat{j}_{i}+\\frac{1}{2}\\epsilon_{ijk}\\hat{E}_{j}\\wedge\\hat{E}_{k},\\qquad d\\hat{j}_{i}=-2\\epsilon_{ijk}\\hat{j}_{j}\\wedge\\hat{E}_{k}",
-     "note": "c = 3 m e^{3A}; sec. 5.2 proves this is the only N=3 class."
+     "note": "c = 3 m e^{3A}; sec. 5.2 proves this is the only N=3 class. As printed the first equation fails d^2 = 0: the coefficient of eps_ijk E_j ^ E_k should be 1, not 1/2 (checked on the round S^7)."
     }
    ]
   }
  ],
  "sufficiency": {
   "where": "sec. 2, 2.2, 5",
-  "statement": "(2.6) necessary and sufficient for N=1 and imply the flux equations away from sources; every N=3 solution is Tri-Sasaki (5.16)-(5.17)."
+  "statement": "(2.6) necessary and sufficient for N=1 and imply the flux equations away from sources; every N=3 solution is Tri-Sasaki (5.16)-(5.17). Solutions that enhance locally to AdS5 are excluded by (3.4)."
  },
  "special_cases": [],
  "source": {
